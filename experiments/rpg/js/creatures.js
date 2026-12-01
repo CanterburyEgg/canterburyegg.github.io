@@ -3,9 +3,9 @@
 // wanders, notices you, chases, attacks on the tick, and gives up at its leash. main.js draws them.
 // =====================================================================
 import { Rng } from './rng.js';
-import { CREATURES, SPAWN, SAFE_ZONE } from '../data/creatures.js';
+import { CREATURES, SPAWN, SAFE_ZONE, BIOME_TRAITS, QUIRK_TRAITS, BORDER_TRAITS, FORM_TRAITS, STARS } from '../data/creatures.js';
 import { creatureStats, TICK } from './combat.js';
-import { CELL, cellToWorld } from './worldgen.js';
+import { CELL, cellToWorld, BIOME } from './worldgen.js';
 
 // Settlement safe circles for a planet: [{ x, z, r }]
 export function safeZones(P) {
@@ -13,12 +13,43 @@ export function safeZones(P) {
 }
 export function inSafeZone(zones, x, z) { return zones.some((s) => Math.hypot(x - s.x, z - s.z) < s.r); }
 
-// Which family lives at a den, weighted by spawnWeight (Phase C: also by biome).
-function pickFamily(rng) {
-  const fams = Object.entries(CREATURES).filter(([, d]) => (d.spawnWeight || 0) > 0);
-  let r = rng.range(0, fams.reduce((s, [, d]) => s + d.spawnWeight, 0));
-  for (const [id, d] of fams) { r -= d.spawnWeight; if (r < 0) return id; }
-  return fams[fams.length - 1][0];
+const BIOME_NAME = Object.fromEntries(Object.entries(BIOME).map(([k, v]) => [v, k.toLowerCase()]));
+
+// The traits of one spot: its biome, the planet's quirks, and (on the shoreline) what lies beyond.
+export function siteTraits(P, i) {
+  const biome = BIOME_NAME[P.biome[i]];
+  const t = new Set(BIOME_TRAITS[biome] || []);
+  for (const q of P.meta.quirks || []) for (const x of QUIRK_TRAITS[q] || []) t.add(x);
+  if (biome === 'shore') for (const x of BORDER_TRAITS[P.meta.border] || []) t.add(x);
+  return t;
+}
+const score = (weights, traits) => { let s = 0; for (const [k, w] of Object.entries(weights || {})) if (traits.has(k)) s += w; return s; };
+
+// Which family settles a den: spawnWeight x how well the site suits it (with a small floor so
+// animals sometimes turn up off their favorite ground). Skarl also follow their prey.
+function pickFamily(rng, traits, x, z, dens) {
+  const opts = [];
+  for (const [id, d] of Object.entries(CREATURES)) {
+    if (!(d.spawnWeight > 0)) continue;
+    let fit = score(d.habitat, traits);
+    if (d.preyBonus && dens.some((o) => o.family === d.preyBonus.family && Math.hypot(o.x - x, o.z - z) < d.preyBonus.radius)) fit += d.preyBonus.weight;
+    opts.push([id, d.spawnWeight * Math.max(0.15, fit)]);
+  }
+  return opts.length ? rng.weighted(opts) : null;
+}
+
+// The local form best adapted to the site (ties go to the first listed; scrub if nothing fits).
+export function pickForm(def, traits) {
+  let best = null, bestS = 0;
+  for (const f of def.variants || []) { const s = score(FORM_TRAITS[f], traits); if (s > bestS) { best = f; bestS = s; } }
+  return best || (def.variants || [])[0] || null;
+}
+
+// 0-3 stars; leaders roll at better odds.
+export function rollStars(rng, leader) {
+  const [p1, p2, p3] = STARS.odds.map((p) => p * (leader ? STARS.leaderOddsMult : 1));
+  const r = rng.float(); // rarest slice first, so 3 stars is the thinnest
+  return r < p3 ? 3 : r < p3 + p2 ? 2 : r < p3 + p2 + p1 ? 1 : 0;
 }
 
 // Packs placed on reachable, open cells, well away from settlements. Deterministic per planet.
@@ -40,20 +71,26 @@ export function spawnCreatures(P) {
       const { x, z } = cellToWorld(P, i % P.W, (i / P.W) | 0);
       if (avoid.some((s) => Math.hypot(x - s.x, z - s.z) < s.r)) continue;
       if (dens.some((d) => Math.hypot(x - d.x, z - d.z) < 30)) continue;
-      den = { x, z };
+      den = { x, z, i };
     }
     if (!den) continue;
-    dens.push(den);
-    const family = pickFamily(rng);
+    const traits = siteTraits(P, den.i);
+    const family = pickFamily(rng, traits, den.x, den.z, dens);
+    if (!family) continue;
     const def = CREATURES[family];
-    const st = creatureStats(def, tier);
+    const form = pickForm(def, traits);
+    den.family = family;
+    dens.push(den);
     const n = rng.int(def.pack[0], def.pack[1]);
     for (let m = 0; m < n; m++) {
+      const stars = rollStars(rng, m === 0 && n > 1);
+      const st = creatureStats(def, tier, form, stars);
       const a = rng.range(0, Math.PI * 2), r = rng.range(0.5, 3.5);
       out.push({
-        id: `cr${k}_${m}`, family, name: st.name, tier, denX: den.x, denZ: den.z,
+        id: `cr${k}_${m}`, family, name: st.name, tier, stars, denX: den.x, denZ: den.z,
         x: den.x + Math.cos(a) * r, z: den.z + Math.sin(a) * r, facing: rng.range(0, Math.PI * 2),
-        hp: st.hp, maxHp: st.hp, damage: st.damage, xp: st.xp, colors: st.colors, variant: st.variant, scale: m === 0 ? 1.15 : rng.range(0.85, 1.0),
+        hp: st.hp, maxHp: st.hp, damage: st.damage, xp: st.xp, colors: st.colors, variant: st.variant,
+        scale: (m === 0 ? 1.15 : rng.range(0.85, 1.0)) * (1 + STARS.scalePer * stars),
         state: 'idle', timer: rng.range(1, 5), atk: 0, target: null, deadUntil: 0, lastHurt: -99,
       });
     }

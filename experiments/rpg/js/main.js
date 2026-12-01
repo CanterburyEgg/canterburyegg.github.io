@@ -33,7 +33,7 @@ import { loadSettings, QUALITY } from './settings.js';
 import { createCreator } from './creator.js';
 import { createPause } from './pause.js';
 import { startArrival } from './arrival.js';
-import { TICK, REGEN, hpOf, weaponOf, totalArmor, hitDamage, armorReduce, combatXp, equipFromInventory, unequip, splitForCrate } from './combat.js';
+import { starLabel, TICK, REGEN, hpOf, weaponOf, totalArmor, hitDamage, armorReduce, combatXp, equipFromInventory, unequip, splitForCrate } from './combat.js';
 import { spawnCreatures, updateCreatures, hurtCreature, safeZones, inSafeZone, pushCreature, applyEffects } from './creatures.js';
 import { ABILITIES } from '../data/abilities.js';
 import { abilityIdsFor, resolveShape, targetsHit, bestRounds, weaponHitBase } from './abilities.js';
@@ -1219,7 +1219,7 @@ function spawnCreatureViews() {
   creatures = spawnCreatures(planet);
   for (const c of creatures) {
     c.group = buildCreatureModel(c);
-    c.group.userData.interact = { type: 'enemy', creature: c, name: c.name, verb: 'Attack', x: c.x, z: c.z, reach: 2 };
+    c.group.userData.interact = { type: 'enemy', creature: c, name: c.stars ? `${c.name} ${starLabel(c.stars)}` : c.name, verb: 'Attack', x: c.x, z: c.z, reach: 2 };
     scene.add(c.group);
   }
 }
@@ -1433,7 +1433,7 @@ function updateCreatureViews(dt) {
     // health bar over hurt or targeted creatures
     const show = near && c.state !== 'dead' && (c.hp < c.maxHp || combat.target === c);
     if (show) {
-      if (!c.barEl) { c.barEl = document.createElement('div'); c.barEl.className = 'hpbar'; c.barEl.innerHTML = '<div></div>'; labelsEl.appendChild(c.barEl); }
+      if (!c.barEl) { c.barEl = document.createElement('div'); c.barEl.className = 'hpbar'; c.barEl.innerHTML = '<div></div>'; if (c.stars) { const s = document.createElement('span'); s.className = 'stars'; s.textContent = starLabel(c.stars); c.barEl.appendChild(s); } labelsEl.appendChild(c.barEl); }
       const pr = project(c.x, y + (g.userData.height || 1) + 0.25, c.z);
       c.barEl.style.display = 'block';
       c.barEl.style.left = pr.x + 'px'; c.barEl.style.top = pr.y + 'px';

@@ -5,6 +5,7 @@
 import { ITEMS } from '../data/items.js';
 import { SLOTS } from '../data/equipment.js';
 import { levelForXp } from '../data/skills.js';
+import { STARS, FORM_NAMES } from '../data/creatures.js';
 
 export const TICK = 0.6;                 // seconds per game tick
 export const UNARMED = { damage: 2, ticks: 4, reach: 1.5, weaponKind: 'fists' };
@@ -82,8 +83,20 @@ export function splitForCrate(inventory) {
   return { keep, crate };
 }
 
-// Creature stats for a planet tier (1-based), from a CREATURES entry.
-export function creatureStats(def, tier) {
+// Creature stats from a CREATURES entry: planet tier (1-based) sets the base numbers, the local form
+// sets the look and name, and stars (0-3) multiply health, damage and XP.
+export function creatureStats(def, tier, form = null, stars = 0) {
   const t = Math.max(0, Math.min(def.hp.length - 1, tier - 1));
-  return { hp: def.hp[t], damage: def.damage[t], xp: def.xp[t], colors: def.colors[t], name: def.biomeNames[t] || def.name, variant: (def.variants || [])[t] || null };
+  const vs = def.variants || [];
+  const f = form && vs.includes(form) ? form : vs[0] || null;
+  const fi = Math.max(0, vs.indexOf(f));
+  const s = Math.max(0, Math.min(3, stars | 0));
+  return {
+    hp: Math.round(def.hp[t] * (1 + STARS.hpPer * s)),
+    damage: Math.round(def.damage[t] * (1 + STARS.damagePer * s)),
+    xp: Math.round(def.xp[t] * (1 + STARS.xpPer * s)),
+    colors: def.colors[fi], variant: f, stars: s,
+    name: f ? `${FORM_NAMES[f]} ${def.name}` : def.name,
+  };
 }
+export const starLabel = (n) => '\u2605'.repeat(n || 0);

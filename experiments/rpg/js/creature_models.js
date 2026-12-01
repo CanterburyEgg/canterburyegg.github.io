@@ -523,4 +523,16 @@ function grondak(c) {
 }
 
 export const CREATURE_BUILDERS = { skarl, gallox, vorm, dart_fly: dartFly, grondak };
-export function buildCreatureModel(c) { return (CREATURE_BUILDERS[c.family] || skarl)(c); }
+export function buildCreatureModel(c) {
+  const g = (CREATURE_BUILDERS[c.family] || skarl)(c);
+  // starred creatures carry a faint glow in their accent color, stronger per star
+  if (c.stars > 0) {
+    const glow = new THREE.Color((c.colors && c.colors[2]) || '#ffd23f');
+    g.traverse((o) => {
+      if (!o.isMesh || !o.material || o.material.emissiveIntensity > 0.5) return;
+      o.material.emissive = glow;
+      o.material.emissiveIntensity = 0.1 + 0.1 * c.stars;
+    });
+  }
+  return g;
+}

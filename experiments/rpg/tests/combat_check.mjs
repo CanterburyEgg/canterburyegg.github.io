@@ -51,7 +51,7 @@ ok(list.every((c) => (CREATURES[c.family].spawnWeight || 0) > 0), 'only enabled 
 log(`  ${list.filter((c) => c.family === 'grondak').length} Grondak, ${list.filter((c) => c.family === 'skarl').length} Skarl`);
 const canStand = (x, z) => { const c = worldToCell(P, x, z); return c.gx >= 0 && c.gy >= 0 && c.gx < P.W && c.gy < P.H && !!P.passable[c.gy * P.W + c.gx]; };
 // stand a few meters from one pack and let it come
-const c0 = list[0];
+const c0 = list.find((c) => c.family === 'skarl'); // aggressive, so it comes to you
 const player = { x: c0.denX + 6, z: c0.denZ, alive: true };
 let attacks = 0, chased = false;
 for (let t = 0; t < 20; t += 0.05) {
