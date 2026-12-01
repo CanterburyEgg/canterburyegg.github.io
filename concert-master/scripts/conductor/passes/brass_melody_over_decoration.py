@@ -129,7 +129,14 @@ def run(ctx):
             span = [x for x in seg if float(ns[0]["start"]) - 0.02 <= float(x["start"]) < float(ns[-1]["end"]) - 0.02]
             tune = sum(1 for x in span if any(abs(float(m["start"]) - float(x["start"])) <= 0.03 and (int(m["midi"]) - int(x["midi"])) % 12 == 0 for m in ns))
             # (a tune that moves -- a part doubling a one-note ostinato isn't carrying a melody: 1:29's repeated 84s)
-            carries = len(span) >= 4 and tune >= 0.7 * len(span) and len({int(x["midi"]) for x in span}) >= 3 and not fanfare
+            # (...taking it from a woodwind, as there. The first violins playing the tune with brass doubling it keep it:
+            # the strings are the tune, the brass fills it out, and swapping only brings in the brass part's own detours --
+            # Jupiter 3:38-3:45 and 4:18, the violins' tune swapped for the horn and trumpet doublings; user, Nov 28: "3:38:
+            # we lost a real note here", "3:43: the first set of note changes here are flatly wrong", "4:19: ... we drift
+            # off the melody here")
+            strings_lead = any(w in str(seg[0].get("staff", "")).lower() for w in ("violin", "viola", "cello", "contrabass", "double bass"))
+            carries = len(span) >= 4 and tune >= 0.7 * len(span) and len({int(x["midi"]) for x in span}) >= 3 and not fanfare \
+                and not strings_lead
             if not carries and _doubled(ns, others) >= 3 and (not riff or nd[len(nd) // 2] < 0.45):
                 continue
             # (a phrase of 1.5s+ that sounds through most of its own span)

@@ -31,6 +31,12 @@ def run(ctx):
         # 3:18's trumpet 81 a tenth of a second before the runs)
         if b0 - t < 0.2:
             continue
+        # (and not a note another part strikes itself a moment later: the same pitch handed straight over is one note,
+        # not two -- Jupiter 5:33, the trumpets' 67 kept here and another part's 67 picked up 0.12s later, a stray J;
+        # user, Nov 28: "5:30: this contains a stray J. I have no idea where it's coming from")
+        if any(nm != p and any(int(x["midi"]) == int(m["midi"]) and t - 0.05 < float(x["start"]) < t + 0.2 for x in ns_)
+               for nm, ns_ in by_name.items()):
+            continue
         added.append(dict(m, staff=p, end=min(float(m["end"]), b0)))
         print(f"    -> phrase keeps its last note at {t:.2f}s (score): {p} {int(m['midi'])}")
     if added:
