@@ -2,7 +2,7 @@
 import { Rng } from './rng.js';
 import { randomLook } from './character_look.js';
 import { SPECIES, ALIEN_IDS, SPECIES_PER_PLANET } from '../data/aliens.js';
-import { FIRST_NAMES, LAST_NAMES, ALIEN_SYLLABLES, ROBOT_NAMES, AMBIENT_TINTS, AMBIENT_ACCENTS, SKINS, ROLE_QUIPS, QUIRK_QUIPS, FEATURE_QUIPS } from '../data/npcs.js';
+import { FIRST_NAMES, LAST_NAMES, ALIEN_SYLLABLES, ROBOT_NAMES, AMBIENT_TINTS, AMBIENT_ACCENTS, SKINS, ROLE_QUIPS, QUIRK_QUIPS, FEATURE_QUIPS, OCCUPATIONS } from '../data/npcs.js';
 
 const ACCESSORY_POOL = { humanoid: ['cap', 'scarf', 'apron', null, null], blob_alien: ['scarf', 'reading_goggles', null], robot_small: ['antenna', 'tiny_bowtie', null] };
 
@@ -101,10 +101,12 @@ export function generateAmbientNpcs(P) {
     out.push(npc({ id: 'clerk', role: 'clerk', x: p.x, z: p.z, faceX: o.x, faceZ: o.z }, makeLook(rng, species)));
   }
   const locals = rng.int(3, 6);
+  // occupations come from their own stream so adding them didn't change anyone's name or look
+  const jobs = new Rng(P.meta.seed + ':jobs').shuffle(Object.keys(OCCUPATIONS));
   for (let k = 0; k < locals; k++) {
     const a = rng.range(0, Math.PI * 2), r = rng.range(3, 8);
     out.push(npc({
-      id: `local${k}`, role: 'local',
+      id: `local${k}`, role: 'local', occupation: jobs[k % jobs.length],
       x: o.x + Math.cos(a) * r, z: o.z + Math.sin(a) * r,
       wander: { cx: o.x, cz: o.z, r: 9 },
     }, makeLook(rng, species)));
@@ -112,10 +114,31 @@ export function generateAmbientNpcs(P) {
   return out;
 }
 
-// features: { lake, bridges, sweeper, tower } booleans for this planet; lines about absent things are skipped.
-export function quipPool(role, quirks, features = {}) {
-  const pool = [...(ROLE_QUIPS[role] || ROLE_QUIPS.local)];
-  if (!ROLE_QUIPS[role] || role === 'local') for (const [f, lines] of Object.entries(FEATURE_QUIPS)) if (features[f]) pool.push(...lines);
-  for (const q of quirks) if (QUIRK_QUIPS[q]) pool.push(...QUIRK_QUIPS[q], ...QUIRK_QUIPS[q]); // quirk lines weighted up
-  return pool;
+// What each townsperson says, as an ordered list they cycle through. Own lines first (role or
+// occupation), then the town's shared lines (general chatter, local features, planet quirks) dealt
+// out round-robin, so no two people in the same town ever say the same thing.
+// people: [{ id, role, occupation }]; features: { lake, bridges, sweeper, tower }.
+export function townLines(people, quirks, features = {}, seed = '') {
+  const rng = new Rng(seed + ':lines');
+  const shared = [...ROLE_QUIPS.local];
+  for (const [f, lines] of Object.entries(FEATURE_QUIPS)) if (features[f]) shared.push(...lines);
+  // quirk lines go first in the deal so everyone mentions the planet's oddities early
+  const quirkLines = quirks.flatMap((q) => QUIRK_QUIPS[q] || []);
+  const deal = [...rng.shuffle(quirkLines), ...rng.shuffle(shared)];
+  const out = {};
+  for (const p of people) {
+    const own = p.occupation && OCCUPATIONS[p.occupation] ? OCCUPATIONS[p.occupation].lines : ROLE_QUIPS[p.role] || [];
+    out[p.id] = { own: rng.shuffle([...own]), extra: [] };
+  }
+  deal.forEach((line, i) => out[people[i % people.length].id].extra.push(line));
+  const res = {};
+  for (const p of people) {
+    // weave: an own line, then a shared one, so the planet comes up on the second chat
+    const { own, extra } = out[p.id], lines = [];
+    for (let i = 0; i < Math.max(own.length, extra.length); i++) { if (own[i]) lines.push(own[i]); if (extra[i]) lines.push(extra[i]); }
+    res[p.id] = lines;
+  }
+  return res;
 }
+
+export function occupationTitle(id) { return (OCCUPATIONS[id] && OCCUPATIONS[id].title) || null; }

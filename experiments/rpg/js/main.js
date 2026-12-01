@@ -22,7 +22,7 @@ import { serialize, deserialize, writeSlot, readSlot, downloadJSON } from './sav
 import { createMenu } from './menu.js';
 import { buildNpcModel } from './npc_models.js';
 import { createDialogue } from './dialogue.js';
-import { generateAmbientNpcs, quipPool } from './npcs.js';
+import { generateAmbientNpcs, townLines, occupationTitle } from './npcs.js';
 import { QUARTERMASTER } from '../data/npcs.js';
 import { QUESTS, QUEST_BY_ID } from '../data/quests/index.js';
 import { questsForPlanet, questPlanetIndex, resolveSlots, fillText, quirkLine, pickEntry, slotRef, journalEntry, questStatus } from './quests.js';
@@ -576,8 +576,10 @@ function spawnNpcsForPlanet() {
       spawnNpc(def, anchor.x + off[0], anchor.z + off[2], { id: `${q.id}:${castId}`, kind: 'quest', questId: q.id, castId, faceX: o.x, faceZ: o.z });
     }
   }
-  for (const d of generateAmbientNpcs(planet)) {
-    spawnNpc(d, d.x, d.z, { id: d.id, kind: 'ambient', role: d.role, wander: d.wander, faceX: d.faceX, faceZ: d.faceZ });
+  const ambient = generateAmbientNpcs(planet);
+  const lines = townLines(ambient, planet.meta.quirks, planetFeatures(), planet.meta.seed);
+  for (const d of ambient) {
+    spawnNpc(d, d.x, d.z, { id: d.id, kind: 'ambient', role: d.role, wander: d.wander, faceX: d.faceX, faceZ: d.faceZ, lines: lines[d.id], lineIdx: 0, title: occupationTitle(d.occupation) });
   }
 }
 
@@ -601,7 +603,7 @@ function npcMarker(n) {
 function speakerFrom(id, q) {
   if (id === 'player') return { name: state.name || 'You' };
   const n = npcs.find((x) => (q ? x.questId === q.id && x.castId === id : x.id === id));
-  if (n) return { name: n.def.name, voice: n.def.voice || { pitch: 1 }, model: n.group, robot: n.def.body === 'robot_small' };
+  if (n) return { name: n.title ? `${n.def.name}, ${n.title.toLowerCase()}` : n.def.name, voice: n.def.voice || { pitch: 1 }, model: n.group, robot: n.def.body === 'robot_small' };
   const def = q && q.cast[id];
   return def ? { name: def.name, voice: def.voice, robot: def.body === 'robot_small' } : { name: id };
 }
@@ -664,8 +666,8 @@ function talkTo(npcId) {
       onAction: (a) => qmAction(a),
     });
   } else {
-    const pool = quipPool(n.role, planet.meta.quirks, planetFeatures());
-    const line = pool[Math.floor(Math.random() * pool.length)];
+    // each townsperson works through their own lines in order, then starts over
+    const line = n.lines && n.lines.length ? n.lines[n.lineIdx++ % n.lines.length] : '...';
     const service = n.role === 'shopkeeper' ? 'shop' : n.role === 'clerk' ? 'bank' : null;
     const nodes = {
       start: { speaker: n.id, lines: [line], next: service ? 'opts' : undefined },

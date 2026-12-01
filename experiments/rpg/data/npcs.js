@@ -100,7 +100,71 @@ export const ROLE_QUIPS = {
     "You're new. I can tell because you're still clean.",
     "My cousin went to the outer rim once. Came back with a hat. Wouldn't talk about the hat.",
     'Lovely day. Probably. Hard to say with this sky.',
+    "Don't mind me. I'm just standing here on purpose.",
+    "If you're heading out, tell someone. Then if you don't come back, at least they'll know which way to look.",
+    "They say the Quartermaster has never once smiled. I saw it happen. Nobody believes me.",
   ],
+};
+
+// Each local in a town gets a different occupation, with lines of their own (js/npcs.js deals them
+// out so nobody in the same town repeats anybody else).
+export const OCCUPATIONS = {
+  mechanic: { title: 'Mechanic', lines: [
+    "If it rattles, bring it to me. If it stops rattling, bring it to me faster.",
+    'Most of what I fix was fine until someone fixed it.',
+    "I can tell a lot about a person from their tool handles. Yours say you're new.",
+    "Bismuth bends before it breaks. Cobalt just breaks. Learn the difference before you're up a cliff.",
+    "I talk to the generators. Sometimes they talk back. I don't love what they say.",
+  ] },
+  farmhand: { title: 'Farmhand', lines: [
+    "The coil vine grows faster if you hum at it. Don't tell anyone. They'll all start humming.",
+    "Something's been at the feed sacks again. Big teeth. I'm choosing not to think about it.",
+    "Up before the light, in after the light. On this planet that's a very long shift.",
+    "You want advice? Never name the livestock. I've named all of them.",
+    'Soil here is mostly rock with ambition.',
+  ] },
+  prospector: { title: 'Prospector', lines: [
+    "Every rock out there has a story. Most of the stories are 'this is not ore.'",
+    'Found a vein of cobalt once. Lost it again by lunch. Still dream about it.',
+    "The quarries are quieter than town. The rocks don't ask how your day was.",
+    'Swing from the shoulder, not the wrist. My wrist learned that the hard way.',
+    'You can always tell a real miner. They check every pebble they step on.',
+  ] },
+  cook: { title: 'Cook', lines: [
+    "I make a stew from whatever comes back from the wilds. Don't ask what's in it. I don't ask either.",
+    "Bring me something with meat on it and I'll make it edible. Mostly edible.",
+    'The trick to frontier cooking is confidence. And a lot of salt.',
+    "Someone complained the soup was gray. It's supposed to be gray. That's how you know it's soup.",
+    'Never trust a cook who eats somewhere else. I eat here every day. Mostly out of loyalty.',
+  ] },
+  courier: { title: 'Courier', lines: [
+    "I've walked every trail on this rock twice. The second time was because I dropped a parcel.",
+    'Packages for the camps go out at dawn. Packages from the camps come back smelling like the camps.',
+    'Watch the tall grass past the ridge. Something in there knows my schedule.',
+    'People think couriers know everything. We just know where everything is.',
+    "I signed for a crate once that was ticking. Delivered it anyway. Nobody's mentioned it since.",
+  ] },
+  retiree: { title: 'Retiree', lines: [
+    'I came out here to retire somewhere quiet. Then they built a launch pad next door.',
+    "Back in my day the outposts didn't have shops. You traded with whoever didn't run away.",
+    'I sit on this bench every morning. The bench and I have an understanding.',
+    "My knees can predict the weather. They're always predicting bad weather.",
+    "Young people, flying between planets like it's nothing. It is nothing. I just miss when it was something.",
+  ] },
+  surveyor: { title: 'Surveyor', lines: [
+    "I'm mapping the whole island. The island keeps disagreeing with my map.",
+    'Rule one of surveying: the ground is never as flat as it looks from the ship.',
+    'Every site out there has a name because somebody like me was too tired to think of a better one.',
+    "If you find somewhere that isn't on the map, tell me. I'll pretend I knew.",
+    'The far side of the island has better ore and worse tempers. The wildlife, I mean.',
+  ] },
+  medic: { title: 'Medic', lines: [
+    "Come back in one piece. I'm good with pieces, but one is easier.",
+    "Most injuries out here come from people who said 'I can take it.'",
+    'Walk away from a fight you are losing. Your pride heals faster than your ribs.',
+    'Skarl bites are the worst to stitch. They never bite in a straight line.',
+    "I don't have a bedside manner. I have a bedside.",
+  ] },
 };
 
 // Lines that mention something specific: only said where that thing exists (see planetFeatures in main.js).
