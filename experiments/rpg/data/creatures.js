@@ -1,7 +1,7 @@
 // =====================================================================
 // CREATURES (M2). Five families: the Skarl (wolf-like pack hunters, the combat quest's family),
-// Gallox, Vorm, Dart Fly and Grondak. All five are modeled; spawnWeight picks which ones appear
-// in the world (0 = not spawned yet; Phase C turns them on as their AI lands).
+// Gallox, Vorm, Dart Fly and Grondak. All five are modeled; spawnWeight scales how often each appears
+// in the world (0 = never).
 //
 // temperament: 'aggressive' hunts on sight, 'territorial' attacks when you get close or hit it,
 //              'skittish' flees and only fights back when cornered.
@@ -30,6 +30,8 @@ export const CREATURES = {
     variants: ['scrub', 'ridge', 'dusk', 'ash'],
     // habitat: how much each trait draws this family to a den site (see HABITATS below). Skarl follow prey.
     habitat: { open: 1, dry: 0.6, forested: 0.5, high: 0.3 }, preyBonus: { family: 'gallox', radius: 70, weight: 2 },
+    // big attack: circles in, then a short lunge (line telegraph)
+    big: { kind: 'dash', windup: 0.7, length: 4.5, width: 1.2, speed: 14, mult: 1.3, cd: 8, minRange: 2.5, maxRange: 5 },
     spawnWeight: 3,
   },
   // Herd grazers. Skittish: they bolt when you get close; if the herd is attacked, the big one
@@ -51,7 +53,10 @@ export const CREATURES = {
     // dusk: glowing spots down the back, long drooping ears · ash: stone hump, broad flat horns
     variants: ['scrub', 'ridge', 'dusk', 'ash'],
     habitat: { open: 1, forage: 1.2, wet: 0.3 },
-    spawnWeight: 0,
+    flee: { radius: 6, sec: 4 },  // bolts when you come this close; the whole herd goes with it
+    // only the herd's leader fights: it charges when the herd is attacked (line telegraph)
+    big: { kind: 'dash', windup: 1.0, length: 9, width: 1.8, speed: 16, mult: 1.6, cd: 7, minRange: 2.5, maxRange: 9, leaderOnly: true },
+    spawnWeight: 2,
   },
   // Burrowing ambusher. Territorial: sits in its mound and erupts when you step close (circle
   // telegraph, Phase C), then spits.
@@ -62,8 +67,8 @@ export const CREATURES = {
     hp: [26, 60, 105, 170],
     damage: [4, 8, 13, 20],
     ticks: 4,
-    reach: 2.4,
-    speed: 2.6,
+    reach: 7,                     // spit range
+    speed: 0,
     aggroRadius: 8,
     leash: 10,
     xp: [22, 46, 84, 135],
@@ -71,7 +76,10 @@ export const CREATURES = {
     // scrub: bristly segments · ridge: stone rings · dusk: glowing lure on a stalk · ash: magma mouth, ember bands
     variants: ['scrub', 'ridge', 'dusk', 'ash'],
     habitat: { sandy: 1.5, soft: 1, dry: 0.5 },
-    spawnWeight: 0,
+    stationary: true,             // never leaves its mound
+    ranged: true,                 // its normal attack is a spit, out to reach
+    big: { kind: 'circle', windup: 1.2, radius: 2.6, offset: 0, mult: 1.6, cd: 8, maxRange: 3.4 }, // erupts
+    spawnWeight: 1,
   },
   // Flying pests. Aggressive, in swarms, low health; dive attacks (line telegraph, Phase C).
   dart_fly: {
@@ -90,7 +98,8 @@ export const CREATURES = {
     // scrub: banded abdomen · ridge: long wings, trailing streamers · dusk: lantern tail · ash: spiked shell, barbed stinger
     variants: ['scrub', 'ridge', 'dusk', 'ash'],
     habitat: { water: 1.5, wet: 1, damp: 0.8 },
-    spawnWeight: 0,
+    big: { kind: 'dash', windup: 0.8, length: 7, width: 1.0, speed: 18, mult: 1.5, cd: 6, minRange: 2.5, maxRange: 7 }, // dive
+    spawnWeight: 1.5,
   },
   // Armored brute. Territorial and slow: a ground slam (big circle telegraph, Phase C), and a
   // soft glowing weak spot on its back.
@@ -111,6 +120,8 @@ export const CREATURES = {
     // dusk: horn crest, glowing eyes · ash: obsidian plates with lava seams
     variants: ['scrub', 'ridge', 'dusk', 'ash'],
     habitat: { high: 1.5, rocky: 1.5, exposed: 0.5 },
+    big: { kind: 'circle', windup: 1.5, radius: 3, offset: 1.1, mult: 2, cd: 9, maxRange: 2.8 }, // ground slam
+    weakSpot: { mult: 1.5, behind: 0.5 }, // hits from behind (more than ~120 degrees off its facing) land harder
     spawnWeight: 1,
   },
 };

@@ -34,7 +34,7 @@ import { createCreator } from './creator.js';
 import { createPause } from './pause.js';
 import { startArrival } from './arrival.js';
 import { starLabel, TICK, REGEN, hpOf, weaponOf, totalArmor, hitDamage, armorReduce, combatXp, equipFromInventory, unequip, splitForCrate } from './combat.js';
-import { spawnCreatures, updateCreatures, hurtCreature, safeZones, inSafeZone, pushCreature, applyEffects } from './creatures.js';
+import { spawnCreatures, updateCreatures, hurtCreature, safeZones, inSafeZone, pushCreature, applyEffects, weakSpotMult } from './creatures.js';
 import { ABILITIES } from '../data/abilities.js';
 import { abilityIdsFor, resolveShape, targetsHit, bestRounds, weaponHitBase } from './abilities.js';
 import { createTelegraph, flashShape, tracer } from './telegraph.js';
@@ -1210,6 +1210,8 @@ function updateHpBar() {
 
 function clearCreatures() {
   for (const c of creatures) { scene.remove(c.group); if (c.barEl) c.barEl.remove(); }
+  for (const t of creatureTeles.values()) t.tele.dispose();
+  creatureTeles.clear();
   creatures = [];
   combat.target = null;
 }
@@ -1278,9 +1280,11 @@ function updateCombat(dt) {
   const skill = ranged ? 'ranged' : 'melee';
   if (ranged) { SFX.shot(); addFx(tracer(scene, muzzlePos(), { x: c.x, y: sampleHeight(planet, c.x, c.z) + 0.6, z: c.z })); }
   else SFX.swing('hatchet');
-  const dmg = hitDamage(base, levelForXp(state.xp[skill] || 0), Math.random);
+  const weak = weakSpotMult(c, player.x, player.z);
+  const dmg = Math.round(hitDamage(base, levelForXp(state.xp[skill] || 0), Math.random) * weak);
+  if (weak > 1) ui.floatText('Weak spot!', '#ffd23f', { x: c.x, y: sampleHeight(planet, c.x, c.z) + (c.group.userData.height || 1) + 0.9, z: c.z });
   const killed = hurtCreature(c, dmg, gameTime);
-  ui.floatText(String(dmg), '#ffe680', { x: c.x, y: sampleHeight(planet, c.x, c.z) + (c.group.userData.height || 1) + 0.4, z: c.z });
+  ui.floatText(String(dmg), weak > 1 ? '#ffd23f' : '#ffe680', { x: c.x, y: sampleHeight(planet, c.x, c.z) + (c.group.userData.height || 1) + 0.4, z: c.z });
   const xp = combatXp(dmg);
   addXpQuiet(skill, xp.melee);
   addXpQuiet('vitality', xp.vitality);
@@ -1312,9 +1316,10 @@ function onCreatureKilled(c) {
   // Phase C: creature parts and a small loot roll
 }
 
-function onCreatureAttack(c, raw) {
+function onCreatureAttack(c, raw, big) {
   if (player.dead) return;
   const dmg = armorReduce(raw, totalArmor(state));
+  if (big && player.char) player.char.play('hit');
   state.hp = curHp() - dmg;
   combat.lastHitT = gameTime;
   ui.floatText(String(dmg), '#ff6a5a', { x: player.x, y: player.y + 2.2, z: player.z });
@@ -1407,10 +1412,36 @@ function openCrate() {
   markDirty();
 }
 
+// Creature warnings: a red shape on the ground that fills in as the big attack winds up.
+const creatureTeles = new Map(); // creature id -> { tele, from, until }
+function showCreatureTelegraph(c, shape, until) {
+  endCreatureTelegraph(c, null, false);
+  const tele = createTelegraph(scene, '#ff4a2a', 0.18);
+  tele.set(shape, heightAt);
+  creatureTeles.set(c.id, { tele, from: gameTime, until });
+}
+function endCreatureTelegraph(c, shape, landed) {
+  const t = creatureTeles.get(c.id);
+  if (t) { t.tele.dispose(); creatureTeles.delete(c.id); }
+  if (landed && shape) addFx(flashShape(scene, shape, heightAt, '#ff7a4a', 0.4));
+}
+function updateCreatureTelegraphs() {
+  for (const [id, t] of creatureTeles) {
+    const c = creatures.find((x) => x.id === id);
+    if (!c || c.state === 'dead' || !c.big) { t.tele.dispose(); creatureTeles.delete(id); continue; }
+    const k = Math.min(1, (gameTime - t.from) / Math.max(0.01, t.until - t.from));
+    t.tele.color('#ff4a2a', 0.15 + 0.3 * k + 0.08 * Math.sin(gameTime * 18));
+  }
+}
+
 function updateCreatureViews(dt) {
   const ev = updateCreatures(creatures, { t: gameTime, dt, player: { x: player.x, z: player.z, alive: !player.dead }, canStand, zones, rand: Math.random });
   for (const e of ev) {
-    if (e.type === 'attack') onCreatureAttack(e.creature, e.damage);
+    if (e.type === 'attack') {
+      if (e.ranged) { const c = e.creature; addFx(tracer(scene, { x: c.x, y: sampleHeight(planet, c.x, c.z) + 1.2, z: c.z }, { x: player.x, y: player.y + 1.1, z: player.z }, '#b8ff5a')); }
+      onCreatureAttack(e.creature, e.damage, e.big);
+    } else if (e.type === 'telegraph') showCreatureTelegraph(e.creature, e.shape, e.until);
+    else if (e.type === 'bigEnd' || e.type === 'bigCancel') endCreatureTelegraph(e.creature, e.shape, e.type === 'bigEnd');
     else if (e.type === 'bleed' && e.creature.state !== 'dead') {
       const c = e.creature;
       ui.floatText(String(e.damage), '#d84a3a', { x: c.x, y: sampleHeight(planet, c.x, c.z) + (c.group.userData.height || 1) + 0.4, z: c.z });
@@ -1428,7 +1459,7 @@ function updateCreatureViews(dt) {
     while (df < -Math.PI) df += Math.PI * 2;
     g.rotation.y += df * Math.min(1, dt * 10);
     const near = Math.hypot(c.x - player.x, c.z - player.z) < 60;
-    if (near && g.userData.animate) g.userData.animate(gameTime, c.moving, c.state === 'chase' && Math.hypot(c.x - player.x, c.z - player.z) < CREATURES[c.family].reach + 0.5, c.state === 'dead');
+    if (near && g.userData.animate) g.userData.animate(gameTime, c.moving, (!!c.big || (c.state === 'chase' && Math.hypot(c.x - player.x, c.z - player.z) < CREATURES[c.family].reach + 0.5)), c.state === 'dead');
     g.userData.interact.x = c.x; g.userData.interact.z = c.z;
     // health bar over hurt or targeted creatures
     const show = near && c.state !== 'dead' && (c.hp < c.maxHp || combat.target === c);
@@ -1446,6 +1477,7 @@ function updateCreatureViews(dt) {
     state.hp = Math.min(hpOf(state), state.hp + REGEN.perSec * dt);
     updateHpBar();
   }
+  updateCreatureTelegraphs();
   trackSettlement();
 }
 
@@ -1855,6 +1887,8 @@ function resolveAbility(p) {
   for (const c of hit) {
     let dmg = 0;
     for (let k = 0; k < (def.strikes || 1); k++) dmg += hitDamage(base * def.damage * p.power, lvl, Math.random);
+    const weak = weakSpotMult(c, player.x, player.z);
+    if (weak > 1) { dmg = Math.round(dmg * weak); ui.floatText('Weak spot!', '#ffd23f', { x: c.x, y: heightAt(c.x, c.z) + (c.group.userData.height || 1) + 0.95, z: c.z }); }
     total += dmg;
     ui.floatText(String(dmg), '#ffb347', { x: c.x, y: heightAt(c.x, c.z) + (c.group.userData.height || 1) + 0.55, z: c.z });
     const killed = hurtCreature(c, dmg, gameTime);
