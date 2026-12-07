@@ -1,58 +1,9 @@
 [
  {
-  "song": "jupiter",
-  "start": 201.5,
-  "end": 207.5,
-  "label": "FIX jupiter 3:24: held 63 65 63 = F J F (rule: slow neighbour returns keep their key)",
-  "issue": ""
- },
- {
-  "song": "jupiter",
-  "start": 245.5,
-  "end": 251.5,
-  "label": "FIX jupiter 4:08: held 75 77 75 = F J F (same rule)",
-  "issue": ""
- },
- {
-  "song": "jupiter",
-  "start": 262.5,
-  "end": 268.5,
-  "label": "FIX jupiter 4:25.5: the [DJ] chord on the recording's attack (0.18 s earlier)",
-  "issue": ""
- },
- {
-  "song": "jupiter",
-  "start": 354.0,
-  "end": 358.5,
-  "label": "FIX jupiter 5:56.1: the first FJK's K on the figure's pace (0.07 s earlier)",
-  "issue": ""
- },
- {
-  "song": "jupiter",
-  "start": 276.5,
-  "end": 282.0,
-  "label": "SIDE EFFECT jupiter 4:39: 86 84 86 now F D F (same rule)",
-  "issue": ""
- },
- {
-  "song": "jupiter",
-  "start": 444.5,
-  "end": 449.5,
-  "label": "SIDE EFFECT jupiter 7:27: 46 44 46 now F D F (same rule)",
-  "issue": ""
- },
- {
-  "song": "mars",
-  "start": 374.5,
-  "end": 380.0,
-  "label": "SIDE EFFECT mars 6:17.8: the second 66 on D like the first (same rule)",
-  "issue": ""
- },
- {
-  "song": "mars",
-  "start": 272.5,
-  "end": 278.5,
-  "label": "CHECK mars 4:35.8: the J72 hold (on the recording's attack per my check)",
+  "song": "sea-shanty-2",
+  "start": 57.0,
+  "end": 64.5,
+  "label": "PIN TEST: tap the accordion with T/Y (tags should match the notes you tap; skip one and the rest stay right)",
   "issue": ""
  }
 ]

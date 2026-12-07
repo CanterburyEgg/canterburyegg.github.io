@@ -118,6 +118,8 @@ const state = {
     }
   })(), // [{ song, at, midi, key, to }] -- at = the note's time in the build, to = where you tapped it
   lastTickNow: null,
+  chartVersion: {}, // song -> version of the build on screen (a hash of its sidecar)
+  tapClaimed: new Set(), // build notes already pinned by a tap in this playthrough
   easy: false, // the current-build side shows Easy (E); the left side stays the Hard reference
 };
 state.audio.preload = 'auto';
@@ -144,7 +146,12 @@ async function currentChart(songId, rv, tryRules) {
   if (state.charts.has(cacheKey)) return state.charts.get(cacheKey);
   const track = trackFor(songId);
   const resp = await fetch(`${resolveUrl(track.sidecarUrl.split('?')[0])}?t=${Date.now()}`, { cache: 'no-store' });
-  const sidecar = await resp.json();
+  const raw = await resp.text();
+  // (the build's version: pins remember it, so a rebuild leaves old pins off the chart -- see applyPins)
+  let h = 5381;
+  for (let i = 0; i < raw.length; i++) h = ((h << 5) + h + raw.charCodeAt(i)) | 0;
+  state.chartVersion[songId] = (h >>> 0).toString(36);
+  const sidecar = JSON.parse(raw);
   if (rv) sidecar.rulesVersion = rv;
   if (tryRules) sidecar.tryRules = tryRules; // (a clip can preview layout rules not yet on for its song)
   const { hydrateSidecarFeatures, buildChart } = await import(`../audio-engine.js?t=${Date.now()}`);
@@ -171,6 +178,8 @@ function clipNotes(all, clip) {
 // ---------------------------------------------------------------- pin mode
 
 const PIN_TOL = 0.004; // a pin belongs to the build note at its 'at' time (same pitch)
+const PIN_MATCH = 0.2; // a tap pins the nearest chart note within this many seconds (else it's an extra tap, at: null)
+const pinIsCurrent = (p) => p.v !== undefined && p.v === state.chartVersion[p.song];
 
 function savePins() {
   try {
@@ -195,7 +204,9 @@ function applyPins(notes, song) {
     n.endTime = n.at + len;
     n.pinned = false;
   }
-  for (const p of state.pins.filter((q) => q.song === song && q.at !== null)) {
+  // (only pins made on this build: after a rebuild a different note can sit at an old pin's time, and moving it made
+  // the chart look stacked -- Sea Shanty II 1:01, user, Nov 28: "did you put it on TOP of the existing notes?")
+  for (const p of state.pins.filter((q) => q.song === song && q.at !== null && pinIsCurrent(q))) {
     const prim = notes.find((n) => !n.isChordPartner && n.midi === p.midi && Math.abs(n.at - p.at) <= PIN_TOL);
     if (!prim) continue;
     const d = p.to - p.at;
@@ -230,23 +241,28 @@ function selectNote(i) {
 
 function pinSelected(t) {
   const clip = state.clips[state.idx];
-  // (past the clip's last note: the tap is still kept, as an extra tap with no chart note -- "at": null -- so a
-  // phrase longer than the current chart isn't cut short; Sea Shanty II's theme, user, Nov 27: "There weren't enough
-  // notes in this section of the chart for my last pins, so they got eaten")
-  if (state.sel === -2) {
-    state.pins.push({ song: clip.song, at: null, midi: null, key: null, to: +t.toFixed(4) });
-    savePins();
-    renderPinBar();
-    return;
+  // Each tap pins the chart note nearest to it in time (within PIN_MATCH, not one already tapped this playthrough), so
+  // a skipped or extra tap can't shift every label after it (Mercury 4:08's taps came back tagged with notes 4s
+  // earlier; user, Dec 6: "ah! yes. Let's fix that"). A tap with no chart note near it is kept as an extra tap with no
+  // chart note -- "at": null -- so a phrase the chart is missing still comes through (Sea Shanty II, Nov 27).
+  let best = -1;
+  state.newNotes.forEach((n, i) => {
+    if (n.isChordPartner || state.tapClaimed.has(i)) return;
+    const d = Math.abs(n.at - t);
+    if (d <= PIN_MATCH && (best < 0 || d < Math.abs(state.newNotes[best].at - t))) best = i;
+  });
+  const v = state.chartVersion[clip.song];
+  if (best < 0) {
+    state.pins.push({ song: clip.song, at: null, midi: null, key: null, to: +t.toFixed(4), v });
+  } else {
+    const n = state.newNotes[best];
+    state.tapClaimed.add(best);
+    state.pins = state.pins.filter((p) => !(p.song === clip.song && p.midi === n.midi && p.at !== null && Math.abs(p.at - n.at) <= PIN_TOL));
+    state.pins.push({ song: clip.song, at: +n.at.toFixed(4), midi: n.midi, key: LANE_KEYS[n.lane], to: +t.toFixed(4), v });
+    state.sel = best;
   }
-  const n = state.newNotes[state.sel];
-  if (!n) return;
-  state.pins = state.pins.filter((p) => !(p.song === clip.song && p.midi === n.midi && Math.abs(p.at - n.at) <= PIN_TOL));
-  state.pins.push({ song: clip.song, at: +n.at.toFixed(4), midi: n.midi, key: LANE_KEYS[n.lane], to: +t.toFixed(4) });
   savePins();
   applyPins(state.newNotes, clip.song);
-  const nextSel = primaryIdx(state.sel, 1); // (next note: tap a whole phrase in one pass)
-  state.sel = nextSel === state.sel ? -2 : nextSel; // (-2: no notes left, further taps are extra taps)
   renderPinBar();
   renderList(els.listNew, state.newNotes);
 }
@@ -276,7 +292,10 @@ function playFromSelected() {
 
 function pinsText() {
   const ps = songPins().sort((a, b) => (a.at ?? a.to) - (b.at ?? b.to));
-  const lines = ps.map(({ song, at, midi, key, to }) => JSON.stringify({ song, at, midi, key, to }));
+  const lines = ps.map((p) => {
+    const { song, at, midi, key, to } = p;
+    return JSON.stringify(pinIsCurrent(p) ? { song, at, midi, key, to } : { song, at, midi, key, to, old: true });
+  });
   return `{"pins": [\n${lines.join(',\n')}\n]}`;
 }
 
@@ -287,11 +306,14 @@ function renderPinBar() {
   document.getElementById('btn-pin').classList.toggle('active', state.pinMode);
   document.getElementById('btn-ticks').textContent = `Ticks: ${state.ticks ? 'On' : 'Off'}`;
   const n = state.sel >= 0 ? state.newNotes[state.sel] : null;
-  const pin = n && songPins().find((p) => p.at !== null && p.midi === n.midi && Math.abs(p.at - n.at) <= PIN_TOL);
-  document.getElementById('pin-sel').textContent = n
-    ? `Next tap pins: ${LANE_KEYS[n.lane]} midi ${n.midi} at ${fmt(n.at)}${pin ? ` (pinned → ${fmt(pin.to)})` : ''}`
-    : state.sel === -2 ? 'No chart notes left: further taps are kept as extra taps' : 'Click a note in the Current build list to pick where to start';
-  document.getElementById('pin-count').textContent = `${songPins().length} pin(s) in this song`;
+  const pin = n && songPins().find((p) => p.at !== null && pinIsCurrent(p) && p.midi === n.midi && Math.abs(p.at - n.at) <= PIN_TOL);
+  document.getElementById('pin-sel').textContent =
+    'Tap (T / Y) along with the music: each tap pins the nearest chart note' +
+    (n ? ` · selected ${LANE_KEYS[n.lane]} midi ${n.midi} at ${fmt(n.at)}${pin ? ` (pinned → ${fmt(pin.to)})` : ''}` : '');
+  const all = songPins();
+  const old = all.filter((p) => !pinIsCurrent(p)).length;
+  document.getElementById('pin-count').textContent =
+    `${all.length} pin(s) in this song` + (old ? ` · ${old} from an earlier build (not shown on the chart; clear them when done)` : '');
 }
 
 async function copyPins() {
@@ -341,6 +363,7 @@ function resetPlayState() {
   }
   state.run = { perfect: 0, great: 0, good: 0, miss: 0, combo: 0, maxCombo: 0 };
   state.judgment = null;
+  state.tapClaimed = new Set();
   renderScore();
 }
 
@@ -411,6 +434,7 @@ async function selectClip(i, autoplay) {
   state.newNotes = clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules), clip);
   markDiffs(state.oldNotes, state.newNotes);
   applyPins(state.newNotes, clip.song);
+  state.tapClaimed = new Set();
   state.sel = state.pinMode ? primaryIdx(-1, 1) : -1;
   renderPinBar();
   els.oldCount.textContent = base ? `· ${state.oldNotes.length} notes` : '· (not locked)';
