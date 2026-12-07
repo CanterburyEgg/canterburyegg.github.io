@@ -51,15 +51,17 @@ export function twoBoneIK(upper, mid, end, target, pole) {
 // forward bend (radians); drop: how far the hips sink (knees bend).
 // ---------------------------------------------------------------------
 const PICK_KEYS = [
-  { t: 0.00, handY: 0.86, handZ: 0.42, ang: -48, bend: 0.42, drop: 0.07 }, // just after the strike
-  { t: 0.16, handY: 1.02, handZ: 0.42, ang: 15, bend: 0.3, drop: 0.05 }, // lift: out in front, clear of the face
-  { t: 0.30, handY: 1.42, handZ: 0.40, ang: 95, bend: 0.12, drop: 0.02 },
-  { t: 0.42, handY: 1.84, handZ: -0.02, ang: 140, bend: -0.06, drop: 0.0 }, // wound up over the head
-  { t: 0.52, handY: 1.88, handZ: -0.06, ang: 155, bend: -0.1, drop: 0.0 },
-  { t: 0.66, handY: 1.42, handZ: 0.36, ang: 45, bend: 0.22, drop: 0.04 },
-  { t: 0.76, handY: 0.84, handZ: 0.46, ang: -50, bend: 0.48, drop: 0.08 }, // strike
-  { t: 0.86, handY: 0.82, handZ: 0.44, ang: -54, bend: 0.46, drop: 0.08 }, // dig in
-  { t: 1.00, handY: 0.86, handZ: 0.42, ang: -48, bend: 0.42, drop: 0.07 },
+  { t: 0.00, handX: 0.0, handY: 0.78, handZ: 0.66, ang: -52, bend: 0.66, drop: 0.09 }, // just after the strike
+  { t: 0.16, handX: -0.12, handY: 1.00, handZ: 0.62, ang: 10, bend: 0.45, drop: 0.07 }, // pull it out, up the right side
+  { t: 0.30, handX: -0.26, handY: 1.42, handZ: 0.42, ang: 95, bend: 0.14, drop: 0.03 },
+  { t: 0.42, handX: -0.22, handY: 1.90, handZ: 0.02, ang: 145, bend: -0.06, drop: 0.0 }, // wound up over the right shoulder
+  { t: 0.52, handX: -0.18, handY: 1.94, handZ: -0.02, ang: 158, bend: -0.1, drop: 0.0 },
+  { t: 0.58, handX: -0.12, handY: 1.80, handZ: 0.34, ang: 115, bend: 0.06, drop: 0.01 }, // swing starts out and forward
+  { t: 0.64, handX: -0.05, handY: 1.50, handZ: 0.70, ang: 50, bend: 0.24, drop: 0.03 }, // down through the middle, out in front
+  { t: 0.70, handX: -0.02, handY: 1.06, handZ: 0.72, ang: -5, bend: 0.5, drop: 0.07 },
+  { t: 0.76, handX: 0.0, handY: 0.78, handZ: 0.68, ang: -52, bend: 0.7, drop: 0.1 }, // strike, arms long
+  { t: 0.86, handX: 0.0, handY: 0.75, handZ: 0.66, ang: -56, bend: 0.72, drop: 0.11 }, // dig in
+  { t: 1.00, handX: 0.0, handY: 0.78, handZ: 0.66, ang: -52, bend: 0.66, drop: 0.09 },
 ];
 export const PICK_SWING = { name: 'Mining_TwoHand', duration: 1.5, strikeAt: 0.76, keys: PICK_KEYS };
 
@@ -70,12 +72,11 @@ function sampleKeys(keys, u) {
   const A = keys[i], B = keys[i + 1];
   const k = smooth(Math.min(1, Math.max(0, (u - A.t) / (B.t - A.t))));
   const o = {};
-  for (const f of ['handY', 'handZ', 'ang', 'bend', 'drop']) o[f] = A[f] + (B[f] - A[f]) * k;
+  for (const f of ['handX', 'handY', 'handZ', 'ang', 'bend', 'drop']) o[f] = A[f] + (B[f] - A[f]) * k;
   return o;
 }
 
 // Mirror a world rotation across the character's left-right (x) plane.
-const mirrorQ = (q) => new THREE.Quaternion(q.x, -q.y, -q.z, q.w);
 
 // Bake the swing for one character. root: the object the mixer animates; mixer: its mixer;
 // base: a library clip for the stance (legs, fingers, head); grip: { pos, rot, slide } the pick's
@@ -95,7 +96,34 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
   const savedRoot = { p: root.position.clone(), q: root.quaternion.clone() };
   root.position.set(0, 0, 0); root.quaternion.identity();
   root.updateMatrixWorld(true);
-  const C = mirrorQ(worldQuat(B.hand_r)).invert().multiply(worldQuat(B.hand_l));
+  // fwd: which way the forearm leaves each hand (in the hand's frame)
+  const gqInv = gq.clone().invert();
+  const HrB = worldQuat(B.hand_r), HlB = worldQuat(B.hand_l);
+  // Each hand's anatomy in its own frame: f toward the fingers, a from pinky to index, n out of
+  // the palm. The left grip is the right grip re-expressed in the left hand's anatomy, so the
+  // handle crosses both palms the same way and both thumbs point up the haft.
+  const localPos = (child, hand) => worldPos(child).applyMatrix4(hand.matrixWorld.clone().invert());
+  const anatomy = (side) => {
+    const hand = B['hand_' + side];
+    const f = localPos(B['middle_01_' + side], hand).normalize();
+    const a = localPos(B['index_01_' + side], hand).sub(localPos(B['pinky_01_' + side], hand));
+    a.sub(f.clone().multiplyScalar(a.dot(f))).normalize();
+    const n = f.clone().cross(a);
+    if (side === 'l') n.negate(); // mirrored hand: keep n on the palm side for both
+    return { f, a, n, len: localPos(B['middle_01_' + side], hand).length() };
+  };
+  const AR = anatomy('r'), AL = anatomy('l');
+  const toAnat = (v, A) => [v.dot(A.f), v.dot(A.a), v.dot(A.n)];
+  const fromAnat = (c, A) => A.f.clone().multiplyScalar(c[0]).add(A.a.clone().multiplyScalar(c[1])).add(A.n.clone().multiplyScalar(c[2]));
+  const pR = V(0, 0.08, 0);
+  const aR = V(0, 1, 0).applyQuaternion(gq);
+  const aL = fromAnat(toAnat(aR, AR), AL).normalize();
+  const pL = fromAnat(toAnat(pR, AR), AL).multiplyScalar(AL.len / AR.len);
+  // the stance clip only curls the right hand around its sword; curl the left the same way
+  const fingerNames = ['index', 'middle', 'ring', 'pinky', 'thumb'].flatMap((f) => [1, 2, 3].map((i) => `${f}_0${i}`));
+  const fwdR = worldPos(B.lowerarm_r).sub(worldPos(B.hand_r)).applyQuaternion(HrB.clone().invert()).normalize();
+  const fwdL = worldPos(B.lowerarm_l).sub(worldPos(B.hand_l)).applyQuaternion(HlB.clone().invert()).normalize();
+  let flipR = null, prevL = null;
   const action = mixer.clipAction(base);
   action.reset().setLoop(THREE.LoopRepeat, Infinity).setEffectiveWeight(1).play();
 
@@ -121,6 +149,7 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
     B.pelvis.position.y -= (k.drop * sc) / (B.pelvis.parent ? B.pelvis.parent.getWorldScale(tmpV).y : 1);
     B.pelvis.updateMatrixWorld(true);
     for (const s of ['spine_01', 'spine_02', 'spine_03']) { B[s].rotateX(k.bend / 3); B[s].updateMatrixWorld(true); }
+    if (B.neck_01) { B.neck_01.rotateX(-k.bend * 0.55); B.neck_01.updateMatrixWorld(true); } // keep eyes on the rock, not chin to chest
     for (const ft of feet) {
       twoBoneIK(B['thigh_' + ft.s], B['calf_' + ft.s], B['foot_' + ft.s], ft.p, V(0, 0, 1)); // knees bend forward
       setWorldQuat(B['foot_' + ft.s], ft.q);
@@ -131,20 +160,37 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
     const S = V(0, -Math.cos(a), Math.sin(a));
     const X = D.clone().cross(S);
     const F = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, D, S));
-    // right hand: grips the handle partway up; its rotation is set by the grip
-    const gripR = V(hipX, k.handY * sc, k.handZ * sc);
-    const Hr = F.clone().multiply(gq.clone().invert());
-    const handOffR = V(0, 0.08, 0).applyQuaternion(Hr); // palm center sits ~8 cm past the wrist bone
+    // right hand: grips the handle partway up. The pick has a prong on each side, so its frame
+    // can spin half a turn about the handle; take whichever lets the forearm come from the right.
+    const gripR = V(hipX + k.handX * sc, k.handY * sc, k.handZ * sc);
+    if (flipR === null) {
+      const toShoulder = worldPos(B.upperarm_r).sub(gripR).normalize();
+      const score = (q) => fwdR.clone().applyQuaternion(q).dot(toShoulder);
+      const q0 = F.clone().multiply(gqInv), q1 = new THREE.Quaternion().setFromAxisAngle(D, Math.PI).multiply(F).multiply(gqInv);
+      flipR = score(q1) > score(q0);
+    }
+    const Fr = flipR ? new THREE.Quaternion().setFromAxisAngle(D, Math.PI).multiply(F) : F;
+    const Hr = Fr.clone().multiply(gqInv);
     // elbows point out and down with the hands low, out and forward with them overhead
     const hi = Math.min(1, Math.max(0, (k.handY - 1.0) / 0.8));
-    twoBoneIK(B.upperarm_r, B.lowerarm_r, B.hand_r, gripR.clone().sub(handOffR), V(-1, -0.6 + 0.7 * hi, -0.4 + 1.2 * hi));
+    twoBoneIK(B.upperarm_r, B.lowerarm_r, B.hand_r, gripR.clone().sub(pR.clone().applyQuaternion(Hr)), V(-1, -0.6 + 0.6 * hi, -0.3 + 1.1 * hi));
     setWorldQuat(B.hand_r, Hr);
-    // left hand: further down the handle, the mirror of the right hand's grip
+    // left hand: further down the handle, thumb toward the head like the right hand (the mirror of
+    // its grip), spun about the handle so the forearm comes from the left shoulder, without a jump
     const gripL = gripR.clone().sub(D.clone().multiplyScalar(handleOffset));
-    const Hl = mirrorQ(Hr).multiply(C);
-    const handOffL = V(0, 0.08, 0).applyQuaternion(Hl);
-    twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, gripL.clone().sub(handOffL), V(1, -0.6 + 0.7 * hi, -0.4 + 1.2 * hi));
-    setWorldQuat(B.hand_l, Hl);
+    const baseQ = new THREE.Quaternion().setFromUnitVectors(aL, D);
+    const toShoulderL = worldPos(B.upperarm_l).sub(gripL).normalize();
+    let best = null, bestS = -Infinity;
+    for (let deg = 0; deg < 360; deg += 6) {
+      const q = new THREE.Quaternion().setFromAxisAngle(D, THREE.MathUtils.degToRad(deg)).multiply(baseQ);
+      let sc2 = fwdL.clone().applyQuaternion(q).dot(toShoulderL);
+      if (prevL) sc2 += 0.5 * Math.abs(q.dot(prevL)); // stay close to last frame's grip
+      if (sc2 > bestS) { bestS = sc2; best = q; }
+    }
+    prevL = best;
+    twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, gripL.clone().sub(pL.clone().applyQuaternion(best)), V(1, -0.6 + 0.3 * hi, -0.3 + 1.2 * hi));
+    setWorldQuat(B.hand_l, best);
+    for (const fn of fingerNames) if (B[fn + '_l'] && B[fn + '_r']) B[fn + '_l'].quaternion.copy(B[fn + '_r'].quaternion); // close the left fist like the right
     times.push(u * swing.duration);
     bones.forEach((b, i) => quats[i].push(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w));
     pelvisPos.push(B.pelvis.position.x, B.pelvis.position.y, B.pelvis.position.z);
