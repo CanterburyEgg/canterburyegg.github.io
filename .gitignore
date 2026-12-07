@@ -16,12 +16,18 @@ concert-master/audio/what-we-do.ogg
 concert-master/audio/sound-of-guthix.ogg
 concert-master/audio/gnome-village-2.ogg
 concert-master/audio/chompy-hunt.ogg
+concert-master/audio/sea-shanty-2.ogg
 concert-master/audio/jupiter.mp3
 concert-master/scores/arabesque.*
 concert-master/scores/sevens.*
 concert-master/scores/ride.*
 concert-master/scores/maslanka*.*
 concert-master/scores/wine-dark-sea*.*
+concert-master/scores/exultate.*
+# (RuneScape fan transcriptions, kept local for charting)
+concert-master/scores/gnome-village-2.*
+concert-master/scores/sea-shanty-2*
+concert-master/scores/chompy-hunt.*
 
 # RPG asset pack sources (kept on disk only; only curated, optimized files get committed)
 experiments/rpg/assets/*.zip
