@@ -1,3 +1,18 @@
 {
-  "_about": "Ride score errata and by-ear choices (score seconds). 'lead_part' makes the lead follow one part in [start, end); optional 'as' names the part the ear hears when the notes are read from a part that doubles it."
+ "_about": "Ride score errata and by-ear choices (score seconds). 'lead_part' makes the lead follow one part in [start, end); optional 'as' names the part the ear hears when the notes are read from a part that doubles it.",
+ "taps": [
+  {
+   "time": 78.52,
+   "midi": 65,
+   "why": "1:18.5: the alto sax clips the walk-down's last D to breathe, so it's a tap though its passage holds (user, Dec 7: 'the performer clips the D here to breathe. It should tap as a correction')."
+  }
+ ],
+ "audio_moves": [
+  {
+   "score_start": 106.429,
+   "midi": 70,
+   "to": 108.68,
+   "why": "1:48.7: the four quarters 79 69 70 72 (clarinet, then oboes) are even in the recording (attacks ~0.58s apart); the oboes' 70 came out 0.12s early at 1:48.56 (user, Dec 7: 'can you check the spacing on the four quarters at 1:46?')."
+  }
+ ]
 }
