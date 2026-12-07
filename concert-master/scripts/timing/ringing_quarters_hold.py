@@ -100,6 +100,67 @@ def run(ns):
     for k in sorted(promoted):
         _set(mo, k, float(mo[k][0]), float(mo[k + 1][0]), float(warped[k]["score_dur"]))
         done += 1
+    # (a theme that comes back: the same three notes in the same rhythm and pace, elsewhere in the piece -- a note held
+    # in one statement is held in the other, if it has 0.4s+ to the next note (Sevens' F has 0.41-0.45s), whatever its written length, and the
+    # copies chain (a statement that gained a hold passes it on). Jupiter 0:28.8 / 5:34.7, 0:25.4 / 5:31.2, the opening
+    # tune's quarters held the first time but not at the reprise; 7:15.0 / 7:19.0 F, 1:21.0 / 1:22.5 D, the horns' J at
+    # 0:28.8 against the K at 5:52.9 / 6:36.4, 0:50.9 J against 0:51.8 / 1:15.3; Sevens 0:34.9 / 0:42.7 / 0:58.1 /
+    # 1:02.0 / 1:49.6, the J F D figure's F. User, Dec 7: "Q1b: this is a legitimate missing hold", "Q3b/c: also look
+    # like legit misses", "I think hold all five, for Sevens". Repeated-note riffs are left alone.)
+    import statistics
+    st = [float(r[0]) for r in mo]
+    ioi = [st[q + 1] - st[q] for q in range(n - 1)] + [9.0]
+    pace = lambda k: statistics.median(ioi[max(0, k - 4):k + 4])
+    # (held as the chart plays it: after the 0.13s release gap a marked note holds with 0.3s left, an unmarked one needs
+    # 0.56s -- so a note marked but cut short, or long but unmarked with the next note close behind, counts as a tap here
+    # and gets marked with its partner's length: Jupiter 7:19.0's F is 0.64s long with the next note 0.66s on, 1:22.5)
+    def held(k):
+        nxt = st[k + 1] if k + 1 < n else st[k] + 9.0
+        usable = min(float(mo[k][1]) - st[k], nxt - st[k] - 0.13)
+        return usable >= (0.3 if (len(mo[k]) > 8 and mo[k][8] == 1) else 0.56)
+    by_pitch = {}
+    for k in range(n):
+        by_pitch.setdefault(int(mo[k][2]), []).append(k)
+
+    def same_figure(a, b):
+        for s0 in (-2, -1, 0):
+            ia, ib = a + s0, b + s0
+            if min(ia, ib) < 0 or max(ia, ib) + 2 >= n:
+                continue
+            if len({int(mo[ia + q][2]) for q in range(3)}) < 2:
+                continue
+            if all(int(mo[ia + q][2]) == int(mo[ib + q][2]) for q in range(3)) and \
+                    all(abs(ioi[ia + q] - ioi[ib + q]) <= 0.25 * max(ioi[ia + q], ioi[ib + q]) for q in range(2)):
+                return True
+        return False
+
+    echoed = set()
+    changed = True
+    while changed:
+        changed = False
+        for a in range(n - 1):
+            # (notes restored verbatim from an approved chart are left to statements_hold_alike, which copies whole
+            # statements into them -- echoing here first cut Arabesque 3:29.4's restored J short)
+            sf = str(warped[a].get("staff", "")).lower()
+            if a in echoed or held(a) or "restored" in sf or any(p in sf for p in PERC):
+                continue
+            t, nt = st[a], st[a + 1]
+            if nt - t < 0.4:
+                continue
+            # (...and only a note written to fill at least half its gap: one written short with a rest after it is
+            # played short whatever the other statement does -- Jupiter 0:21.55's D55 (0.25 written, 0.75 to the next
+            # note), Sevens 1:53.4 / 2:01.1's euphonium K49 (0.12 written, 0.85 to the next); user, Dec 7: "this note
+            # is not held in the audio", "this is a tap, not a hold". The echoes kept fill 53-86%: Jupiter 0:51.8's J76, 0.5 written in 0.94, holds like 0:50.9.)
+            if float(warped[a].get("score_dur", 0) or 0) < 0.5 * (nt - t):
+                continue
+            for b in by_pitch[int(mo[a][2])]:
+                if b != a and held(b) and same_figure(a, b) and abs(pace(a) - pace(b)) <= 0.3 * max(pace(a), pace(b)):
+                    hl = float(mo[b][1]) - st[b]
+                    _set(mo, a, t, nt, max(float(warped[a].get("score_dur", 0) or 0), hl))
+                    echoed.add(a)
+                    done += 1
+                    changed = True
+                    break
     # (by-ear exceptions: <song>_corrections.json "taps" [{time, midi}] -- a note the performer cuts short, e.g. to
     # breathe, stays a tap even where its passage holds)
     sp = ns.get("score_path")
