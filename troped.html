@@ -5,940 +5,1766 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Troped</title>
     <link rel="icon" type="image/x-icon" href="/img/favicon.png">
+    <script>(function(){try{if(localStorage.getItem('troped-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
     <style>
-	    /* --- 1. GLOBAL & LAYOUT --- */
-	    body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background: #f4f4f9; }
-	    h1 { text-align: center; color: #333; }
-	    
-	    #loading { text-align: center; color: #666; margin-top: 2rem; }
-	    #game-area { display: none; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
-	    /* --- 2. HEADER & ICONS --- */
-	    .game-header {
-	        text-align: center;
-	        color: #333;
-	        position: relative; /* Anchor for the icons */
-	        margin-bottom: 20px;
-	        padding: 0 40px; /* Prevent text from hitting icons */
-	    }
+    /* --- DESIGN TOKENS (shared with Melodle, Triangle, and Hollywood Connections) --- */
+    :root {
+        color-scheme: light;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-	    /* Container for the buttons on the right */
-	    .header-icons {
-	        position: absolute;
-	        right: 2px;
-	        top: 50%;
-	        transform: translateY(-50%);
-	        display: flex;
-	        gap: 12px; /* Space between Bulb and Calendar */
-	    }
+        --bg-canvas: #f5f3ee;
+        --bg-canvas-accent: rgba(24, 24, 27, 0.035);
+        --bg-surface: #ffffff;
+        --bg-elevated: #ffffff;
+        --bg-subtle: #efede7;
+        --bg-slot: #faf9f6;
+        --bg-hover: #e7e4dc;
 
-	    /* The Buttons (Shared Styles) */
-	    .icon-btn {
-	        background: none;
-	        border: none;
-	        cursor: pointer;
-	        padding: 0;
-	        transition: transform 0.2s ease-in-out;
-	        display: flex;
-	        align-items: center;
-	        justify-content: center;
-	    }
+        --border-subtle: #e2dfd6;
+        --border-default: #d2cec3;
+        --border-strong: #18181b;
+        --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+        --shadow-card: 0 10px 30px -10px rgba(24, 24, 27, 0.08), 0 2px 6px rgba(24, 24, 27, 0.04);
+        --shadow-dropdown: 0 14px 32px -6px rgba(24, 24, 27, 0.16), 0 4px 10px rgba(24, 24, 27, 0.07);
 
-	    /* Hover Effect: Subtle Pop */
-	    .icon-btn:hover {
-	        transform: scale(1.15);
-	    }
+        --text-primary: #18181b;
+        --text-secondary: #5c5c66;
+        --text-muted: #8c8c96;
 
-	    /* The Images inside the buttons */
-	    .header-icon {
-	        width: 28px; /* Standard size for both */
-	        height: auto;
-	        opacity: 0.6; /* Faded by default */
-	        transition: opacity 0.2s;
-	    }
+        --accent: #18181b;
+        --accent-hover: #2d2d33;
+        --accent-fg: #ffffff;
+        --accent-soft: rgba(24, 24, 27, 0.07);
 
-	    /* Make image opaque when button is hovered */
-	    .icon-btn:hover .header-icon {
-	        opacity: 1.0;
-	    }
+        --ok-fg: #15803d;   --ok-bg: #eefbf3;   --ok-border: #bbf7d0;
+        --warn-fg: #b45309; --warn-bg: #fffbeb; --warn-border: #fde68a;
+        --err-fg: #dc2626;  --err-bg: #fef2f2;  --err-border: #fecaca;
+        --giveup-bg: #a54848; --giveup-hover: #923c3c; --giveup-fg: #fff6f4;
 
+        --bar-win:  rgba(22, 163, 74, 0.30);  --bd-win: #86efac;
+        --bar-hot:  rgba(22, 163, 74, 0.20);
+        --bar-warm: rgba(13, 148, 136, 0.19);
+        --bar-mild: rgba(59, 130, 246, 0.17);
+        --bar-cold: rgba(100, 116, 139, 0.13);
 
-	    /* --- 3. INPUT AREA --- */
-	    .input-wrapper {
-	        position: relative;
-	        display: flex;
-	        gap: 10px;
-	        align-items: flex-start;
-	        margin-bottom: 20px;
-	    }
+        --special-fg: #3730a3;
 
-	    input { 
-	        width: 100%;
-	        box-sizing: border-box;
-	        padding: 12px; 
-	        font-size: 16px; 
-	        border: 2px solid #ddd; 
-	        border-radius: 8px; 
-	        outline: none; 
-	    }
-	    input:focus { border-color: #6200ee; }
+        --logo-filter: none;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+    }
 
-	    button { padding: 12px 20px; background: #6200ee; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    [data-theme="dark"] {
+        color-scheme: dark;
+        --bg-canvas: #111317;
+        --bg-canvas-accent: rgba(255, 255, 255, 0.03);
+        --bg-surface: #191c22;
+        --bg-elevated: #20242c;
+        --bg-subtle: #232730;
+        --bg-slot: #1d2027;
+        --bg-hover: #2c313c;
 
+        --border-subtle: #2b303b;
+        --border-default: #383e4c;
+        --border-strong: #f2efe9;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-card: 0 16px 38px -10px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+        --shadow-dropdown: 0 18px 38px -6px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.45);
 
-	    /* --- 4. DROPDOWN SUGGESTIONS --- */
-	    .suggestions-list {
-	        position: absolute;
-	        top: 100%;
-	        left: 0;
-	        width: 100%;
-	        background: white;
-	        border: 1px solid #ddd;
-	        border-radius: 0 0 8px 8px;
-	        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-	        max-height: 200px;
-	        overflow-y: auto;
-	        z-index: 1000;
-	        list-style: none;
-	        padding: 0;
-	        margin: 0;
-	        display: none;
-	    }
+        --text-primary: #f3f1ec;
+        --text-secondary: #a0a5b5;
+        --text-muted: #6b7182;
 
-	    .suggestions-list li { padding: 10px; cursor: pointer; border-bottom: 1px solid #eee; }
-	    .suggestions-list li:hover { background-color: #f0f0f0; color: #6200ee; }
+        --accent: #f3f1ec;
+        --accent-hover: #dcd8cf;
+        --accent-fg: #111317;
+        --accent-soft: rgba(243, 241, 236, 0.11);
 
+        --ok-fg: #4ade80;   --ok-bg: rgba(34, 197, 94, 0.14);   --ok-border: rgba(74, 222, 128, 0.32);
+        --warn-fg: #fbbf24; --warn-bg: rgba(245, 158, 11, 0.14); --warn-border: rgba(251, 191, 36, 0.34);
+        --err-fg: #f87171;  --err-bg: rgba(239, 68, 68, 0.13);  --err-border: rgba(248, 113, 113, 0.32);
+        --giveup-bg: #7c3434; --giveup-hover: #8d3c3c; --giveup-fg: #fbe9e6;
 
-	    /* --- 5. GUESS LIST --- */
-	    .guesses { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-	    
-	    .guess-row { 
-	        display: flex; justify-content: space-between; align-items: center;
-	        padding: 10px 15px; border-radius: 6px; background: white; 
-	        box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-weight: 500;
-	    }
+        --bar-win:  rgba(34, 197, 94, 0.32);  --bd-win: rgba(74, 222, 128, 0.45);
+        --bar-hot:  rgba(34, 197, 94, 0.21);
+        --bar-warm: rgba(20, 184, 166, 0.21);
+        --bar-mild: rgba(59, 130, 246, 0.22);
+        --bar-cold: rgba(148, 163, 184, 0.14);
 
-	    .rank-win { color: white; border: 2px solid gold; }
+        --special-fg: #a5b4fc;
 
+        --logo-filter: invert(1) brightness(0.96);
+    }
 
-	    /* --- 6. LAST GUESS BANNER --- */
-	    .last-guess-hidden { display: none; }
+    *, *::before, *::after { box-sizing: border-box; }
 
-	    .last-guess-box {
-	        display: flex;
-	        justify-content: space-between;
-	        align-items: center;
-	        padding: 15px;
-	        margin-bottom: 15px;
-	        border-radius: 8px;
-	        font-weight: bold;
-	        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-	        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-	    }
-	    
-	    /* Text overrides for banner */
-	    .lg-rank { font-size: 1.2rem; }
-	    .lg-title { font-size: 1.1rem; }
-	    .lg-score { font-size: 0.9rem; opacity: 0.9; }
+    /* Theme switches snap instantly */
+    html.theme-snap,
+    html.theme-snap *,
+    html.theme-snap *::before,
+    html.theme-snap *::after {
+        transition: none !important;
+    }
 
-	    @keyframes popIn {
-	        from { opacity: 0; transform: scale(0.9) translateY(-10px); }
-	        to { opacity: 1; transform: scale(1) translateY(0); }
-	    }
+    body {
+        font-family: var(--font-sans);
+        color: var(--text-primary);
+        background-color: var(--bg-canvas);
+        background-image: radial-gradient(ellipse 80% 50% at 50% -10%, var(--bg-canvas-accent), transparent);
+        margin: 0;
+        min-height: 100vh;
+        padding: 36px 20px 48px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
 
+    .app {
+        width: 680px;
+        max-width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: relative;
+    }
 
-	    /* --- 7. MODALS (Archive & Win) --- */
-	    .modal {
-	        display: none;
-	        position: fixed;
-	        z-index: 2000;
-	        left: 0; top: 0;
-	        width: 100%; height: 100%;
-	        background-color: rgba(0,0,0,0.7);
-	        backdrop-filter: blur(3px);
-	    }
+    .surface {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+    }
 
-	    .modal-content {
-	        background-color: #fff;
-	        margin: 5% auto;
-	        padding: 20px;
-	        border-radius: 12px;
-	        width: 90%;
-	        max-width: 500px;
-	        max-height: 80vh;
-	        display: flex;
-	        flex-direction: column;
-	        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-	    }
+    /* --- HEADER --- */
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+    }
 
-	    .close-btn { color: #aaa; align-self: flex-end; font-size: 28px; font-weight: bold; cursor: pointer; }
-	    .close-btn:hover { color: #000; }
+    .mode-switch {
+        grid-column: 1;
+        justify-self: start;
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-subtle);
+        gap: 2px;
+    }
+    .mode-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .mode-btn:hover { color: var(--text-primary); }
+    .mode-btn.active {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-sm);
+    }
 
-	    /* Win Modal Specifics */
-	    .share-btn {
-	        background-color: #6200ee; color: white; padding: 12px;
-	        width: 100%; border: none; border-radius: 8px;
-	        font-size: 1rem; font-weight: bold; cursor: pointer;
-	        margin-bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 8px;
-	    }
-	    .share-btn:hover { background-color: #3700b3; }
+    .brand {
+        grid-column: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .brand-logo {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        filter: var(--logo-filter);
+    }
+    h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+    .puzzle-number {
+        color: var(--text-muted);
+        font-weight: 700;
+        font-size: 18px;
+        margin-left: 9px;
+    }
 
-	    .list-wrapper {
-	        overflow-y: auto; flex-grow: 1; border: 1px solid #eee;
-	        border-radius: 8px; margin: 10px 0; padding: 5px; background: #fafafa;
-	    }
+    .header-actions {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        gap: 6px;
+    }
 
-	    .top-list { list-style: none; padding: 0; margin: 0; }
-	    .top-list li { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 0.9rem; display: flex; justify-content: space-between; }
-	    .top-list li:first-child { background: #d1e7dd; font-weight: bold; }
-	    .top-list li:nth-child(2) { background: #fff3cd; }
-	    .top-list li:nth-child(3) { background: #fff3cd; }
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        padding: 0;
+        border-radius: 10px;
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .icon-btn:hover { background: var(--bg-hover); border-color: var(--border-default); }
+    .icon-btn:active { transform: translateY(1px); }
+    .icon-btn svg { width: 17px; height: 17px; }
 
-	    .button-grid { display: flex; flex-direction: column; gap: 5px; }
-	    .play-on-btn { margin-top: 10px; background: #4caf50; width: 100%; }
-	    .give-up-link { background: none; border: none; color: #999; text-decoration: none; cursor: pointer; font-size: 0.8rem; padding: 0; }
-	    .give-up-link:hover { color: #d32f2f; }
+    /* --- LOADING --- */
+    #loading {
+        padding: 40px 20px;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
 
-	    /* Archive Grid */
-	    .archive-grid {
-	        display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-	        gap: 10px; padding: 10px; max-height: 400px; overflow-y: auto;
-	    }
-	    .archive-btn { background: #ccc; border: 1px solid #aaa; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center; }
-	    .archive-btn:hover { background: #d1c4e9; border-color: #6200ee; }
-	    .archive-btn.current { background: #6200ee; color: white; border-color: #6200ee; }
+    /* --- MAIN GAME CARD --- */
+    .game {
+        display: none;
+        padding: 18px;
+        flex-direction: column;
+        gap: 12px;
+    }
 
+    /* Melodle-style input with attached inline submit arrow */
+    .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    #guess-input {
+        width: 100%;
+        height: 46px;
+        padding: 0 50px 0 15px;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text-primary);
+        background: var(--bg-slot);
+        border: 1.5px solid var(--border-default);
+        border-radius: var(--radius-md);
+        outline: none;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    #guess-input::placeholder { color: var(--text-muted); font-weight: 400; }
+    #guess-input:focus { border-color: var(--border-strong); background: var(--bg-surface); }
+    #guess-input:disabled { opacity: 0.5; cursor: not-allowed; }
+    .search-box.open #guess-input {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-color: var(--border-strong);
+        background: var(--bg-surface);
+    }
 
-	    /* --- 8. HINT DRAWER (Slide-Out) --- */
-	    #hint-drawer {
-	        position: fixed;
-	        top: 0; right: -350px;
-	        width: 320px; height: 100%;
-	        background: white;
-	        box-shadow: -4px 0 15px rgba(0,0,0,0.2);
-	        z-index: 2000;
-	        transition: right 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-	        display: flex; flex-direction: column;
-	    }
-	    #hint-drawer.open { right: 0; }
+    .submit-arrow {
+        position: absolute;
+        right: 6px;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        border: none;
+        background: var(--accent);
+        color: var(--accent-fg);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    }
+    .submit-arrow:hover:not(:disabled) { background: var(--accent-hover); }
+    .submit-arrow:active:not(:disabled) { transform: scale(0.95); }
+    .submit-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .submit-arrow svg { width: 17px; height: 17px; }
 
-	    .drawer-header { padding: 20px; background: #6200ee; color: white; display: flex; justify-content: space-between; align-items: center; }
-	    .drawer-header h2 { margin: 0; font-size: 1.5rem; }
-	    .close-drawer { font-size: 2rem; cursor: pointer; line-height: 1; }
-	    .drawer-content { padding: 20px; overflow-y: auto; flex-grow: 1; }
-	    .drawer-intro { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+    .suggestions-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border: 1.5px solid var(--border-strong);
+        border-top: 1px solid var(--border-subtle);
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        box-shadow: var(--shadow-dropdown);
+        max-height: 248px;
+        overflow-y: auto;
+        z-index: 1000;
+        list-style: none;
+        padding: 4px 0;
+        margin: -1.5px 0 0 0;
+        display: none;
+    }
+    .search-box.open .suggestions-list { display: block; }
+    .suggestions-list li {
+        padding: 9px 14px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+    }
+    .suggestions-list li:hover,
+    .suggestions-list li.active { background: var(--bg-subtle); }
+    .sug-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sug-year { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
 
-	    #drawer-reveal-btn {
-	        width: 100%; padding: 12px; background: #ff9800; color: white;
-	        border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
-	        margin-bottom: 20px; font-size: 1rem;
-	    }
-	    #drawer-reveal-btn:hover { background: #f57c00; }
-	    #drawer-reveal-btn:disabled { background: #ccc; cursor: default; }
+    /* --- COMPACT HINTS STRIP (Triangle-style key/value rows, hidden until used) --- */
+    .hints-box {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        padding: 11px 13px;
+        border-radius: var(--radius-md);
+        background: var(--bg-slot);
+        border: 1px solid var(--border-subtle);
+    }
+    .hints-box.show { display: flex; }
+    .hint-row {
+        display: grid;
+        grid-template-columns: 62px minmax(0, 1fr);
+        align-items: baseline;
+        gap: 8px;
+        font-size: 13px;
+        animation: popIn 0.2s ease-out;
+    }
+    .hint-key {
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+    }
+    .hint-val { font-weight: 600; color: var(--text-primary); min-width: 0; }
 
-	    #drawer-hint-list { display: flex; flex-direction: column; gap: 10px; }
+    /* --- END BANNER (Clean header + answer tropes) --- */
+    .end-banner {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        padding: 13px 15px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--ok-border);
+        background: var(--ok-bg);
+        animation: popIn 0.22s ease-out;
+    }
+    .end-banner.lost {
+        background: var(--bg-slot);
+        border-color: var(--border-default);
+    }
+    .end-banner.show { display: flex; }
+    .end-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .end-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .end-title {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: var(--ok-fg);
+    }
+    .end-banner.lost .end-title { color: var(--text-primary); }
+    .end-meta {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+    }
+    .end-actions { display: flex; gap: 6px; }
 
-	    /* Hint Cards */
-	    .hint-card {
-	        background: #f8f9fa; border: 1px solid #e9ecef; border-left: 5px solid #ff9800;
-	        border-radius: 8px; padding: 12px 16px; width: 90%; max-width: 400px;
-	        text-align: left; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-	        opacity: 0; transform: translateY(10px); animation: slideUp 0.4s ease-out forwards;
-	    }
-	    .hint-level-1 { border-left-color: #2196f3; }
-	    .hint-level-2 { border-left-color: #9c27b0; }
-	    .hint-level-3 { border-left-color: #4caf50; }
+    /* --- GUESSES --- */
+    .latest-slot { display: none; }
+    .latest-slot.show { display: block; }
+    .guess-divider {
+        display: none;
+        height: 1px;
+        background: var(--border-subtle);
+        margin: -2px 0;
+    }
+    .guess-divider.show { display: block; }
 
-	    @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
-	</style>
+    .guess-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+    .guess-list:empty { display: none; }
+
+    .guess-row {
+        position: relative;
+        overflow: hidden;
+        border-radius: 11px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-slot);
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+    .guess-row.is-latest { border-color: var(--border-strong); }
+    .guess-row.is-win { border-color: var(--bd-win); border-width: 1.5px; }
+    .guess-row.pop { animation: popIn 0.24s cubic-bezier(0.2, 0.85, 0.3, 1.15); }
+    .guess-row.flash { animation: pulseRing 0.5s ease; }
+
+    .guess-bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        pointer-events: none;
+    }
+    .h-win  .guess-bar { background: var(--bar-win); }
+    .h-hot  .guess-bar { background: var(--bar-hot); }
+    .h-warm .guess-bar { background: var(--bar-warm); }
+    .h-mild .guess-bar { background: var(--bar-mild); }
+    .h-cold .guess-bar { background: var(--bar-cold); }
+
+    .guess-main {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .guess-title {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .guess-rank {
+        font-family: var(--font-display);
+        font-size: 14.5px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-primary);
+        flex-shrink: 0;
+    }
+
+    /* Editorial inline trope line (post-game only) */
+    .trope-line {
+        position: relative;
+        z-index: 1;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+    .tr-special {
+        color: var(--special-fg);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .tr-match {
+        color: var(--text-primary);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .guess-row .tr-match {
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+    .tr-other {
+        color: var(--text-muted);
+        font-weight: 400;
+        white-space: nowrap;
+    }
+    .tr-plain {
+        white-space: nowrap;
+    }
+    .tr-sep {
+        color: var(--text-muted);
+        opacity: 0.55;
+        user-select: none;
+    }
+
+    /* --- HOW TO PLAY CARD (shown only before guess #1) --- */
+    .howto-card {
+        display: none;
+        padding: 18px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .howto-card.show { display: flex; }
+    .howto-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+    }
+    .howto-head svg { width: 17px; height: 17px; color: var(--text-secondary); flex-shrink: 0; }
+    .howto-card p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+    }
+    .howto-card strong { color: var(--text-primary); font-weight: 600; }
+
+    /* --- FOOTER BAR (Hollywood Connections pill buttons) --- */
+    .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-subtle);
+    }
+    .guess-count {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+    }
+    .controls { display: flex; gap: 8px; align-items: center; }
+
+    .hint-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .hint-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .hint-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--border-default);
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .hint-dot.used {
+        background: var(--accent);
+        transform: scale(1.1);
+    }
+
+    .btn {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border-default);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-hover); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-giveup { background: var(--giveup-bg); color: var(--giveup-fg); border-color: var(--giveup-bg); }
+    .btn-giveup:hover:not(:disabled) { background: var(--giveup-hover); border-color: var(--giveup-hover); }
+    .btn-sm { height: 32px; padding: 0 13px; font-size: 12.5px; }
+
+    /* --- TOAST (matches Hollywood Connections) --- */
+    #toast {
+        position: fixed;
+        top: 12%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent);
+        color: var(--accent-fg);
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: var(--shadow-dropdown);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2500;
+    }
+    #toast.show { animation: toastLife 1.9s ease forwards; }
+
+    /* --- MODALS --- */
+    .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: rgba(17, 19, 23, 0.48);
+        backdrop-filter: blur(4px);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-dropdown);
+        width: 100%;
+        max-width: 480px;
+        max-height: 82vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: popIn 0.18s ease;
+    }
+    #top30-modal .modal-card { max-width: 680px; }
+    .confirm-card {
+        width: 340px;
+        max-width: 100%;
+        padding: 24px 24px 20px;
+        text-align: center;
+    }
+    .confirm-card h2 {
+        margin: 0 0 18px;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    .confirm-actions { display: flex; gap: 8px; }
+    .confirm-actions .btn { flex: 1; }
+
+    .modal-head {
+        padding: 15px 18px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .modal-head h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    .modal-close {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 20px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    .modal-body {
+        padding: 14px 18px 18px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .archive-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+        gap: 6px;
+    }
+    .archive-btn {
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-slot);
+        color: var(--text-primary);
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .archive-btn:hover { background: var(--bg-hover); border-color: var(--border-default); }
+    .archive-btn.current { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .archive-btn.solved:not(.current) { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-border); }
+
+    /* Top 30 Closest modal */
+    .top30-summary {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .top30-meta { font-size: 12.5px; color: var(--text-secondary); }
+    .top30-list { display: flex; flex-direction: column; gap: 7px; }
+    .top30-item {
+        background: var(--bg-slot);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        padding: 11px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .top30-item.guessed { border-color: var(--ok-border); background: var(--ok-bg); }
+    .top30-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .top30-name {
+        font-family: var(--font-display);
+        font-size: 15.5px;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+    }
+    .top30-rank { font-family: var(--font-display); font-size: 13.5px; font-weight: 800; color: var(--text-primary); }
+
+    @keyframes popIn {
+        from { opacity: 0; transform: translateY(-5px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseRing {
+        0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); }
+        100% { box-shadow: 0 0 0 8px rgba(13, 148, 136, 0); }
+    }
+    @keyframes toastLife {
+        0%   { opacity: 0; transform: translate(-50%, 10px); }
+        12%  { opacity: 1; transform: translate(-50%, 0); }
+        82%  { opacity: 1; transform: translate(-50%, 0); }
+        100% { opacity: 0; transform: translate(-50%, -12px); }
+    }
+
+    @media (max-width: 560px) {
+        body { padding: 12px; }
+        header { padding: 10px; gap: 6px; }
+        h1 { font-size: 18px; }
+        .puzzle-number { font-size: 15px; }
+        .brand-logo { width: 20px; height: 20px; }
+        .mode-btn { padding: 4px 7px; font-size: 11px; }
+        .icon-btn { width: 34px; height: 34px; }
+        .icon-btn svg { width: 15px; height: 15px; }
+        .game { padding: 14px; }
+        .btn { height: 36px; padding: 0 13px; font-size: 12.5px; }
+    }
+    </style>
 </head>
 <body>
+    <div id="toast"></div>
 
-    <h1 class="game-header">
-    	Troped <small id="puzzle-number">#...</small>
+    <div class="app">
+        <header class="surface">
+            <div class="mode-switch" role="group" aria-label="Mode">
+                <button class="mode-btn active" id="mode-daily-btn" onclick="switchToDaily()">Daily</button>
+                <button class="mode-btn" id="mode-random-btn" onclick="startRandomRound()">Random</button>
+            </div>
 
-    	<div class="header-icons">
-	    	<button class="icon-btn" id="archive-trigger-btn" onclick="openArchive()" title="View Past Puzzles">
-		        <img src="img/calendar.png" alt="Archive" class="header-icon">
-		    </button>
-		    <button class="icon-btn" onclick="toggleHintDrawer()" title="Get a Hint">
-	            <img src="img/lightbulb.png" alt="Hints" class="header-icon">
-	        </button>
-	    </div>
-    </h1>
+            <div class="brand">
+                <img src="img/troped.png" class="brand-logo" alt="">
+                <h1>Troped<span class="puzzle-number" id="puzzle-number">#1</span></h1>
+            </div>
 
-    <div id="loading">Loading Dictionary & Vectors...</div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="openArchive()" aria-label="Archive" title="Archive">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                </button>
+                <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme">
+                    <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+                </button>
+            </div>
+        </header>
 
-    <div id="game-area">
-        <div class="input-wrapper">
-		    <div style="flex: 1; position: relative;">
-		        <input type="text" id="guess-input" placeholder="Type a TV Show..." autocomplete="off">
-		        <ul id="suggestions" class="suggestions-list"></ul>
-		    </div>
-		    <div class="button-grid">
-			    <button onclick="submitGuess()">Guess</button>
-			    <button onclick="giveUp()" class="give-up-link">I give up</button>
-			</div>
-		</div>
+        <div id="loading" class="surface">Loading...</div>
 
-		<div id="last-guess-banner" class="last-guess-hidden"></div>
-        <ul id="guess-list" class="guesses">
-        </ul>
+        <main id="game-area" class="game surface">
+            <div class="search-box" id="search-box">
+                <input type="text" id="guess-input" placeholder="Guess a TV show..." autocomplete="off" spellcheck="false">
+                <button type="button" class="submit-arrow" id="guess-btn" onclick="submitGuess()" aria-label="Guess">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <ul id="suggestions" class="suggestions-list" role="listbox"></ul>
+            </div>
+
+            <div id="end-banner" class="end-banner">
+                <div class="end-top">
+                    <div class="end-heading">
+                        <div class="end-title" id="end-title"></div>
+                        <div class="end-meta" id="end-meta"></div>
+                    </div>
+                    <div class="end-actions">
+                        <button class="btn btn-sm" onclick="openTop25()">Top 25</button>
+                        <button class="btn btn-sm" onclick="startRandomRound()">New</button>
+                        <button class="btn btn-sm" id="share-btn" onclick="shareResult()">Share</button>
+                    </div>
+                </div>
+                <div id="end-tropes" class="trope-line"></div>
+            </div>
+
+            <div id="hints-box" class="hints-box"></div>
+
+            <div id="latest-slot" class="latest-slot"></div>
+            <div id="guess-divider" class="guess-divider"></div>
+            <div id="guess-list" class="guess-list"></div>
+
+            <div class="footer-row">
+                <div class="guess-count" id="guess-count"></div>
+                <div class="controls">
+                    <div class="hint-group">
+                        <div class="hint-dots" id="hint-dots" aria-hidden="true">
+                            <span class="hint-dot"></span>
+                            <span class="hint-dot"></span>
+                            <span class="hint-dot"></span>
+                        </div>
+                        <button class="btn" id="hint-btn" onclick="revealNextHint()">Hint</button>
+                    </div>
+                    <button class="btn btn-giveup" id="giveup-btn" onclick="openGiveUpModal()">Give Up</button>
+                </div>
+            </div>
+        </main>
+
+        <section id="howto-card" class="howto-card surface">
+            <div class="howto-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>How to play</span>
+            </div>
+            <p>Find the secret TV show. You have unlimited guesses.</p>
+            <p>Every show is ranked by how closely it matches the secret show on tropes, genre, format, and viewer overlap.</p>
+            <p>The secret show is <strong>#1</strong>. Shared tropes unlock after the round to show why each guess matched.</p>
+        </section>
     </div>
 
-    <div id="win-modal" class="modal">
-	    <div class="modal-content">
-	        <button id="share-btn" onclick="shareResult()" class="share-btn">📤 Share Result</button>
-	        <h2>🎉 You Found It!</h2>
-	        <p>The answer was <strong><span id="win-title"></span></strong>.</p>
-	        <p>Here were the top 50 closest shows:</p>
-	        
-	        <div class="list-wrapper">
-	            <ul id="top-50-list" class="top-list">
-	                </ul>
-	        </div>
-	        
-	        <button onclick="closeModal()" class="play-on-btn">Close</button>
-	    </div>
-	</div>
+    <!-- GIVE UP MODAL -->
+    <div id="giveup-modal" class="modal-backdrop" onclick="backdropClose(event, 'giveup-modal')">
+        <div class="modal-card confirm-card" role="dialog" aria-modal="true">
+            <h2>Give up?</h2>
+            <div class="confirm-actions">
+                <button class="btn" onclick="closeModal('giveup-modal')">Cancel</button>
+                <button class="btn btn-giveup" onclick="confirmGiveUp()">Confirm</button>
+            </div>
+        </div>
+    </div>
 
-	<div id="archive-modal" class="modal">
-	    <div class="modal-content">
-	        <span class="close-btn" onclick="closeArchive()">&times;</span>
-	        <h2>Past Puzzles</h2>
-	        <div class="archive-grid" id="archive-list">
-	            </div>
-	    </div>
-	</div>
+    <!-- ARCHIVE MODAL -->
+    <div id="archive-modal" class="modal-backdrop" onclick="backdropClose(event, 'archive-modal')">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <div class="modal-head">
+                <h2>Archive</h2>
+                <button class="modal-close" onclick="closeModal('archive-modal')" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="archive-grid" id="archive-grid"></div>
+            </div>
+        </div>
+    </div>
 
-	<div id="hint-drawer">
-	    <div class="drawer-header">
-	        <h2>Hints</h2>
-	        <span class="close-drawer" onclick="toggleHintDrawer()">&times;</span>
-	    </div>
-	    
-	    <div class="drawer-content">
-	        <p class="drawer-intro">Stuck? Reveal details about the show gradually.</p>
-	        
-	        <button id="drawer-reveal-btn" onclick="revealHint()">
-	            Reveal Hint (Level 1)
-	        </button>
-
-	        <div id="drawer-hint-list"></div>
-	    </div>
-	</div>
+    <!-- TOP 30 CLOSEST MODAL -->
+    <div id="top30-modal" class="modal-backdrop" onclick="backdropClose(event, 'top30-modal')">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <div class="modal-head">
+                <h2 id="top30-title">Closest Shows</h2>
+                <button class="modal-close" onclick="closeModal('top30-modal')" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="top30-summary" class="top30-summary"></div>
+                <div id="top30-list" class="top30-list"></div>
+            </div>
+        </div>
+    </div>
 
     <script>
-    	// --- HINTS ---
-    	const TMDB_API_KEY = 'f5cc68dfbe5836293db6212bb383ffff';
-		const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
-		let hintLevel = 0; // 0 = No hints, 1 = Year, 2 = Genre, 3 = Cast
-		let currentShowDetails = null; // Cache the API response
+    // ============================================================
+    // THEME (Instant snap)
+    // ============================================================
+    const THEME_KEY = 'troped-theme';
+    const SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+    const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
-        // --- CONFIGURATION ---
-        const DATA_FILE = 'jsons/tv_vectors.json';
-        const START_DATE = new Date('2025-12-01T00:00:00Z');
-        let gameData = null;
-        let secretShowIndex = 0; // FORCED TO 0 AS REQUESTED
-        let rankedList = []; 
+    function updateThemeIcon() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.getElementById('theme-icon').innerHTML = isDark ? SUN_SVG : MOON_SVG;
+    }
 
-        // --- FIX #1: DEFINE THESE VARIABLES ---
-        let guesses = [];
-        let hasWon = false;
+    function applyTheme(dark) {
+        const root = document.documentElement;
+        root.classList.add('theme-snap');
+        if (dark) root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+        updateThemeIcon();
+        void root.offsetHeight;
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-snap')));
+    }
 
-        // --- INIT ---
-        async function init() {
-		    try {
-		        // 1. Load Data
-		        const response = await fetch(DATA_FILE);
-		        gameData = await response.json();
+    function toggleTheme() {
+        applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+    }
+    updateThemeIcon();
 
-		        // 2. Determine Day Number (URL or Today)
-		        const msPerDay = 1000 * 60 * 60 * 24;
-		        const today = new Date();
-		        
-		        // Calculate "Max Day" (Today's Puzzle Number)
-		        // +1 because we want Dec 1st to be Puzzle #1
-		        const maxDayIndex = getGameDay();
+    // ============================================================
+    // DATA & SIMILARITY ENGINE (Troped V2)
+    // ============================================================
+    const DATA_FILE = 'jsons/troped_data.json';
+    const START_DATE_PST = { y: 2026, m: 12, d: 1 };
+    const DAILY_PRIME = 499;
+    const DAILY_OFFSET = 19;
+    const MAX_HINTS = 3;
 
-		        // Check URL for "?day=X" to see if we are playing an archive game
-		        const urlParams = new URLSearchParams(window.location.search);
-		        let dayParam = parseInt(urlParams.get('day'));
+    let D = null;
+    let N = 0;
+    let embFloat = null;
+    let tropeNorms = null;
+    let sgNorms = null;
+    let recNorms = null;
+    let r1Maps = null;
+    let inR1Maps = null;
+    let searchIndex = null;
 
-		        // Validate: If no day provided, OR day is in the future/invalid, default to Today
-		        if (!dayParam || isNaN(dayParam) || dayParam > maxDayIndex || dayParam < 1) {
-		            dayParam = maxDayIndex;
-		            // Optional: Clean URL if it was specifically invalid
-		            if (window.location.search && !urlParams.get('day')) {
-		                window.history.replaceState({}, document.title, window.location.pathname);
-		            }
-		        }
+    let mode = 'daily';
+    let currentDay = 1;
+    let secretIdx = 0;
+    let rankedList = [];
+    let rankById = null;
+    let guesses = [];
+    let status = 'playing';
+    let hintLevel = 0;
 
-		        // 3. Set UI & Secret
-		        document.getElementById('puzzle-number').textContent = `#${dayParam}`;
-		        
-		        // --- NEW SELECTION LOGIC ---
-				let secretShowIndex;
+    let currentMatches = [];
+    let activeSugIdx = -1;
 
-				// PHASE 1: The "Golden Era" (Days 1 to 730)
-				// We cycle through the Top 730 shows exactly once, in a random order.
-				if (dayParam <= 730) {
-				    // The Formula: (Day * Prime + Offset) % Pool_Size
-				    // 499 is coprime to 730, guaranteeing a unique unique show for every single day.
-				    // We use (dayParam - 1) to make the math 0-indexed.
-				    secretShowIndex = ((dayParam - 1) * 499 + 37) % 730;
-				} 
-				// PHASE 2: The "Wild West" (Day 731+)
-				// After 2 years, we open the floodgates to the full catalog (Top 1200).
-				else {
-				    const seed = dayParam * 9973; 
-				    secretShowIndex = seed % 1200;
-				}
+    function normSearch(str) {
+        return str
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[æÆ]/g, 'ae')
+            .replace(/[×]/g, 'x')
+            .replace(/[½]/g, '1/2')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
 
-				console.log(`📅 Loading Puzzle #${dayParam} (Index: ${secretShowIndex})`);
-				// ---------------------------
-		        
-		        setupRound(secretShowIndex);
-
-		        // 4. RESTORE SAVED GAME
-		        const savedState = loadGame();
-
-		        if (savedState) {
-		            console.log("📂 Game restored from save.");
-		            
-		            guesses = []; // Reset internal array before refilling
-		            
-		            // Re-render the UI for each saved guess
-		            savedState.guesses.forEach(g => {
-		                guesses.push(g);
-		                addGuessToUI(g.title, g.rank);
-		            });
-		            
-		            // Check if they already won
-		            if (savedState.isWon) {
-		                hasWon = true;
-		                document.getElementById('guess-input').disabled = true;
-		                setTimeout(showWinModal, 500); 
-		            }
-		        }
-
-		        // 5. Hide Loading / Show Game
-		        document.getElementById('loading').style.display = 'none';
-		        document.getElementById('game-area').style.display = 'block';
-
-		    } catch (error) {
-		        console.error("Error initializing game:", error);
-		        document.getElementById('loading').textContent = "Error loading data. Check console.";
-		    }
-		}
-
-        const input = document.getElementById('guess-input');
-        const suggestionsBox = document.getElementById('suggestions');
-
-        // Listen for typing
-        input.addEventListener('input', function() {
-            const query = this.value.toLowerCase();
-            suggestionsBox.innerHTML = ''; 
-
-            if (query.length < 2) {
-                suggestionsBox.style.display = 'none';
-                return;
+    function decodeEmb(b64, n, dim) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const i8 = new Int8Array(bytes.buffer);
+        const out = new Float32Array(n * dim);
+        for (let r = 0; r < n; r++) {
+            const off = r * dim;
+            let sq = 0;
+            for (let k = 0; k < dim; k++) {
+                const v = i8[off + k];
+                sq += v * v;
             }
+            const inv = sq > 0 ? 1 / Math.sqrt(sq) : 1;
+            for (let k = 0; k < dim; k++) out[off + k] = i8[off + k] * inv;
+        }
+        return out;
+    }
 
-            const matches = gameData.titles.filter(t => t.toLowerCase().includes(query));
+    function prepareIndices() {
+        N = D.shows.length;
+        embFloat = decodeEmb(D.embB64, N, D.embDim);
+        tropeNorms = new Float32Array(N);
+        sgNorms = new Float32Array(N);
+        recNorms = new Float32Array(N);
+        r1Maps = new Array(N);
+        inR1Maps = new Array(N);
+        for (let i = 0; i < N; i++) inR1Maps[i] = new Map();
 
-            if (matches.length > 0) {
-                matches.forEach(match => {
-                    const li = document.createElement('li');
-                    li.textContent = match;
-                    li.onclick = () => {
-                        input.value = match;
-                        suggestionsBox.style.display = 'none';
-                        input.focus();
-                    };
-                    suggestionsBox.appendChild(li);
-                });
-                suggestionsBox.style.display = 'block';
-            } else {
-                suggestionsBox.style.display = 'none';
+        const tIdf = D.tropeIdf;
+        const tNormB = D.tropeNormB ?? 1.0;
+        const tMedNorm = D.tropeMedNorm ?? 0;
+        const sgIdf = D.sgIdf;
+        const recIdf = D.recIdf;
+        searchIndex = new Array(N);
+
+        for (let i = 0; i < N; i++) {
+            const s = D.shows[i];
+            let sq = 0;
+            for (let k = 0; k < s.tp.length; k++) {
+                const w = (s.tw[k] / 100) * tIdf[s.tp[k]];
+                sq += w * w;
             }
-        });
+            const rawNorm = Math.sqrt(sq);
+            const piv = (tNormB < 1 && tMedNorm > 0) ? ((1 - tNormB) * tMedNorm + tNormB * rawNorm) : rawNorm;
+            tropeNorms[i] = piv > 0 ? piv : 1;
 
-        // Hide dropdown if user clicks outside of it
-        document.addEventListener('click', function(e) {
-            if (e.target !== input && e.target !== suggestionsBox) {
-                suggestionsBox.style.display = 'none';
+            sq = 0;
+            for (let k = 0; k < s.sg.length; k++) {
+                const w = sgIdf[s.sg[k]];
+                sq += w * w;
             }
-        });
+            sgNorms[i] = sq > 0 ? Math.sqrt(sq) : 1;
 
-        function getDailyShowIndex() {
-		    const today = new Date();
-
-		    // Calculate "Day Number" (0, 1, 2...)
-		    const dayIndex = Math.floor((today - START_DATE) / (1000 * 60 * 60 * 24));
-
-		    const seed = dayIndex * 9973; // Multiply by a prime to jump around the list
-    		return seed % 1200;
-		}
-
-        // --- MATH LOGIC ---
-        function dotProduct(vecA, vecB) {
-            let dot = 0.0;
-            for (let i = 0; i < vecA.length; i++) {
-                dot += vecA[i] * vecB[i];
+            sq = 0;
+            for (let k = 0; k < s.rc.length; k++) {
+                const w = recIdf[s.rc[k]];
+                sq += w * w;
             }
-            return dot;
+            recNorms[i] = sq > 0 ? Math.sqrt(sq) : 1;
+
+            const m = new Map();
+            for (let k = 0; k < s.r1.length; k++) {
+                const j = s.r1[k][0];
+                const w = s.r1[k][1] / 100;
+                m.set(j, w);
+                inR1Maps[j].set(i, w);
+            }
+            r1Maps[i] = m;
+
+            searchIndex[i] = { id: i, title: s.t, norm: normSearch(s.t), year: s.y };
+        }
+    }
+
+    function computeRankingsForTarget(ti) {
+        const target = D.shows[ti];
+        const tIdf = D.tropeIdf;
+        const sgIdf = D.sgIdf;
+        const recIdf = D.recIdf;
+        const fmtRow = D.fmtCompat[target.f];
+
+        const tTropeMap = new Map();
+        const tTNorm = tropeNorms[ti];
+        for (let k = 0; k < target.tp.length; k++) {
+            const tid = target.tp[k];
+            tTropeMap.set(tid, ((target.tw[k] / 100) * tIdf[tid]) / tTNorm);
         }
 
-        function setupRound(targetIndex) {
-            secretShowIndex = targetIndex;
-            const targetVec = gameData.vectors[targetIndex];
-            const targetName = gameData.titles[targetIndex];
+        const tSgMap = new Map();
+        const tSgNorm = sgNorms[ti];
+        for (let k = 0; k < target.sg.length; k++) {
+            const g = target.sg[k];
+            tSgMap.set(g, sgIdf[g] / tSgNorm);
+        }
 
-            // --- HINTS ---
-            hintLevel = 0;
-			currentShowDetails = null;
-			// --- END HINTS ---
+        const tRecMap = new Map();
+        const tRecNorm = recNorms[ti];
+        for (let k = 0; k < target.rc.length; k++) {
+            const r = target.rc[k];
+            tRecMap.set(r, recIdf[r] / tRecNorm);
+        }
 
-            console.time("Ranking Calc");
+        const tCountries = new Set(target.co);
+        const tCreators = new Set(target.cr);
+        const tR1Out = r1Maps[ti];
+        const tR1In = inR1Maps[ti];
+        const tRat = target.r / 100;
+        const tRt = target.rt;
+        const tYear = target.y;
 
-            rankedList = gameData.vectors.map((vec, index) => {
-                return {
-                    id: index,
-                    score: dotProduct(targetVec, vec)
-                };
+        const dim = D.embDim;
+        const tEmbOff = ti * dim;
+        const tEmbRk = D.embRk[ti];
+        const embP5 = D.embP5;
+        const embSpan = D.embP99 - embP5;
+        const tHubPen = D.hubPen[ti];
+
+        const items = new Array(N);
+
+        for (let j = 0; j < N; j++) {
+            if (j === ti) {
+                items[j] = { id: j, score: 999 };
+                continue;
+            }
+            const s = D.shows[j];
+
+            let simTrope = 0;
+            const jTNorm = tropeNorms[j];
+            for (let k = 0; k < s.tp.length; k++) {
+                const tid = s.tp[k];
+                const tw = tTropeMap.get(tid);
+                if (tw !== undefined) {
+                    simTrope += tw * (((s.tw[k] / 100) * tIdf[tid]) / jTNorm);
+                }
+            }
+            if (simTrope > 1) simTrope = 1;
+
+            let simSg = 0;
+            const jSgNorm = sgNorms[j];
+            for (let k = 0; k < s.sg.length; k++) {
+                const gw = tSgMap.get(s.sg[k]);
+                if (gw !== undefined) simSg += gw * (sgIdf[s.sg[k]] / jSgNorm);
+            }
+            const simFmt = fmtRow[s.f];
+            const simRt = tRt === s.rt ? 1 : 0;
+            const simRat = 1 - Math.abs(tRat - s.r / 100);
+            const simYear = Math.exp(-Math.abs(tYear - s.y) / 24);
+            let simOrigin = 0;
+            if (tCountries.size > 0 && s.co.length > 0) {
+                let inter = 0;
+                for (let k = 0; k < s.co.length; k++) if (tCountries.has(s.co[k])) inter++;
+                simOrigin = inter / (tCountries.size + s.co.length - inter);
+            }
+            const simDna = 0.42 * simSg + 0.26 * simFmt + 0.12 * simRt + 0.10 * simRat + 0.07 * simYear + 0.03 * simOrigin;
+
+            const wOut = tR1Out.get(j) || 0;
+            const wIn = tR1In.get(j) || 0;
+            const mutual = wOut < wIn ? wOut : wIn;
+            const oneway = wOut > wIn ? wOut : wIn;
+            const simRecDir = 0.65 * mutual + 0.35 * oneway;
+
+            let simRec2 = 0;
+            const jRecNorm = recNorms[j];
+            for (let k = 0; k < s.rc.length; k++) {
+                const rw = tRecMap.get(s.rc[k]);
+                if (rw !== undefined) simRec2 += rw * (recIdf[s.rc[k]] / jRecNorm);
+            }
+
+            let simCreator = 0;
+            if (tCreators.size > 0 && s.cr.length > 0) {
+                for (let k = 0; k < s.cr.length; k++) {
+                    if (tCreators.has(s.cr[k])) { simCreator = 1; break; }
+                }
+            }
+
+            let cwRaw = 0.55 * simRecDir + 0.45 * Math.min(1, simRec2 * 2.5) + 0.35 * simCreator;
+            if (cwRaw > 1) cwRaw = 1;
+            const simCowatch = cwRaw * (0.35 + 0.65 * (simTrope > simDna ? simTrope : simDna));
+
+            let dot = 0;
+            const jEmbOff = j * dim;
+            for (let k = 0; k < dim; k++) dot += embFloat[tEmbOff + k] * embFloat[jEmbOff + k];
+            const csls = 2 * dot - tEmbRk - D.embRk[j];
+            let simEmb = (csls - embP5) / embSpan;
+            if (simEmb < 0) simEmb = 0;
+            else if (simEmb > 1) simEmb = 1;
+
+            const rawTotal = 0.48 * simTrope + 0.26 * simDna + 0.16 * simCowatch + 0.10 * simEmb;
+            items[j] = { id: j, score: rawTotal - 0.15 * (tHubPen + D.hubPen[j]) };
+        }
+
+        items.sort((a, b) => b.score - a.score);
+        rankById = new Int32Array(N);
+        for (let i = 0; i < N; i++) {
+            items[i].rank = i + 1;
+            rankById[items[i].id] = i + 1;
+        }
+        rankedList = items;
+    }
+
+    function explainPair(ti, ji) {
+        if (ti === ji) return { tropes: [], matched: [], specials: [] };
+        const a = D.shows[ti];
+        const b = D.shows[ji];
+        const aSet = new Set(a.tp);
+
+        const tropes = b.tp.map(tid => ({
+            name: D.tropes[tid],
+            matched: aSet.has(tid)
+        }));
+        tropes.sort((x, y) => x.name.localeCompare(y.name));
+
+        const specials = [];
+        if (a.cr.length && b.cr.length) {
+            const aCr = new Set(a.cr);
+            for (const c of b.cr) {
+                if (aCr.has(c)) { specials.push(D.creators[c]); break; }
+            }
+        }
+        if ((r1Maps[ti].get(ji) || 0) > 0 && (inR1Maps[ti].get(ji) || 0) > 0) {
+            specials.push('Similar Viewers');
+        }
+        specials.sort((x, y) => x.localeCompare(y));
+
+        return {
+            tropes,
+            matched: tropes.filter(t => t.matched),
+            specials
+        };
+    }
+
+    function formatTropeLine({ specials = [], tropes = [] } = {}) {
+        const parts = [];
+        for (const sp of specials) parts.push(`<span class="tr-special">${esc(sp)}</span>`);
+        for (const tp of tropes) parts.push(`<span class="${tp.matched ? 'tr-match' : 'tr-other'}">${esc(tp.name)}</span>`);
+        return parts.join(' <span class="tr-sep" aria-hidden="true">·</span> ');
+    }
+
+    function getAllTropesSorted(idx) {
+        return D.shows[idx].tp.map(tid => D.tropes[tid]).sort((a, b) => a.localeCompare(b));
+    }
+
+    const FORMAT_HINT_TROPES = new Set(['Anime', 'Adult Animation', 'Reality Competition', 'Sketch & Variety']);
+
+    function getSignatureTropes(idx, maxCount = 3, skipFormat = false) {
+        const s = D.shows[idx];
+        const tIdf = D.tropeIdf;
+        const groups = D.tropeGroups;
+        const scored = [];
+        for (let k = 0; k < s.tp.length; k++) {
+            const tid = s.tp[k];
+            const name = D.tropes[tid];
+            if (skipFormat && FORMAT_HINT_TROPES.has(name)) continue;
+            const grp = groups[tid];
+            const grpBoost = (grp === 'Locale' || grp === 'Source') ? 0.55 : 1.0;
+            scored.push({ name, val: (s.tw[k] / 100) * tIdf[tid] * grpBoost });
+        }
+        if (skipFormat && scored.length === 0) return getSignatureTropes(idx, maxCount, false);
+        scored.sort((a, b) => b.val - a.val);
+        return scored.slice(0, maxCount).map(x => x.name).sort((a, b) => a.localeCompare(b));
+    }
+
+    function getHintGenres(s) {
+        const fmt = D.formats[s.f];
+        const gn = (s.gn || []).map(g => {
+            if (g === 'Animation' && (fmt === 'Anime' || fmt === 'Adult Animation')) return fmt;
+            return g;
+        });
+        const unique = [...new Set(gn)];
+        if (unique.length) return unique;
+        return fmt ? [fmt] : [];
+    }
+
+    // ============================================================
+    // DAILY SCHEDULE & STORAGE (PST-SAFE, PER-DAY)
+    // ============================================================
+    function getTodayDayNumber() {
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Los_Angeles',
+            year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(new Date());
+        const map = {};
+        for (const p of parts) map[p.type] = parseInt(p.value, 10);
+        const todayUTC = Date.UTC(map.year, map.month - 1, map.day);
+        const startUTC = Date.UTC(START_DATE_PST.y, START_DATE_PST.m - 1, START_DATE_PST.d);
+        return Math.max(1, Math.floor((todayUTC - startUTC) / 86400000) + 1);
+    }
+
+    function getSecretForDay(day) {
+        const lim = D.dailyLimit;
+        return day <= lim ? ((day - 1) * DAILY_PRIME + DAILY_OFFSET) % lim : ((day - 1) * 997 + 131) % N;
+    }
+
+    function saveDailyState() {
+        if (mode !== 'daily') return;
+        try {
+            localStorage.setItem(`troped_v2_day_${currentDay}`, JSON.stringify({
+                showId: D.shows[secretIdx].id,
+                guesses: guesses.map(g => g.id),
+                status,
+                hintLevel
+            }));
+        } catch (e) {}
+    }
+
+    function loadDailyState(day) {
+        try {
+            const raw = localStorage.getItem(`troped_v2_day_${day}`);
+            if (!raw) return null;
+            const st = JSON.parse(raw);
+            return st.showId === D.shows[getSecretForDay(day)].id ? st : null;
+        } catch (e) { return null; }
+    }
+
+    // ============================================================
+    // UI HELPERS
+    // ============================================================
+    function getHeat(rank) {
+        if (rank === 1)  return { cls: 'h-win',  pct: 100 };
+        if (rank <= 15)  return { cls: 'h-hot',  pct: Math.round(94 - ((rank - 2) / 13) * 16) };
+        if (rank <= 100) return { cls: 'h-warm', pct: Math.round(74 - ((rank - 16) / 84) * 26) };
+        if (rank <= 300) return { cls: 'h-mild', pct: Math.round(45 - ((rank - 101) / 199) * 22) };
+        return { cls: 'h-cold', pct: Math.max(5, Math.round(21 - ((rank - 301) / Math.max(1, N - 301)) * 16)) };
+    }
+
+    function esc(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('show');
+        void el.offsetWidth;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    // ============================================================
+    // ROUND CONTROL
+    // ============================================================
+    function startDailyRound(day) {
+        mode = 'daily';
+        currentDay = day;
+        secretIdx = getSecretForDay(day);
+        computeRankingsForTarget(secretIdx);
+
+        guesses = [];
+        status = 'playing';
+        hintLevel = 0;
+
+        const saved = loadDailyState(day);
+        if (saved) {
+            for (const id of saved.guesses || []) {
+                if (id >= 0 && id < N) guesses.push({ id, rank: rankById[id] });
+            }
+            status = saved.status || 'playing';
+            hintLevel = Math.min(MAX_HINTS, Math.max(0, saved.hintLevel || 0));
+        }
+
+        const maxDay = getTodayDayNumber();
+        const url = day === maxDay ? window.location.pathname : `${window.location.pathname}?day=${day}`;
+        window.history.replaceState({}, '', url);
+
+        document.getElementById('mode-daily-btn').classList.add('active');
+        document.getElementById('mode-random-btn').classList.remove('active');
+        document.getElementById('puzzle-number').textContent = `#${day}`;
+
+        clearInput();
+        renderAll(false);
+    }
+
+    function switchToDaily() { startDailyRound(getTodayDayNumber()); }
+
+    function startRandomRound() {
+        mode = 'random';
+        let next = secretIdx;
+        for (let i = 0; i < 10 && next === secretIdx; i++) {
+            next = Math.floor(Math.random() * D.dailyLimit);
+        }
+        secretIdx = next;
+        computeRankingsForTarget(secretIdx);
+
+        guesses = [];
+        status = 'playing';
+        hintLevel = 0;
+
+        document.getElementById('mode-daily-btn').classList.remove('active');
+        document.getElementById('mode-random-btn').classList.add('active');
+        document.getElementById('puzzle-number').textContent = '';
+
+        clearInput();
+        renderAll(false);
+        document.getElementById('guess-input').focus();
+    }
+
+    function clearInput() {
+        document.getElementById('guess-input').value = '';
+        hideSuggestions();
+    }
+
+    // ============================================================
+    // RENDERING
+    // ============================================================
+    function buildRowHTML(id, rank, { isLatest = false, showTropes = false, pop = false } = {}) {
+        const s = D.shows[id];
+        const h = getHeat(rank);
+        const cls = ['guess-row', h.cls];
+        if (isLatest) cls.push('is-latest');
+        if (rank === 1) cls.push('is-win');
+        if (pop) cls.push('pop');
+
+        let tropesHTML = '';
+        if (showTropes && id !== secretIdx) {
+            const exp = explainPair(secretIdx, id);
+            const line = formatTropeLine({ specials: exp.specials, tropes: exp.matched });
+            if (line) tropesHTML = `<div class="trope-line">${line}</div>`;
+        }
+
+        return `
+            <div class="${cls.join(' ')}" data-id="${id}">
+                <div class="guess-bar" style="width:${h.pct}%"></div>
+                <div class="guess-main">
+                    <span class="guess-title">${esc(s.t)}</span>
+                    <span class="guess-rank">#${rank}</span>
+                </div>
+                ${tropesHTML}
+            </div>
+        `;
+    }
+
+    function renderHints() {
+        const box = document.getElementById('hints-box');
+        if (hintLevel === 0 || status !== 'playing') {
+            box.classList.remove('show');
+            box.innerHTML = '';
+            return;
+        }
+        const s = D.shows[secretIdx];
+        const rows = [];
+
+        if (hintLevel >= 1) {
+            const parts = [`${Math.floor(s.y / 10) * 10}s`];
+            if (s.s > 0) parts.push(`${s.s} ${s.s === 1 ? 'season' : 'seasons'}`);
+            rows.push(`<div class="hint-row"><span class="hint-key">Era</span><span class="hint-val">${esc(parts.join(' · '))}</span></div>`);
+        }
+        if (hintLevel >= 2) {
+            const genres = getHintGenres(s);
+            rows.push(`<div class="hint-row"><span class="hint-key">Genre</span><span class="hint-val">${esc(genres.join(' · '))}</span></div>`);
+        }
+        if (hintLevel >= 3) {
+            const sig = getSignatureTropes(secretIdx, 3, true);
+            rows.push(`<div class="hint-row"><span class="hint-key">Tropes</span><span class="hint-val">${esc(sig.join(' · '))}</span></div>`);
+        }
+
+        box.innerHTML = rows.join('');
+        box.classList.add('show');
+    }
+
+    function renderAll(animateLatest = false) {
+        const done = status !== 'playing';
+        document.getElementById('search-box').style.display = done ? 'none' : 'flex';
+        document.querySelector('.footer-row').style.display = done ? 'none' : 'flex';
+        document.getElementById('guess-input').disabled = done;
+        document.getElementById('guess-btn').disabled = done;
+        document.getElementById('giveup-btn').disabled = done;
+
+        const hintBtn = document.getElementById('hint-btn');
+        hintBtn.disabled = done || hintLevel >= MAX_HINTS;
+        document.querySelectorAll('#hint-dots .hint-dot').forEach((dot, idx) => {
+            dot.classList.toggle('used', idx < hintLevel);
+        });
+
+        const countEl = document.getElementById('guess-count');
+        countEl.textContent = guesses.length ? `${guesses.length} ${guesses.length === 1 ? 'guess' : 'guesses'}` : '';
+
+        document.getElementById('howto-card').classList.toggle('show', !done && guesses.length === 0);
+
+        // End banner
+        const banner = document.getElementById('end-banner');
+        if (done) {
+            const ans = D.shows[secretIdx];
+            banner.classList.add('show');
+            banner.classList.toggle('lost', status === 'gaveup');
+            document.getElementById('end-title').textContent = ans.t;
+            document.getElementById('end-meta').textContent = [ans.y, ans.n].filter(Boolean).join(' · ');
+            document.getElementById('share-btn').style.display = mode === 'daily' ? 'inline-flex' : 'none';
+            const tropes = getAllTropesSorted(secretIdx);
+            document.getElementById('end-tropes').innerHTML = tropes.map(t => `<span class="tr-plain">${esc(t)}</span>`).join(' <span class="tr-sep" aria-hidden="true">·</span> ');
+        } else {
+            banner.classList.remove('show');
+        }
+
+        renderHints();
+
+        // Latest guess pinned at top during play (only when >1 guess so it doesn't duplicate single guess)
+        const latestSlot = document.getElementById('latest-slot');
+        const divider = document.getElementById('guess-divider');
+        if (!done && guesses.length > 1) {
+            const last = guesses[guesses.length - 1];
+            latestSlot.innerHTML = buildRowHTML(last.id, last.rank, { isLatest: true, pop: animateLatest });
+            latestSlot.classList.add('show');
+            divider.classList.add('show');
+        } else {
+            latestSlot.classList.remove('show');
+            latestSlot.innerHTML = '';
+            divider.classList.remove('show');
+        }
+
+        // Ranked guess list
+        const listEl = document.getElementById('guess-list');
+        if (guesses.length === 0) {
+            listEl.innerHTML = '';
+        } else {
+            const latestId = guesses[guesses.length - 1].id;
+            const sorted = [...guesses].sort((a, b) => a.rank - b.rank);
+            listEl.innerHTML = sorted.map(g => buildRowHTML(g.id, g.rank, {
+                isLatest: !done && g.id === latestId,
+                showTropes: done,
+                pop: animateLatest && guesses.length === 1
+            })).join('');
+        }
+    }
+
+    function revealNextHint() {
+        if (status !== 'playing' || hintLevel >= MAX_HINTS) return;
+        hintLevel++;
+        saveDailyState();
+        renderAll(false);
+    }
+
+    // ============================================================
+    // AUTOCOMPLETE & GUESSING
+    // ============================================================
+    function hideSuggestions() {
+        document.getElementById('search-box').classList.remove('open');
+        currentMatches = [];
+        activeSugIdx = -1;
+    }
+
+    function updateSuggestions() {
+        const inp = document.getElementById('guess-input');
+        const q = normSearch(inp.value);
+        const list = document.getElementById('suggestions');
+        if (!D || q.length < 1) { hideSuggestions(); return; }
+
+        const guessedIds = new Set(guesses.map(g => g.id));
+        const starts = [], wordHit = [], substr = [];
+        for (let i = 0; i < N; i++) {
+            if (guessedIds.has(i)) continue;
+            const e = searchIndex[i];
+            if (e.norm.startsWith(q)) starts.push(e);
+            else if (e.norm.includes(' ' + q)) wordHit.push(e);
+            else if (q.length >= 2 && e.norm.includes(q)) substr.push(e);
+        }
+
+        currentMatches = starts.concat(wordHit, substr).slice(0, 10);
+        activeSugIdx = currentMatches.length > 0 ? 0 : -1;
+        if (!currentMatches.length) { hideSuggestions(); return; }
+
+        list.innerHTML = currentMatches.map((m, idx) => `
+            <li class="${idx === activeSugIdx ? 'active' : ''}" data-idx="${idx}" role="option">
+                <span class="sug-title">${esc(m.title)}</span>
+                <span class="sug-year">${m.year}</span>
+            </li>
+        `).join('');
+
+        list.querySelectorAll('li').forEach(li => {
+            li.addEventListener('mousedown', e => {
+                e.preventDefault();
+                const m = currentMatches[parseInt(li.dataset.idx, 10)];
+                if (m) submitShowById(m.id);
             });
+        });
 
-            rankedList.sort((a, b) => b.score - a.score);
+        document.getElementById('search-box').classList.add('open');
+    }
 
-            console.timeEnd("Ranking Calc");
+    function highlightSuggestion() {
+        document.querySelectorAll('#suggestions li').forEach((li, idx) => {
+            const act = idx === activeSugIdx;
+            li.classList.toggle('active', act);
+            if (act) li.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
+    function submitGuess() {
+        if (status !== 'playing' || !D) return;
+        const inp = document.getElementById('guess-input');
+        const raw = inp.value.trim();
+        if (!raw) return;
+
+        const qNorm = normSearch(raw);
+        let match = searchIndex.find(e => e.norm === qNorm);
+        if (!match && activeSugIdx >= 0 && currentMatches[activeSugIdx]) match = currentMatches[activeSugIdx];
+        if (!match && currentMatches.length === 1) match = currentMatches[0];
+
+        if (!match) {
+            showToast('Show not found');
+            return;
+        }
+        submitShowById(match.id);
+    }
+
+    function submitShowById(showId) {
+        if (status !== 'playing') return;
+        const inp = document.getElementById('guess-input');
+        hideSuggestions();
+
+        if (guesses.some(g => g.id === showId)) {
+            showToast('Already guessed');
+            const existing = document.querySelector(`#guess-list .guess-row[data-id="${showId}"]`);
+            if (existing) {
+                existing.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                existing.classList.remove('flash');
+                void existing.offsetWidth;
+                existing.classList.add('flash');
+            }
+            inp.value = '';
+            inp.focus();
+            return;
         }
 
-        function getRank(showIndex) {
-            return rankedList.findIndex(item => item.id === showIndex) + 1;
+        const rank = rankById[showId];
+        guesses.push({ id: showId, rank });
+        if (rank === 1) status = 'won';
+
+        saveDailyState();
+        inp.value = '';
+        renderAll(true);
+        if (status === 'playing') inp.focus();
+    }
+
+    // ============================================================
+    // MODALS & SHARE
+    // ============================================================
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function openGiveUpModal() {
+        if (status === 'playing') openModal('giveup-modal');
+    }
+
+    function confirmGiveUp() {
+        closeModal('giveup-modal');
+        if (status !== 'playing') return;
+        status = 'gaveup';
+        saveDailyState();
+        renderAll(false);
+    }
+
+    function openArchive() {
+        const maxDay = getTodayDayNumber();
+        const btns = [];
+        for (let d = maxDay; d >= 1; d--) {
+            const st = loadDailyState(d);
+            const cls = ['archive-btn'];
+            if (mode === 'daily' && d === currentDay) cls.push('current');
+            if (st && st.status === 'won') cls.push('solved');
+            btns.push(`<button class="${cls.join(' ')}" onclick="pickArchiveDay(${d})">${d}</button>`);
         }
+        document.getElementById('archive-grid').innerHTML = btns.join('');
+        openModal('archive-modal');
+    }
 
-        // --- UI LOGIC ---
-        function submitGuess() {
-            const input = document.getElementById('guess-input');
-            const userText = input.value.trim(); // Removed .toLowerCase() here to preserve Title Case in UI if needed, but matches usually handles it
+    function pickArchiveDay(day) {
+        closeModal('archive-modal');
+        startDailyRound(day);
+    }
 
-            if (!userText) return;
+    function openTop25() {
+        const s = D.shows[secretIdx];
+        document.getElementById('top30-title').textContent = s.t;
+        const meta = [s.y, s.n, D.formats[s.f]].filter(Boolean).join(' · ');
+        const tropes = getAllTropesSorted(secretIdx).map(t => `<span class="tr-plain">${esc(t)}</span>`).join(' <span class="tr-sep" aria-hidden="true">·</span> ');
+        document.getElementById('top30-summary').innerHTML = `
+            <div class="top30-meta">${esc(meta)}</div>
+            <div class="trope-line">${tropes}</div>
+        `;
 
-            // Normalize for search
-            const foundIndex = gameData.titles.findIndex(t => t.toLowerCase() === userText.toLowerCase());
-
-            if (foundIndex === -1) {
-                alert(`Show not found in database! (Try "${gameData.titles[1]}")`);
-                return;
-            }
-
-            // --- NEW: DUPLICATE CHECK ---
-		    const realTitle = gameData.titles[foundIndex];
-		    
-		    // Check if this title is already in our guesses array
-		    const isDuplicate = guesses.some(g => g.title === realTitle);
-		    
-		    if (isDuplicate) {
-		        input.value = ''; // Clear input so they can try again
-		        input.focus();
-		        return; // Stop here! Don't add it again.
-		    }
-		    // ----------------------------
-
-            // 2. Get the Rank
-            const rank = getRank(foundIndex);
-
-            // Update Internal State
-            guesses.push({ title: realTitle, rank: rank });
-
-            // 3. Render
-            updateLastGuessBanner(realTitle, rank);
-            addGuessToUI(realTitle, rank);
-
-            if (rank === 1) {
-                hasWon = true;
-                setTimeout(() => {
-                    showWinModal();
-                }, 500); 
-            }
-
-            saveGame();
-
-            // 4. Clear input
-            input.value = '';
-        }
-
-        // --- COLOR LOGIC ---
-		function getColorForRank(rank) {
-		    // Define our "Soft" Palette (R, G, B)
-		    const cBlue   = {r: 100, g: 181, b: 246}; // #64b5f6 (Soft Blue)
-		    const cGreen  = {r: 129, g: 199, b: 132}; // #81c784 (Soft Green)
-		    const cYellow = {r: 255, g: 241, b: 118}; // #fff176 (Soft Yellow)
-		    const cRed    = {r: 229, g: 115, b: 115}; // #e57373 (Soft Red)
-
-		    // Helper: Mix two colors
-		    function lerp(start, end, t) {
-		        const r = Math.round(start.r + (end.r - start.r) * t);
-		        const g = Math.round(start.g + (end.g - start.g) * t);
-		        const b = Math.round(start.b + (end.b - start.b) * t);
-		        return `rgb(${r}, ${g}, ${b})`;
-		    }
-
-		    // 1. Blue -> Green (Rank 1 to 50)
-		    if (rank <= 50) {
-		        const t = (rank - 1) / (50 - 1); // 0.0 at Rank 1, 1.0 at Rank 50
-		        return lerp(cBlue, cGreen, t);
-		    }
-		    
-		    // 2. Green -> Yellow (Rank 50 to 250)
-		    if (rank <= 250) {
-		        const t = (rank - 50) / (250 - 50);
-		        return lerp(cGreen, cYellow, t);
-		    }
-
-		    // 3. Yellow -> Red (Rank 250 to 500)
-		    if (rank <= 500) {
-		        const t = (rank - 250) / (500 - 250);
-		        return lerp(cYellow, cRed, t);
-		    }
-
-		    // 4. Everything else is Red
-		    return `rgb(${cRed.r}, ${cRed.g}, ${cRed.b})`;
-		}
-
-        function addGuessToUI(title, rank) {
-            const list = document.getElementById('guess-list');
-            const li = document.createElement('li');
-            li.className = 'guess-row';
-            li.setAttribute('data-rank', rank);
-
-            // --- NEW: DYNAMIC COLOR ---
-            const bgColor = getColorForRank(rank);
-            li.style.backgroundColor = bgColor;
-
-            // Text color: Since we are using "Soft" pastels, 
-            // dark grey text looks best (and is readable).
-            li.style.color = '#333'; 
-
-            // Optional: Add a gold border for #1
-            if (rank === 1) {
-                li.style.border = "3px solid #FFD700"; // Gold
-                li.style.fontWeight = "bold";
-            } else {
-                li.style.border = "1px solid rgba(0,0,0,0.05)"; // Subtle border for others
-            }
-
-            li.innerHTML = `
-                <span>${title}</span>
-                <span>#${rank}</span>
+        const guessedSet = new Set(guesses.map(g => g.id));
+        const top25 = rankedList.slice(1, 25);
+        document.getElementById('top30-list').innerHTML = top25.map(item => {
+            const sh = D.shows[item.id];
+            const exp = explainPair(secretIdx, item.id);
+            const line = formatTropeLine({
+                specials: exp.specials,
+                tropes: exp.tropes
+            });
+            return `
+                <div class="top30-item${guessedSet.has(item.id) ? ' guessed' : ''}">
+                    <div class="top30-head">
+                        <span class="top30-name">${esc(sh.t)}</span>
+                        <span class="top30-rank">#${item.rank}</span>
+                    </div>
+                    ${line ? `<div class="trope-line">${line}</div>` : ''}
+                </div>
             `;
+        }).join('');
 
-            const existingItems = list.children;
-            let inserted = false;
+        openModal('top30-modal');
+    }
 
-            for (let i = 0; i < existingItems.length; i++) {
-                const currentItemRank = parseInt(existingItems[i].getAttribute('data-rank'));
-
-                if (rank < currentItemRank) {
-                    list.insertBefore(li, existingItems[i]);
-                    inserted = true;
-                    break;
-                }
-            }
-
-            if (!inserted) {
-                list.appendChild(li);
-            }
-
-            li.style.animation = "highlight 1s ease";
+    function shareResult() {
+        let green = 0, blue = 0, slate = 0;
+        for (const g of guesses) {
+            if (g.rank <= 15) green++;
+            else if (g.rank <= 300) blue++;
+            else slate++;
         }
+        const guessWord = `${guesses.length} ${guesses.length === 1 ? 'guess' : 'guesses'}`;
+        const hintPart = hintLevel ? ` (${hintLevel} ${hintLevel === 1 ? 'hint' : 'hints'})` : '';
+        const summary = status === 'won'
+            ? `Solved in ${guessWord}${hintPart}`
+            : (guesses.length ? `Gave up after ${guessWord}${hintPart}` : `Gave up${hintPart}`);
 
-        function showWinModal() {
-            const modal = document.getElementById('win-modal');
-            const list = document.getElementById('top-50-list');
-            const winTitle = document.getElementById('win-title');
+        const lines = [
+            `Troped #${currentDay}`,
+            summary,
+            guesses.length ? `🟩 ${green}  🟦 ${blue}  ⬜ ${slate}` : '',
+            'https://canterburyegg.github.io/troped.html'
+        ].filter(Boolean);
 
-            winTitle.textContent = gameData.titles[secretShowIndex];
-            list.innerHTML = '';
+        navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('Copied!')).catch(() => showToast('Copy failed'));
+    }
 
-            const top50 = rankedList.slice(0, 50);
+    // ============================================================
+    // EVENTS & INIT
+    // ============================================================
+    const inputEl = document.getElementById('guess-input');
+    inputEl.addEventListener('input', updateSuggestions);
+    inputEl.addEventListener('focus', () => { if (inputEl.value.trim()) updateSuggestions(); });
 
-            top50.forEach((item, index) => {
-                const title = gameData.titles[item.id];
-                const rank = index + 1;
-
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <span>${title}</span>
-                    <small>#${rank}</small>
-                `;
-                list.appendChild(li);
-            });
-
-            modal.style.display = 'block';
+    inputEl.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') {
+            if (!currentMatches.length) return;
+            e.preventDefault();
+            activeSugIdx = (activeSugIdx + 1) % currentMatches.length;
+            highlightSuggestion();
+        } else if (e.key === 'ArrowUp') {
+            if (!currentMatches.length) return;
+            e.preventDefault();
+            activeSugIdx = (activeSugIdx - 1 + currentMatches.length) % currentMatches.length;
+            highlightSuggestion();
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            submitGuess();
+        } else if (e.key === 'Escape') {
+            hideSuggestions();
         }
+    });
 
-        function closeModal() {
-            document.getElementById('win-modal').style.display = 'none';
+    document.addEventListener('click', e => {
+        if (!document.getElementById('search-box').contains(e.target)) hideSuggestions();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') ['giveup-modal', 'archive-modal', 'top30-modal'].forEach(closeModal);
+    });
+
+    async function init() {
+        try {
+            const res = await fetch(DATA_FILE);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            D = await res.json();
+            prepareIndices();
+
+            const maxDay = getTodayDayNumber();
+            const params = new URLSearchParams(window.location.search);
+            let dayParam = parseInt(params.get('day'), 10);
+            if (!dayParam || isNaN(dayParam) || dayParam < 1 || dayParam > maxDay) dayParam = maxDay;
+
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('game-area').style.display = 'flex';
+            startDailyRound(dayParam);
+        } catch (err) {
+            console.error(err);
+            document.getElementById('loading').textContent = 'Error loading data.';
         }
+    }
 
-        window.onclick = function(event) {
-            const modal = document.getElementById('win-modal');
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        }
-
-        // --- PERSISTENCE LOGIC ---
-        const STORAGE_KEY = 'troped_game_state';
-
-        function saveGame() {
-            const state = {
-                date: new Date().toISOString().split('T')[0], 
-                showIndex: secretShowIndex,
-                guesses: guesses, 
-                isWon: hasWon     
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
-
-        function loadGame() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (!saved) return null;
-
-            try {
-                const state = JSON.parse(saved);
-                const today = new Date().toISOString().split('T')[0];
-
-                if (state.date !== today) {
-                    localStorage.removeItem(STORAGE_KEY);
-                    return null;
-                }
-
-                if (state.showIndex !== secretShowIndex) {
-                    return null;
-                }
-
-                return state;
-            } catch (e) {
-                console.error("Save file corrupted, starting fresh.");
-                return null;
-            }
-        }
-
-        function shareResult() {
-		    // 1. Calculate Day Number
-		    const today = new Date();
-		    const dayDiff = getGameDay();
-
-		    // 2. Build the Grid
-		    // 🟦 = Winner (#1)
-		    // 🟩 = Top 50
-		    // 🟨 = Top 250
-		    // 🟥 = Cold (> 250)
-		    let emojiGrid = `Troped #${dayDiff}`;
-			if (hintLevel > 0) emojiGrid += ` (Hints: ${hintLevel})`;
-		    
-		    guesses.forEach(g => {
-		        if (g.rank === 1) emojiGrid += "🟦";       // Blue for #1
-		        else if (g.rank <= 50) emojiGrid += "🟩";  // Green Zone
-		        else if (g.rank <= 250) emojiGrid += "🟨"; // Yellow Zone
-		        else emojiGrid += "🟥";                    // Red Zone
-		    });
-
-		    emojiGrid += `\nFound in ${guesses.length} guesses!`;
-		    emojiGrid += `\nPlay Troped: https://your-game-url.com`;
-
-		    // 3. Copy to Clipboard
-		    navigator.clipboard.writeText(emojiGrid).then(() => {
-		        const btn = document.getElementById('share-btn');
-		        const originalText = btn.innerHTML; // Save "Share Result" text
-		        
-		        btn.innerHTML = "✅ Copied!";
-		        btn.style.backgroundColor = "#4caf50"; // Flash Green
-		        
-		        setTimeout(() => {
-		            btn.innerHTML = originalText;
-		            btn.style.backgroundColor = "#6200ee"; // Reset to Purple
-		        }, 2000);
-		    }).catch(err => {
-		        console.error('Failed to copy:', err);
-		        alert("Could not copy to clipboard. Matches: \n" + emojiGrid);
-		    });
-		}
-
-		function giveUp() {
-		    if (confirm("Are you sure? This will end your streak.")) {
-		        // Disable game
-		        document.getElementById('guess-input').disabled = true;
-		        hasWon = true; // Technically game over
-		        saveGame(); // Save the 'loss' state
-		        
-		        // Show modal with a slightly different title
-		        document.querySelector('#win-modal h2').textContent = "The Show Was...";
-		        showWinModal();
-		    }
-		}
-
-		// --- DRAWER LOGIC ---
-		function toggleHintDrawer() {
-		    const drawer = document.getElementById('hint-drawer');
-		    drawer.classList.toggle('open');
-		}
-
-		// --- UPDATED REVEAL LOGIC ---
-		async function revealHint() {
-		    const hintBtn = document.getElementById('drawer-reveal-btn'); // CHANGED ID
-		    const hintList = document.getElementById('drawer-hint-list'); // CHANGED ID
-		    const targetID = gameData.ids[secretShowIndex]; 
-
-		    // 1. Fetch Data
-		    if (!currentShowDetails) {
-		        hintBtn.textContent = "Loading...";
-		        try {
-		            const res = await fetch(`${TMDB_BASE_URL}/tv/${targetID}?api_key=${TMDB_API_KEY}&append_to_response=credits`);
-		            currentShowDetails = await res.json();
-		        } catch (e) {
-		            console.error(e);
-		            hintBtn.textContent = "Error!";
-		            return;
-		        }
-		    }
-
-		    hintLevel++;
-		    
-		    // Create the card
-		    const card = document.createElement('div');
-		    card.className = `hint-card hint-level-${hintLevel}`; 
-		    
-		    // 2. Build Content
-		    if (hintLevel === 1) {
-		        const year = currentShowDetails.first_air_date ? currentShowDetails.first_air_date.split('-')[0] : 'Unknown';
-		        const network = currentShowDetails.networks[0] ? currentShowDetails.networks[0].name : 'Unknown Network';
-		        card.innerHTML = `📅 <strong>Year:</strong> ${year} <br> 📺 <strong>Network:</strong> ${network}`;
-		        hintBtn.textContent = "💡 Reveal Level 2";
-		        
-		    } else if (hintLevel === 2) {
-		        const genres = currentShowDetails.genres.map(g => g.name).join(', ');
-		        card.innerHTML = `🎭 <strong>Genres:</strong> ${genres}`;
-		        hintBtn.textContent = "💡 Reveal Level 3";
-		        
-		    } else if (hintLevel === 3) {
-		        const cast = currentShowDetails.credits.cast.slice(0, 3).map(c => c.name).join(', ');
-		        card.innerHTML = `👥 <strong>Stars:</strong> ${cast}`;
-		        
-		        hintBtn.textContent = "Max Hints Revealed";
-		        hintBtn.disabled = true;
-		    }
-
-		    // 3. Append to Drawer List
-		    hintList.appendChild(card);
-		}
-
-		function getGameDay() {
-		    // 1. The Fixed Start Date (Dec 1, 2025)
-		    // We treat this as "Day 1"
-		    const startObj = new Date('2025-12-01T00:00:00');
-		    
-		    // 2. Get the Current Date in Seattle (PST/PDT)
-		    const now = new Date();
-		    const formatter = new Intl.DateTimeFormat('en-US', {
-		        timeZone: 'America/Los_Angeles',
-		        year: 'numeric',
-		        month: 'numeric',
-		        day: 'numeric'
-		    });
-		    
-		    // This gives us a string like "12/21/2025" regardless of where the user lives
-		    const pstString = formatter.format(now);
-		    const pstDate = new Date(pstString);
-		    
-		    // We also need to format the start date consistently to compare apples to apples
-		    const startString = formatter.format(startObj);
-		    const startDate = new Date(startString);
-
-		    // 3. Diff them
-		    const diffTime = pstDate - startDate;
-		    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)); 
-		    
-		    return diffDays + 1; // +1 because we want Dec 1st to be Day #1
-		}
-
-		// --- ARCHIVE LOGIC ---
-		function openArchive() {
-		    const list = document.getElementById('archive-list');
-		    list.innerHTML = '';
-		    
-		    // Calculate Today's Number
-		    const today = new Date();
-		    const msPerDay = 1000 * 60 * 60 * 24;
-		    const maxDay = getGameDay();
-		    
-		    // Check which puzzle we are currently playing
-		    const urlParams = new URLSearchParams(window.location.search);
-		    const currentPlaying = parseInt(urlParams.get('day')) || maxDay;
-
-		    // Generate Buttons (From Day 1 up to Today)
-		    for (let i = 1; i <= maxDay; i++) {
-		        const btn = document.createElement('button');
-		        btn.className = 'archive-btn';
-		        btn.textContent = `#${i}`;
-		        
-		        // Highlight the one we are playing
-		        if (i === currentPlaying) {
-		            btn.classList.add('current');
-		        }
-
-		        btn.onclick = () => {
-		            // Reload page with new query param
-		            window.location.search = `?day=${i}`;
-		        };
-		        
-		        list.appendChild(btn);
-		    }
-		    
-		    document.getElementById('archive-modal').style.display = 'block';
-		}
-
-		function updateLastGuessBanner(title, rank) {
-		    const banner = document.getElementById('last-guess-banner');
-		    
-		    // 1. Get the EXACT gradient color
-		    const bgColor = getColorForRank(rank);
-
-		    // 3. Apply Styles
-		    banner.className = "last-guess-box"; 
-		    banner.style.display = "flex"; 
-		    banner.style.backgroundColor = bgColor; // <--- Uses your gradient function
-		    banner.style.color = "#333";
-
-		    // 4. Set Content
-		    banner.innerHTML = `
-		        <span class="lg-title">${title}</span>
-		        <span class="lg-rank">#${rank}</span>
-		    `;
-		}
-
-		function closeArchive() {
-		    document.getElementById('archive-modal').style.display = 'none';
-		}
-
-		// Close archive if clicking outside
-		window.onclick = function(event) {
-		    const aModal = document.getElementById('archive-modal');
-		    const wModal = document.getElementById('win-modal');
-		    if (event.target == aModal) aModal.style.display = "none";
-		    if (event.target == wModal) wModal.style.display = "none";
-		}
-
-        document.getElementById('guess-input').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') submitGuess();
-        });
-
-        // Run
-        init();
-
+    init();
     </script>
 </body>
 </html>
