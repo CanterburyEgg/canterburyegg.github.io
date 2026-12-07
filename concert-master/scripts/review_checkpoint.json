@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "label": "Jupiter + Sevens hold audit (echo rule)",
-    "saved_at": "2026-12-07T14:24:17"
+    "label": "Mars hold audit (holds end with the sound)",
+    "saved_at": "2026-12-07T14:58:48"
   },
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
@@ -48080,7 +48080,7 @@
   },
   "mars": {
     "title": "Mars, the Bringer of War (Gustav Holst)",
-    "sidecar_sha256": "549aa47af78e38f42590e931bfd5f06e1483a91faee6c9db0938dbf5ff76effc",
+    "sidecar_sha256": "25a0dab1faf19701be72e06bb09bf313a76acb1ce35ac01e1a290814cc3a037c",
     "mode": "4k:more",
     "notes": [
       {
@@ -49894,8 +49894,8 @@
       },
       {
         "time": 116.9009,
-        "endTime": 116.9009,
-        "type": "tap",
+        "endTime": 117.403,
+        "type": "hold",
         "lane": 2,
         "midi": 69,
         "isPercussionSolo": false,
@@ -49912,8 +49912,8 @@
       },
       {
         "time": 117.8064,
-        "endTime": 117.8064,
-        "type": "tap",
+        "endTime": 118.2853,
+        "type": "hold",
         "lane": 2,
         "midi": 69,
         "isPercussionSolo": false,
@@ -50245,8 +50245,8 @@
       },
       {
         "time": 133.7237,
-        "endTime": 133.7237,
-        "type": "tap",
+        "endTime": 134.2439,
+        "type": "hold",
         "lane": 3,
         "midi": 73,
         "isPercussionSolo": false,
@@ -50263,8 +50263,8 @@
       },
       {
         "time": 134.6293,
-        "endTime": 134.6293,
-        "type": "tap",
+        "endTime": 135.1611,
+        "type": "hold",
         "lane": 1,
         "midi": 71,
         "isPercussionSolo": false,
@@ -51280,8 +51280,8 @@
       },
       {
         "time": 168.5421,
-        "endTime": 168.5421,
-        "type": "tap",
+        "endTime": 168.9229,
+        "type": "hold",
         "lane": 3,
         "midi": 76,
         "isPercussionSolo": false,
@@ -51595,8 +51595,8 @@
       },
       {
         "time": 174.9507,
-        "endTime": 174.9507,
-        "type": "tap",
+        "endTime": 175.32,
+        "type": "hold",
         "lane": 3,
         "midi": 70,
         "isPercussionSolo": false,
@@ -55627,8 +55627,8 @@
       },
       {
         "time": 390.5132,
-        "endTime": 390.5132,
-        "type": "tap",
+        "endTime": 391.0501,
+        "type": "hold",
         "lane": 2,
         "midi": 69,
         "isPercussionSolo": false,
@@ -55645,8 +55645,8 @@
       },
       {
         "time": 391.3956,
-        "endTime": 391.3956,
-        "type": "tap",
+        "endTime": 391.9093,
+        "type": "hold",
         "lane": 2,
         "midi": 69,
         "isPercussionSolo": false,
@@ -55996,8 +55996,8 @@
       },
       {
         "time": 408.6838,
-        "endTime": 408.6838,
-        "type": "tap",
+        "endTime": 409.2486,
+        "type": "hold",
         "lane": 1,
         "midi": 66,
         "isPercussionSolo": false,
@@ -56104,7 +56104,7 @@
       },
       {
         "time": 413.8957,
-        "endTime": 414.3915,
+        "endTime": 414.4551,
         "type": "hold",
         "lane": 1,
         "midi": 72,
@@ -56977,7 +56977,7 @@
       },
       {
         "time": 452.5685,
-        "endTime": 453.6974,
+        "endTime": 453.4625,
         "type": "hold",
         "lane": 0,
         "midi": 79,
@@ -57040,7 +57040,7 @@
       },
       {
         "time": 457.4679,
-        "endTime": 458.7478,
+        "endTime": 458.3967,
         "type": "hold",
         "lane": 0,
         "midi": 79,
@@ -57049,7 +57049,7 @@
       },
       {
         "time": 457.4679,
-        "endTime": 458.7478,
+        "endTime": 458.3967,
         "type": "hold",
         "lane": 2,
         "midi": 86,
@@ -57076,7 +57076,7 @@
       },
       {
         "time": 461.1831,
-        "endTime": 462.5605,
+        "endTime": 462.1932,
         "type": "hold",
         "lane": 0,
         "midi": 73,
@@ -57085,7 +57085,7 @@
       },
       {
         "time": 461.1831,
-        "endTime": 462.5605,
+        "endTime": 462.1932,
         "type": "hold",
         "lane": 2,
         "midi": 79,
@@ -57130,7 +57130,7 @@
       },
       {
         "time": 466.0593,
-        "endTime": 467.5876,
+        "endTime": 467.1507,
         "type": "hold",
         "lane": 0,
         "midi": 79,
@@ -57139,7 +57139,7 @@
       },
       {
         "time": 466.0593,
-        "endTime": 467.5876,
+        "endTime": 467.1507,
         "type": "hold",
         "lane": 2,
         "midi": 86,
