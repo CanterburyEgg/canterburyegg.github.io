@@ -1416,6 +1416,7 @@ const LAYOUT_RULES = [
   ['leapPairSplits', (n, l) => applyLeapPairSplits(n, l)],
   ['phraseEndDirections', (n, l) => applyPhraseEndDirections(n, l)],
   ['phrasePlans', (n, l) => applyPhrasePlans(n, l)],
+  ['repeatedPhrasesAgree', (n, l) => applyRepeatedPhrasesAgree(n, l)],
   ['compactFigures', (n, l) => applyCompactFigures(n, l)],
   ['heldLines', (n, l) => applyHeldLines(n, l)],
   ['heldKeyFamilies', (n, l, c) => applyHeldKeyFamilies(n, l, c.isDense ? c.chordHits : [])],
@@ -3240,6 +3241,82 @@ function applyCompactFigures(notes, lanes) {
 }
 
 /**
+ * Repeated phrases agree: when a phrase of 8+ notes comes round again (same pitches, rhythm within 2x) and its
+ * statements ended up on different keys, they all take the statement whose keys are the most self-consistent -- each
+ * pitch on one key -- so the same notes are the same keys every time, and the same note isn't on two keys inside one
+ * statement. Arabesque 3:27.7 / 3:32.3, the horns' F60 J65 J65 J65 J65 60 60 J65: the dip was D60 D60 the first time
+ * (that statement laid out as the tail of a longer phrase) and F60 F60 the second (user, Dec 7: "if they're all the
+ * same note, they should be played on the same key, unless something is prohibiting that in the chart"). Pinned
+ * statements are left alone.
+ */
+function applyRepeatedPhrasesAgree(notes, lanes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const n = prim.length;
+  const MIN = 8;
+  const gapOk = (a, b) => Math.max(a, b) <= 2 * Math.min(a, b) + 0.05;
+  const ioi = (k) => prim[k + 1].time - prim[k].time;
+  const consistency = (s, len) => {
+    const keyOf = new Map();
+    let bad = 0;
+    for (let q = 0; q < len; q++) {
+      const x = prim[s + q];
+      if (keyOf.has(x.midi) && keyOf.get(x.midi) !== x.lane) bad++;
+      else keyOf.set(x.midi, x.lane);
+    }
+    return bad;
+  };
+  for (let i = 0; i + MIN <= n; i++) {
+    for (let j = i + MIN; j + MIN <= n && j - i < 400; j++) {
+      let len = 0;
+      while (j + len < n && i + len < j && prim[i + len].midi === prim[j + len].midi && (len === 0 || gapOk(ioi(i + len - 1), ioi(j + len - 1)))) len++;
+      if (len < MIN) continue;
+      let differs = false;
+      for (let q = 0; q < len; q++) if (prim[i + q].lane !== prim[j + q].lane) differs = true;
+      if (!differs) continue;
+      const pinned = (s) => prim.slice(s, s + len).some((x) => x.fixedLane || x.localPin || x.localHint || x.ghost || x.altRun);
+      if (pinned(i) || pinned(j)) continue;
+      const ci = consistency(i, len), cj = consistency(j, len);
+      // (only from the more self-consistent statement into the less, and only the notes whose pitch sits on two keys in
+      // the less consistent one: a phrase whose statements are each self-consistent keeps its keys, however they differ.
+      // Arabesque 3:18, the horns' fourth statement had its 61 60 61 60 turn a key higher than the first three, K J K J /
+      // J F J F; user, Dec 7: "I'd think it should match up with the previous")
+      if (ci === cj) continue;
+      const [src, dst] = ci < cj ? [i, j] : [j, i];
+      const keysOf = new Map();
+      for (let q = 0; q < len; q++) {
+        const x = prim[dst + q];
+        if (!keysOf.has(x.midi)) keysOf.set(x.midi, new Set());
+        keysOf.get(x.midi).add(x.lane);
+      }
+      const saved = prim.slice(dst, dst + len).map((x) => x.lane);
+      for (let q = 0; q < len; q++) {
+        const x = prim[dst + q];
+        if (keysOf.get(x.midi).size > 1) x.lane = prim[src + q].lane;
+      }
+      // (...and only if the statement still reads with the notes around it: no double hit -- two different notes on
+      // one key back to back -- no step against the direction of the line, and no same note on two keys back to back;
+      // otherwise it's left as it was. User, Dec 7: "this creates a double-hit, which we should fix", "a slightly-
+      // ascending pattern on DDDD. Clearly wrong", "an ascending phrase where two notes are on the same key. Can't be
+      // done", "the DDF are all three the same note")
+      const okPair = (a, b) => {
+        if (b.time - a.time >= 0.8) return true;
+        if (a.midi === b.midi) return a.lane === b.lane;
+        return a.lane !== b.lane && Math.sign(b.lane - a.lane) === Math.sign(b.midi - a.midi);
+      };
+      // (judged only where a key actually changed: the statement's own approved quirks stay as they were)
+      const changed = (k) => k >= dst && k < dst + len && prim[k].lane !== saved[k - dst];
+      let ok = true;
+      for (let k = Math.max(1, dst); k <= Math.min(n - 1, dst + len); k++)
+        if ((changed(k) || changed(k - 1)) && !okPair(prim[k - 1], prim[k])) ok = false;
+      for (let k = Math.max(0, dst - 3); k < Math.min(n, dst + len + 3); k++)
+        for (let k2 = k + 1; k2 < n && prim[k2].time - prim[k].time < 0.8; k2++)
+          if ((changed(k) || changed(k2)) && prim[k].midi === prim[k2].midi && prim[k].lane !== prim[k2].lane) ok = false;
+      if (!ok) prim.slice(dst, dst + len).forEach((x, q) => (x.lane = saved[q]));
+    }
+  }
+}
+
+/**
  * Phrase plans: a long phrase that repeats (8+ notes, same pitches in the same rhythm, 2+ statements) is laid out as
  * ONE unit, all statements on the same keys. If it needs more keys than there are, its key "break" goes where the
  * phrase's figure comes back (a phrase restart) rather than in the middle of a line. E.g. Ride's clarinet
@@ -4639,6 +4716,10 @@ function applyFigureIntoHoldRepeats(notes, lanes) {
       // (the note after the hold: same pitch keeps its key; otherwise it may step back but not land on the hold's key)
       const nx = j + 3 < n ? prim[j + 3] : null;
       if (nx && nx.midi !== rep[2].midi && nx.lane === fig[2].lane && nx.time - rep[2].time < 1.2) continue;
+      // (...and a hold struck again straight after on the same pitch keeps that repeat's key, so one note doesn't land
+      // on two keys: Arabesque 2:54, the horns' answer F60 D58 60 60 60 took the figure's F for its first 60 only, F J J;
+      // user, Dec 7: "it should follow the exact note patterns of the previous variants")
+      if (nx && nx.midi === rep[2].midi && nx.lane !== fig[2].lane && nx.time - rep[2].time < 1.2) continue;
       rep.forEach((x, q) => (x.lane = fig[q].lane));
       break;
     }

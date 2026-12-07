@@ -57,14 +57,20 @@ def run(ns):
         sd = float(w.get("score_dur", 0) or 0)
         if not (0.45 <= sd <= 0.64) or any(p in str(w.get("staff", "")).lower() for p in PERC):
             continue
-        if len(mo[k]) > 8 and mo[k][8] == 1:
-            continue
         t, nt = float(mo[k][0]), float(mo[k + 1][0])
         if nt - t - 0.015 < 0.3:
             continue
+        # (a same-length quarter that holds anyway -- already marked, or long enough on its own -- counts as a held
+        # vote in its passage: Arabesque 2:52-3:23, the horns' figure ends on a 60 held at 2:52 / 3:01 / 3:10 but
+        # tapped at 3:20, and its answers at 2:54 / 3:03 / 3:13 / 3:22 split; user, Dec 7: "You check it for
+        # inconsistencies, apply the rules, and see if your inconsistencies are patched")
+        if (len(mo[k]) > 8 and mo[k][8] == 1) or float(mo[k][1]) - t >= 0.5:
+            cand[k] = True
+            continue
         r = _rings(librosa, y, t, nt, int(mo[k][2])) if nt - t >= 0.45 else None
         cand[k] = r is not None and r >= -8.0
-    # (one passage's quarters of the same written length -- each within 4s of the last, whichever part plays them, so a
+    # (one passage's quarters of the same written length -- each within 6s of the last (a figure that comes round every
+    # ~4.7s, Arabesque's horns at 2:52-3:23, is one passage), whichever part plays them, so a
     # line handed from one part to the next counts as one: Ride 1:47.5-1:49.2, the clarinet's quarter then the oboes'
     # three; user, Dec 7: "these four quarters all play the same amount and should ALL be held" -- all go the way most of
     # them ring, so a
@@ -74,22 +80,26 @@ def run(ns):
     # with the patterns at 2:52". Ties hold.)
     done = 0
     keys = sorted(cand)
-    i = 0
-    while i < len(keys):
-        grp = [keys[i]]
-        while i + 1 < len(keys) and abs(float(warped[keys[i + 1]]["score_dur"]) - float(warped[grp[0]]["score_dur"])) <= 0.1 * float(warped[grp[0]]["score_dur"]) \
-                and float(mo[keys[i + 1]][0]) - float(mo[grp[-1]][0]) <= 4.0:
+    # (passages chained at 4s and at 6s -- a quarter promoted in either keeps its hold, so widening the window for
+    # Arabesque's horns didn't drop Sevens 0:42's approved hold)
+    promoted = set(k for k in keys if cand[k])
+    for window in (4.0, 6.0):
+        i = 0
+        while i < len(keys):
+            grp = [keys[i]]
+            while i + 1 < len(keys) and abs(float(warped[keys[i + 1]]["score_dur"]) - float(warped[grp[0]]["score_dur"])) <= 0.1 * float(warped[grp[0]]["score_dur"]) \
+                    and float(mo[keys[i + 1]][0]) - float(mo[grp[-1]][0]) <= window:
+                i += 1
+                grp.append(keys[i])
             i += 1
-            grp.append(keys[i])
-        i += 1
-        # (a quarter that rings on its own holds either way: the vote only adds holds, it never takes one away --
-        # Ride 1:49.2's F72 rings but most of its passage dies away; user, Dec 7: "the Ride moment that's lost at 1:49
-        # is the only change that seems incorrect")
-        promote = 2 * sum(cand[k] for k in grp) >= len(grp) and any(cand[k] for k in grp)
-        for k in grp:
-            if promote or cand[k]:
-                _set(mo, k, float(mo[k][0]), float(mo[k + 1][0]), float(warped[k]["score_dur"]))
-                done += 1
+            # (a quarter that rings on its own holds either way: the vote only adds holds, it never takes one away --
+            # Ride 1:49.2's F72 rings but most of its passage dies away; user, Dec 7: "the Ride moment that's lost at
+            # 1:49 is the only change that seems incorrect")
+            if 2 * sum(cand[k] for k in grp) >= len(grp) and any(cand[k] for k in grp):
+                promoted.update(grp)
+    for k in sorted(promoted):
+        _set(mo, k, float(mo[k][0]), float(mo[k + 1][0]), float(warped[k]["score_dur"]))
+        done += 1
     # (by-ear exceptions: <song>_corrections.json "taps" [{time, midi}] -- a note the performer cuts short, e.g. to
     # breathe, stays a tap even where its passage holds)
     sp = ns.get("score_path")
