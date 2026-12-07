@@ -1,37 +1,23 @@
 [
  {
-  "song": "jupiter",
-  "start": 64.0,
-  "end": 70.0,
-  "label": "FIX 1:05-1:08: 66s on one key, walk-up F D F J K (pinned)",
+  "song": "arabesque",
+  "start": 202.5,
+  "end": 209.0,
+  "label": "FIX arabesque 3:27: the horns' run up now lands on its 60 (F) at 3:27.16",
   "issue": ""
  },
  {
-  "song": "jupiter",
-  "start": 78.0,
-  "end": 81.5,
-  "label": "FIX 1:19: walk-up F D F J K (pinned)",
+  "song": "arabesque",
+  "start": 307.5,
+  "end": 313.5,
+  "label": "FIX arabesque 5:11: walk-down K J F D, F on the even pace",
   "issue": ""
  },
  {
-  "song": "jupiter",
-  "start": 215.5,
-  "end": 229.0,
-  "label": "FIX 3:38-3:47: 72 back, 3:45 back on the violins' tune",
-  "issue": ""
- },
- {
-  "song": "jupiter",
-  "start": 255.0,
-  "end": 266.0,
-  "label": "FIX 4:16-4:25: stays on the tune",
-  "issue": ""
- },
- {
-  "song": "jupiter",
-  "start": 330.5,
-  "end": 335.0,
-  "label": "FIX 5:33: stray J gone",
+  "song": "arabesque",
+  "start": 335.0,
+  "end": 343.5,
+  "label": "FIX arabesque 5:37.9: back to the walk down J62 F60 (ending unchanged)",
   "issue": ""
  }
 ]

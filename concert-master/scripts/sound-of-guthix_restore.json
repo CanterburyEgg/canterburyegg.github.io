@@ -1,0 +1,23 @@
+{
+  "why": "Guthix's two held half-step falls (0:42 and 0:54, both 51 -> 50 as played) on the same keys, J then F (user, Dec 6: 'At 0:45, there's a bend down from Jh to Fh. At 0:57, that same bend goes from Jh to Dh' / picked J->F both times). Pins: audio time, lane 0-3 = D F J K.",
+  "pins": [
+    [
+      42.03,
+      2
+    ],
+    [
+      45.03,
+      1
+    ],
+    [
+      54.03,
+      2
+    ],
+    [
+      57.03,
+      1
+    ]
+  ],
+  "windows": [],
+  "notes": []
+}
