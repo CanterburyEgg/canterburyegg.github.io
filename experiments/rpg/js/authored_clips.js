@@ -51,28 +51,40 @@ export function twoBoneIK(upper, mid, end, target, pole) {
 // forward bend (radians); drop: how far the hips sink (knees bend).
 // ---------------------------------------------------------------------
 const PICK_KEYS = [
-  { t: 0.00, handX: 0.0, handY: 0.78, handZ: 0.66, ang: -52, bend: 0.66, drop: 0.09 }, // just after the strike
-  { t: 0.16, handX: -0.12, handY: 1.00, handZ: 0.62, ang: 10, bend: 0.45, drop: 0.07 }, // pull it out, up the right side
-  { t: 0.30, handX: -0.30, handY: 1.42, handZ: 0.40, ang: 95, bend: 0.14, drop: 0.03 },
-  { t: 0.42, handX: -0.30, handY: 1.86, handZ: -0.08, ang: 165, bend: -0.08, drop: 0.0 }, // wound up over the right shoulder, clear of the head
-  { t: 0.52, handX: -0.28, handY: 1.88, handZ: -0.12, ang: 178, bend: -0.12, drop: 0.0 },
-  { t: 0.58, handX: -0.28, handY: 1.80, handZ: 0.36, ang: 115, bend: 0.06, drop: 0.01 }, // swing starts out and forward
-  { t: 0.64, handX: -0.15, handY: 1.50, handZ: 0.70, ang: 50, bend: 0.24, drop: 0.03 }, // down through the middle, out in front
-  { t: 0.70, handX: -0.06, handY: 1.06, handZ: 0.72, ang: -5, bend: 0.5, drop: 0.07 },
-  { t: 0.76, handX: 0.0, handY: 0.78, handZ: 0.68, ang: -52, bend: 0.7, drop: 0.1 }, // strike, arms long
-  { t: 0.86, handX: 0.0, handY: 0.75, handZ: 0.66, ang: -56, bend: 0.72, drop: 0.11 }, // dig in
-  { t: 1.00, handX: 0.0, handY: 0.78, handZ: 0.66, ang: -52, bend: 0.66, drop: 0.09 },
+  // twist: shoulders turn to the right (radians) as the pick goes up, and back for the strike.
+  // bend is relative to the stance clip, which already hunches forward: the negative values in the
+  // middle stand the character up so the head is out of the hands' way.
+  // The hands stay well out in front until they're above the head (a bent-over head sits right
+  // where they'd otherwise pass), and the windup stays where both arms can reach.
+  { t: 0.00, handX: 0.0, handY: 0.80, handZ: 0.70, ang: -44, bend: 0.62, drop: 0.09, twist: 0.0 }, // just after the strike
+  { t: 0.16, handX: -0.10, handY: 1.08, handZ: 0.72, ang: 25, bend: 0.28, drop: 0.07, twist: 0.1 }, // pull it out, keep it out front
+  { t: 0.28, handX: -0.16, handY: 1.44, handZ: 0.60, ang: 95, bend: -0.06, drop: 0.03, twist: 0.25 }, // up past the face, at arm's length
+  { t: 0.38, handX: -0.12, handY: 1.80, handZ: 0.26, ang: 150, bend: -0.22, drop: 0.0, twist: 0.35 },
+  { t: 0.48, handX: -0.05, handY: 1.86, handZ: -0.06, ang: 172, bend: -0.28, drop: 0.0, twist: 0.38 }, // wound up over the head
+  { t: 0.57, handX: -0.12, handY: 1.74, handZ: 0.46, ang: 120, bend: -0.22, drop: 0.01, twist: 0.28 }, // swing starts up and forward
+  { t: 0.64, handX: -0.14, handY: 1.45, handZ: 0.70, ang: 50, bend: -0.12, drop: 0.03, twist: 0.12 }, // down the right of the face, the back bends only once the hands are past it
+  { t: 0.70, handX: -0.07, handY: 1.08, handZ: 0.74, ang: -5, bend: 0.28, drop: 0.07, twist: 0.02 },
+  { t: 0.76, handX: 0.0, handY: 0.80, handZ: 0.72, ang: -44, bend: 0.66, drop: 0.1, twist: 0.0 }, // strike, arms long
+  { t: 0.88, handX: 0.0, handY: 0.78, handZ: 0.71, ang: -48, bend: 0.68, drop: 0.11, twist: 0.0 }, // dig in
+  { t: 1.00, handX: 0.0, handY: 0.80, handZ: 0.70, ang: -44, bend: 0.62, drop: 0.09, twist: 0.0 },
 ];
 export const PICK_SWING = { name: 'Mining_TwoHand', duration: 1.5, strikeAt: 0.76, keys: PICK_KEYS };
 
-const smooth = (u) => u * u * (3 - 2 * u);
+// One smooth curve through all the poses (a looping cubic spline), so the hands keep moving
+// through each pose instead of easing to a stop at every one.
+const FIELDS = ['handX', 'handY', 'handZ', 'ang', 'bend', 'drop', 'twist'];
 function sampleKeys(keys, u) {
+  const K = keys.slice(0, -1); // the last key repeats the first: the loop closes on its own
+  const n = K.length, at = (i) => K[((i % n) + n) % n], tAt = (i) => K[((i % n) + n) % n].t + Math.floor(i / n);
   let i = 0;
-  while (i < keys.length - 2 && u > keys[i + 1].t) i++;
-  const A = keys[i], B = keys[i + 1];
-  const k = smooth(Math.min(1, Math.max(0, (u - A.t) / (B.t - A.t))));
+  while (i < n - 1 && u >= K[i + 1].t) i++;
+  const t0 = tAt(i), t1 = tAt(i + 1), h = t1 - t0, x = (u - t0) / h;
+  const h00 = 2 * x ** 3 - 3 * x ** 2 + 1, h10 = x ** 3 - 2 * x ** 2 + x, h01 = -2 * x ** 3 + 3 * x ** 2, h11 = x ** 3 - x ** 2;
   const o = {};
-  for (const f of ['handX', 'handY', 'handZ', 'ang', 'bend', 'drop']) o[f] = A[f] + (B[f] - A[f]) * k;
+  for (const f of FIELDS) {
+    const slope = (j) => (at(j + 1)[f] - at(j - 1)[f]) / (tAt(j + 1) - tAt(j - 1)); // Catmull-Rom tangent
+    o[f] = h00 * at(i)[f] + h10 * h * slope(i) + h01 * at(i + 1)[f] + h11 * h * slope(i + 1);
+  }
   return o;
 }
 
@@ -85,7 +97,7 @@ function sampleKeys(keys, u) {
 export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PICK_SWING, handleOffset = 0.17, fps = 30 }) {
   const bones = skeleton.bones;
   const B = Object.fromEntries(bones.map((b) => [b.name, b]));
-  const need = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'upperarm_r', 'lowerarm_r', 'hand_r', 'upperarm_l', 'lowerarm_l', 'hand_l', 'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r'];
+  const need = ['Head', 'neck_01', 'pelvis', 'spine_01', 'spine_02', 'spine_03', 'upperarm_r', 'lowerarm_r', 'hand_r', 'upperarm_l', 'lowerarm_l', 'hand_l', 'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r'];
   if (need.some((n) => !B[n])) return null;
   // the pick's frame relative to the right hand (same math as applyGrip in player_character.js)
   const gq = new THREE.Quaternion().setFromEuler(new THREE.Euler().fromArray(grip.rot));
@@ -123,19 +135,26 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
   const fingerNames = ['index', 'middle', 'ring', 'pinky', 'thumb'].flatMap((f) => [1, 2, 3].map((i) => `${f}_0${i}`));
   const fwdR = worldPos(B.lowerarm_r).sub(worldPos(B.hand_r)).applyQuaternion(HrB.clone().invert()).normalize();
   const fwdL = worldPos(B.lowerarm_l).sub(worldPos(B.hand_l)).applyQuaternion(HlB.clone().invert()).normalize();
-  let flipR = null, prevL = null;
+  let flipR = null, prevL = null, prevSwivel = 0;
+  // the head as a ball: from the head bone, a little further along the neck-to-head line
+  const HEAD_CLEAR = 0.21; // head radius plus arm thickness
+  const headCenter = () => { const h = worldPos(B.Head), nk = worldPos(B.neck_01); return h.clone().add(h.clone().sub(nk).normalize().multiplyScalar(0.12)); };
+  const segDist = (p, a, b) => { const ab = b.clone().sub(a), t = Math.max(0, Math.min(1, p.clone().sub(a).dot(ab) / ab.lengthSq())); return p.distanceTo(a.clone().add(ab.multiplyScalar(t))); };
   // how far each palm can reach from its shoulder (upper arm + forearm + a little palm), with slack
   const armLen = (s) => worldPos(B['upperarm_' + s]).distanceTo(worldPos(B['lowerarm_' + s])) + worldPos(B['lowerarm_' + s]).distanceTo(worldPos(B['hand_' + s]));
   const reachR = (armLen('r') + 0.06) * 0.97, reachL = (armLen('l') + 0.06) * 0.97;
+  // keys are written for a ~1.45 m standing shoulder height; scale them to this character
+  // (measured before the stance clip crouches it)
+  const sc = worldPos(B.upperarm_r).y / 1.45;
   const action = mixer.clipAction(base);
   action.reset().setLoop(THREE.LoopRepeat, Infinity).setEffectiveWeight(1).play();
 
-  // keys are written for a ~1.45 m shoulder height; scale them to this character
-  action.time = 0; mixer.update(0); root.updateMatrixWorld(true);
-  const sc = worldPos(B.upperarm_r).y / 1.45;
   const n = Math.round(swing.duration * fps);
   const times = [], quats = bones.map(() => []), pelvisPos = [];
-  for (let f = 0; f <= n; f++) {
+  // Two laps: the first only warms up the frame-to-frame choices (grip spin, elbow swing), so the
+  // recorded lap ends exactly where it begins and the loop has no seam.
+  for (let lap = 0; lap < 2; lap++) for (let f = 0; f <= n; f++) {
+    if (lap === 0 && f === n) continue;
     const u = f / n;
     // start each frame from the bind pose: bones the stance clip doesn't animate must not keep
     // last frame's bend
@@ -152,6 +171,10 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
     B.pelvis.position.y -= (k.drop * sc) / (B.pelvis.parent ? B.pelvis.parent.getWorldScale(tmpV).y : 1);
     B.pelvis.updateMatrixWorld(true);
     for (const s of ['spine_01', 'spine_02', 'spine_03']) { B[s].rotateX(k.bend / 3); B[s].updateMatrixWorld(true); }
+    // shoulders turn right on the way up (about the vertical); the neck turns back so the eyes stay forward
+    const twistQ = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -k.twist / 3);
+    for (const s of ['spine_01', 'spine_02', 'spine_03']) rotateWorld(B[s], twistQ);
+    rotateWorld(B.neck_01, new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), k.twist * 0.8));
     if (B.neck_01) { B.neck_01.rotateX(-k.bend * 0.55); B.neck_01.updateMatrixWorld(true); } // keep eyes on the rock, not chin to chest
     for (const ft of feet) {
       twoBoneIK(B['thigh_' + ft.s], B['calf_' + ft.s], B['foot_' + ft.s], ft.p, V(0, 0, 1)); // knees bend forward
@@ -193,16 +216,47 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
     const baseQ = new THREE.Quaternion().setFromUnitVectors(aL, D);
     const toShoulderL = worldPos(B.upperarm_l).sub(gripL).normalize();
     let best = null, bestS = -Infinity;
-    for (let deg = 0; deg < 360; deg += 6) {
+    for (let deg = 0; deg < 360; deg += 2) {
       const q = new THREE.Quaternion().setFromAxisAngle(D, THREE.MathUtils.degToRad(deg)).multiply(baseQ);
       let sc2 = fwdL.clone().applyQuaternion(q).dot(toShoulderL);
-      if (prevL) sc2 += 0.5 * Math.abs(q.dot(prevL)); // stay close to last frame's grip
+      if (prevL) sc2 += 1.0 * Math.abs(q.dot(prevL)); // stay close to last frame's grip
       if (sc2 > bestS) { bestS = sc2; best = q; }
     }
     prevL = best;
-    twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, gripL.clone().sub(pL.clone().applyQuaternion(best)), V(1, -0.6 + 0.3 * hi, -0.3 + 1.2 * hi));
+    // left elbow: swing it around the shoulder-to-wrist line until the whole arm clears the head
+    // (overhead, the forearm otherwise cuts through it), staying close to last frame's choice
+    const wristL = gripL.clone().sub(pL.clone().applyQuaternion(best));
+    const basePole = V(1, -0.6 + 0.3 * hi, -0.3 + 1.2 * hi);
+    const axis = wristL.clone().sub(worldPos(B.upperarm_l)).normalize();
+    const head = headCenter();
+    let pick = null;
+    for (let deg = -120; deg <= 120; deg += 5) {
+      const pole = basePole.clone().applyAxisAngle(axis, THREE.MathUtils.degToRad(deg));
+      twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, wristL, pole);
+      const sh = worldPos(B.upperarm_l), el = worldPos(B.lowerarm_l), wr = worldPos(B.hand_l);
+      const clear = Math.min(segDist(head, sh, el), segDist(head, el, wr));
+      const cost = Math.max(0, HEAD_CLEAR - clear) * 40 + Math.abs(deg - prevSwivel) * 0.004 + Math.abs(deg) * 0.002;
+      if (!pick || cost < pick.cost) pick = { cost, deg, pole };
+    }
+    prevSwivel = pick.deg;
+    twoBoneIK(B.upperarm_l, B.lowerarm_l, B.hand_l, wristL, pick.pole);
     setWorldQuat(B.hand_l, best);
     for (const fn of fingerNames) if (B[fn + '_l'] && B[fn + '_r']) B[fn + '_l'].quaternion.copy(B[fn + '_r'].quaternion); // close the left fist like the right
+    // the head ducks: if an arm still passes close, tip the head to the left (and back or down) (the way
+    // you'd move your head out of your own swing), as little as it takes
+    const armClear = () => { const hc = headCenter(); return Math.min(...[['upperarm_l', 'lowerarm_l'], ['lowerarm_l', 'hand_l'], ['upperarm_r', 'lowerarm_r'], ['lowerarm_r', 'hand_r']].map(([a, b]) => segDist(hc, worldPos(B[a]), worldPos(B[b])))); };
+    const neckQ = B.neck_01.quaternion.clone();
+    let duck = { cost: Infinity };
+    for (const roll of [0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.6]) for (const pitch of [0, -0.12, -0.24, -0.36, 0.12, 0.24]) { // roll < 0: toward the left shoulder
+      B.neck_01.quaternion.copy(neckQ);
+      B.neck_01.updateMatrixWorld(true);
+      rotateWorld(B.neck_01, new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, 0, roll)));
+      const cost = Math.max(0, HEAD_CLEAR - armClear()) * 50 + Math.abs(roll) + Math.abs(pitch);
+      if (cost < duck.cost) duck = { cost, q: B.neck_01.quaternion.clone() };
+    }
+    B.neck_01.quaternion.copy(duck.q);
+    B.neck_01.updateMatrixWorld(true);
+    if (lap === 0) continue;
     times.push(u * swing.duration);
     bones.forEach((b, i) => quats[i].push(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w));
     pelvisPos.push(B.pelvis.position.x, B.pelvis.position.y, B.pelvis.position.z);
@@ -213,6 +267,30 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
   B.pelvis.position.copy(savedPelvis);
   root.position.copy(savedRoot.p); root.quaternion.copy(savedRoot.q);
   root.updateMatrixWorld(true);
+  // a light smoothing pass over the upper body (around the loop) irons out frame-to-frame wobble
+  // from the per-frame solves; legs are left alone so the feet stay planted
+  const legs = /^(thigh|calf|foot|ball)_|^pelvis$|^root$/;
+  bones.forEach((b, i) => {
+    if (legs.test(b.name)) return;
+    let q = quats[i];
+    for (let pass = 0; pass < 2; pass++) {
+      const out = q.slice(), m = n; // frames 0..n-1 form the loop; frame n repeats frame 0
+      for (let f = 0; f < m; f++) {
+        const at = (k) => ((k % m) + m) % m;
+        const c = [f, at(f - 1), at(f + 1)].map((k) => q.slice(k * 4, k * 4 + 4));
+        const acc = [0, 0, 0, 0];
+        [[c[0], 0.5], [c[1], 0.25], [c[2], 0.25]].forEach(([v, w]) => {
+          const sgn = v[0] * c[0][0] + v[1] * c[0][1] + v[2] * c[0][2] + v[3] * c[0][3] < 0 ? -1 : 1;
+          for (let j = 0; j < 4; j++) acc[j] += v[j] * w * sgn;
+        });
+        const len = Math.hypot(...acc);
+        for (let j = 0; j < 4; j++) out[f * 4 + j] = acc[j] / len;
+      }
+      for (let j = 0; j < 4; j++) out[m * 4 + j] = out[j];
+      q = out;
+    }
+    quats[i] = q;
+  });
   const tracks = bones.map((b, i) => new THREE.QuaternionKeyframeTrack(`${b.name}.quaternion`, times, quats[i]));
   tracks.push(new THREE.VectorKeyframeTrack('pelvis.position', times, pelvisPos));
   return new THREE.AnimationClip(swing.name, swing.duration, tracks);
