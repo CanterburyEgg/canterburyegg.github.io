@@ -97,6 +97,50 @@ def run(ns):
             # 1:49 is the only change that seems incorrect")
             if 2 * sum(cand[k] for k in grp) >= len(grp) and any(cand[k] for k in grp):
                 promoted.update(grp)
+    # (a note in a repeated-note riff -- the same note (any octave) struck 5+ times in a row, at least once quickly
+    # (under 0.35s) -- stays as it is: the riff is played detached, so these rules don't hold it, by vote or by
+    # echo. Gnome Village II 0:07.3 D35 D35 D35 D35 D35 and 0:33.5 J30 J78 J78 J78 J78, the final F71+J75 chords at
+    # 2:50.5-2:52.5; Sea Shanty II 0:45.9-0:47.0 J69 x6 and the F64 F64 F64 after. User, Dec 7: "the Ds at 0:07~
+    # are taps. Same with the Js at 0:33.5", "the hold at the very end is wrong", "the JJJ taps at 0:45 shouldn't be
+    # holds at all; same with the F at the end of that phrase". Slow repeats aren't riffs: Sea Shanty 0:23.0 / 0:23.6
+    # J73 J73 J73 (0.6s apart) and 0:43.4 / 0:44.0 J69 J69 hold, and so does a quick pair: Sea Shanty
+    # 0:06.8's K74 J74, and Arabesque's horn figure, whose 3-4 repeats (J65 J65 J65 J65 at 3:28.3) hold at the end.)
+    ev = []  # [onset, [rows]]
+    for k in range(n):
+        if ev and float(mo[k][0]) - ev[-1][0] < 0.03:
+            ev[-1][1].append(k)
+        else:
+            ev.append([float(mo[k][0]), [k]])
+    pcs = [{int(mo[k][2]) % 12 for k in e[1]} for e in ev]
+    riff = set()
+    i = 0
+    while i < len(ev):
+        j = i
+        common = set(pcs[i])
+        while j + 1 < len(ev) and common & pcs[j + 1]:
+            common &= pcs[j + 1]
+            j += 1
+        if j >= i + 4 and any(ev[q + 1][0] - ev[q][0] < 0.35 for q in range(i, j)):
+            for q in range(i, j + 1):
+                riff.update(ev[q][1])
+        i = j + 1 if j > i else i + 1
+    # (...and a riff's last note keeps its tap where the same figure comes back without the riff after it: the same
+    # three notes, gaps within 25%, ending on it. Sea Shanty II 0:57.2's F64 ends J69 J69 F64 like 0:47.6, whose F
+    # starts the F64 riff (only a riff's first note is matched: the figure leading into it); user, Dec 7: "yes, make this last note a tap")
+    st0 = [float(r[0]) for r in mo]
+    starts_run = [r for r in sorted(riff) if r >= 2 and int(mo[r - 1][2]) % 12 != int(mo[r][2]) % 12]
+    for k in range(2, n):
+        if k in riff:
+            continue
+        for r in starts_run:
+            if r < 2 or int(mo[r][2]) != int(mo[k][2]):
+                continue
+            if all(int(mo[k - q][2]) == int(mo[r - q][2]) for q in (1, 2)) and \
+                    all(abs((st0[k - q + 1] - st0[k - q]) - (st0[r - q + 1] - st0[r - q])) <= 0.25 * max(st0[k - q + 1] - st0[k - q], st0[r - q + 1] - st0[r - q]) for q in (1, 2)) and \
+                    len({int(mo[k - q][2]) for q in (0, 1, 2)}) >= 2:
+                riff.add(k)
+                break
+    promoted -= riff
     for k in sorted(promoted):
         _set(mo, k, float(mo[k][0]), float(mo[k + 1][0]), float(warped[k]["score_dur"]))
         done += 1
@@ -142,7 +186,7 @@ def run(ns):
             # (notes restored verbatim from an approved chart are left to statements_hold_alike, which copies whole
             # statements into them -- echoing here first cut Arabesque 3:29.4's restored J short)
             sf = str(warped[a].get("staff", "")).lower()
-            if a in echoed or held(a) or "restored" in sf or any(p in sf for p in PERC):
+            if a in echoed or a in riff or held(a) or "restored" in sf or any(p in sf for p in PERC):
                 continue
             t, nt = st[a], st[a + 1]
             if nt - t < 0.4:
