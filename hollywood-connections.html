@@ -512,7 +512,8 @@
 <div id="toast">One away...</div>
 
 <script>
-    const START_DATE = new Date("2026-01-01T00:00:00Z");
+    // Puzzle #1 is Dec 1, 2026; days roll over at midnight Pacific (matches Troped)
+    const START_DATE_PT = { y: 2026, m: 12, d: 1 };
     const TMDB_BASE = "https://image.tmdb.org/t/p/w500";
     
     let allPuzzles = [];
@@ -524,21 +525,31 @@
     let isGameOver = false;
     let currentDayIdx = 0;
 
+    function todayIdx() {
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(new Date());
+        const p = {};
+        for (const x of parts) p[x.type] = parseInt(x.value, 10);
+        const today = Date.UTC(p.year, p.month - 1, p.day);
+        const start = Date.UTC(START_DATE_PT.y, START_DATE_PT.m - 1, START_DATE_PT.d);
+        return Math.max(0, Math.floor((today - start) / 86400000));
+    }
+
     async function init() {
         try {
             const res = await fetch('jsons/puzzle_batch.json');
             if (!res.ok) throw new Error("HTTP error " + res.status);
             allPuzzles = await res.json();
-            loadByDay(new Date());
+            loadByDay(todayIdx());
         } catch (e) { 
             console.error("Critical Failure:", e);
             document.getElementById('game-container').innerHTML = `<div class="load-error">Couldn't load today's puzzle. Check the console for details.</div>`;
         }
     }
 
-    function loadByDay(date) {
-        const diff = Math.floor((date - START_DATE) / (1000 * 60 * 60 * 24));
-        const idx = Math.abs(diff % allPuzzles.length);
+    function loadByDay(diff) {
+        const idx = diff % allPuzzles.length;
         currentPuzzle = allPuzzles[idx];
         
         currentDayIdx = diff;
@@ -556,9 +567,7 @@
         updateLives();
         renderGame();
 
-        const today = new Date();
-        const realDiff = Math.floor((today - START_DATE) / (1000 * 60 * 60 * 24));
-        renderArchiveList(realDiff);
+        renderArchiveList(todayIdx());
     }
 
     // Short, NYT-style labels: no colons, no quotes. Applied at display time so archive puzzles match.
@@ -590,7 +599,7 @@
             const row = document.createElement('div');
             // Color by difficulty tier (0 yellow ... 3 purple); older puzzles without a tier fall back to solve order
             row.className = `solved-row cat-${cat.tier ?? index}`;
-            row.innerHTML = `<div class="solved-title">${displayTitle(cat)}</div><div class="solved-actors">${cat.actors.map(a=>a.name).join(', ')}</div>`;
+            row.innerHTML = `<div class="solved-title">${displayTitle(cat)}</div><div class="solved-actors">${cat.actors.map(a=>a.role ? `${a.name} (${a.role})` : a.name).join(', ')}</div>`;
             solvedSection.appendChild(row);
         });
 
@@ -744,11 +753,7 @@
             const d = document.createElement('button');
             d.className = 'archive-day' + (i === currentDayIdx ? ' current' : '');
             d.innerText = i + 1;
-            d.onclick = () => {
-                let t = new Date(START_DATE);
-                t.setDate(t.getDate() + i);
-                loadByDay(t);
-            };
+            d.onclick = () => loadByDay(i);
             list.appendChild(d);
         }
     }

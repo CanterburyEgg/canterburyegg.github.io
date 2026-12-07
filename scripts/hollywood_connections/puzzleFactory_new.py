@@ -20,8 +20,7 @@ Board rules:
 Usage (from the repo root):
     python3 scripts/hollywood_connections/puzzleFactory_new.py
 
-Already-published puzzles (every day before today) are kept exactly as they were; new puzzles
-start today.
+Generates the full batch from scratch: puzzle #1 is START_DATE (Pacific time on the site).
 """
 import itertools
 import json
@@ -33,10 +32,13 @@ from datetime import date
 
 import pandas as pd
 
-TARGET = 730                           # new puzzles to generate
-START_DATE = date(2026, 1, 1)          # must match START_DATE in hollywood-connections.html
+TARGET = 730                           # puzzles to generate
+START_DATE = date(2026, 12, 1)         # must match START_DATE in hollywood-connections.html
 OUTPUT = 'jsons/puzzle_batch.json'
 MAX_SCREEN = 3
+FRANCHISE_SHARE = 0.15                 # at most ~1 in 7 puzzles has a franchise group
+FRANCHISE_TOP_CREDITS = 5              # the franchise film must be one of the actor's 5 best-known movies
+FRANCHISE_MAX_ORDER = 5                # ...and they must be billed in its top 6
 
 # ==========================================
 # 1. DATA
@@ -58,6 +60,9 @@ FIRST = dict(zip(df['name'], df['first_name']))
 LAST = dict(zip(df['name'], df['last_name']))
 INITIALS = dict(zip(df['name'], df['initials']))
 MOVIE_SET = {n: _split(v) for n, v in zip(df['name'], df['movie_credits'])}
+# movie_credits is ordered best-known first (buildUniverse sorts by role score)
+TOP_MOVIES = {n: [x.strip() for x in str(v).split('|') if x.strip()][:FRANCHISE_TOP_CREDITS]
+              for n, v in zip(df['name'], df['movie_credits'])}
 TV_SET = {n: _split(v) for n, v in zip(df['name'], df['tv_shows'])}
 OPTIONS = dict(zip(df['name'], df['options']))
 ANCHORED = {n: s for n, s in zip(df['name'], df['anchored_show']) if s}
@@ -71,6 +76,18 @@ ORDER = {(r.name, r.title): r.order for r in roles_df.itertuples()}
 # Eternals). They still count as members, so they never appear alongside the group, but they're never picked.
 DEEP = {(r.name, r.title) for r in roles_df.itertuples()
         if r.kind == 'movie' and (r.order >= 10 or (str(r.voice) == 'True' and r.title not in ANIMATED))}
+
+# Birthplaces (from the older actor universe scrape) back the nationality groups
+_uni = pd.read_csv('lists/actor_universe.csv').fillna('').drop_duplicates('name')
+BIRTH_PLACE = {n: bp for n, bp in zip(_uni['name'], _uni['birth_place']) if n in POOL and str(bp).strip()}
+
+
+def _nationality_extras(countries, also):
+    """Everyone a player might argue fits a nationality group: born there, the hand-listed edge cases
+    (born elsewhere but raised there), and anyone we have no birthplace for. They're never picked,
+    but they can never share a board with the group either."""
+    born = {n for n, bp in BIRTH_PLACE.items() if any(p.strip() in countries for p in bp.split(','))}
+    return sorted(born | set(also) | (POOL - set(BIRTH_PLACE)))
 
 # ==========================================
 # 2. HAND LISTS
@@ -145,18 +162,76 @@ HAND = {
                "Leslie Mann", "Kate Winslet", "Rose Byrne", "Vanessa Hudgens", "Julia Stiles"]),
     "Scream Queens": dict(family="archetype", diff=0.5, picks=[
         "Jamie Lee Curtis", "Neve Campbell", "Courteney Cox", "Sarah Michelle Gellar", "Jenna Ortega",
-        "Toni Collette", "Vera Farmiga", "Anya Taylor-Joy", "Lupita Nyong'o"],
-        extra=["Winona Ryder", "Drew Barrymore", "Florence Pugh", "Jessica Biel", "Emily Blunt", "Elisabeth Moss",
+        "Vera Farmiga"],
+        extra=["Toni Collette", "Anya Taylor-Joy", "Lupita Nyong'o",
+               "Winona Ryder", "Drew Barrymore", "Florence Pugh", "Jessica Biel", "Emily Blunt", "Elisabeth Moss",
                "Rose McGowan", "Sigourney Weaver", "Mckenna Grace", "Joey King", "Jessica Chastain",
                "Naomi Watts", "Sarah Paulson", "Kathy Bates", "Selma Blair", "Kate Beckinsale", "Heather Graham",
                "Linda Hamilton", "Milla Jovovich", "Taissa Farmiga", "Mia Goth", "Abigail Breslin"]),
-    "Known by a Stage Name": dict(family="archetype", diff=0.85, picks=[
-        "Whoopi Goldberg", "Vin Diesel", "Jamie Foxx", "Michael Caine", "Michael Keaton", "Nicolas Cage",
-        "Emma Stone", "Natalie Portman", "Joaquin Phoenix", "Olivia Wilde", "Brie Larson", "Helen Mirren",
-        "Julianne Moore", "Sigourney Weaver", "Charlie Sheen", "Ben Kingsley", "Tom Cruise", "Martin Sheen",
-        "Alan Alda", "Diane Keaton", "Meg Ryan", "Winona Ryder", "Tim Allen", "Albert Brooks", "Ice Cube",
-        "Ludacris", "Common", "Awkwafina"],
-        extra=["Jet Li", "Jackie Chan", "Tina Fey", "Demi Moore", "Kirk Douglas"]),
+    # ---- nationality (picks: known as that nationality; extras: born there, raised there, or no birthplace data)
+    "Australians": dict(family="life", diff=0.38, picks=[
+        "Chris Hemsworth", "Liam Hemsworth", "Margot Robbie", "Cate Blanchett", "Hugh Jackman", "Heath Ledger",
+        "Toni Collette", "Rose Byrne", "Geoffrey Rush", "Rebel Wilson", "Nicole Kidman", "Eric Bana"],
+        extra=_nationality_extras(["Australia"], ["Russell Crowe", "Naomi Watts", "Mel Gibson", "Sam Worthington",
+                                                  "Isla Fisher", "Guy Pearce"])),
+    "Canadians": dict(family="life", diff=0.5, picks=[
+        "Ryan Reynolds", "Rachel McAdams", "Jim Carrey", "Mike Myers", "Michael J. Fox", "Seth Rogen",
+        "Ryan Gosling", "Dan Aykroyd", "Catherine O'Hara", "Sandra Oh", "Michael Cera", "Will Arnett",
+        "Elliot Page", "Donald Sutherland", "Christopher Plummer", "Evangeline Lilly"],
+        extra=_nationality_extras(["Canada"], ["Keanu Reeves", "Kiefer Sutherland"])),
+    "Irish": dict(family="life", diff=0.55, picks=[
+        "Cillian Murphy", "Colin Farrell", "Liam Neeson", "Saoirse Ronan", "Brendan Gleeson", "Domhnall Gleeson",
+        "Pierce Brosnan", "Jamie Dornan"],
+        extra=_nationality_extras(["Ireland", "Northern Ireland"], ["Michael Fassbender", "Richard Harris",
+                                                                    "Kenneth Branagh", "Sam Neill", "Michael Gambon"])),
+    # ---- other careers (roles = what's shown on reveal)
+    "Also Directed Movies": dict(family="career", diff=0.45, picks=[
+        "Ben Affleck", "Clint Eastwood", "Bradley Cooper", "Mel Gibson", "Kevin Costner", "Jon Favreau",
+        "John Krasinski", "Olivia Wilde", "George Clooney", "Kenneth Branagh", "Ben Stiller", "Danny DeVito",
+        "Sylvester Stallone"],
+        roles={"Ben Affleck": "Argo", "Clint Eastwood": "Unforgiven", "Bradley Cooper": "A Star Is Born",
+               "Mel Gibson": "Braveheart", "Kevin Costner": "Dances with Wolves", "Jon Favreau": "Iron Man",
+               "John Krasinski": "A Quiet Place", "Olivia Wilde": "Booksmart", "George Clooney": "Good Night, and Good Luck",
+               "Kenneth Branagh": "Belfast", "Ben Stiller": "Zoolander", "Danny DeVito": "Matilda",
+               "Sylvester Stallone": "Rocky IV"},
+        extra=["Angelina Jolie", "Denzel Washington", "Jonah Hill", "Seth Rogen", "Tom Hanks", "Ethan Hawke",
+               "Natalie Portman", "Andy Serkis", "Jodie Foster", "Robert De Niro", "Sean Penn", "Gary Oldman",
+               "Edward Norton", "Jason Bateman", "Elizabeth Banks", "Brie Larson", "Chris Evans", "Keanu Reeves",
+               "Joseph Gordon-Levitt", "James Franco", "Ryan Gosling", "Steve Buscemi", "Tim Robbins",
+               "Tommy Lee Jones", "Viggo Mortensen", "Maggie Gyllenhaal", "Ralph Fiennes", "Morgan Freeman",
+               "Jack Nicholson", "Paul Newman", "Al Pacino", "Michael Keaton", "Kevin Bacon", "Dev Patel",
+               "Taika Waititi", "Jordan Peele", "Greta Gerwig", "Ron Howard", "Rob Reiner", "Robert Redford"]),
+    "Rappers Turned Actors": dict(family="career", diff=0.4, picks=[
+        "Ice Cube", "Ludacris", "Common", "Awkwafina", "Will Smith", "Mark Wahlberg", "Donald Glover"],
+        extra=["Queen Latifah", "LL Cool J", "Snoop Dogg", "50 Cent", "Ice-T", "Method Man", "Mos Def",
+               "Kid Cudi", "Machine Gun Kelly", "Jaden Smith", "Daveed Diggs", "Tyrese Gibson"]),
+    "Pop Stars Turned Actors": dict(family="career", diff=0.35, picks=[
+        "Justin Timberlake", "Jennifer Lopez", "Selena Gomez", "Zendaya", "Harry Styles", "Mandy Moore"],
+        extra=["Jamie Foxx", "Jack Black", "Hugh Jackman", "Will Smith", "Donald Glover", "Mark Wahlberg",
+               "Vanessa Hudgens", "Zac Efron", "Jared Leto", "Keanu Reeves", "Johnny Depp", "Zooey Deschanel",
+               "Scarlett Johansson", "Tyrese Gibson", "Ryan Gosling", "Jeff Bridges", "Kristen Bell",
+               "Hilary Duff", "Miley Cyrus", "Lady Gaga", "Cher", "Beyoncé", "Dolly Parton"]),
+    # ---- family and relationships (roles = the famous relative / ex, shown on reveal)
+    "Famous Parent": dict(family="life", diff=0.5, picks=[
+        "Michael Douglas", "Jamie Lee Curtis", "Kate Hudson", "Angelina Jolie", "Zoë Kravitz", "Dakota Johnson",
+        "Laura Dern", "Gwyneth Paltrow", "Drew Barrymore", "Ben Stiller", "Josh Brolin", "Charlie Sheen",
+        "Jeff Bridges", "Bryce Dallas Howard", "Jaden Smith"],
+        roles={"Michael Douglas": "Kirk Douglas", "Jamie Lee Curtis": "Tony Curtis", "Kate Hudson": "Goldie Hawn",
+               "Angelina Jolie": "Jon Voight", "Zoë Kravitz": "Lenny Kravitz", "Dakota Johnson": "Melanie Griffith",
+               "Laura Dern": "Bruce Dern", "Gwyneth Paltrow": "Blythe Danner", "Drew Barrymore": "John Drew Barrymore",
+               "Ben Stiller": "Jerry Stiller", "Josh Brolin": "James Brolin", "Charlie Sheen": "Martin Sheen",
+               "Jeff Bridges": "Lloyd Bridges", "Bryce Dallas Howard": "Ron Howard", "Jaden Smith": "Will Smith"},
+        extra=["Nicolas Cage", "Jason Schwartzman", "Scott Eastwood", "Anjelica Huston", "Carrie Fisher",
+               "Maya Rudolph", "Emma Roberts", "Margaret Qualley", "Maya Hawke", "Lily-Rose Depp", "Jack Quaid",
+               "Rashida Jones", "Kiefer Sutherland", "Liv Tyler", "Jane Fonda", "Bridget Fonda", "Zoey Deutch",
+               "Chris Pine", "Jake Gyllenhaal", "Maggie Gyllenhaal", "Isabella Rossellini", "Colin Hanks",
+               "Emilio Estevez", "Allison Williams", "Sofia Coppola", "Tracee Ellis Ross", "Kate Beckinsale"]),
+    "Dated Brad Pitt": dict(family="life", diff=0.55, picks=[
+        "Jennifer Aniston", "Angelina Jolie", "Gwyneth Paltrow", "Juliette Lewis"],
+        extra=["Brad Pitt", "Geena Davis", "Christina Applegate"]),
+    "Dated Ben Affleck": dict(family="life", diff=0.55, picks=[
+        "Jennifer Lopez", "Jennifer Garner", "Gwyneth Paltrow", "Ana de Armas"],
+        extra=["Ben Affleck"]),
     # ---- life facts
     "Child Stars": dict(family="life", diff=0.45, picks=[
         "Macaulay Culkin", "Haley Joel Osment", "Drew Barrymore", "Dakota Fanning", "Millie Bobby Brown",
@@ -205,15 +280,19 @@ HAND = {
     "Played an Astronaut": dict(family="role", diff=0.38, picks=['Tom Hanks', 'Kevin Bacon', 'Bill Paxton', 'Gary Sinise', 'Ryan Gosling', 'Matt Damon', 'Jessica Chastain', 'Sandra Bullock', 'George Clooney', 'Matthew McConaughey', 'Anne Hathaway', 'Bruce Willis', 'Ben Affleck'],
         extra=['Brad Pitt', 'Natalie Portman', 'Ed Harris', 'Dennis Quaid', 'Jake Gyllenhaal', 'Ryan Reynolds', 'Rebecca Ferguson', 'Cillian Murphy', 'Chris Evans', 'Kate Mara', 'Michael Peña', 'Sebastian Stan', 'Wes Bentley', 'Owen Wilson', 'Steve Buscemi', 'Michael Clarke Duncan', 'Will Patton', 'Felicity Jones', 'Kyle Chandler', 'Jon Hamm', 'Hiroyuki Sanada', 'Rose Byrne', 'Michelle Yeoh', 'Benedict Wong', 'Jason Clarke', 'Tim Robbins', 'Don Cheadle', 'Connie Nielsen']),
     "Famously Played a 'John'": dict(family="role", diff=0.8, picks=[
-        "Keanu Reeves", "Bruce Willis", "Sylvester Stallone", "Arnold Schwarzenegger", "Kit Harington",
-        "Kevin Costner", "Russell Crowe", "Robin Williams", "Michael Clarke Duncan", "Taylor Kitsch",
+        "Keanu Reeves", "Bruce Willis", "Sylvester Stallone", "Michael Clarke Duncan", "Taylor Kitsch",
         "Samuel L. Jackson"],
-        extra=["Christian Bale", "Jason Clarke", "Tom Hardy", "Jude Law", "Martin Freeman"]),
+        roles={"Keanu Reeves": "Wick", "Bruce Willis": "McClane", "Sylvester Stallone": "Rambo",
+               "Michael Clarke Duncan": "Coffey", "Taylor Kitsch": "Carter", "Samuel L. Jackson": "Shaft"},
+        extra=["Arnold Schwarzenegger", "Kit Harington", "Kevin Costner", "Russell Crowe", "Robin Williams",
+               "Christian Bale", "Jason Clarke", "Tom Hardy", "Jude Law", "Martin Freeman"]),
     "Famously Played a 'Jack'": dict(family="role", diff=0.8, picks=[
-        "Johnny Depp", "Leonardo DiCaprio", "Jack Nicholson", "Tom Cruise", "John Krasinski", "Jake Gyllenhaal",
-        "Kurt Russell"],
-        extra=["Harrison Ford", "Alec Baldwin", "Ben Affleck", "Chris Pine", "Keanu Reeves", "Michael Douglas",
-               "George Clooney", "Robert De Niro", "Michael Caine", "Sylvester Stallone"]),
+        "Johnny Depp", "Leonardo DiCaprio", "Jack Nicholson", "Tom Cruise", "John Krasinski"],
+        roles={"Johnny Depp": "Sparrow", "Leonardo DiCaprio": "Dawson", "Jack Nicholson": "Torrance",
+               "Tom Cruise": "Reacher", "John Krasinski": "Ryan"},
+        extra=["Jake Gyllenhaal", "Kurt Russell", "Harrison Ford", "Alec Baldwin", "Ben Affleck", "Chris Pine",
+               "Keanu Reeves", "Michael Douglas", "George Clooney", "Robert De Niro", "Michael Caine",
+               "Sylvester Stallone"]),
     "Played a TV Doctor": dict(family="role", diff=0.38, picks=[
         "Hugh Laurie", "Ellen Pompeo", "Patrick Dempsey", "Sandra Oh", "George Clooney", "Freddie Highmore",
         "Neil Patrick Harris", "Alan Alda", "Omar Epps", "Lisa Edelstein", "Jesse Spencer", "Justin Chambers",
@@ -230,78 +309,160 @@ HAND = {
         extra=["Seth Rogen", "Michael Keaton", "Bob Odenkirk", "Awkwafina"]),
     "Hosted the Oscars": dict(family="career", diff=0.55, picks=['Billy Crystal', 'Steve Martin', 'Whoopi Goldberg', 'Chris Rock', 'Hugh Jackman', 'Anne Hathaway', 'James Franco', 'Neil Patrick Harris', 'Alec Baldwin', 'Regina Hall'],
         extra=['Alan Alda', 'Robin Williams', 'Michael Caine', 'Ellen Burstyn']),
-    "Has a Famous Acting Sibling": dict(family="life", diff=0.55, picks=['Owen Wilson', 'Luke Wilson', 'Chris Hemsworth', 'Liam Hemsworth', 'Jake Gyllenhaal', 'Maggie Gyllenhaal', 'Casey Affleck', 'Ben Affleck', 'Dave Franco', 'James Franco', 'Bill Skarsgård', 'Alexander Skarsgård', 'Elle Fanning', 'Dakota Fanning', 'Rooney Mara', 'Kate Mara', 'Elizabeth Olsen', 'Joaquin Phoenix', 'Alec Baldwin', 'Zooey Deschanel', 'Charlie Sheen', 'Macaulay Culkin', 'John Cusack', 'Joan Cusack', 'Jeff Bridges', 'Marlon Wayans'],
-        extra=['Julia Roberts', 'Kate Hudson', 'Anjelica Huston', 'Danny Huston', 'Jason Bateman', 'Haley Joel Osment', 'Jason Schwartzman', 'Dan Aykroyd', 'Jamie Lee Curtis', 'Michael Douglas', 'Martin Sheen', 'Ben Stiller']),
-    # ---- iconic character names (picks: actor -> the role that makes them fit)
-    "Famously Played a 'Rick'": dict(family="role", diff=0.8, picks=['Andrew Lincoln', 'Harrison Ford', 'Leonardo DiCaprio', 'Brendan Fraser'],
-        roles={'Andrew Lincoln': 'Rick Grimes', 'Harrison Ford': 'Rick Deckard', 'Leonardo DiCaprio': 'Rick Dalton', 'Brendan Fraser': "Rick O'Connell"},
+    "Has a Famous Acting Sibling": dict(family="life", diff=0.55, picks=['Owen Wilson', 'Luke Wilson', 'Chris Hemsworth', 'Liam Hemsworth', 'Jake Gyllenhaal', 'Maggie Gyllenhaal', 'Casey Affleck', 'Ben Affleck', 'Dave Franco', 'James Franco', 'Bill Skarsgård', 'Alexander Skarsgård', 'Elle Fanning', 'Dakota Fanning', 'Rooney Mara', 'Kate Mara', 'Charlie Sheen', 'John Cusack', 'Joan Cusack', 'Marlon Wayans'],
+        extra=['Elizabeth Olsen', 'Joaquin Phoenix', 'Alec Baldwin', 'Zooey Deschanel', 'Macaulay Culkin', 'Jeff Bridges', 'Julia Roberts', 'Kate Hudson', 'Anjelica Huston', 'Danny Huston', 'Jason Bateman', 'Haley Joel Osment', 'Jason Schwartzman', 'Dan Aykroyd', 'Jamie Lee Curtis', 'Michael Douglas', 'Martin Sheen', 'Ben Stiller']),
+    # ---- iconic character names (picks: roles fans know by name; roles = surname shown on reveal)
+    "Famously Played a 'Bruce'": dict(family="role", diff=0.8, picks=['Christian Bale', 'Ben Affleck', 'Robert Pattinson', 'Michael Keaton', 'George Clooney', 'Val Kilmer', 'Mark Ruffalo', 'Edward Norton', 'Eric Bana', 'Jim Carrey'],
+        roles={'Christian Bale': 'Wayne', 'Ben Affleck': 'Wayne', 'Robert Pattinson': 'Wayne', 'Michael Keaton': 'Wayne', 'George Clooney': 'Wayne', 'Val Kilmer': 'Wayne', 'Mark Ruffalo': 'Banner', 'Edward Norton': 'Banner', 'Eric Bana': 'Banner', 'Jim Carrey': 'Nolan'},
         extra=[]),
     "Famously Played a 'Peter'": dict(family="role", diff=0.8, picks=['Tobey Maguire', 'Andrew Garfield', 'Tom Holland', 'Chris Pratt', 'Bill Murray', 'Robin Williams'],
-        roles={'Tobey Maguire': 'Peter Parker', 'Andrew Garfield': 'Peter Parker', 'Tom Holland': 'Peter Parker', 'Chris Pratt': 'Peter Quill', 'Bill Murray': 'Peter Venkman', 'Robin Williams': 'Peter Pan in Hook'},
+        roles={'Tobey Maguire': 'Parker', 'Andrew Garfield': 'Parker', 'Tom Holland': 'Parker', 'Chris Pratt': 'Quill', 'Bill Murray': 'Venkman', 'Robin Williams': 'Pan'},
         extra=['John Heard', 'Miles Teller']),
-    "Famously Played a 'Bruce'": dict(family="role", diff=0.8, picks=['Christian Bale', 'Ben Affleck', 'Robert Pattinson', 'Michael Keaton', 'George Clooney', 'Val Kilmer', 'Mark Ruffalo', 'Edward Norton', 'Eric Bana', 'Jim Carrey'],
-        roles={'Christian Bale': 'Bruce Wayne', 'Ben Affleck': 'Bruce Wayne', 'Robert Pattinson': 'Bruce Wayne', 'Michael Keaton': 'Bruce Wayne', 'George Clooney': 'Bruce Wayne', 'Val Kilmer': 'Bruce Wayne', 'Mark Ruffalo': 'Bruce Banner', 'Edward Norton': 'Bruce Banner', 'Eric Bana': 'Bruce Banner', 'Jim Carrey': 'Bruce Almighty'},
-        extra=[]),
-    "Famously Played a 'Max'": dict(family="role", diff=0.8, picks=['Mel Gibson', 'Tom Hardy', 'Mark Wahlberg', 'Jason Schwartzman'],
-        roles={'Mel Gibson': 'Mad Max', 'Tom Hardy': 'Mad Max', 'Mark Wahlberg': 'Max Payne', 'Jason Schwartzman': 'Max Fischer in Rushmore'},
-        extra=[]),
-    "Famously Played a 'Hannibal'": dict(family="role", diff=0.8, picks=['Anthony Hopkins', 'Mads Mikkelsen', 'Brian Cox', 'Liam Neeson'],
-        roles={'Anthony Hopkins': 'Hannibal Lecter', 'Mads Mikkelsen': 'Hannibal Lecter', 'Brian Cox': 'Hannibal Lecktor in Manhunter', 'Liam Neeson': 'Hannibal Smith in The A-Team'},
-        extra=[]),
-    "Famously Played a 'Mia'": dict(family="role", diff=0.8, picks=['Uma Thurman', 'Anne Hathaway', 'Emma Stone', 'Jordana Brewster'],
-        roles={'Uma Thurman': 'Mia Wallace', 'Anne Hathaway': 'Mia Thermopolis', 'Emma Stone': 'Mia in La La Land', 'Jordana Brewster': 'Mia Toretto'},
-        extra=[]),
-    "Famously Played an 'Annie'": dict(family="role", diff=0.8, picks=['Diane Keaton', 'Kathy Bates', 'Sandra Bullock', 'Kristen Wiig', 'Toni Collette'],
-        roles={'Diane Keaton': 'Annie Hall', 'Kathy Bates': 'Annie Wilkes', 'Sandra Bullock': 'Annie in Speed', 'Kristen Wiig': 'Annie in Bridesmaids', 'Toni Collette': 'Annie Graham in Hereditary'},
-        extra=['Rachel McAdams']),
-    "Famously Played a 'Frank'": dict(family="role", diff=0.8, picks=['Leonardo DiCaprio', 'Kevin Spacey', 'Jon Bernthal', 'Jason Statham', 'Jack Nicholson', 'Al Pacino', 'Robert De Niro', 'Denzel Washington'],
-        roles={'Leonardo DiCaprio': 'Frank Abagnale', 'Kevin Spacey': 'Frank Underwood', 'Jon Bernthal': 'Frank Castle', 'Jason Statham': 'Frank Martin in The Transporter', 'Jack Nicholson': 'Frank Costello', 'Al Pacino': 'Frank Slade', 'Robert De Niro': 'Frank Sheeran', 'Denzel Washington': 'Frank Lucas'},
-        extra=['Bill Murray']),
-    "Famously Played a 'Danny'": dict(family="role", diff=0.8, picks=['George Clooney', 'John Travolta', 'Leonardo DiCaprio', 'Ewan McGregor'],
-        roles={'George Clooney': 'Danny Ocean', 'John Travolta': 'Danny Zuko', 'Leonardo DiCaprio': 'Danny Archer', 'Ewan McGregor': 'Danny Torrance in Doctor Sleep'},
-        extra=['Colin Farrell']),
-    "Famously Played a 'Marty'": dict(family="role", diff=0.8, picks=['Michael J. Fox', 'Woody Harrelson', 'Jason Bateman', 'Don Cheadle'],
-        roles={'Michael J. Fox': 'Marty McFly', 'Woody Harrelson': 'Marty Hart', 'Jason Bateman': 'Marty Byrde', 'Don Cheadle': 'Marty Kaan'},
-        extra=[]),
-    "Famously Played a 'Tony'": dict(family="role", diff=0.8, picks=['Robert Downey Jr.', 'Al Pacino', 'John Travolta', 'Viggo Mortensen'],
-        roles={'Robert Downey Jr.': 'Tony Stark', 'Al Pacino': 'Tony Montana', 'John Travolta': 'Tony Manero', 'Viggo Mortensen': 'Tony Lip in Green Book'},
-        extra=[]),
-    "Famously Played a 'Nick'": dict(family="role", diff=0.8, picks=['Samuel L. Jackson', 'Tobey Maguire', 'Ben Affleck', 'Jake Johnson', 'Michael Douglas'],
-        roles={'Samuel L. Jackson': 'Nick Fury', 'Tobey Maguire': 'Nick Carraway', 'Ben Affleck': 'Nick Dunne', 'Jake Johnson': 'Nick Miller in New Girl', 'Michael Douglas': 'Nick Curran'},
-        extra=['Jason Bateman']),
-    "Famously Played a 'Rachel'": dict(family="role", diff=0.8, picks=['Jennifer Aniston', 'Maggie Gyllenhaal', 'Katie Holmes', 'Naomi Watts', 'Emily Blunt'],
-        roles={'Jennifer Aniston': 'Rachel Green', 'Maggie Gyllenhaal': 'Rachel Dawes', 'Katie Holmes': 'Rachel Dawes', 'Naomi Watts': 'Rachel in The Ring', 'Emily Blunt': 'Rachel in The Girl on the Train'},
-        extra=['Rachel Weisz']),
-    "Famously Played a 'Sarah'": dict(family="role", diff=0.8, picks=['Linda Hamilton', 'Emilia Clarke', 'Lena Headey', 'Jennifer Connelly'],
-        roles={'Linda Hamilton': 'Sarah Connor', 'Emilia Clarke': 'Sarah Connor', 'Lena Headey': 'Sarah Connor', 'Jennifer Connelly': 'Sarah in Labyrinth'},
-        extra=['Rebecca Hall', 'Laura Linney']),
+    "Famously Played a 'Harry'": dict(family="role", diff=0.8, picks=['Daniel Radcliffe', 'Joe Pesci', 'Billy Crystal', 'Colin Firth', 'James Franco'],
+        roles={'Daniel Radcliffe': 'Potter', 'Joe Pesci': 'Lyme', 'Billy Crystal': 'Burns', 'Colin Firth': 'Hart', 'James Franco': 'Osborn'},
+        extra=['Bruce Willis', 'Arnold Schwarzenegger', 'Jeff Daniels', 'Alan Rickman']),
+    "Famously Played a 'Michael'": dict(family="role", diff=0.8, picks=['Al Pacino', 'Steve Carell', 'Jason Bateman', 'George Clooney'],
+        roles={'Al Pacino': 'Corleone', 'Steve Carell': 'Scott', 'Jason Bateman': 'Bluth', 'George Clooney': 'Clayton'},
+        extra=['Dustin Hoffman']),
     "Famously Played an 'Elizabeth'": dict(family="role", diff=0.8, picks=['Keira Knightley', 'Cate Blanchett', 'Helen Mirren', 'Olivia Colman', 'Imelda Staunton'],
-        roles={'Keira Knightley': 'Elizabeth Swann and Elizabeth Bennet', 'Cate Blanchett': 'Queen Elizabeth I', 'Helen Mirren': 'Queen Elizabeth II', 'Olivia Colman': 'Queen Elizabeth II', 'Imelda Staunton': 'Queen Elizabeth II'},
-        extra=[]),
-    "Famously Played a 'Harry'": dict(family="role", diff=0.8, picks=['Daniel Radcliffe', 'Joe Pesci', 'Billy Crystal', 'Bruce Willis', 'Colin Firth', 'James Franco', 'Arnold Schwarzenegger'],
-        roles={'Daniel Radcliffe': 'Harry Potter', 'Joe Pesci': 'Harry in Home Alone', 'Billy Crystal': 'Harry Burns', 'Bruce Willis': 'Harry Stamper', 'Colin Firth': 'Harry Hart', 'James Franco': 'Harry Osborn', 'Arnold Schwarzenegger': 'Harry Tasker in True Lies'},
-        extra=['Jeff Daniels', 'Alan Rickman']),
-    "Famously Played a 'Michael'": dict(family="role", diff=0.8, picks=['Al Pacino', 'Steve Carell', 'Jason Bateman', 'George Clooney', 'Dustin Hoffman'],
-        roles={'Al Pacino': 'Michael Corleone', 'Steve Carell': 'Michael Scott', 'Jason Bateman': 'Michael Bluth', 'George Clooney': 'Michael Clayton', 'Dustin Hoffman': 'Michael Dorsey in Tootsie'},
-        extra=[]),
-    "Famously Played a 'Walter'": dict(family="role", diff=0.8, picks=['Bryan Cranston', 'John Goodman', 'Ben Stiller', 'Clint Eastwood'],
-        roles={'Bryan Cranston': 'Walter White', 'John Goodman': 'Walter Sobchak', 'Ben Stiller': 'Walter Mitty', 'Clint Eastwood': 'Walt Kowalski in Gran Torino'},
-        extra=[]),
-    "Famously Played a 'Luke'": dict(family="role", diff=0.8, picks=['Mark Hamill', 'Paul Newman', 'Dwayne Johnson', 'Ryan Gosling'],
-        roles={'Mark Hamill': 'Luke Skywalker', 'Paul Newman': 'Cool Hand Luke', 'Dwayne Johnson': 'Luke Hobbs', 'Ryan Gosling': 'Luke Glanton'},
-        extra=[]),
-    "Famously Played a 'Sam'": dict(family="role", diff=0.8, picks=['Sean Astin', 'Anthony Mackie', 'Shia LaBeouf', 'Garrett Hedlund', 'Tom Hanks'],
-        roles={'Sean Astin': 'Samwise Gamgee', 'Anthony Mackie': 'Sam Wilson', 'Shia LaBeouf': 'Sam Witwicky', 'Garrett Hedlund': 'Sam Flynn', 'Tom Hanks': 'Sam Baldwin in Sleepless in Seattle'},
-        extra=['Sam Rockwell']),
-    "Famously Played a 'Ray'": dict(family="role", diff=0.8, picks=['Kevin Costner', 'Dustin Hoffman', 'Dan Aykroyd', 'Jamie Foxx'],
-        roles={'Kevin Costner': 'Ray Kinsella', 'Dustin Hoffman': 'Ray Babbitt', 'Dan Aykroyd': 'Ray Stantz', 'Jamie Foxx': 'Ray Charles'},
-        extra=[]),
-    "Famously Played a 'Jake'": dict(family="role", diff=0.8, picks=['Sam Worthington', 'Jack Nicholson', 'Robert De Niro', 'Ethan Hawke', 'Andy Samberg'],
-        roles={'Sam Worthington': 'Jake Sully', 'Jack Nicholson': 'Jake Gittes', 'Robert De Niro': 'Jake LaMotta', 'Ethan Hawke': 'Jake Hoyt', 'Andy Samberg': 'Jake Peralta'},
+        roles={'Keira Knightley': 'Swann', 'Cate Blanchett': 'the Queen', 'Helen Mirren': 'the Queen', 'Olivia Colman': 'the Queen', 'Imelda Staunton': 'the Queen'},
         extra=[]),
     "Famously Played a 'Doc'": dict(family="role", diff=0.8, picks=['Christopher Lloyd', 'Val Kilmer', 'Paul Newman', 'Alfred Molina'],
-        roles={'Christopher Lloyd': 'Doc Brown', 'Val Kilmer': 'Doc Holliday', 'Paul Newman': 'Doc Hudson in Cars', 'Alfred Molina': 'Doc Ock'},
+        roles={'Christopher Lloyd': 'Brown', 'Val Kilmer': 'Holliday', 'Paul Newman': 'Hudson', 'Alfred Molina': 'Ock'},
         extra=[]),
+    "Played Both a Marvel and DC Character": dict(family="role", diff=0.8, picks=[
+        'Ryan Reynolds', 'Ben Affleck', 'Michael Keaton', 'Tom Hardy', 'Jared Leto', 'Christian Bale', 'Josh Brolin',
+        'Halle Berry', 'Idris Elba', 'J.K. Simmons', 'Willem Dafoe', 'Russell Crowe', 'Laurence Fishburne',
+        'Tommy Lee Jones', 'Michelle Pfeiffer', 'Zoë Kravitz', 'Colin Farrell', 'Nicolas Cage'],
+        roles={'Ryan Reynolds': 'Deadpool / Green Lantern', 'Ben Affleck': 'Daredevil / Batman',
+               'Michael Keaton': 'Vulture / Batman', 'Tom Hardy': 'Venom / Bane', 'Jared Leto': 'Morbius / Joker',
+               'Christian Bale': 'Gorr / Batman', 'Josh Brolin': 'Thanos / Jonah Hex', 'Halle Berry': 'Storm / Catwoman',
+               'Idris Elba': 'Heimdall / Bloodsport', 'J.K. Simmons': 'J. Jonah Jameson / Commissioner Gordon',
+               'Willem Dafoe': 'Green Goblin / Vulko', 'Russell Crowe': 'Zeus / Jor-El',
+               'Laurence Fishburne': 'Bill Foster / Perry White', 'Tommy Lee Jones': 'Col. Phillips / Two-Face',
+               'Michelle Pfeiffer': 'Janet van Dyne / Catwoman', 'Zoë Kravitz': 'Angel / Catwoman',
+               'Colin Farrell': 'Bullseye / Penguin', 'Nicolas Cage': 'Ghost Rider / Superman'},
+        extra=['Djimon Hounsou', 'Zachary Levi', 'Jeffrey Wright', 'Angela Bassett', 'Hugo Weaving',
+               'Dolph Lundgren', 'Henry Cavill', 'Mahershala Ali', 'Taika Waititi', 'Jennifer Garner',
+               'Jason Momoa', "Vincent D'Onofrio", 'Karl Urban', 'Michael Shannon', 'Mark Strong']),
+    "Played Santa": dict(family="role", diff=0.6, picks=[
+        'Tim Allen', 'Kurt Russell', 'David Harbour', 'J.K. Simmons', 'Mel Gibson', 'Paul Giamatti'],
+        roles={'Tim Allen': 'The Santa Clause', 'Kurt Russell': 'The Christmas Chronicles',
+               'David Harbour': 'Violent Night', 'J.K. Simmons': 'Red One', 'Mel Gibson': 'Fatman',
+               'Paul Giamatti': 'Fred Claus'},
+        extra=['Vince Vaughn', 'Richard Attenborough', 'Ed Asner', 'Billy Bob Thornton', 'Jim Broadbent',
+               'Tom Hanks', 'Dan Aykroyd', 'Kelsey Grammer', 'Bill Murray', 'Jim Carrey']),
+    # ---- one-off texture groups (roles = the movie/show/band shown on reveal)
+    "Played Themselves": dict(family="role", diff=0.6, picks=[
+        'John Malkovich', 'Nicolas Cage', 'Bill Murray', 'Neil Patrick Harris', 'Keanu Reeves', 'Seth Rogen', 'James Franco'],
+        roles={'John Malkovich': 'Being John Malkovich', 'Nicolas Cage': 'The Unbearable Weight of Massive Talent',
+               'Bill Murray': 'Zombieland', 'Neil Patrick Harris': 'Harold & Kumar', 'Keanu Reeves': 'Always Be My Maybe',
+               'Seth Rogen': 'This Is the End', 'James Franco': 'This Is the End'},
+        extra=['Jonah Hill', 'Michael Cera', 'Danny McBride', 'Emma Watson', 'Jay Baruchel', 'Craig Robinson',
+               'Jean-Claude Van Damme', 'Patrick Stewart', 'Brad Pitt', 'Kevin Bacon', 'Tom Cruise', 'Matt Damon',
+               'Ben Affleck', 'Jimmy Fallon', 'Ryan Reynolds', 'Bruce Willis', 'Julia Roberts']),
+    "Played a Vampire": dict(family="role", diff=0.4, picks=[
+        'Tom Cruise', 'Brad Pitt', 'Robert Pattinson', 'Kristen Stewart', 'Gary Oldman', 'Kate Beckinsale',
+        'Wesley Snipes', 'Kirsten Dunst', 'Antonio Banderas', 'Johnny Depp', 'Colin Farrell', 'Christopher Lee'],
+        roles={'Tom Cruise': 'Interview with the Vampire', 'Brad Pitt': 'Interview with the Vampire',
+               'Robert Pattinson': 'Twilight', 'Kristen Stewart': 'Twilight', 'Gary Oldman': "Bram Stoker's Dracula",
+               'Kate Beckinsale': 'Underworld', 'Wesley Snipes': 'Blade', 'Kirsten Dunst': 'Interview with the Vampire',
+               'Antonio Banderas': 'Interview with the Vampire', 'Johnny Depp': 'Dark Shadows',
+               'Colin Farrell': 'Fright Night', 'Christopher Lee': 'Dracula'},
+        extra=['Nicolas Cage', 'Hailee Steinfeld', 'Michael B. Jordan', 'Jared Leto', 'Alexander Skarsgård',
+               'Bill Skarsgård', 'Tom Hiddleston', 'Tilda Swinton', 'Mia Wasikowska', 'Salma Hayek Pinault',
+               'Kiefer Sutherland', 'Willem Dafoe', 'Chloë Grace Moretz', 'Ian Somerhalder', 'Stephen Moyer',
+               'Taylor Lautner', 'Nikki Reed', 'Ashley Greene', 'Jackson Rathbone', 'Peter Facinelli',
+               'Michael Sheen', 'Dakota Fanning', 'Adam Sandler', 'Luke Evans', 'Gerard Butler', 'Bill Nighy']),
+    "Played a Magician": dict(family="role", diff=0.55, picks=[
+        'Hugh Jackman', 'Christian Bale', 'Edward Norton', 'Jesse Eisenberg', 'Woody Harrelson', 'Dave Franco',
+        'Isla Fisher', 'Steve Carell', 'Will Arnett', 'Jim Carrey'],
+        roles={'Hugh Jackman': 'The Prestige', 'Christian Bale': 'The Prestige', 'Edward Norton': 'The Illusionist',
+               'Jesse Eisenberg': 'Now You See Me', 'Woody Harrelson': 'Now You See Me', 'Dave Franco': 'Now You See Me',
+               'Isla Fisher': 'Now You See Me', 'Steve Carell': 'The Incredible Burt Wonderstone',
+               'Will Arnett': 'Arrested Development', 'Jim Carrey': 'The Incredible Burt Wonderstone'},
+        extra=['Mark Ruffalo', 'Morgan Freeman', 'Michael Caine', 'Lizzy Caplan', 'Daniel Radcliffe', 'Steve Buscemi',
+               'Olivia Wilde', 'Nicolas Cage', 'Jessica Biel', 'Paul Giamatti', 'David Bowie', 'Rebecca Hall',
+               'Scarlett Johansson', 'Jason Bateman']),
+    "Played Bob Dylan": dict(family="role", diff=0.8, picks=[
+        'Timothée Chalamet', 'Cate Blanchett', 'Christian Bale', 'Heath Ledger', 'Ben Whishaw'],
+        roles={'Timothée Chalamet': 'A Complete Unknown', 'Cate Blanchett': "I'm Not There",
+               'Christian Bale': "I'm Not There", 'Heath Ledger': "I'm Not There", 'Ben Whishaw': "I'm Not There"},
+        extra=['Richard Gere', 'Marcus Carl Franklin']),
+    "Also Rock Musicians": dict(family="career", diff=0.55, picks=[
+        'Keanu Reeves', 'Johnny Depp', 'Jared Leto', 'Jack Black', 'Ryan Gosling', 'Kevin Bacon', 'Russell Crowe',
+        'Zooey Deschanel', 'Juliette Lewis', 'Jason Schwartzman'],
+        roles={'Keanu Reeves': 'Dogstar', 'Johnny Depp': 'Hollywood Vampires', 'Jared Leto': 'Thirty Seconds to Mars',
+               'Jack Black': 'Tenacious D', 'Ryan Gosling': "Dead Man's Bones", 'Kevin Bacon': 'The Bacon Brothers',
+               'Russell Crowe': '30 Odd Foot of Grunts', 'Zooey Deschanel': 'She & Him',
+               'Juliette Lewis': 'Juliette and the Licks', 'Jason Schwartzman': 'Phantom Planet'},
+        extra=['Jeff Goldblum', 'Hugh Laurie', 'Jeff Bridges', 'Bruce Willis', 'Billy Bob Thornton', 'Dennis Quaid',
+               'Kevin Costner', 'Steven Seagal', 'Gwyneth Paltrow', 'Scarlett Johansson', 'Jamie Foxx',
+               'Justin Timberlake', 'Jennifer Lopez', 'Selena Gomez', 'Zendaya', 'Harry Styles', 'Mandy Moore',
+               'Will Smith', 'Mark Wahlberg', 'Donald Glover', 'Ice Cube', 'Ludacris', 'Common', 'Awkwafina',
+               'Hugh Jackman', 'Tyrese Gibson', 'Vanessa Hudgens', 'Zac Efron', 'Kristen Bell', 'Joaquin Phoenix',
+               'Hailee Steinfeld', 'Taron Egerton', 'Danny Elfman', 'Tim Robbins', 'Woody Harrelson', 'Matt Berry']),
+    "Played a Ghost": dict(family="role", diff=0.8, picks=[
+        'Bruce Willis', 'Nicole Kidman', 'Casey Affleck', 'Michael Keaton', 'Alec Baldwin', 'Ryan Reynolds'],
+        roles={'Bruce Willis': 'The Sixth Sense', 'Nicole Kidman': 'The Others', 'Casey Affleck': 'A Ghost Story',
+               'Michael Keaton': 'Beetlejuice', 'Alec Baldwin': 'Beetlejuice', 'Ryan Reynolds': 'R.I.P.D.'},
+        extra=['Jeff Bridges', 'Patrick Swayze', 'Geena Davis', 'Monica Bellucci', 'Willem Dafoe', 'Whoopi Goldberg',
+               'Haley Joel Osment', 'Bill Murray', 'Christina Ricci', 'Kevin Costner', 'Jenna Ortega']),
+    "Former Pro Athletes": dict(family="career", diff=0.4, picks=[
+        'Dwayne Johnson', 'John Cena', 'Dave Bautista', 'Terry Crews', 'Carl Weathers'],
+        roles={'Dwayne Johnson': 'WWE', 'John Cena': 'WWE', 'Dave Bautista': 'WWE', 'Terry Crews': 'NFL',
+               'Carl Weathers': 'NFL'},
+        extra=['Mark Harmon', 'Ed O\u2019Neill', "Ed O'Neill", 'Burt Reynolds', 'Jason Statham', 'Gina Carano',
+               'Ronda Rousey', 'Dolph Lundgren', 'Jean-Claude Van Damme', 'Hulk Hogan', 'Mr. T', 'Michael Jordan',
+               'Shaquille O\u2019Neal', 'Tom Selleck', 'Matthew McConaughey', 'Alan Ritchson', 'Channing Tatum']),
+    "Played a Robot or Android": dict(family="role", diff=0.55, picks=[
+        'Arnold Schwarzenegger', 'Alicia Vikander', 'Haley Joel Osment', 'Michael Fassbender', 'Robin Williams',
+        'Jude Law', 'Ian Holm', 'Lance Henriksen'],
+        roles={'Arnold Schwarzenegger': 'The Terminator', 'Alicia Vikander': 'Ex Machina', 'Haley Joel Osment': 'A.I.',
+               'Michael Fassbender': 'Prometheus', 'Robin Williams': 'Bicentennial Man', 'Jude Law': 'A.I.',
+               'Ian Holm': 'Alien', 'Lance Henriksen': 'Aliens'},
+        extra=['Megan Fox', 'Scarlett Johansson', 'Mackenzie Davis', 'Robert Patrick', 'Paul Bettany', 'Alan Tudyk',
+               'Rutger Hauer', 'Sean Young', 'Harrison Ford', 'Ryan Gosling', 'Ana de Armas', 'Daryl Hannah',
+               'Evan Rachel Wood', 'Thandiwe Newton', 'James Marsden', 'Tessa Thompson', 'Brent Spiner',
+               'Winona Ryder', 'Kristanna Loken', 'Sonoya Mizuno', 'Domhnall Gleeson', 'Anthony Daniels']),
+    "Played a Pirate": dict(family="role", diff=0.4, picks=[
+        'Johnny Depp', 'Geoffrey Rush', 'Dustin Hoffman', 'Hugh Jackman', 'Jason Isaacs', 'Keira Knightley'],
+        roles={'Johnny Depp': 'Pirates of the Caribbean', 'Geoffrey Rush': 'Pirates of the Caribbean',
+               'Dustin Hoffman': 'Hook', 'Hugh Jackman': 'Pan', 'Jason Isaacs': 'Peter Pan',
+               'Keira Knightley': 'Pirates of the Caribbean'},
+        extra=['Orlando Bloom', 'Ian McShane', 'Javier Bardem', 'Bill Nighy', 'Kevin McNally', 'Taika Waititi',
+               'Rhys Darby', 'Jude Law', 'Rhys Ifans', 'Barkhad Abdi', 'Geena Davis', 'Matthew Modine',
+               'Penélope Cruz', 'Stellan Skarsgård', 'Christopher Walken', 'Tom Hiddleston']),
+    "Played an Evil Queen": dict(family="role", diff=0.55, picks=[
+        'Charlize Theron', 'Julia Roberts', 'Susan Sarandon', 'Gal Gadot', 'Helena Bonham Carter', 'Tilda Swinton'],
+        roles={'Charlize Theron': 'Snow White and the Huntsman', 'Julia Roberts': 'Mirror Mirror',
+               'Susan Sarandon': 'Enchanted', 'Gal Gadot': 'Snow White', 'Helena Bonham Carter': 'Alice in Wonderland',
+               'Tilda Swinton': 'The Chronicles of Narnia'},
+        extra=['Cate Blanchett', 'Angelina Jolie', 'Emily Blunt', 'Lana Parrilla', 'Anne Hathaway', 'Glenn Close',
+               'Michelle Pfeiffer', 'Uma Thurman', 'Sigourney Weaver', 'Frances McDormand']),
+    "Played a Chef": dict(family="role", diff=0.6, picks=[
+        'Bradley Cooper', 'Jon Favreau', 'Ralph Fiennes', 'Adam Sandler', 'Meryl Streep', 'Catherine Zeta-Jones'],
+        roles={'Bradley Cooper': 'Burnt', 'Jon Favreau': 'Chef', 'Ralph Fiennes': 'The Menu', 'Adam Sandler': 'Spanglish',
+               'Meryl Streep': 'Julie & Julia', 'Catherine Zeta-Jones': 'No Reservations'},
+        extra=['Jeremy Allen White', 'Patton Oswalt', 'Aaron Eckhart', 'Amy Adams', 'Sienna Miller', 'John Leguizamo',
+               'Helen Mirren', 'Juliette Binoche', 'Ayo Edebiri', 'Ebon Moss-Bachrach', 'Om Puri', 'Dustin Hoffman']),
+    "Played a Nun": dict(family="role", diff=0.55, picks=[
+        'Whoopi Goldberg', 'Meryl Streep', 'Sally Field', 'Julie Andrews', 'Maggie Smith', 'Susan Sarandon'],
+        roles={'Whoopi Goldberg': 'Sister Act', 'Meryl Streep': 'Doubt', 'Sally Field': 'The Flying Nun',
+               'Julie Andrews': 'The Sound of Music', 'Maggie Smith': 'Sister Act', 'Susan Sarandon': 'Dead Man Walking'},
+        extra=['Sydney Sweeney', 'Taissa Farmiga', 'Margaret Qualley', 'Melissa Leo', 'Kathy Najimy', 'Audrey Hepburn',
+               'Jessica Lange', 'Amy Adams', 'Vanessa Redgrave', 'Demián Bichir', 'Bonnie Aarons']),
+    "Played Dracula": dict(family="role", diff=0.6, picks=[
+        'Gary Oldman', 'Christopher Lee', 'Nicolas Cage', 'Gerard Butler', 'Luke Evans'],
+        roles={'Gary Oldman': "Bram Stoker's Dracula", 'Christopher Lee': 'Dracula', 'Nicolas Cage': 'Renfield',
+               'Gerard Butler': 'Dracula 2000', 'Luke Evans': 'Dracula Untold'},
+        extra=['Adam Sandler', 'Leslie Nielsen', 'Frank Langella', 'Bela Lugosi', 'Claes Bang', 'Jonathan Rhys Meyers',
+               'Richard Roxburgh', 'Rudolph Martin', 'Dominic Purcell']),
+    "Played the Pope": dict(family="role", diff=0.8, picks=[
+        'Anthony Hopkins', 'Jonathan Pryce', 'Jude Law', 'John Malkovich'],
+        roles={'Anthony Hopkins': 'The Two Popes', 'Jonathan Pryce': 'The Two Popes', 'Jude Law': 'The Young Pope',
+               'John Malkovich': 'The New Pope'},
+        extra=['Ralph Fiennes', 'Stanley Tucci', 'John Lithgow', 'Isabella Rossellini']),
     "Played Sherlock Holmes": dict(family="role", diff=0.3, picks=[
         "Robert Downey Jr.", "Benedict Cumberbatch", "Henry Cavill", "Ian McKellen", "Will Ferrell"], extra=[]),
     "Played the Joker": dict(family="role", diff=0.25, picks=[
@@ -363,10 +524,6 @@ NAME_LISTS = {
                   "ferrari", "porsche", "tesla", "lexus", "audi", "fiat", "volvo", "saab", "lotus", "mazda",
                   "honda", "nissan", "jeep", "buick", "cadillac", "mini", "smart", "acura", "bugatti",
                   "maserati", "lamborghini", "mclaren", "subaru", "kia", "hyundai", "royce", "rover"]),
-    "Two First Names": dict(diff=0.85, picks=[
-        "Christopher Lee", "Jason Lee", "Kurt Russell", "Lily James", "Theo James", "Keith David",
-        "Tim Allen", "Sam Elliott", "Kyle Chandler", "Michael B. Jordan", "Andrew Lincoln",
-        "Elisabeth Moss", "Jessica Alba", "Luke Wilson"], keywords=[]),
 }
 
 COLOR_WORDS = ["Black", "Green", "Brown", "Red", "Gold", "Grey", "Gray", "White", "Silver", "Scarlett",
@@ -463,13 +620,13 @@ def _groups(mapping):
 def build_templates():
     T = []
 
-    def add(title, slot, family, members, picks, diff, ref=None):
+    def add(title, slot, family, members, picks, diff, ref=None, roles=None):
         picks = [p for p in picks if p in POOL]
         if family == 'name':
             picks = [p for p in picks if p not in RESTRICTED]
         if len(picks) >= 4:
             T.append(dict(title=title, slot=slot, family=family, members=set(members) | set(picks),
-                          picks=picks, diff=diff, ident=title, ref=ref))
+                          picks=picks, diff=diff, ident=title, ref=ref, roles=roles or {}))
 
     by_movie, by_show = defaultdict(list), defaultdict(list)
     for n in ALL_NAMES:
@@ -488,16 +645,21 @@ def build_templates():
         def fits(n, allow_deep):
             return any(rule(re.sub(r' \(\d{4}\)$', '', t)) and (voice or t not in ANIMATED)
                        and (allow_deep or (n, t) not in DEEP) for t in MOVIE_SET[n])
+
+        def known_for(n):
+            # Pick only actors this franchise is a big part of: one of their best-known movies,
+            # with a real billed role (no "research tech in a Bourne movie")
+            return any(rule(re.sub(r' \(\d{4}\)$', '', t)) and (voice or t not in ANIMATED)
+                       and (n, t) not in DEEP and ORDER.get((n, t), 99) <= FRANCHISE_MAX_ORDER
+                       for t in TOP_MOVIES[n])
         members = [n for n in ALL_NAMES if fits(n, True)]
-        names = [n for n in members if fits(n, False)]
-        add(title, 'screen', 'franchise', members, names, diff)
+        names = [n for n in members if fits(n, False) and known_for(n)]
+        add(title, 'screen', 'franchise', members, names, diff, ref=title)
     for title, g in HAND.items():
         slot = 'screen' if g['family'] == 'role' else 'other'
-        add(title, slot, g['family'], set(g['picks']) | set(g['extra']), g['picks'], g['diff'])
+        add(title, slot, g['family'], set(g['picks']) | set(g['extra']), g['picks'], g['diff'], roles=g.get('roles'))
     for title, g in NAME_LISTS.items():
-        if title == "Two First Names":
-            extra = {n for n in ALL_NAMES if len(n.split()) >= 2 and n.split()[-1] in NAME_FIRSTS}
-        elif g.get('tokens'):
+        if g.get('tokens'):
             extra = {n for n in ALL_NAMES if set(_norm(n).split()) & set(g['keywords'])}
         else:
             # match at the start of a name part ("Wolfhard", "Woodley"), not anywhere inside
@@ -550,6 +712,13 @@ def fame_adj(names):
     return (mean_rank / len(RANK) - 0.4) * 0.3
 
 
+def franchise_orders(names, title):
+    """Each actor's best billing across the franchise's movies."""
+    rule = FRANCHISES[title][1]
+    return [min((ORDER.get((n, t), 8) for t in MOVIE_SET[n] if rule(re.sub(r' \(\d{4}\)$', '', t))), default=8)
+            for n in names]
+
+
 def difficulty(t, names):
     if t['family'] == 'movie':
         votes = MOVIE_VOTES.get(t['ref'], 5000)
@@ -558,43 +727,42 @@ def difficulty(t, names):
         # TV vote counts run ~3x lower than movies for the same fame
         votes = SHOW_VOTES.get(t['ref'], 2000) * 3
         return 0.42 - (math.log10(votes) - 4.0) * 0.25 + billing_adj(names, t['ref']) + fame_adj(names)
+    if t['family'] == 'franchise':
+        # Same lead/supporting and fame adjustments as movies, on top of how well known the franchise is
+        adj = [-0.08 if o <= 2 else 0.0 if o <= 5 else 0.08 for o in franchise_orders(names, t['ref'])]
+        return t['diff'] + sum(adj) / len(adj) + fame_adj(names)
     return t['diff']
 
 
 
-# Fixed tiers (0 yellow, 1 green, 2 blue, 3 purple) for everything except movie and TV groups,
+# Fixed tiers (0 yellow, 1 green, 2 blue, 3 purple) for everything except movie, TV, and franchise groups,
 # whose tier comes from how famous the title is and whether the four actors were leads.
 FIXED_TIER = {
     # yellow
     "Played Batman": 0, "Played James Bond": 0, "Played Spider-Man": 0, "Played Catwoman": 0,
-    "Played the Joker": 0, "In a Harry Potter Movie": 0, "In a Star Wars Movie": 0, "In an Avengers Movie": 0,
-    "In a Marvel Cinematic Universe Movie": 0, "In a Back to the Future Movie": 0, "Hyphenated Names": 0,
+    "Played the Joker": 0, "Hyphenated Names": 0,
     # green
     "Three-Part Names": 1, "Alliterative Names": 1, "Action Heroes": 1, "Rom-Com Icons": 1, "Child Stars": 1,
     "Former Disney Channel Stars": 1, "Started in Stand-Up": 1, "SNL Cast Members": 1, "Played Superman": 1,
     "Played the Hulk": 1, "Played Sherlock Holmes": 1, "Played a Batman Villain": 1, "Bond Girls": 1,
-    "Played an Astronaut": 1, "Played a TV Doctor": 1, "In a Lord of the Rings or Hobbit Movie": 1,
-    "In an X-Men Movie": 1, "In a Fast & Furious Movie": 1, "In a Pirates of the Caribbean Movie": 1,
-    "In a Hunger Games Movie": 1, "In a Jurassic Park or World Movie": 1, "In a Twilight Movie": 1,
-    "In a Batman Movie": 1, "In a DC Superhero Movie": 1, "In a James Bond Movie": 1, "In a Spider-Man Movie": 1,
-    "In a Rocky or Creed Movie": 1, "In a Terminator Movie": 1, "In a Matrix Movie": 1, "In an Ocean's Movie": 1,
-    "In a Godfather Movie": 1, "In an Indiana Jones Movie": 1, "In a Men in Black Movie": 1,
-    "In a Meet the Parents Movie": 1, "In a Hangover Movie": 1, "In a John Wick Movie": 1,
+    "Played an Astronaut": 1, "Played a TV Doctor": 1,
+    "Australians": 1, "Also Directed Movies": 1, "Rappers Turned Actors": 1, "Pop Stars Turned Actors": 1,
+    "Played a Vampire": 1, "Former Pro Athletes": 1, "Played a Pirate": 1,
     # blue
+    "Canadians": 2, "Irish": 2, "Famous Parent": 2, "Played Santa": 2, "Dated Brad Pitt": 2, "Dated Ben Affleck": 2,
+    "Played Themselves": 2, "Played a Magician": 2, "Also Rock Musicians": 2, "Played a Robot or Android": 2,
+    "Played an Evil Queen": 2, "Played a Chef": 2, "Played a Nun": 2, "Played Dracula": 2,
     "Hidden Colors": 2, "Scream Queens": 2, "Played a Boxer": 2, "Played the President": 2,
     "Played a Sports Coach": 2, "Played a Real Musician": 2, "Played a Bond Villain": 2, "Played Dr. Watson": 2,
     "Played Jack Ryan": 2, "Played Robin Hood": 2, "Played Elvis Presley": 2, "Has a Famous Acting Sibling": 2,
     "Knighted or Made a Dame": 2, "Hosted the Oscars": 2, "People's Sexiest Man Alive": 2,
-    "In a Mission: Impossible Movie": 2, "In a Bourne Movie": 2, "In an Alien Movie": 2,
-    "In a Planet of the Apes Movie": 2, "In a Transformers Movie": 2, "In a Night at the Museum Movie": 2,
-    "In a Scream Movie": 2, "In a Conjuring Universe Movie": 2,
     # purple
-    "Best Actor Oscar Winners": 3, "Best Actress Oscar Winners": 3, "Known by a Stage Name": 3,
+    "Best Actor Oscar Winners": 3, "Best Actress Oscar Winners": 3, "Played Both a Marvel and DC Character": 3,
+    "Played Bob Dylan": 3, "Played a Ghost": 3, "Played the Pope": 3,
     "Played Lex Luthor": 3, "Played Jesus": 3, "Played the Devil": 3, "Famously Played a 'John'": 3,
-    "Famously Played a 'Jack'": 3, "Two First Names": 3,
+    "Famously Played a 'Jack'": 3,
     **{t: 3 for t in HAND if t.startswith("Famously Played")}, "Last Name Is a Job": 3, "Animal in the Last Name": 3,
     "Nature in the Last Name": 3, "Food in the Name": 3, "Place Name in the Name": 3, "Car Brand in the Name": 3,
-    "Voiced a Toy Story Character": 3, "Voiced a Shrek Character": 3,
 }
 FIXED_PREFIX_TIER = {"First Name: ": 0, "Last Name: ": 0, "Initials: ": 1, "Names containing ": 2}
 
@@ -618,61 +786,83 @@ def tier_of(d):
 
 
 # ==========================================
-# 5. MEMORY (reuse limits)
+# 5. MEMORY (cooldowns, not lifetime caps, so groups recycle evenly and the batch never dries up)
 # ==========================================
+ONE_OFFS = {"Played Themselves", "Played a Vampire", "Played a Magician", "Played Bob Dylan", "Also Rock Musicians",
+            "Played a Ghost", "Former Pro Athletes", "Played a Robot or Android", "Played a Pirate",
+            "Played an Evil Queen", "Played a Chef", "Played a Nun", "Played Dracula", "Played the Pope",
+            "Played Santa", "Dated Brad Pitt", "Dated Ben Affleck"}
+SIMPLE_NAME_PREFIXES = ('First Name', 'Last Name', 'Initials')
+
+
+def group_kind(t):
+    """The flavor of a group, for variety rules: what kind of 'aha' it is."""
+    if t['family'] == 'name':
+        return 'simple_name' if t['title'].split(':')[0] in SIMPLE_NAME_PREFIXES else 'wordplay'
+    if t['title'] in ONE_OFFS:
+        return 'oneoff'
+    if t['title'].startswith('Famously Played'):
+        return 'charname'
+    return t['family']
+
+
 class Tracker:
-    # Max uses of one group across the whole batch (per family)
-    REUSE = {'tv': 30, 'franchise': 30, 'role': 15, 'award': 35, 'career': 30,
-             'archetype': 30, 'life': 30, 'name': 40}
-    SIMPLE_NAME_LIMIT = 20      # each "First Name: X" / "Last Name: X" / "Initials: X"
-    MOVIE_WINDOW = 50           # a movie can't repeat within this many puzzles
+    # Days before the same group can return (by family, overridden by kind)
+    COOLDOWN = {'movie': 50, 'tv': 30, 'franchise': 30, 'role': 21, 'award': 30, 'career': 21,
+                'archetype': 21, 'life': 21, 'name': 21}
+    KIND_COOLDOWN = {'simple_name': 21, 'wordplay': 21, 'oneoff': 30, 'charname': 30}
     TRIO_WINDOW = 150           # the same 3 actors can't anchor the same group within this many puzzles
 
     def __init__(self):
-        self.usage = Counter()
-        self.movie_last = {}
+        self.last_used = {}         # group -> last puzzle index
         self.trios = {}             # (trio, group) -> last puzzle index
         self.foursomes = set()      # exact same 4 actors for the same group: never again
+        self.last_four = {}         # group -> its most recent 4 actors
+        self.history = []           # per puzzle: [(group, kind, family, tier)]
+        self.last_kind = {}         # kind -> last puzzle index
 
-    TITLE_LIMIT = {"Best Actor Oscar Winners": 12, "Best Actress Oscar Winners": 12,
-                   "People's Sexiest Man Alive": 20, "Knighted or Made a Dame": 20,
-                   # curated name wordplay: about once every five weeks each
-                   **{t: 20 for t in NAME_LISTS}, "Hidden Colors": 20,
-                   "Known by a Stage Name": 20, "Voiced a Shrek Character": 20, "Voiced a Toy Story Character": 20}
+    def cooldown(self, t):
+        return self.KIND_COOLDOWN.get(group_kind(t), self.COOLDOWN[t['family']])
 
     def ok(self, t, names, idx):
-        if t['family'] == 'movie':
-            last = self.movie_last.get(t['ident'])
-            if last is not None and idx - last < self.MOVIE_WINDOW:
-                return False
-        else:
-            lim = self.REUSE[t['family']]
-            if t['title'].split(':')[0] in ('First Name', 'Last Name', 'Initials'):
-                lim = self.SIMPLE_NAME_LIMIT
-            lim = self.TITLE_LIMIT.get(t['title'], lim)
-            if self.usage[t['ident']] >= lim:
-                return False
+        last = self.last_used.get(t['ident'])
+        if last is not None and idx - last < self.cooldown(t):
+            return False
         if (tuple(sorted(names)), t['ident']) in self.foursomes:
+            return False
+        # A reprise never shares 3+ actors with the group's previous appearance, however long ago it was
+        if len(set(names) & self.last_four.get(t['ident'], set())) >= 3:
             return False
         return not any(idx - self.trios.get((trio, t['ident']), -10**9) < self.TRIO_WINDOW
                        for trio in itertools.combinations(sorted(names), 3))
 
     def add(self, t, names, idx):
-        if t['family'] == 'movie':
-            self.movie_last[t['ident']] = idx
-        self.usage[t['ident']] += 1
+        self.last_used[t['ident']] = idx
         self.foursomes.add((tuple(sorted(names)), t['ident']))
+        self.last_four[t['ident']] = set(names)
+        self.last_kind[group_kind(t)] = idx
         for trio in itertools.combinations(sorted(names), 3):
             self.trios[(trio, t['ident'])] = idx
 
 
 tracker = Tracker()
+franchise_count = 0
+simple_name_count = 0
+
+# Single-use groups (exactly 4 possible members, so they can only ever run once) are spread across the
+# batch: each gets an earliest day, evenly spaced, so two never land in the same week.
+_single = sorted(t['title'] for t in TEMPLATES if t['family'] != 'movie' and t['family'] != 'tv'
+                 and len(t['picks']) == 4)
+SINGLE_USE_AFTER = {title: round((k + 0.5) * TARGET / len(_single)) for k, title in enumerate(
+    random.Random(7).sample(_single, len(_single)))}
 
 # ==========================================
 # 6. PUZZLE ASSEMBLY
 # ==========================================
-SCREEN_W = {'movie': 0.52, 'tv': 0.28, 'franchise': 0.12, 'role': 0.08}
-OTHER_W = {'name': 0.4, 'award': 0.2, 'archetype': 0.15, 'career': 0.13, 'life': 0.12}
+SCREEN_W = {'movie': 0.42, 'tv': 0.22, 'franchise': 0.12, 'role': 0.24}
+OTHER_W = {'name': 0.32, 'award': 0.12, 'archetype': 0.12, 'career': 0.2, 'life': 0.24}
+SIMPLE_NAME_SHARE = 0.5        # "find the four Chrises" in at most about half of puzzles
+CANDIDATES = 6                 # valid boards built per day; the most interesting one ships
 BY_FAMILY = defaultdict(list)
 for _t in TEMPLATES:
     BY_FAMILY[_t['family']].append(_t)
@@ -720,8 +910,13 @@ def count_solutions(board, limit=2):
 
 
 def decoys(t, names, board):
-    """Actors elsewhere on the board who also fit this group (red herrings)."""
+    """Actors elsewhere on the board who also fit this group, even arguably (blocks ambiguity)."""
     return len((t['members'] & set(board)) - set(names))
+
+
+def herrings(t, names, board):
+    """Actors elsewhere on the board who clearly fit this group: real red herrings a player will weigh."""
+    return len((set(t['picks']) & set(board)) - set(names))
 
 
 def try_group(t, used_tiers, puzzle, idx):
@@ -750,7 +945,62 @@ def try_group(t, used_tiers, puzzle, idx):
     return None
 
 
-def generate_puzzle(idx, attempts=4000):
+def allowed(t, puzzle, idx, simple_ok, franchise_ok, relax=0):
+    """Per-puzzle variety rules, checked as each group is added. `relax` loosens them only on days
+    the strict rules can't fill: 1 allows a third movie cast; 2 also drops the name quota and TV spacing."""
+    fams = [g['family'] for g, _, _ in puzzle]
+    kinds = [group_kind(g) for g, _, _ in puzzle]
+    k = group_kind(t)
+    if any(g['ident'] == t['ident'] for g, _, _ in puzzle):
+        return False
+    if idx < SINGLE_USE_AFTER.get(t['title'], 0):
+        return False                                   # single-use group: wait for its slot in the year
+    if t['family'] == 'movie' and fams.count('movie') >= (3 if relax else 2):
+        return False
+    if t['family'] == 'tv' and ('tv' in fams or (relax < 2 and tracker.history
+                                                 and any(f == 'tv' for _, _, f, _ in tracker.history[-1]))):
+        return False                                   # one TV group, never two days running
+    if t['family'] == 'franchise' and (not franchise_ok or 'franchise' in fams):
+        return False
+    if k == 'simple_name' and ((not simple_ok and relax < 2) or 'simple_name' in kinds):
+        return False
+    if k in ('oneoff', 'charname', 'wordplay') and k in kinds:
+        return False
+    if len(puzzle) == 3 and len(set(fams + [t['family']])) < 3:
+        return False                                   # at least three kinds of group per puzzle
+    return True
+
+
+def interest(final, idx):
+    """Score a valid board: red herrings, variety, and freshness versus recent days."""
+    board = [n for _, ns, *_ in final for n in ns]
+    fams = [t['family'] for t, *_ in final]
+    kinds = [group_kind(t) for t, *_ in final]
+    h = sum(herrings(t, ns, board) > 0 for t, ns, *_ in final)
+    s = {0: 0.0, 1: 2.0, 2: 3.0}.get(h, 2.5)                     # one or two real red herrings is the sweet spot
+    s += 0.6 * (len(set(fams)) - 3)                               # more kinds of group
+    s -= 1.0 if fams.count('movie') == 2 else 0.0                 # prefer a single movie cast
+    purple = next(group_kind(t) for t, _, _, tier, _ in final if tier == 3)
+    if tracker.history:
+        prev_purple = next(k for _, k, _, tier in tracker.history[-1] if tier == 3)
+        s -= 1.0 if purple == prev_purple else 0.0                # vary the kind of 'aha' in the hardest slot
+        prev_kinds = {k for _, k, _, _ in tracker.history[-1]}
+        s -= 0.3 * len(set(kinds) & prev_kinds)                   # don't feel like yesterday
+    since = idx - tracker.last_kind.get('oneoff', -100)
+    if 'oneoff' in kinds:
+        s += 1.5 if since >= 5 else -1.0                          # a one-off texture group about weekly
+    for t, *_ in final:
+        last = tracker.last_used.get(t['ident'])
+        if last is not None and idx - last <= 90:
+            s -= 0.3                                              # seen fairly recently
+    return s + random.random() * 0.2
+
+
+def generate_puzzle(idx, attempts=4000, relax=0):
+    global franchise_count, simple_name_count
+    franchise_ok = franchise_count < FRANCHISE_SHARE * (idx + 1)
+    simple_ok = simple_name_count < SIMPLE_NAME_SHARE * (idx + 1)
+    candidates = []
     for _ in range(attempts):
         puzzle, used_tiers, n_screen = [], set(), 0
         for slot in ['screen', 'other', 'any', 'any']:
@@ -760,10 +1010,8 @@ def generate_puzzle(idx, attempts=4000):
                 if kind == 'screen' and n_screen >= MAX_SCREEN:
                     kind = 'other'
                 t = pick_template(SCREEN_W if kind == 'screen' else OTHER_W)
-                if t is None or any(g['ident'] == t['ident'] for g, _, _ in puzzle):
+                if t is None or not allowed(t, puzzle, idx, simple_ok, franchise_ok, relax):
                     continue
-                if t['family'] == 'tv' and any(g['family'] == 'tv' for g, _, _ in puzzle) and random.random() < 0.7:
-                    continue  # a second TV group is allowed but rare
                 res = try_group(t, used_tiers, puzzle, idx)
                 if res:
                     names, d, tier = res
@@ -773,23 +1021,38 @@ def generate_puzzle(idx, attempts=4000):
                     break
             if not placed:
                 break
-        if len(puzzle) == 4:
-            board = [n for _, ns, _ in puzzle for n in ns]
-            # Red herrings make a group harder: each decoy on the board bumps it up a tier.
-            final = []
-            for t, names, (d, base) in puzzle:
-                dc = decoys(t, names, board)
-                final.append((t, names, d, min(3, base + dc), dc))
-            if sorted(f[3] for f in final) != [0, 1, 2, 3]:
-                continue
-            if count_solutions(board) != 1:
-                continue
-            for t, names, *_ in final:
-                tracker.add(t, names, idx)
-            return [dict(title=t['title'], type=t['family'], tier=tier, decoys=dc, difficulty=round(d, 3),
-                         actors=[dict(name=n, profile_path=PROFILE[n] or None) for n in names])
-                    for t, names, d, tier, dc in sorted(final, key=lambda x: x[3])]
-    return None
+        if len(puzzle) != 4:
+            continue
+        board = [n for _, ns, _ in puzzle for n in ns]
+        # Red herrings add spice, but the tier reflects the group itself
+        final = [(t, names, d, base, decoys(t, names, board)) for t, names, (d, base) in puzzle]
+        if any(f[4] > 2 for f in final):
+            continue
+        if sorted(f[3] for f in final) != [0, 1, 2, 3]:
+            continue
+        if count_solutions(board) != 1:
+            continue
+        candidates.append((interest(final, idx), final))
+        if len(candidates) >= CANDIDATES:
+            break
+    if not candidates:
+        return None
+    _, final = max(candidates, key=lambda c: c[0])
+    franchise_count += any(t['family'] == 'franchise' for t, *_ in final)
+    simple_name_count += any(group_kind(t) == 'simple_name' for t, *_ in final)
+    for t, names, *_ in final:
+        tracker.add(t, names, idx)
+    tracker.history.append([(t['ident'], group_kind(t), t['family'], tier) for t, _, _, tier, _ in final])
+    board = [n for _, ns, *_ in final for n in ns]
+
+    def actor(t, n):
+        a = dict(name=n, profile_path=PROFILE[n] or None)
+        if t['roles'].get(n):
+            a['role'] = t['roles'][n]      # shown on reveal, e.g. "Michael J. Fox (McFly)"
+        return a
+    return [dict(title=t['title'], type=t['family'], tier=tier, decoys=dc, herrings=herrings(t, names, board),
+                 difficulty=round(d, 3), actors=[actor(t, n) for n in names])
+            for t, names, d, tier, dc in sorted(final, key=lambda x: x[3])]
 
 
 def calibrate(samples=8000):
@@ -809,27 +1072,27 @@ def main():
     fam = Counter(t['family'] for t in TEMPLATES)
     print(f'{len(TEMPLATES)} group templates {dict(fam)}, {len(POOL)} actors')
 
-    try:
-        old = json.load(open(OUTPUT))
-    except FileNotFoundError:
-        old = []
-    today_idx = (date.today() - START_DATE).days
-    kept = old[:today_idx]
-    print(f'Keeping {len(kept)} published puzzles; new puzzles start today (puzzle #{today_idx + 1})')
-
     new = []
+    relaxed = Counter()
     while len(new) < TARGET:
-        p = generate_puzzle(len(new))
+        p = None
+        for relax in (0, 1, 2):     # strict rules first; loosen only if the day can't be filled
+            p = generate_puzzle(len(new), attempts=1500 if relax < 2 else 4000, relax=relax)
+            if p is not None:
+                relaxed[relax] += 1
+                break
         if p is None:
-            print(f'  Stalled at {len(new)} new puzzles: add more groups or data to go further.')
+            print(f'  Stalled at {len(new)} puzzles: add more groups or data to go further.')
             break
         new.append(p)
         if len(new) % 50 == 0:
             print(f'  [{len(new)}/{TARGET}]', flush=True)
+    print(f'Rule loosening: {relaxed[0]} strict, {relaxed[1]} allowed a 3rd movie, {relaxed[2]} fully relaxed')
 
     with open(OUTPUT, 'w') as f:
-        json.dump(kept + new, f, indent=1)
-    print(f'Saved {len(kept)} kept + {len(new)} new = {len(kept) + len(new)} puzzles to {OUTPUT}')
+        json.dump(new, f, indent=1)
+    print(f'Saved {len(new)} puzzles to {OUTPUT} (#1 = {START_DATE}); '
+          f'{franchise_count} with a franchise group ({franchise_count / max(1, len(new)):.0%})')
 
 
 if __name__ == '__main__':
