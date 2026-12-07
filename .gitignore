@@ -35,3 +35,4 @@ experiments/rpg/assets/_extracted/
 
 # Hollywood Connections TMDB cache
 scripts/hollywood_connections/.cache/
+experiments/rpg/tools/anim_check/vendor_three/
