@@ -136,6 +136,14 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
   const fwdR = worldPos(B.lowerarm_r).sub(worldPos(B.hand_r)).applyQuaternion(HrB.clone().invert()).normalize();
   const fwdL = worldPos(B.lowerarm_l).sub(worldPos(B.hand_l)).applyQuaternion(HlB.clone().invert()).normalize();
   let flipR = null, prevL = null, prevSwivel = 0;
+  const duckRec = [], headRec = [];
+  let duckSmooth = null, headSmooth = null, headGaze = null;
+  // average each frame with its neighbours around the loop (triangle weights, +-r frames)
+  const smoothLoop = (arr, r, mix) => arr.map((_, i) => {
+    const vals = [];
+    for (let k = -r; k <= r; k++) vals.push([arr[(((i + k) % arr.length) + arr.length) % arr.length], (r + 1 - Math.abs(k)) / ((r + 1) * (r + 1))]);
+    return mix(vals);
+  });
   // the head as a ball: from the head bone, a little further along the neck-to-head line
   const HEAD_CLEAR = 0.21; // head radius plus arm thickness
   const headCenter = () => { const h = worldPos(B.Head), nk = worldPos(B.neck_01); return h.clone().add(h.clone().sub(nk).normalize().multiplyScalar(0.12)); };
@@ -246,17 +254,38 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
     // you'd move your head out of your own swing), as little as it takes
     const armClear = () => { const hc = headCenter(); return Math.min(...[['upperarm_l', 'lowerarm_l'], ['lowerarm_l', 'hand_l'], ['upperarm_r', 'lowerarm_r'], ['lowerarm_r', 'hand_r']].map(([a, b]) => segDist(hc, worldPos(B[a]), worldPos(B[b])))); };
     const neckQ = B.neck_01.quaternion.clone();
-    let duck = { cost: Infinity };
-    for (const roll of [0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.6]) for (const pitch of [0, -0.12, -0.24, -0.36, 0.12, 0.24]) { // roll < 0: toward the left shoulder
-      B.neck_01.quaternion.copy(neckQ);
-      B.neck_01.updateMatrixWorld(true);
-      rotateWorld(B.neck_01, new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, 0, roll)));
-      const cost = Math.max(0, HEAD_CLEAR - armClear()) * 50 + Math.abs(roll) + Math.abs(pitch);
-      if (cost < duck.cost) duck = { cost, q: B.neck_01.quaternion.clone() };
+    const duckBy = (roll, pitch) => { B.neck_01.quaternion.copy(neckQ); B.neck_01.updateMatrixWorld(true); rotateWorld(B.neck_01, new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, 0, roll))); };
+    if (lap === 0) {
+      let duck = { cost: Infinity };
+      for (const roll of [0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.6]) for (const pitch of [0, -0.12, -0.24, -0.36, 0.12, 0.24]) { // roll < 0: toward the left shoulder
+        duckBy(roll, pitch);
+        const cost = Math.max(0, HEAD_CLEAR - armClear()) * 50 + Math.abs(roll) + Math.abs(pitch);
+        if (cost < duck.cost) duck = { cost, roll, pitch };
+      }
+      duckBy(duck.roll, duck.pitch);
+      duckRec[f] = [duck.roll, duck.pitch];
+      headRec[f] = worldQuat(B.Head);
+      continue;
     }
-    B.neck_01.quaternion.copy(duck.q);
-    B.neck_01.updateMatrixWorld(true);
-    if (lap === 0) continue;
+    // recorded lap: the duck and the head's facing, smoothed over the whole loop, so the head moves
+    // in one slow, steady arc instead of bobbing frame to frame
+    if (!duckSmooth) {
+      duckSmooth = smoothLoop(duckRec.map((d) => d.slice()), 6, (vals) => [0, 1].map((j) => vals.reduce((t, [v, w]) => t + v[j] * w, 0)));
+      headSmooth = smoothLoop(headRec, 6, (vals) => {
+        const q0 = vals[0][0], acc = new THREE.Quaternion(0, 0, 0, 0);
+        for (const [q, w] of vals) { const sg = q.dot(q0) < 0 ? -w : w; acc.x += q.x * sg; acc.y += q.y * sg; acc.z += q.z * sg; acc.w += q.w * sg; }
+        return acc.normalize();
+      });
+      headGaze = smoothLoop(headSmooth, Math.floor(n / 2) - 1, (vals) => {
+        const q0 = vals[0][0], acc = new THREE.Quaternion(0, 0, 0, 0);
+        for (const [q, w] of vals) { const sg = q.dot(q0) < 0 ? -w : w; acc.x += q.x * sg; acc.y += q.y * sg; acc.z += q.z * sg; acc.w += q.w * sg; }
+        return acc.normalize();
+      })[0];
+    }
+    // smoothing shaves the duck's peaks, so lean a little further to keep the clearance
+    duckBy(...duckSmooth[f % n].map((v) => v * 1.4));
+    // the eyes stay on the work: half way between the smoothed facing and one steady gaze
+    setWorldQuat(B.Head, headSmooth[f % n].clone().slerp(headGaze, 0.5));
     times.push(u * swing.duration);
     bones.forEach((b, i) => quats[i].push(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w));
     pelvisPos.push(B.pelvis.position.x, B.pelvis.position.y, B.pelvis.position.z);
