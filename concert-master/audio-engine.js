@@ -6018,6 +6018,7 @@ export class ConcertAudioController {
     this._mediaInitialOffset = 0;
     this._mediaPlayCalledCtx = this.ctx ? this.ctx.currentTime : 0;
     this._spinupRecorded = false;
+    this._mediaSeekHold = !preservePreRollClock; // (a seek / resume: the clock waits for the audio, see getSongTime)
     try {
       if (Math.abs(this.mediaEl.currentTime - clamped) > 0.02) {
         this.mediaEl.currentTime = clamped;
@@ -6171,6 +6172,16 @@ export class ConcertAudioController {
       }
       const raw = this.mediaEl.currentTime || 0;
       if (!this._mediaOffsetLocked) {
+        // (after a seek -- a click on the timeline, or resuming -- the clock waits for the audio: a remote recording can
+        // take half a second to fetch the new spot, and if the clock ran on meanwhile, the offset locked below would
+        // bake that wait in and the keys would run ~0.5s ahead of the music until the next pause; user, Dec 6: "When I
+        // click in the track, sometimes the audio and playback track desync ... the song was ~0.5s behind the keys.
+        // Pausing/unpausing with escape fixes it". The song's start keeps its pre-roll clock.)
+        if (this._mediaSeekHold && (this.mediaEl.paused || this.mediaEl.seeking || raw < this._mediaStartTarget + 0.02)) {
+          this.songOffsetAtStart = this._mediaStartTarget;
+          this.ctxTimeAtStart = now;
+          est = this._mediaStartTarget;
+        }
         if (!this.mediaEl.paused && !this.mediaEl.seeking && raw >= this._mediaStartTarget + 0.05) {
           this._mediaOffsetLocked = true;
           this._mediaInitialOffset = raw - est;

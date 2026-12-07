@@ -364,15 +364,37 @@ export class StageRenderer {
       const p1R = this._project(1.02, z1, curveState);
 
       const depthAlpha = (1 - z0 * 0.72) * 0.88;
-      // Subtle alternating acoustic stageplank shimmer moving with worldTravel
-      const stripe = Math.sin((z0 * 14 - this.worldTravel * 2.2) * Math.PI) > 0 ? 1.5 : 0;
-      ctx.fillStyle = `hsla(222, 26%, ${6.5 + stripe + inten * 2.5}%, ${depthAlpha})`;
+      ctx.fillStyle = `hsla(222, 26%, ${6.5 + inten * 2.5}%, ${depthAlpha})`;
 
       ctx.beginPath();
       ctx.moveTo(p1L.x, p1L.y);
       ctx.lineTo(p1R.x, p1R.y);
       ctx.lineTo(p0R.x, p0R.y);
       ctx.lineTo(p0L.x, p0L.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Subtle alternating stage planks moving with worldTravel, drawn at their exact edges (not snapped to the deck's 34
+    // segments, which made them jump a segment at a time: user, Dec 6, "The light/dark grey background on the track is
+    // not updating smoothly on some songs")
+    const phase = (((this.worldTravel * 2.2) % 2) + 2) % 2;
+    for (let k = -1; k < 8; k++) {
+      const za = Math.max(0, (2 * k + phase) / 14);
+      const zb = Math.min(1, (2 * k + 1 + phase) / 14);
+      if (zb <= za) continue;
+      const steps = Math.max(2, Math.ceil((zb - za) * SEGMENTS * 2));
+      ctx.fillStyle = `rgba(214, 222, 240, ${0.016 * (1 - (za + zb) * 0.36)})`;
+      ctx.beginPath();
+      for (let q = 0; q <= steps; q++) {
+        const p = this._project(-1.02, za + ((zb - za) * q) / steps, curveState);
+        if (q === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      for (let q = steps; q >= 0; q--) {
+        const p = this._project(1.02, za + ((zb - za) * q) / steps, curveState);
+        ctx.lineTo(p.x, p.y);
+      }
       ctx.closePath();
       ctx.fill();
     }
