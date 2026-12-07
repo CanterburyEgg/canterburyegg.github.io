@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Animation Sandbox · Second System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg: #11151d; --panel: rgba(20, 25, 35, 0.92); --line: #2c3444; --text: #e6e9ef; --dim: #8d97a8; --gold: #ffd23f; --on: #3a4a66; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px 'Exo 2', sans-serif; overflow: hidden; }
+  canvas { display: block; }
+  #panel { position: fixed; top: 12px; left: 12px; bottom: 12px; width: 300px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; overflow-y: auto; }
+  h1 { font: 700 15px 'Syncopate', sans-serif; letter-spacing: 2px; margin: 0 0 10px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); margin: 14px 0 6px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 5px; }
+  button { font: 600 13px 'Exo 2', sans-serif; color: var(--text); background: #1c2230; border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; cursor: pointer; }
+  button:hover { border-color: #4a5670; }
+  button.on { background: var(--on); border-color: var(--gold); }
+  select, input[type=range] { width: 100%; }
+  select { font: 13px 'Exo 2', sans-serif; background: #1c2230; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 5px; }
+  label { display: block; color: var(--dim); font-size: 12px; margin-top: 6px; }
+  #status { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px; font-size: 13px; white-space: nowrap; }
+  #status b { color: var(--gold); }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); pointer-events: none; }
+  .hint { color: var(--dim); font-size: 12px; margin-top: 4px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="loading">Loading character…</div>
+<div id="panel">
+  <h1>ANIMATION SANDBOX</h1>
+  <div class="hint">Every action plays exactly the way the game plays it: same clip, speed, tool and grip.</div>
+  <h2>Character</h2>
+  <select id="who"></select>
+  <h2>Moving</h2><div class="row" id="g-move"></div>
+  <label><input type="checkbox" id="treadmill" checked /> moving ground (shows foot slide)</label>
+  <h2>Gathering</h2><div class="row" id="g-gather"></div>
+  <h2>People</h2><div class="row" id="g-social"></div>
+  <h2>Weapon</h2>
+  <select id="weapon"></select>
+  <div class="row" id="g-combat" style="margin-top:6px"></div>
+  <h2>Abilities</h2><div class="row" id="g-abil"></div>
+  <h2>Getting hurt</h2><div class="row" id="g-hurt"></div>
+  <h2>Playback</h2>
+  <div class="row"><button id="pause">Pause</button><button id="step">Step ▸</button></div>
+  <label>Speed <span id="speedv">1.00×</span><input id="speed" type="range" min="0.1" max="2" step="0.05" value="1" /></label>
+  <h2>Camera</h2><div class="row" id="g-cam"></div>
+  <div class="hint">Drag to orbit, scroll to zoom.</div>
+</div>
+<div id="status"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+// Animation sandbox: the player character doing every common action, the way main.js plays it.
+// If the game's choice of clip, speed or grip changes, mirror it in ACTIONS below.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createCharacter, createToolMesh, attachToHand, ATTACK_CLIPS, CLIPS } from '../js/player_character.js';
+import { PRESETS } from '../data/presets.js';
+import { ABILITIES, WEAPON_ABILITIES } from '../data/abilities.js';
+import { MELEE_WEAPONS, RANGED_WEAPONS } from '../data/equipment.js';
+import { TICK } from '../js/combat.js';
+import { listSlots } from '../js/save.js';
+
+// ---------- scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#a9c4d4');
+scene.add(new THREE.HemisphereLight('#ffffff', '#4a5060', 1.15));
+const sun = new THREE.DirectionalLight('#fff4e4', 1.9);
+sun.position.set(2.5, 5, 3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
+scene.add(sun);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(12, 48), new THREE.MeshStandardMaterial({ color: '#5f8c74' }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+// stripes that scroll under the feet at the character's ground speed, so foot slide shows
+const stripes = new THREE.Group(); scene.add(stripes);
+for (let i = -24; i <= 24; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3, i % 4 ? 0.015 : 0.035), new THREE.MeshBasicMaterial({ color: i % 4 ? '#4f7863' : '#d9c46a' }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.003, i * 0.25); stripes.add(m);
+}
+// a rock to mine and a stump to chop, placed where the swings land
+const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), new THREE.MeshStandardMaterial({ color: '#7a7480', flatShading: true }));
+rock.position.set(0, 0.22, 0.95); rock.scale.y = 0.75; rock.castShadow = true; scene.add(rock);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 60);
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+const CAMS = { '¾ view': [2.8, 1.7, 3.0], Front: [0, 1.3, 4], Side: [4, 1.3, 0], Back: [0, 1.6, -4], Close: [1.2, 1.6, 1.4], 'Game view': [6, 7, 6] };
+function setCam(name) { const p = CAMS[name]; cam.position.fromArray(p); controls.target.set(0, name === 'Game view' ? 0.6 : 0.95, 0.2); controls.update(); }
+setCam('¾ view');
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+
+// ---------- character ----------
+let char = null, tool = null, building = 0;
+async function buildCharacter(look) {
+  const token = ++building;
+  document.getElementById('loading').style.display = 'flex';
+  const c = await createCharacter(look, { cellFrac: 0.0025 });
+  if (token !== building) { c.dispose(); return; }
+  if (char) char.dispose();
+  char = c;
+  char.root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  scene.add(char.root);
+  tool = createToolMesh();
+  attachToHand(char, tool.group);
+  document.getElementById('loading').style.display = 'none';
+  run(current || ACTIONS.idle);
+}
+
+// ---------- actions (mirrors main.js) ----------
+const BASE_SPEED = 4.4; // m/s, the game's run speed
+const weaponById = Object.fromEntries([...MELEE_WEAPONS, ...RANGED_WEAPONS].map((w) => [w.id, w]));
+const weaponSel = document.getElementById('weapon');
+weaponSel.innerHTML = '<option value="">Fists</option>' + [...MELEE_WEAPONS, ...RANGED_WEAPONS].map((w) => `<option value="${w.id}">${w.name}</option>`).join('');
+weaponSel.value = 'bismuth_machete';
+const weapon = () => weaponById[weaponSel.value] || { kind: 'fists', ticks: 4, style: 'melee' };
+const isGun = (w) => w.kind === 'revolver' || w.kind === 'rifle';
+
+const ACTIONS = {
+  idle: { group: 'move', label: 'Idle', clip: 'idle' },
+  walk: { group: 'move', label: 'Walk', clip: 'walk', speed: 1.4 },
+  run: { group: 'move', label: 'Run', clip: 'Sprint_Loop', ts: BASE_SPEED / 3.3, speed: BASE_SPEED, note: 'the game runs on the sprint clip at 1.33×' },
+  jog: { group: 'move', label: 'Jog (unused)', clip: 'Jog_Fwd_Loop', ts: 1.6, speed: BASE_SPEED, note: 'what the run looked like on the jog clip' },
+  mine: { group: 'gather', label: 'Mine', clip: 'pick', ts: 0.9, tool: 'pick', note: 'two-handed swing, authored in code (authored_clips.js)' },
+  chop: { group: 'gather', label: 'Chop', clip: 'hatchet', ts: 0.9, tool: 'hatchet' },
+  cut: { group: 'gather', label: 'Cut', clip: 'sickle', ts: 0.9, tool: 'sickle' },
+  harvest: { group: 'gather', label: 'Harvest', clip: 'gloves', ts: 1 },
+  talk: { group: 'social', label: 'Talk', clip: 'talk' },
+  interact: { group: 'social', label: 'Interact', clip: 'interact', oneShot: true },
+  pickup: { group: 'social', label: 'Pick up', clip: 'pickup', oneShot: true },
+  cheer: { group: 'social', label: 'Level up', clip: 'cheer', oneShot: true },
+  guard: { group: 'combat', label: 'Guard', guard: true },
+  attack: { group: 'combat', label: 'Auto-attack', attack: true, note: 'swings on the weapon\'s tick timer, alternating clips' },
+  hit: { group: 'hurt', label: 'Take a hit', clip: 'hit', oneShot: true, base: 'guard' },
+  death: { group: 'hurt', label: 'Die', clip: 'death', oneShot: true, hold: true },
+  getup: { group: 'hurt', label: 'Get up', clip: 'getUp', oneShot: true },
+};
+// one button per ability; picking one switches to a weapon that has it
+for (const [id, a] of Object.entries(ABILITIES)) {
+  ACTIONS['ab_' + id] = { group: 'abil', label: a.name, clip: a.clip, oneShot: true, base: 'guard', abilityOf: id };
+}
+
+let current = null, swingT = 0, swingN = 0, repeatT = 0, paused = false;
+const speedEl = document.getElementById('speed');
+const mult = () => +speedEl.value;
+function guardClip() { return isGun(weapon()) ? 'aim' : 'guard'; }
+function heldFor(a) {
+  if (a.tool) return a.tool;
+  if (a.guard || a.attack || a.base === 'guard' || a.abilityOf) { const w = weapon(); return w.kind === 'fists' ? null : w.kind; }
+  return null;
+}
+function run(a) {
+  current = a;
+  if (a.abilityOf && !(WEAPON_ABILITIES[weaponSel.value] || []).includes(a.abilityOf)) {
+    const w = Object.keys(WEAPON_ABILITIES).find((id) => WEAPON_ABILITIES[id].includes(a.abilityOf));
+    if (w) weaponSel.value = w;
+  }
+  if (!char) return;
+  tool.show(heldFor(a), '#c9a2e8');
+  swingT = 0; repeatT = 0;
+  if (a.guard || a.attack) char.play(guardClip(), { fade: 0.2, timeScale: mult(), restart: true });
+  else if (a.oneShot) {
+    char.play(a.base === 'guard' ? guardClip() : a.base || 'idle', { fade: 0.15, timeScale: mult() }); // what it settles back into
+    char.play(a.clip, { timeScale: mult() });
+    repeatT = char.clipDuration(a.clip) / mult() + 0.8;
+  } else char.play(a.clip, { fade: 0.2, timeScale: (a.ts || 1) * mult(), restart: true });
+  document.querySelectorAll('#panel button[data-a]').forEach((b) => b.classList.toggle('on', ACTIONS[b.dataset.a] === a));
+}
+
+// ---------- UI ----------
+for (const [id, a] of Object.entries(ACTIONS)) {
+  const b = document.createElement('button');
+  b.textContent = a.label; b.dataset.a = id;
+  b.onclick = () => run(a);
+  document.getElementById('g-' + a.group).appendChild(b);
+}
+for (const name of Object.keys(CAMS)) {
+  const b = document.createElement('button'); b.textContent = name; b.onclick = () => setCam(name);
+  document.getElementById('g-cam').appendChild(b);
+}
+speedEl.oninput = () => { document.getElementById('speedv').textContent = mult().toFixed(2) + '×'; if (current) run(current); };
+weaponSel.onchange = () => { if (current) run(current); };
+document.getElementById('pause').onclick = (e) => { paused = !paused; e.target.textContent = paused ? 'Play' : 'Pause'; e.target.classList.toggle('on', paused); };
+document.getElementById('step').onclick = () => { paused = true; const p = document.getElementById('pause'); p.textContent = 'Play'; p.classList.add('on'); advance(1 / 30); };
+
+// characters: the presets, plus any saved drifters on this machine
+const who = document.getElementById('who');
+const looks = {};
+for (const p of PRESETS) { looks['preset:' + p.id] = p.look; who.add(new Option(`${p.name} (preset)`, 'preset:' + p.id)); }
+try {
+  for (const s of await listSlots()) if (s.data && s.data.look) { looks['slot:' + s.id] = s.data.look; who.add(new Option(`${s.data.name || 'Drifter'} (your save)`, 'slot:' + s.id)); }
+} catch (e) { /* no saves or no IndexedDB: presets only */ }
+const q = new URLSearchParams(location.search);
+who.value = q.get('who') && looks[q.get('who')] ? q.get('who') : [...who.options].find((o) => o.value.startsWith('slot:'))?.value || 'preset:courier';
+who.onchange = () => buildCharacter(looks[who.value]);
+
+// ---------- loop ----------
+const statusEl = document.getElementById('status');
+function advance(dt) {
+  if (!char || !current) return;
+  const a = current;
+  // auto-attack: the game swings every ticks x TICK seconds, alternating the weapon's clips
+  if (a.attack) {
+    swingT -= dt;
+    if (swingT <= 0) {
+      const w = weapon();
+      const list = ATTACK_CLIPS[w.kind] || ATTACK_CLIPS.fists;
+      const clip = list[(swingN = swingN + 1) % list.length];
+      const dur = char.clipDuration(clip) || 1;
+      char.play(clip, { timeScale: Math.max(1, dur / (w.ticks * TICK * 0.95)) * mult() });
+      swingT = (w.ticks * TICK) / mult();
+    }
+  }
+  // one-shots repeat so you can keep watching them (death holds until you pick something else)
+  if (a.oneShot && !a.hold) { repeatT -= dt; if (repeatT <= 0) run(a); }
+  char.update(dt);
+  if (a.speed && document.getElementById('treadmill').checked) stripes.position.z = (((stripes.position.z - a.speed * dt) % 1) + 1) % 1 - 0.5;
+  rock.visible = a === ACTIONS.mine;
+  statusEl.innerHTML = `<b>${a.label}</b> · clip ${a.oneShot ? (CLIPS[a.clip] || a.clip) : char.clip || '-'}${a.note ? ' · ' + a.note : ''}${a.attack ? ` · ${(weapon().ticks * TICK).toFixed(1)}s per swing` : ''}`;
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused) advance(dt);
+  controls.update();
+  renderer.render(scene, cam);
+  requestAnimationFrame(loop);
+}
+await buildCharacter(looks[who.value]);
+requestAnimationFrame(loop);
+// headless hooks
+window.__sandbox = { run: (id) => run(ACTIONS[id]), setCam, advance, get char() { return char; }, actions: () => Object.keys(ACTIONS), weapon: (id) => { weaponSel.value = id; } };
+window.__ready = true;
+</script>
+</body>
+</html>

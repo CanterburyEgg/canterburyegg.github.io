@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { BODY_PATHS, HAIR_PATHS, BEARD_PATH, BROW_PATHS, buildFacetedHuman, headBoxOf } from './faceted_human.js';
 import { DEFAULT_LOOK, lookToOpts } from './character_look.js';
+import { bakeTwoHandSwing } from './authored_clips.js';
 export { DEFAULT_LOOK, randomLook, lookToOpts } from './character_look.js';
 
 const DIR = new URL('../assets/characters/', import.meta.url).href; // relative to this module, so any page can load it
@@ -24,7 +25,7 @@ const load = (path) => {
 // Clip names by role. Gathering picks a clip per tool.
 export const CLIPS = {
   idle: 'Idle_Loop', walk: 'Walk_Loop', run: 'Jog_Fwd_Loop',
-  pick: 'TreeChopping_Loop', hatchet: 'TreeChopping_Loop', sickle: 'Farm_Harvest', gloves: 'Fixing_Kneeling',
+  pick: 'Mining_TwoHand', hatchet: 'TreeChopping_Loop', sickle: 'Farm_Harvest', gloves: 'Fixing_Kneeling',
   // interact: a reach-and-open (the old Interact clip kneels first, then points)
   interact: 'Chest_Open', cheer: 'Yes', pickup: 'PickUp_Table', talk: 'Idle_Talking_Loop',
   guard: 'Sword_Idle', hit: 'Hit_Chest', death: 'Death01', getUp: 'LayToIdle', shoot: 'Pistol_Shoot', aim: 'Pistol_Idle_Loop',
@@ -73,10 +74,15 @@ export async function createCharacter(look, { cellFrac = 0.002 } = {}) {
   const mixer = new THREE.AnimationMixer(built.root);
   const hand = built.mesh.skeleton.bones.find((b) => b.name === 'hand_r') || null;
   let current = null, currentName = null, oneShot = null;
+  // clips authored in code for this body (authored_clips.js), looked up before the shared library
+  const own = new Map();
+  const swing = clips.get('Sword_Idle') && bakeTwoHandSwing({ root: built.root, skeleton: built.mesh.skeleton, mixer, base: clips.get('Sword_Idle'), grip: PICK_GRIP });
+  if (swing) own.set(swing.name, swing);
+  const clipOf = (name) => own.get(name) || clips.get(name);
 
   function play(roleOrClip, { fade = 0.2, timeScale = 1, restart = false } = {}) {
     const name = CLIPS[roleOrClip] || roleOrClip;
-    const clip = clips.get(name);
+    const clip = clipOf(name);
     if (!clip) return;
     if (ONE_SHOTS.has(name)) {
       // hold: stay on the last frame (death) until something else plays
@@ -136,7 +142,7 @@ export async function createCharacter(look, { cellFrac = 0.002 } = {}) {
   root.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
   // Jump the current clip to time t (seconds) and pose immediately (dev tools, previews).
   function seek(t) { if (current) { current.time = t; current.weight = 1; current.setEffectiveWeight(1); mixer.update(0); lean = leanGoal; if (Math.abs(lean) > 0.001) for (const b of spine) b.rotateX(lean / spine.length); } }
-  const clipDuration = (roleOrClip) => { const c = clips.get(CLIPS[roleOrClip] || roleOrClip); return c ? c.duration : 0; };
+  const clipDuration = (roleOrClip) => { const c = clipOf(CLIPS[roleOrClip] || roleOrClip); return c ? c.duration : 0; };
   return { root, mesh: built.mesh, face: built.face, tris: built.tris, play, update, seek, clipDuration, setLean, hand, dispose, get clip() { return currentName; } };
 }
 
@@ -170,14 +176,18 @@ export const GRIP = { pos: [0, 0.08, 0], rot: [0, 3.4, 0.8, 'ZYX'] };
 export const BLADE_GRIP = { pos: [0, 0.08, 0], rot: [3.665, 6.021, 4.4506, 'XYZ'], flip: true };
 // Guns (solved with __solveAim on Pistol_Idle_Loop): barrel level and straight ahead, sights up.
 export const GUN_GRIP = { pos: [0, 0.03, 0], rot: [-0.2169, -0.041, -0.0313, 'XYZ'] };
-const GRIP_OF = { machete: BLADE_GRIP, cleaver: BLADE_GRIP, maul: BLADE_GRIP, spear: BLADE_GRIP, revolver: GUN_GRIP, rifle: GUN_GRIP };
+// The pick is held in both hands (authored_clips.js): same grip, but the right hand sits partway up
+// the handle (slide) so the left hand fits below it near the end.
+export const PICK_GRIP = { pos: GRIP.pos, rot: GRIP.rot, slide: 0.22 };
+const GRIP_OF = { pick: PICK_GRIP, machete: BLADE_GRIP, cleaver: BLADE_GRIP, maul: BLADE_GRIP, spear: BLADE_GRIP, revolver: GUN_GRIP, rifle: GUN_GRIP };
 const FLIP_Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
 function applyGrip(inner, g) {
   inner.position.fromArray(g.pos);
   inner.rotation.fromArray(g.rot);
   if (g.flip) inner.quaternion.premultiply(FLIP_Q);
+  if (g.slide) inner.position.sub(new THREE.Vector3(0, g.slide, 0).applyQuaternion(inner.quaternion));
 }
-const HANDLE_LEN = { pick: 0.62, hatchet: 0.62, sickle: 0.32, machete: 0.16, cleaver: 0.2, maul: 0.75, spear: 1.5, revolver: 0, rifle: 0 };
+const HANDLE_LEN = { pick: 0.74, hatchet: 0.62, sickle: 0.32, machete: 0.16, cleaver: 0.2, maul: 0.75, spear: 1.5, revolver: 0, rifle: 0 };
 export function createToolMesh() {
   const group = new THREE.Group();
   const heads = {};
@@ -195,7 +205,7 @@ export function createToolMesh() {
     prong.position.z = side * 0.11;
     pick.add(prong);
   }
-  pick.position.y = 0.48;
+  pick.position.y = 0.6; // long two-handed haft (HANDLE_LEN)
   const hatchet = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.11, 0.15), metal); // blade edge toward +Z
   hatchet.position.set(0, 0.46, 0.08);
   const sickle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.014, 4, 10, Math.PI * 1.1), metal);

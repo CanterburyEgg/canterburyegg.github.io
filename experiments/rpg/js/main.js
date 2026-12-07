@@ -1531,7 +1531,7 @@ function updateQuirks(dt) {
   if (quirkStatusEl.textContent !== txt) { quirkStatusEl.textContent = txt; quirkStatusEl.style.display = txt ? 'block' : 'none'; }
 }
 
-const PICK_LEAN = 0.7; // radians of extra forward bend while mining (animation audit)
+const PICK_LEAN = 0; // the two-handed swing (authored_clips.js) bends over on its own
 // Pick the player's clip from what they're doing: gathering (per tool), moving, or idle.
 let cheerAfterSwing = false;
 function updatePlayerAnimation(dt) {
