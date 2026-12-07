@@ -1,317 +1,331 @@
 {
-  "_about": "Jupiter (USAF Band wind-ensemble recording, charted from the orchestral MusicXML). Places where the band arrangement differs from the orchestral score, confirmed by ear. Same entry types as the other songs' corrections files (score seconds).",
-  "merge": [
-    {
-      "staff": "Oboe",
-      "start": 90.5,
-      "end": 91.9,
-      "midi": 76,
-      "why": "1:25 (score 90.53-91.94): the orchestral oboe re-strikes 76 76 and drops to 64, but the band's woodwinds strike the 76 at 90.24, strike it once more and hold through the bar. The recording can't settle it alone (the bass walk attacks on every beat). Confirmed by ear Nov 15: D76, then D76 held."
-    },
-    {
-      "staff": "Violins I",
-      "start": 334.5,
-      "end": 338.0,
-      "midi": 89,
-      "why": "4:52 (score 334.59): the band's final chord of the tune rings until the woodwind entries; the orchestral violins re-strike 89 in quarters (the tag the band doesn't play). One held note (user, by ear, Nov 16)."
-    },
-    {
-      "staff": "B♭ Clarinet",
-      "start": 456.1,
-      "end": 457.0,
-      "midi": 67,
-      "why": "6:17 (score 456.18-457.1): the woodwinds re-strike 67 in quarters under the flutes' held note; you hear one held note with the flutes (user, by ear, Nov 16)."
-    }
-  ],
-  "lead_part": [
-    {
-      "staff": "Oboe",
-      "start": 97.0,
-      "end": 99.0,
-      "why": "1:31-1:33 (score 97.0-99.0): between phrases the orchestral first violins walk down 76 72 69 67 under the flutes' running figure. In the band it's a faint clarinet line, background between the main phrases, so nothing plays until the oboe's 72 pickup starts the next phrase. Confirmed by ear Nov 15."
-    },
-    {
-      "staff": "Violins I",
-      "start": 198.7,
-      "end": 198.9,
-      "why": "3:03.6 (score 198.81): the band's short chord ending the fast section; the rules pick the timpani's 43 under it, but the ear hears the top (clarinets / first violins, 79). A general 'timpani isn't the line' rule would change Arabesque's approved timpani hits at 2:40, so it's a correction (Nov 16)."
-    },
-    {
-      "staff": "Violins I",
-      "start": 405.7,
-      "end": 408.4,
-      "why": "5:28 (score 405.8-408.4): the band swells on one big held chord; the clarinets' 83 76 71 eighth-note cycle under it isn't what you hear (user, by ear, Nov 16). The chord's top, held."
-    },
-    {
-      "staff": "Bassoon",
-      "start": 425.85,
-      "end": 426.8,
-      "why": "5:45 (score 425.89): in the silence between the trumpets' calls the bassoons (with low strings) walk up 50 55 60 62 into the oboes (user, by ear, Nov 16)."
-    },
-    {
-      "staff": "B♭ Clarinet",
-      "start": 452.4,
-      "end": 453.8,
-      "why": "6:12-6:13 (score 452.43-453.8): the woodwinds' scale flourish 50 ... 86 is what you hear; the horns' and violas' 50s under it read as stray taps (user, by ear, Nov 16)."
-    },
-    {
-      "staff": "Horn in F",
-      "start": 475.35,
-      "end": 477.25,
-      "why": "6:35 (score 475.39-477.27): the horns' moving 55 60 65 | 57 62 67 is the melody; the woodwinds just hold 79 / 74 above it (user, by ear, Nov 16)."
-    },
-    {
-      "staff": "Horn in F",
-      "start": 490.85,
-      "end": 498.85,
-      "why": "6:50-6:57 (score 490.89-498.8): the horns' line 67 69 70 69 67 | 67 69 62 64 ... is the main line; the woodwinds' arpeggio flourishes over it can't be heard in the band (user, by ear, Nov 16)."
-    },
-    {
-      "staff": "C Trumpet",
-      "start": 499.2,
-      "end": 501.2,
-      "why": "7:00 (score 499.23): the trumpets' call 67 72 77 69 74 79 (answered by the woodwinds at 501.23) is the interesting part, over the low unison 60 55 57 58 line (user, by ear, Nov 16)."
-    }
-  ],
-  "audio_moves": [
-    {
-      "score_start": 87.07,
-      "midi": 85,
-      "to": 81.98,
-      "why": "1:21.7 (score 87.07-87.65): the woodwinds' 85 81 78 after the held 78 came out a full eighth early -- the alignment latched onto a weak attack. The recording's strong attacks (with the band's 52 on the downbeat) are at 81.98 / 82.22 / 82.46 (user, by ear, Nov 16)."
-    },
-    {
-      "score_start": 87.36,
-      "midi": 81,
-      "to": 82.22,
-      "why": "See 87.07."
-    },
-    {
-      "score_start": 87.65,
-      "midi": 78,
-      "to": 82.46,
-      "why": "See 87.07."
-    },
-    {
-      "score_start": 324.21,
-      "midi": 79,
-      "to": 283.75,
-      "why": "4:43.6 (score 324.21-325.36): the violins' 79 82 84 after their held 79 came out uneven and the 79 0.18s early. The recording's attacks at 283.75 / 284.24 / 284.73 match the local pace (0.88x written, as the next held 84 shows) (user, by ear, Nov 16)."
-    },
-    {
-      "score_start": 324.78,
-      "midi": 82,
-      "to": 284.24,
-      "why": "See 324.21."
-    },
-    {
-      "score_start": 325.36,
-      "midi": 84,
-      "to": 284.73,
-      "why": "See 324.21."
-    },
-    {
-      "score_start": 532.9423,
-      "midi": 68,
-      "to": 450.6056,
-      "keep_length": true,
-      "why": "7:30.61 (score 532.9423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 533.4423,
-      "midi": 71,
-      "to": 451.0272,
-      "keep_length": true,
-      "why": "7:31.03 (score 533.4423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 533.9423,
-      "midi": 70,
-      "to": 451.4764,
-      "keep_length": true,
-      "why": "7:31.48 (score 533.9423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 534.6923,
-      "midi": 66,
-      "to": 452.0843,
-      "keep_length": true,
-      "why": "7:32.08 (score 534.6923): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 534.9423,
-      "midi": 71,
-      "to": 452.2951,
-      "keep_length": true,
-      "why": "7:32.30 (score 534.9423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 535.4423,
-      "midi": 73,
-      "to": 452.7279,
-      "keep_length": true,
-      "why": "7:32.73 (score 535.4423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 535.9423,
-      "midi": 75,
-      "to": 453.1583,
-      "keep_length": true,
-      "why": "7:33.16 (score 535.9423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 536.9423,
-      "midi": 75,
-      "to": 453.9853,
-      "keep_length": true,
-      "why": "7:33.99 (score 536.9423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 537.9423,
-      "midi": 75,
-      "to": 454.8802,
-      "keep_length": true,
-      "why": "7:34.88 (score 537.9423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 539.9423,
-      "midi": 74,
-      "to": 456.1757,
-      "keep_length": true,
-      "why": "7:36.18 (score 539.9423): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 541.6566,
-      "midi": 73,
-      "to": 457.1354,
-      "keep_length": true,
-      "why": "7:37.14 (score 541.6566): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 542.3709,
-      "midi": 74,
-      "to": 457.5715,
-      "keep_length": true,
-      "why": "7:37.57 (score 542.3709): pinned by ear in the sandbox (user, Nov 17)."
-    },
-    {
-      "score_start": 543.0852,
-      "midi": 79,
-      "to": 457.989,
-      "keep_length": true,
-      "why": "7:37.99 (score 543.0852): pinned by ear in the sandbox (user, Nov 17)."
-    }
-  ],
-  "time_map": [
-    {
-      "score_from": 338.05,
-      "score_to": 366.5,
-      "audio_from": 295.08,
-      "audio_to": 303.79,
-      "why": "4:55-5:04 (score 338-366.5): the band takes the woodwinds' one-two-three entries about three times faster than the score's tempo marking, and the warp crumpled them. One steady line through the entries' top notes in the recording: 343.71->296.81, 346.71->297.73, 349.71->298.62, 356.46->300.71, 359.46->301.64, 361.71->302.34, 364.71->303.24 (0.306s per written second), so every entry is evenly spaced. Nov 16."
-    },
-    {
-      "score_from": 366.5,
-      "score_to": 386.46,
-      "audio_from": 303.79,
-      "audio_to": 309.75,
-      "why": "5:04-5:10: the rest of the passage, meeting the alignment again at 386.46 (309.75)."
-    },
-    {
-      "score_from": 436.0,
-      "score_to": 439.95,
-      "audio_from": 356.66,
-      "audio_to": 360.4,
-      "why": "5:56-6:00 (score 436-440): the trumpets' 69 72 74 triplets keep a steady pace in the band (attacks every ~0.22s, 356.68 ... 360.40); the score's slight ritardando and the warp made the chart slow down where nobody does (user, by ear, Nov 16)."
-    },
-    {
-      "score_from": 452.43,
-      "score_to": 453.83,
-      "audio_from": 372.68,
-      "audio_to": 374.05,
-      "why": "6:12.7-6:14 (score 452.43-453.83): the woodwinds' scale flourish 50 ... 86 came out with its first dozen notes stacked on one instant; laid out evenly from its first note to the piccolo/oboe entry that follows it (Nov 16)."
-    },
-    {
-      "score_from": 546.27,
-      "score_to": 549.09,
-      "audio_from": 461.05,
-      "audio_to": 463.95,
-      "why": "7:41-7:44 (score 546.27-549.09): the brass/timpani fanfare on C. Its attacks in the recording run 461.05 ... 463.71 (last stroke), and the trumpets' half-note build starts at 463.95; the warp let the last stroke drift to 464.2, crowding the first half note (user, Nov 17: 'weird pattern')."
-    },
-    {
-      "score_from": 549.09,
-      "score_to": 553.71,
-      "audio_from": 463.95,
-      "audio_to": 468.43,
-      "why": "7:44-7:50 (score 549.09-553.71): the trumpets' half notes 72 77 82 | 74 79 into the final chord. The recording's attacks (and pitches) are 463.95 (72), 464.7 (77), 465.43 (82), 466.54 (74), 466.91 (79), final chord 468.43 -- the written rhythm at a steady pace. The earlier map started them half a second late, which squeezed them into an uneven pattern (user, Nov 17: 'the end should be half notes'). The final chord is a hit (user, Nov 17)."
-    },
-    {
-      "score_from": 528.94,
-      "score_to": 529.94,
-      "audio_from": 446.97,
-      "audio_to": 448.07,
-      "why": "7:27-7:28.6 (score 528.94-530.94): the low line's last D J D (44 46 44) and the 42 under the trumpets' entry. The recording's low notes come in at 446.97 (32/44), 447.47 (34/46), 448.07 (32/44), 448.6 (30/42); the warp had them about 0.15s late (user, Nov 17: 'the last DJD in the low melody is late by a little bit')."
-    },
-    {
-      "score_from": 529.94,
-      "score_to": 530.94,
-      "audio_from": 448.07,
-      "audio_to": 448.6,
-      "why": "7:28.07-7:28.6 (score 529.94-530.94): the low line's held 44 (448.07) into the bass's 42 under the trumpets' entry (448.6); see the entry before."
-    },
-    {
-      "score_from": 530.94,
-      "score_to": 531.94,
-      "audio_from": 448.6,
-      "audio_to": 449.7,
-      "why": "7:28.6-7:29.7 (score 530.94-531.94): the trumpets' pickups 63 66 into their held 68. The held note lands with the bass's 39 at 449.7 (user, by ear, Nov 17: 'around 7:29.71'); the pickups start with the bass's 42 at 448.6."
-    },
-    {
-      "score_from": 531.94,
-      "score_to": 539.94,
-      "audio_from": 449.7,
-      "audio_to": 457.0,
-      "why": "7:29.7-7:37 (score 531.94-539.94): the trumpets' broad melody from the held 68 (449.7, user) to the 74 at 457.0, a steady 0.91s per written second (matches a pitch fit of the trumpet line against the recording)."
-    }
-  ],
-  "rests": [
-    {
-      "start": 334.65,
-      "end": 338.2,
-      "why": "4:52-4:55 (score 334.6-338.2): after the band's last chord of the tune (334.59, kept as a held chord) the orchestral score has a quarter-note tag (flutes 89 87, clarinets 75 77 70 ..., then the clarinets' held 77); in the band recording only that chord dies away until the woodwind entries (user, by ear, Nov 16)."
-    },
-    {
-      "start": 408.14,
-      "end": 408.2,
-      "why": "5:30 (score 408.15): the violins' re-strike of the chord top at the end of the swell -- part of the swell, not a new note (Nov 16)."
-    }
-  ],
-  "chord_passages": [
-    {
-      "start": 291.9,
-      "end": 292.4,
-      "mode": "holds",
-      "why": "4:52.15: the band's final chord of the tune (every part strikes it), held as a chord (user, by ear, Nov 16)."
-    }
-  ],
-  "missing_parts": [
-    {
-      "staff": "Violins II",
-      "start": 411.1,
-      "end": 411.34,
-      "midi": 67,
-      "why": "5:32 (score 411.1): the trumpets' walk down 72 71 69 stops, but the second violins (with them) finish it on 67 -- the four-note walk down you hear (user, by ear, Nov 16)."
-    }
-  ],
-  "thin": [
-    {
-      "staff": "B♭ Clarinet",
-      "start": 452.4,
-      "end": 453.8,
-      "every": 2,
-      "why": "6:12 (score 452.43-453.8): the woodwinds' 22-note scale 50 ... 86 (about 16 notes a second) is too dense to tap; every other note keeps the rising sweep (user's choice, Nov 16)."
-    }
-  ],
-  "song_end": 470.6,
-  "song_end_why": "The band's last chord (7:48.4) dies away by about 7:50; the file runs on in silence to 8:00 (user, Nov 17)."
+ "_about": "Jupiter (USAF Band wind-ensemble recording, charted from the orchestral MusicXML). Places where the band arrangement differs from the orchestral score, confirmed by ear. Same entry types as the other songs' corrections files (score seconds).",
+ "merge": [
+  {
+   "staff": "Oboe",
+   "start": 90.5,
+   "end": 91.9,
+   "midi": 76,
+   "why": "1:25 (score 90.53-91.94): the orchestral oboe re-strikes 76 76 and drops to 64, but the band's woodwinds strike the 76 at 90.24, strike it once more and hold through the bar. The recording can't settle it alone (the bass walk attacks on every beat). Confirmed by ear Nov 15: D76, then D76 held."
+  },
+  {
+   "staff": "Violins I",
+   "start": 334.5,
+   "end": 338.0,
+   "midi": 89,
+   "why": "4:52 (score 334.59): the band's final chord of the tune rings until the woodwind entries; the orchestral violins re-strike 89 in quarters (the tag the band doesn't play). One held note (user, by ear, Nov 16)."
+  },
+  {
+   "staff": "B\u266d Clarinet",
+   "start": 456.1,
+   "end": 457.0,
+   "midi": 67,
+   "why": "6:17 (score 456.18-457.1): the woodwinds re-strike 67 in quarters under the flutes' held note; you hear one held note with the flutes (user, by ear, Nov 16)."
+  }
+ ],
+ "lead_part": [
+  {
+   "staff": "Oboe",
+   "start": 97.0,
+   "end": 99.0,
+   "why": "1:31-1:33 (score 97.0-99.0): between phrases the orchestral first violins walk down 76 72 69 67 under the flutes' running figure. In the band it's a faint clarinet line, background between the main phrases, so nothing plays until the oboe's 72 pickup starts the next phrase. Confirmed by ear Nov 15."
+  },
+  {
+   "staff": "Violins I",
+   "start": 198.7,
+   "end": 198.9,
+   "why": "3:03.6 (score 198.81): the band's short chord ending the fast section; the rules pick the timpani's 43 under it, but the ear hears the top (clarinets / first violins, 79). A general 'timpani isn't the line' rule would change Arabesque's approved timpani hits at 2:40, so it's a correction (Nov 16)."
+  },
+  {
+   "staff": "Violins I",
+   "start": 405.7,
+   "end": 408.4,
+   "why": "5:28 (score 405.8-408.4): the band swells on one big held chord; the clarinets' 83 76 71 eighth-note cycle under it isn't what you hear (user, by ear, Nov 16). The chord's top, held."
+  },
+  {
+   "staff": "Bassoon",
+   "start": 425.85,
+   "end": 426.8,
+   "why": "5:45 (score 425.89): in the silence between the trumpets' calls the bassoons (with low strings) walk up 50 55 60 62 into the oboes (user, by ear, Nov 16)."
+  },
+  {
+   "staff": "B\u266d Clarinet",
+   "start": 452.4,
+   "end": 453.8,
+   "why": "6:12-6:13 (score 452.43-453.8): the woodwinds' scale flourish 50 ... 86 is what you hear; the horns' and violas' 50s under it read as stray taps (user, by ear, Nov 16)."
+  },
+  {
+   "staff": "Horn in F",
+   "start": 475.35,
+   "end": 477.25,
+   "why": "6:35 (score 475.39-477.27): the horns' moving 55 60 65 | 57 62 67 is the melody; the woodwinds just hold 79 / 74 above it (user, by ear, Nov 16)."
+  },
+  {
+   "staff": "Horn in F",
+   "start": 490.85,
+   "end": 498.85,
+   "why": "6:50-6:57 (score 490.89-498.8): the horns' line 67 69 70 69 67 | 67 69 62 64 ... is the main line; the woodwinds' arpeggio flourishes over it can't be heard in the band (user, by ear, Nov 16)."
+  },
+  {
+   "staff": "C Trumpet",
+   "start": 499.2,
+   "end": 501.2,
+   "why": "7:00 (score 499.23): the trumpets' call 67 72 77 69 74 79 (answered by the woodwinds at 501.23) is the interesting part, over the low unison 60 55 57 58 line (user, by ear, Nov 16)."
+  }
+ ],
+ "audio_moves": [
+  {
+   "score_start": 87.07,
+   "midi": 85,
+   "to": 81.98,
+   "why": "1:21.7 (score 87.07-87.65): the woodwinds' 85 81 78 after the held 78 came out a full eighth early -- the alignment latched onto a weak attack. The recording's strong attacks (with the band's 52 on the downbeat) are at 81.98 / 82.22 / 82.46 (user, by ear, Nov 16)."
+  },
+  {
+   "score_start": 87.36,
+   "midi": 81,
+   "to": 82.22,
+   "why": "See 87.07."
+  },
+  {
+   "score_start": 87.65,
+   "midi": 78,
+   "to": 82.46,
+   "why": "See 87.07."
+  },
+  {
+   "score_start": 324.21,
+   "midi": 79,
+   "to": 283.75,
+   "why": "4:43.6 (score 324.21-325.36): the violins' 79 82 84 after their held 79 came out uneven and the 79 0.18s early. The recording's attacks at 283.75 / 284.24 / 284.73 match the local pace (0.88x written, as the next held 84 shows) (user, by ear, Nov 16)."
+  },
+  {
+   "score_start": 324.78,
+   "midi": 82,
+   "to": 284.24,
+   "why": "See 324.21."
+  },
+  {
+   "score_start": 325.36,
+   "midi": 84,
+   "to": 284.73,
+   "why": "See 324.21."
+  },
+  {
+   "score_start": 532.9423,
+   "midi": 68,
+   "to": 450.6056,
+   "keep_length": true,
+   "why": "7:30.61 (score 532.9423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 533.4423,
+   "midi": 71,
+   "to": 451.0272,
+   "keep_length": true,
+   "why": "7:31.03 (score 533.4423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 533.9423,
+   "midi": 70,
+   "to": 451.4764,
+   "keep_length": true,
+   "why": "7:31.48 (score 533.9423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 534.6923,
+   "midi": 66,
+   "to": 452.0843,
+   "keep_length": true,
+   "why": "7:32.08 (score 534.6923): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 534.9423,
+   "midi": 71,
+   "to": 452.2951,
+   "keep_length": true,
+   "why": "7:32.30 (score 534.9423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 535.4423,
+   "midi": 73,
+   "to": 452.7279,
+   "keep_length": true,
+   "why": "7:32.73 (score 535.4423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 535.9423,
+   "midi": 75,
+   "to": 453.1583,
+   "keep_length": true,
+   "why": "7:33.16 (score 535.9423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 536.9423,
+   "midi": 75,
+   "to": 453.9853,
+   "keep_length": true,
+   "why": "7:33.99 (score 536.9423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 537.9423,
+   "midi": 75,
+   "to": 454.8802,
+   "keep_length": true,
+   "why": "7:34.88 (score 537.9423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 539.9423,
+   "midi": 74,
+   "to": 456.1757,
+   "keep_length": true,
+   "why": "7:36.18 (score 539.9423): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 541.6566,
+   "midi": 73,
+   "to": 457.1354,
+   "keep_length": true,
+   "why": "7:37.14 (score 541.6566): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 542.3709,
+   "midi": 74,
+   "to": 457.5715,
+   "keep_length": true,
+   "why": "7:37.57 (score 542.3709): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 543.0852,
+   "midi": 79,
+   "to": 457.989,
+   "keep_length": true,
+   "why": "7:37.99 (score 543.0852): pinned by ear in the sandbox (user, Nov 17)."
+  },
+  {
+   "score_start": 301.13,
+   "midi": 82,
+   "to": 265.54,
+   "keep_length": true,
+   "why": "4:25.5: the violins' 82 (with the 89 chord) came out 0.18s late; the recording's attack is at 265.54 (user, Dec 6: 'At 4:26, the DJ chord hits late')."
+  },
+  {
+   "score_start": 435.56,
+   "midi": 74,
+   "to": 356.14,
+   "keep_length": true,
+   "why": "5:56.1: the trumpets' first 69 72 74 is even (0.22s steps, like the two after it); the 74 got pulled 0.07s late onto a drum hit (user, Dec 6: 'At 5:56, the first K hits a touch late, I think. In the first FJK pattern'). A rule version (keep the last note of an even figure off a hit just after it) moved notes in six other songs, so it's a correction."
+  }
+ ],
+ "time_map": [
+  {
+   "score_from": 338.05,
+   "score_to": 366.5,
+   "audio_from": 295.08,
+   "audio_to": 303.79,
+   "why": "4:55-5:04 (score 338-366.5): the band takes the woodwinds' one-two-three entries about three times faster than the score's tempo marking, and the warp crumpled them. One steady line through the entries' top notes in the recording: 343.71->296.81, 346.71->297.73, 349.71->298.62, 356.46->300.71, 359.46->301.64, 361.71->302.34, 364.71->303.24 (0.306s per written second), so every entry is evenly spaced. Nov 16."
+  },
+  {
+   "score_from": 366.5,
+   "score_to": 386.46,
+   "audio_from": 303.79,
+   "audio_to": 309.75,
+   "why": "5:04-5:10: the rest of the passage, meeting the alignment again at 386.46 (309.75)."
+  },
+  {
+   "score_from": 436.0,
+   "score_to": 439.95,
+   "audio_from": 356.66,
+   "audio_to": 360.4,
+   "why": "5:56-6:00 (score 436-440): the trumpets' 69 72 74 triplets keep a steady pace in the band (attacks every ~0.22s, 356.68 ... 360.40); the score's slight ritardando and the warp made the chart slow down where nobody does (user, by ear, Nov 16)."
+  },
+  {
+   "score_from": 452.43,
+   "score_to": 453.83,
+   "audio_from": 372.68,
+   "audio_to": 374.05,
+   "why": "6:12.7-6:14 (score 452.43-453.83): the woodwinds' scale flourish 50 ... 86 came out with its first dozen notes stacked on one instant; laid out evenly from its first note to the piccolo/oboe entry that follows it (Nov 16)."
+  },
+  {
+   "score_from": 546.27,
+   "score_to": 549.09,
+   "audio_from": 461.05,
+   "audio_to": 463.95,
+   "why": "7:41-7:44 (score 546.27-549.09): the brass/timpani fanfare on C. Its attacks in the recording run 461.05 ... 463.71 (last stroke), and the trumpets' half-note build starts at 463.95; the warp let the last stroke drift to 464.2, crowding the first half note (user, Nov 17: 'weird pattern')."
+  },
+  {
+   "score_from": 549.09,
+   "score_to": 553.71,
+   "audio_from": 463.95,
+   "audio_to": 468.43,
+   "why": "7:44-7:50 (score 549.09-553.71): the trumpets' half notes 72 77 82 | 74 79 into the final chord. The recording's attacks (and pitches) are 463.95 (72), 464.7 (77), 465.43 (82), 466.54 (74), 466.91 (79), final chord 468.43 -- the written rhythm at a steady pace. The earlier map started them half a second late, which squeezed them into an uneven pattern (user, Nov 17: 'the end should be half notes'). The final chord is a hit (user, Nov 17)."
+  },
+  {
+   "score_from": 528.94,
+   "score_to": 529.94,
+   "audio_from": 446.97,
+   "audio_to": 448.07,
+   "why": "7:27-7:28.6 (score 528.94-530.94): the low line's last D J D (44 46 44) and the 42 under the trumpets' entry. The recording's low notes come in at 446.97 (32/44), 447.47 (34/46), 448.07 (32/44), 448.6 (30/42); the warp had them about 0.15s late (user, Nov 17: 'the last DJD in the low melody is late by a little bit')."
+  },
+  {
+   "score_from": 529.94,
+   "score_to": 530.94,
+   "audio_from": 448.07,
+   "audio_to": 448.6,
+   "why": "7:28.07-7:28.6 (score 529.94-530.94): the low line's held 44 (448.07) into the bass's 42 under the trumpets' entry (448.6); see the entry before."
+  },
+  {
+   "score_from": 530.94,
+   "score_to": 531.94,
+   "audio_from": 448.6,
+   "audio_to": 449.7,
+   "why": "7:28.6-7:29.7 (score 530.94-531.94): the trumpets' pickups 63 66 into their held 68. The held note lands with the bass's 39 at 449.7 (user, by ear, Nov 17: 'around 7:29.71'); the pickups start with the bass's 42 at 448.6."
+  },
+  {
+   "score_from": 531.94,
+   "score_to": 539.94,
+   "audio_from": 449.7,
+   "audio_to": 457.0,
+   "why": "7:29.7-7:37 (score 531.94-539.94): the trumpets' broad melody from the held 68 (449.7, user) to the 74 at 457.0, a steady 0.91s per written second (matches a pitch fit of the trumpet line against the recording)."
+  }
+ ],
+ "rests": [
+  {
+   "start": 334.65,
+   "end": 338.2,
+   "why": "4:52-4:55 (score 334.6-338.2): after the band's last chord of the tune (334.59, kept as a held chord) the orchestral score has a quarter-note tag (flutes 89 87, clarinets 75 77 70 ..., then the clarinets' held 77); in the band recording only that chord dies away until the woodwind entries (user, by ear, Nov 16)."
+  },
+  {
+   "start": 408.14,
+   "end": 408.2,
+   "why": "5:30 (score 408.15): the violins' re-strike of the chord top at the end of the swell -- part of the swell, not a new note (Nov 16)."
+  }
+ ],
+ "chord_passages": [
+  {
+   "start": 291.9,
+   "end": 292.4,
+   "mode": "holds",
+   "why": "4:52.15: the band's final chord of the tune (every part strikes it), held as a chord (user, by ear, Nov 16)."
+  }
+ ],
+ "missing_parts": [
+  {
+   "staff": "Violins II",
+   "start": 411.1,
+   "end": 411.34,
+   "midi": 67,
+   "why": "5:32 (score 411.1): the trumpets' walk down 72 71 69 stops, but the second violins (with them) finish it on 67 -- the four-note walk down you hear (user, by ear, Nov 16)."
+  }
+ ],
+ "thin": [
+  {
+   "staff": "B\u266d Clarinet",
+   "start": 452.4,
+   "end": 453.8,
+   "every": 2,
+   "why": "6:12 (score 452.43-453.8): the woodwinds' 22-note scale 50 ... 86 (about 16 notes a second) is too dense to tap; every other note keeps the rising sweep (user's choice, Nov 16)."
+  }
+ ],
+ "song_end": 470.6,
+ "song_end_why": "The band's last chord (7:48.4) dies away by about 7:50; the file runs on in silence to 8:00 (user, Nov 17)."
 }

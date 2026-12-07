@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "label": "Dec 6 playthrough fixes: Guthix, Sevens, WWD, Arabesque",
-    "saved_at": "2026-12-06T18:51:24"
+    "label": "Dec 6 playthrough fixes: all songs",
+    "saved_at": "2026-12-06T19:13:51"
   },
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
@@ -36490,7 +36490,7 @@
   },
   "jupiter": {
     "title": "Jupiter, the Bringer of Jollity (Gustav Holst)",
-    "sidecar_sha256": "e02a2481944ac56046ffc12816e7f9e56c5843eaa4e626efd7a4cbe4e657b12a",
+    "sidecar_sha256": "667020a2fec986d3d00993b96a66abf995a4c6f0eec8982f79568e8640d63bc6",
     "mode": "4k:more",
     "notes": [
       {
@@ -41816,7 +41816,7 @@
         "time": 205.7985,
         "endTime": 207.45,
         "type": "hold",
-        "lane": 0,
+        "lane": 1,
         "midi": 63,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -42419,7 +42419,7 @@
         "time": 249.2778,
         "endTime": 250.9758,
         "type": "hold",
-        "lane": 0,
+        "lane": 1,
         "midi": 75,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -42615,7 +42615,7 @@
       },
       {
         "time": 264.7075,
-        "endTime": 265.5292,
+        "endTime": 265.34,
         "type": "hold",
         "lane": 0,
         "midi": 68,
@@ -42624,7 +42624,7 @@
       },
       {
         "time": 264.7075,
-        "endTime": 265.5292,
+        "endTime": 265.34,
         "type": "hold",
         "lane": 1,
         "midi": 84,
@@ -42632,8 +42632,8 @@
         "isChordPartner": false
       },
       {
-        "time": 265.7292,
-        "endTime": 266.3241,
+        "time": 265.54,
+        "endTime": 266.1861,
         "type": "hold",
         "lane": 0,
         "midi": 82,
@@ -42641,8 +42641,8 @@
         "isChordPartner": false
       },
       {
-        "time": 265.7292,
-        "endTime": 266.3241,
+        "time": 265.54,
+        "endTime": 266.1861,
         "type": "hold",
         "lane": 2,
         "midi": 89,
@@ -42842,7 +42842,7 @@
         "time": 279.5799,
         "endTime": 279.5799,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 86,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -44693,8 +44693,8 @@
         "isChordPartner": false
       },
       {
-        "time": 356.2057,
-        "endTime": 356.2057,
+        "time": 356.14,
+        "endTime": 356.14,
         "type": "tap",
         "lane": 3,
         "midi": 74,
@@ -47693,7 +47693,7 @@
         "time": 447.4275,
         "endTime": 447.4275,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 46,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -48080,7 +48080,7 @@
   },
   "mars": {
     "title": "Mars, the Bringer of War (Gustav Holst)",
-    "sidecar_sha256": "842d0e886dc7879f0a949448313d3d00be0139d13a7f7cf325ee4b05d741b216",
+    "sidecar_sha256": "549aa47af78e38f42590e931bfd5f06e1483a91faee6c9db0938dbf5ff76effc",
     "mode": "4k:more",
     "notes": [
       {
@@ -55368,7 +55368,7 @@
         "time": 377.7538,
         "endTime": 378.3198,
         "type": "hold",
-        "lane": 1,
+        "lane": 0,
         "midi": 66,
         "isPercussionSolo": false,
         "isChordPartner": false

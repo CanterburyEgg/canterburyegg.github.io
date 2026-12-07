@@ -1446,6 +1446,7 @@ const LAYOUT_RULES = [
   ['quickBurstsLandHome', (n, l, c) => { if (c.exactScore) applyQuickBurstsLandHome(n, l); }],
   ['twoNoteSwingKeys', (n, l, c) => { if (c.exactScore) applyTwoNoteSwingKeys(n, l, c.chordHits); }],
   ['slowRepeatsKeepKey', (n, l, c) => { if (c.exactScore) applySlowRepeatsKeepKey(n, l); }],
+  ['slowNeighbourReturns', (n, l, c) => { if (c.exactScore) applySlowNeighbourReturns(n, l); }],
   ['noDoubledKeyInSteps', (n, l, c) => { if (c.exactScore) applyNoDoubledKeyInSteps(n, l, c.ghosts && c.ghostTunes); }],
   ['longRunsEndOnEdge', (n, l, c) => { if (c.exactScore) applyLongRunsEndOnEdge(n, l, c.ghosts); }],
   ['runsThatRoll', (n, l, c) => { if (c.exactScore || (c.tryRules || []).includes('runsThatRoll')) applyRunsThatRoll(n, l); }],
@@ -4888,6 +4889,27 @@ function applySlowRepeatsKeepKey(notes, lanes) {
       if (pick !== undefined) run.forEach((x) => (x.lane = pick));
     }
     a = b + 1;
+  }
+}
+
+/**
+ * Slow neighbour returns keep their key: a line that steps to a neighbour and back at an unhurried pace (x y x, y a
+ * tone or less away, each note up to 1.5s after the last) plays the returning x on the key it left, the way quick
+ * turns already do. Jupiter 3:24 / 4:08, the violins' held 63 65 63 and 75 77 75 came out F J D (user, Dec 6: "the Fh
+ * and Dh are the same note"). Only when the return still reads into the note after it. Exact scores only.
+ */
+function applySlowNeighbourReturns(notes, lanes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const reads = (p, q, lp, lq) => (p.midi === q.midi ? lp === lq : lp !== lq && Math.sign(lq - lp) === Math.sign(q.midi - p.midi));
+  for (let k = 1; k + 1 < prim.length; k++) {
+    const x = prim[k - 1], y = prim[k], z = prim[k + 1];
+    if (x.midi !== z.midi || y.midi === x.midi || Math.abs(y.midi - x.midi) > 2) continue;
+    if (y.time - x.time > 1.5 || z.time - y.time > 1.5 || z.time - x.time < 0.5) continue; // (quick turns: neighbourTurns)
+    if (z.lane === x.lane || [x, y, z].some((q) => q.fixedLane || q.localPin || q.localHint || q.ghost || q.altRun)) continue;
+    if (!reads(x, y, x.lane, y.lane)) continue;
+    const nx = k + 2 < prim.length && prim[k + 2].time - z.time < 1.5 ? prim[k + 2] : null;
+    if (nx && !reads(z, nx, x.lane, nx.lane)) continue;
+    z.lane = x.lane;
   }
 }
 
