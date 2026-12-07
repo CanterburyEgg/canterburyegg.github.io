@@ -53,12 +53,12 @@ export function twoBoneIK(upper, mid, end, target, pole) {
 const PICK_KEYS = [
   { t: 0.00, handX: 0.0, handY: 0.78, handZ: 0.66, ang: -52, bend: 0.66, drop: 0.09 }, // just after the strike
   { t: 0.16, handX: -0.12, handY: 1.00, handZ: 0.62, ang: 10, bend: 0.45, drop: 0.07 }, // pull it out, up the right side
-  { t: 0.30, handX: -0.26, handY: 1.42, handZ: 0.42, ang: 95, bend: 0.14, drop: 0.03 },
-  { t: 0.42, handX: -0.22, handY: 1.90, handZ: 0.02, ang: 145, bend: -0.06, drop: 0.0 }, // wound up over the right shoulder
-  { t: 0.52, handX: -0.18, handY: 1.94, handZ: -0.02, ang: 158, bend: -0.1, drop: 0.0 },
-  { t: 0.58, handX: -0.12, handY: 1.80, handZ: 0.34, ang: 115, bend: 0.06, drop: 0.01 }, // swing starts out and forward
-  { t: 0.64, handX: -0.05, handY: 1.50, handZ: 0.70, ang: 50, bend: 0.24, drop: 0.03 }, // down through the middle, out in front
-  { t: 0.70, handX: -0.02, handY: 1.06, handZ: 0.72, ang: -5, bend: 0.5, drop: 0.07 },
+  { t: 0.30, handX: -0.30, handY: 1.42, handZ: 0.40, ang: 95, bend: 0.14, drop: 0.03 },
+  { t: 0.42, handX: -0.30, handY: 1.86, handZ: -0.08, ang: 165, bend: -0.08, drop: 0.0 }, // wound up over the right shoulder, clear of the head
+  { t: 0.52, handX: -0.28, handY: 1.88, handZ: -0.12, ang: 178, bend: -0.12, drop: 0.0 },
+  { t: 0.58, handX: -0.28, handY: 1.80, handZ: 0.36, ang: 115, bend: 0.06, drop: 0.01 }, // swing starts out and forward
+  { t: 0.64, handX: -0.15, handY: 1.50, handZ: 0.70, ang: 50, bend: 0.24, drop: 0.03 }, // down through the middle, out in front
+  { t: 0.70, handX: -0.06, handY: 1.06, handZ: 0.72, ang: -5, bend: 0.5, drop: 0.07 },
   { t: 0.76, handX: 0.0, handY: 0.78, handZ: 0.68, ang: -52, bend: 0.7, drop: 0.1 }, // strike, arms long
   { t: 0.86, handX: 0.0, handY: 0.75, handZ: 0.66, ang: -56, bend: 0.72, drop: 0.11 }, // dig in
   { t: 1.00, handX: 0.0, handY: 0.78, handZ: 0.66, ang: -52, bend: 0.66, drop: 0.09 },
@@ -82,7 +82,7 @@ function sampleKeys(keys, u) {
 // base: a library clip for the stance (legs, fingers, head); grip: { pos, rot, slide } the pick's
 // grip on the right hand (player_character.js PICK_GRIP); handleOffset: how far down the handle
 // (toward its end) the left hand sits from the right.
-export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PICK_SWING, handleOffset = 0.2, fps = 30 }) {
+export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PICK_SWING, handleOffset = 0.17, fps = 30 }) {
   const bones = skeleton.bones;
   const B = Object.fromEntries(bones.map((b) => [b.name, b]));
   const need = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'upperarm_r', 'lowerarm_r', 'hand_r', 'upperarm_l', 'lowerarm_l', 'hand_l', 'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r'];
@@ -124,6 +124,9 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
   const fwdR = worldPos(B.lowerarm_r).sub(worldPos(B.hand_r)).applyQuaternion(HrB.clone().invert()).normalize();
   const fwdL = worldPos(B.lowerarm_l).sub(worldPos(B.hand_l)).applyQuaternion(HlB.clone().invert()).normalize();
   let flipR = null, prevL = null;
+  // how far each palm can reach from its shoulder (upper arm + forearm + a little palm), with slack
+  const armLen = (s) => worldPos(B['upperarm_' + s]).distanceTo(worldPos(B['lowerarm_' + s])) + worldPos(B['lowerarm_' + s]).distanceTo(worldPos(B['hand_' + s]));
+  const reachR = (armLen('r') + 0.06) * 0.97, reachL = (armLen('l') + 0.06) * 0.97;
   const action = mixer.clipAction(base);
   action.reset().setLoop(THREE.LoopRepeat, Infinity).setEffectiveWeight(1).play();
 
@@ -163,6 +166,15 @@ export function bakeTwoHandSwing({ root, skeleton, mixer, base, grip, swing = PI
     // right hand: grips the handle partway up. The pick has a prong on each side, so its frame
     // can spin half a turn about the handle; take whichever lets the forearm come from the right.
     const gripR = V(hipX + k.handX * sc, k.handY * sc, k.handZ * sc);
+    // never ask an arm for more than it has: pull the grip toward the shoulders until both hands
+    // reach (short arms otherwise leave the left hand behind, off the handle)
+    const shR = worldPos(B.upperarm_r), shL = worldPos(B.upperarm_l), shMid = shR.clone().add(shL).multiplyScalar(0.5);
+    for (let it = 0; it < 16; it++) {
+      const gl = gripR.clone().sub(D.clone().multiplyScalar(handleOffset));
+      const over = Math.max(gripR.distanceTo(shR) - reachR, gl.distanceTo(shL) - reachL);
+      if (over <= 0) break;
+      gripR.lerp(shMid, Math.min(0.5, over / Math.max(0.05, gripR.distanceTo(shMid)) + 0.01));
+    }
     if (flipR === null) {
       const toShoulder = worldPos(B.upperarm_r).sub(gripR).normalize();
       const score = (q) => fwdR.clone().applyQuaternion(q).dot(toShoulder);
