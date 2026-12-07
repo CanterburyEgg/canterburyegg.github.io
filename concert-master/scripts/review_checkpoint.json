@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "label": "Mars hold audit (holds end with the sound)",
-    "saved_at": "2026-12-07T14:58:48"
+    "label": "Holds end with the sound: Ride 2:45.7",
+    "saved_at": "2026-12-07T15:20:40"
   },
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
@@ -16156,7 +16156,7 @@
   },
   "ride": {
     "title": "Ride (Samuel R. Hazo)",
-    "sidecar_sha256": "def30b272387baafd879addfbe8ff38a3684fc89d9df5620cfb0c08fef9ffa1f",
+    "sidecar_sha256": "4cc53f2515f58236aeec068c9205b2ff1325cef498bc966265838934acc1d7e9",
     "mode": "4k:more",
     "notes": [
       {
@@ -21291,7 +21291,7 @@
       },
       {
         "time": 165.6628,
-        "endTime": 168.4389,
+        "endTime": 168.1705,
         "type": "hold",
         "lane": 1,
         "midi": 77,
