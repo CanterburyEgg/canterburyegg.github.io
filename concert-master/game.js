@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm282';
-import { StageRenderer } from './stage-renderer.js?v=cm282';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm282';
+} from './audio-engine.js?v=cm288';
+import { StageRenderer } from './stage-renderer.js?v=cm288';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm288';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -138,6 +138,15 @@ class ConcertMasterApp {
   _starsFor(score, base) {
     const r = score / Math.max(1, base);
     return { stars: STAR_RATIOS.filter((x) => r >= x).length, virtuoso: r >= VIRTUOSO_RATIO };
+  }
+
+  // how far the score is from the current star level to the next one (0-1; 0 once all five are earned)
+  _starProgress(score, base) {
+    const r = score / Math.max(1, base);
+    const i = STAR_RATIOS.filter((x) => r >= x).length;
+    if (i >= STAR_RATIOS.length) return 0;
+    const lo = i ? STAR_RATIOS[i - 1] : 0;
+    return Math.min(1, Math.max(0, (r - lo) / (STAR_RATIOS[i] - lo)));
   }
 
   _bindDOM() {
@@ -968,6 +977,11 @@ class ConcertMasterApp {
     this.lastHitAt = {};
     this._hudLevel = undefined;
     this._hudMult = undefined;
+    // (the record to beat: the New Best bubble shows once when the score passes it; none on a first play)
+    const prevBest = this.activeSongId ? this.bests[`${this.activeSongId}:${this.activeDensity}`] : null;
+    this._runBest = prevBest ? prevBest.score : null;
+    this._newBestShown = false;
+    document.getElementById('hud-new-best').classList.remove('show');
     this.sectionAccuracyBuckets = new Array(48).fill(null).map(() => ({ sum: 0, count: 0 }));
     this.recentHitDeltasMs = [];
     this.scanCursor = 0;
@@ -1330,11 +1344,15 @@ class ConcertMasterApp {
     document.getElementById('hud-score').textContent = Math.round(s.score).toLocaleString();
     const mult = this._multiplier();
     document.getElementById('hud-mult').innerHTML = `<span class="mult-x">×</span>${mult}`;
-    // the meter fills toward the next step (full at the top step)
+    // the ring fills toward the next step (full at the top step); it snaps back rather than unwinding
     const fill = mult >= MAX_MULTIPLIER ? 1 : (s.combo % STREAK_STEP) / STREAK_STEP;
-    document.getElementById('hud-meter-fill').style.width = `${(fill * 100).toFixed(1)}%`;
+    const ring = document.getElementById('hud-mult-ring');
+    ring.classList.toggle('snap', fill < (this._ringFill ?? 0));
+    ring.classList.toggle('top', mult >= MAX_MULTIPLIER);
+    document.getElementById('hud-ring-fill').style.strokeDashoffset = String(1 - fill);
+    this._ringFill = fill;
     const { stars, virtuoso } = this._starsFor(s.score, this.baseScore || 1);
-    this._paintStars(document.getElementById('hud-stars'), stars, virtuoso);
+    this._paintStars(document.getElementById('hud-stars'), stars, virtuoso, this._starProgress(s.score, this.baseScore || 1));
     // (a new star level pulses the stars with a soft chime; a new multiplier step pulses the multiplier, silently)
     const level = stars + (virtuoso ? 1 : 0);
     if (this._hudLevel !== undefined && level > this._hudLevel && this.screenState === 'playing') {
@@ -1344,18 +1362,26 @@ class ConcertMasterApp {
     if (this._hudMult !== undefined && mult > this._hudMult && this.screenState === 'playing') {
       this._pulse(document.getElementById('hud-mult'));
     }
+    if (this._runBest && !this._newBestShown && s.score > this._runBest && this.screenState === 'playing') {
+      this._newBestShown = true;
+      this._pulse(document.getElementById('hud-new-best'), 'show');
+    }
     this._hudLevel = level;
     this._hudMult = mult;
   }
 
-  _pulse(el) {
-    el.classList.remove('pulse');
+  _pulse(el, cls = 'pulse') {
+    el.classList.remove(cls);
     void el.offsetWidth; // restart the animation
-    el.classList.add('pulse');
+    el.classList.add(cls);
   }
 
-  _paintStars(el, stars, virtuoso) {
-    el.querySelectorAll('.hud-star').forEach((st, i) => st.classList.toggle('on', i < stars));
+  // (progress, if given, fills the next star part way)
+  _paintStars(el, stars, virtuoso, progress = 0) {
+    el.querySelectorAll('.hud-star').forEach((st, i) => {
+      st.classList.toggle('on', i < stars);
+      st.style.setProperty('--fill', i === stars ? `${(progress * 100).toFixed(1)}%` : '0%');
+    });
     const wrap = el.closest('.stars-wrap');
     if (wrap) wrap.classList.toggle('virtuoso', virtuoso);
   }

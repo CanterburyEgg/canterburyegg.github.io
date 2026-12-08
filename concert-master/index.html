@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Music&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./index.css?v=cm282" />
+  <link rel="stylesheet" href="./index.css?v=cm288" />
 </head>
 <body>
   <!-- Full-Viewport 3D Concert Hall in Space Highway -->
@@ -214,26 +214,26 @@
       <div class="hud-right-cluster">
         <div class="hud-scorebox">
           <div id="hud-score" class="hud-score">0</div>
-          <div class="hud-score-foot">
-            <div id="hud-stars-wrap" class="stars-wrap">
-            <svg class="virtuoso-staff" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" d="M8 10 C 60 2, 110 18, 160 8 S 220 4, 238 10" /><path pathLength="1" d="M4 17 C 58 9, 110 25, 160 15 S 220 11, 238 17" />
-              <path pathLength="1" d="M2 24 C 56 16, 110 32, 160 22 S 220 18, 238 24" /><path pathLength="1" d="M4 31 C 58 23, 110 39, 160 29 S 220 25, 238 31" />
-              <path pathLength="1" d="M8 38 C 60 30, 110 46, 160 36 S 220 32, 238 38" />
-            </svg>
-            <span class="virtuoso-clef" aria-hidden="true">𝄞</span>
-            <span id="hud-stars" class="hud-stars" aria-label="Stars"><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span></span>
-          </div>
-            <span class="hud-mult-wrap">
-              <span id="hud-mult" class="hud-mult">x1</span>
-              <span class="hud-meter"><span id="hud-meter-fill" class="hud-meter-fill"></span></span>
-            </span>
+          <div id="hud-stars-wrap" class="stars-wrap">
+          <svg class="virtuoso-staff" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M8 10 C 60 2, 110 18, 160 8 S 220 4, 238 10" /><path pathLength="1" d="M4 17 C 58 9, 110 25, 160 15 S 220 11, 238 17" />
+            <path pathLength="1" d="M2 24 C 56 16, 110 32, 160 22 S 220 18, 238 24" /><path pathLength="1" d="M4 31 C 58 23, 110 39, 160 29 S 220 25, 238 31" />
+            <path pathLength="1" d="M8 38 C 60 30, 110 46, 160 36 S 220 32, 238 38" />
+          </svg>
+          <span class="virtuoso-clef" aria-hidden="true">𝄞</span>
+          <span id="hud-stars" class="hud-stars" aria-label="Stars"><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span></span>
           </div>
         </div>
       </div>
     </header>
 
+    <div id="hud-mult-ring" class="mult-ring">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="28" /><circle id="hud-ring-fill" class="ring-fill" cx="32" cy="32" r="28" pathLength="1" /></svg>
+      <span id="hud-mult" class="hud-mult"><span class="mult-x">×</span>1</span>
+    </div>
+
     <div class="hud-center-callout">
+      <div id="hud-new-best" class="hud-new-best" aria-live="polite">New Best!</div>
       <div id="hud-combo" class="combo-number">—</div>
       <div class="combo-label">Combo</div>
       <div id="hud-judgment" class="judgment-text">PERFECT</div>
@@ -359,6 +359,6 @@
     </div>
   </div>
 
-  <script type="module" src="./game.js?v=cm282"></script>
+  <script type="module" src="./game.js?v=cm288"></script>
 </body>
 </html>

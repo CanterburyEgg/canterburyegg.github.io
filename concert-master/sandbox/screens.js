@@ -112,6 +112,9 @@ async function showPlaying(id, density, { miss = false, combo = 214, pace = 2.6,
   $('hud-subtitle').innerHTML = `${composer} · <span class="hud-diff ${density === 'more' ? 'hard' : 'easy'}">${density === 'more' ? 'Hard' : 'Easy'}</span>`;
   $('time-total').textContent = app._formatTime(features.duration);
   $('time-current').textContent = app._formatTime(T);
+  app._runBest = null;
+  app._newBestShown = false;
+  $('hud-new-best').classList.remove('show');
   app._updateHudStats();
 
   app._setScreen('paused');
@@ -133,6 +136,52 @@ async function showPlaying(id, density, { miss = false, combo = 214, pace = 2.6,
   };
   pulse();
   every(pulse, 900);
+}
+
+// run a HUD update as if the song were playing, so the pulses and the New Best bubble fire (the chime stays quiet)
+function live(fn) {
+  const state = app.screenState;
+  const sound = app._uiSound;
+  app.screenState = 'playing';
+  app._uiSound = () => {};
+  try { fn(); } finally { app.screenState = state; app._uiSound = sound; }
+}
+
+// the score climbs through the third star until the fourth lands (loops)
+async function showStarUp() {
+  await showPlaying('jupiter', 'more', { wantHold: true, combo: 214, earned: 0.86 });
+  const steps = [0.86, 0.94, 1.02, 1.1, 1.17, 1.22, 1.22, 1.22];
+  let i = 0;
+  every(() => {
+    i = (i + 1) % steps.length;
+    if (i === 0) app._hudLevel = undefined; // (back to the start without a pulse)
+    app.stats.score = Math.round(steps[i] * app.baseScore);
+    live(() => app._updateHudStats());
+  }, 650);
+}
+
+// the ring fills to the next step, then x2 lands (loops)
+async function showMultUp() {
+  await showPlaying('arabesque', 'more', { combo: 8, pace: 2.0 });
+  let combo = 8;
+  every(() => {
+    combo = combo >= 22 ? 8 : combo + 1;
+    if (combo === 8) app._hudMult = undefined;
+    app.stats.combo = combo;
+    live(() => app._updateHudStats());
+  }, 260);
+}
+
+// the score passes the record: the bubble swipes up, waits, swipes away (loops)
+async function showNewBest() {
+  await showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.85 });
+  const fire = () => {
+    app._runBest = app.stats.score - 50;
+    app._newBestShown = false;
+    live(() => app._updateHudStats());
+  };
+  later(fire, 400);
+  every(fire, 4200);
 }
 
 async function showResults({ id, density, ratio, total, misses, streak, newBest }) {
@@ -193,16 +242,16 @@ const SCREENS = [
   { group: 'Menus', id: 'title', label: 'Title', run: () => app._setScreen('title') },
   { group: 'Menus', id: 'menu', label: 'Main menu', run: () => { app.menuIndex = 0; app._setScreen('menu'); } },
   {
-    group: 'Menus', id: 'select-best', changed: true, label: 'Song select · Hard, with a record',
+    group: 'Menus', id: 'select-best', label: 'Song select · Hard, with a record',
     run: () => showSelect('jupiter', 'more', { best: { score: 248660, stars: 5, virtuoso: true, pct: 100, fc: true } }),
   },
-  { group: 'Menus', id: 'select-new', changed: true, label: 'Song select · Easy, no record yet', run: () => showSelect('mars', 'fewer') },
+  { group: 'Menus', id: 'select-new', label: 'Song select · Easy, no record yet', run: () => showSelect('mars', 'fewer') },
   { group: 'Menus', id: 'select-custom', label: 'Song select · custom track', run: () => showSelect('__custom__', 'more') },
   {
-    group: 'Menus', id: 'select-error', changed: true, label: 'Song select · load error',
+    group: 'Menus', id: 'select-error', label: 'Song select · load error',
     run: () => showSelect('ride', 'more', { error: 'Could not load ./audio/ride.mp3 (HTTP 404). Drop any local MP3/M4A/WAV file to play!' }),
   },
-  { group: 'Menus', id: 'select-rehearsal', changed: true, label: 'Song select · Rehearsal on', run: () => showSelect('maslanka4', 'more', { rehearsal: true }) },
+  { group: 'Menus', id: 'select-rehearsal', label: 'Song select · Rehearsal on', run: () => showSelect('maslanka4', 'more', { rehearsal: true }) },
   { group: 'Menus', id: 'settings', label: 'Settings', run: () => { app.settingsIndex = 1; app._setScreen('settings'); } },
   { group: 'Menus', id: 'calibrate', label: 'Calibrate (mid-tapping)', run: () => showCalibrate(5, null) },
   { group: 'Menus', id: 'calibrate-done', label: 'Calibrate (eight taps, done)', run: () => showCalibrate(8, 42) },
@@ -214,6 +263,9 @@ const SCREENS = [
       $('analysis-progress-fill').style.width = '62%';
     },
   },
+  { group: 'Playing', id: 'play-starup', changed: true, label: 'Stars filling, fourth star lands', run: showStarUp },
+  { group: 'Playing', id: 'play-multup', changed: true, label: 'Multiplier ring filling to x2', run: showMultUp },
+  { group: 'Playing', id: 'play-newbest', changed: true, label: 'New Best bubble', run: showNewBest },
   { group: 'Playing', id: 'play-hard', changed: true, label: 'Jupiter · Hard, x3 streak', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.85 }) },
   { group: 'Playing', id: 'play-virtuoso', changed: true, label: 'Jupiter · Hard, Virtuoso reached', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 1180, earned: 2.8 }) },
   {
@@ -230,21 +282,21 @@ const SCREENS = [
     run: () => showPlaying('mars', 'fewer', { combo: 9, pace: 1.1 }),
   },
   {
-    group: 'Playing', id: 'pause', changed: true, label: 'Paused (Intermission)',
+    group: 'Playing', id: 'pause', label: 'Paused (Intermission)',
     run: async () => {
       await showPlaying('jupiter', 'more', { pause: true, wantHold: true });
     },
   },
   {
-    group: 'Results', id: 'results-top', changed: true, label: 'Results · Virtuoso, full combo, new best',
+    group: 'Results', id: 'results-top', label: 'Results · Virtuoso, full combo, new best',
     run: () => showResults({ id: 'jupiter', density: 'more', ratio: 2.97, total: 1287, misses: 0, streak: 1287, newBest: true }),
   },
   {
-    group: 'Results', id: 'results-fc', changed: true, label: 'Results · 5 stars, a few misses',
+    group: 'Results', id: 'results-fc', label: 'Results · 5 stars, a few misses',
     run: () => showResults({ id: 'arabesque', density: 'more', ratio: 2.45, total: 1073, misses: 9, streak: 402, newBest: false }),
   },
   {
-    group: 'Results', id: 'results-low', changed: true, label: 'Results · 3 stars',
+    group: 'Results', id: 'results-low', label: 'Results · 3 stars',
     run: () => showResults({ id: 'mercury', density: 'more', ratio: 1.35, total: 1299, misses: 81, streak: 188, newBest: false }),
   },
 ];
@@ -268,7 +320,7 @@ function renderList() {
     b.type = 'button';
     b.id = `screen-${s.id}`;
     b.className = 'screen-item';
-    b.innerHTML = `<span class="screen-num">${i + 1}</span><span>${s.label}${s.changed ? ' <span class="changed-star" title="Changed by the new scoring">★</span>' : ''}</span><span class="note-dot"></span>`;
+    b.innerHTML = `<span class="screen-num">${i + 1}</span><span>${s.label}${s.changed ? ' <span class="changed-star" title="Changed this round">★</span>' : ''}</span><span class="note-dot"></span>`;
     b.addEventListener('click', () => go(i));
     listEl.appendChild(b);
   });
