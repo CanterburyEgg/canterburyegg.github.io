@@ -1,6 +1,6 @@
 {
-  "metre_fix_from_measure": 150,
-  "metre_fix_why": "The oboe 1, cor anglais, strings and harps switch to 2/4 against the band's 6/8 (m.79-83, m.108-113, ...); the score reader used to run those bars short, putting those parts two bars early from there on. Fixed in the reader, but applied from m.150 on here: 0:00-2:21 was played and approved on the old reading (user, Nov 24: the m.156-188 part list from the score only lines up with the fix).",
+  "metre_fix_from_measure": 1,
+  "metre_fix_why": "The oboe 1, cor anglais, strings and harps switch to 2/4 against the band's 6/8 (m.79-83, m.108-113, ...); the score reader used to run those bars short, putting those parts two bars early from there on. Fixed in the reader and applied from m.1 (Dec 7; it was first applied from m.150 only, because 0:00-2:21 had been approved on the old reading). With the fix the second violins' 1:07.9 figure is six even notes as written, so the old 'thin' correction for it is gone.",
   "ghost_notes": "runs",
   "ghost_notes_why": "Mercury keeps the ghost keys for its quick runs but not to fit its tune (the 79 79 81 79 77 76 ... statements came out K79 K79 L81 some times and J79 J79 K81 others; user, Nov 21: 'I think if we can avoid ghost notes, we should', 'I didn't necessarily want ghost keys ENTIRELY off ... They're still fine in long runs').",
   "rests": [
@@ -153,24 +153,27 @@
       "to": 252.877,
       "keep_length": true,
       "why": "4:12.88: on the user's taps (three runs in the sandbox, Nov 27, median), the notes after the piccolo's high hold: the celesta's 94 91 88, the second violins' 74 70 67 64, the harp's 58 55 ('here are the pins for the notes after the high piccolo hold')."
-    }
-  ],
-  "thin": [
+    },
     {
-      "staff": "Violins II",
-      "start": 56.75,
-      "end": 57.85,
-      "keep": [
-        56.8,
-        56.93,
-        57.05,
-        57.17,
-        57.3,
-        57.42
-      ],
-      "why": "1:07.9-1:09.0 (score 56.8-57.8): the recording plays six even notes here (attacks at 67.90 68.13 68.32 68.53 68.76 68.99), rocking low-high, not the score's nine sixteenths 62 67 62 67 ...; the chart's version came out lopsided (user, Nov 21: 'this sounds like eighth notes to me but it plays like triplets', 'I'd rather just have those than any shenanigans. I think it'd be six total notes? DKDKDK K(flute beginning)')."
+      "score_start": 59.02,
+      "midi": 83,
+      "to": 70.53,
+      "why": "1:10.5-1:11.1: the first violins' 83 83 83 stay where they were approved before the metre fix (70.53; the fixed reading's new warp pulls them early); user, Dec 7, after the metre fix moved them to 1:10.46 / 1:10.67 / 1:10.88: 'the taps that land earlier are definitively poorly timed'."
+    },
+    {
+      "score_start": 59.26,
+      "midi": 83,
+      "to": 70.74,
+      "why": "1:10.5-1:11.1: the first violins' 83 83 83 stay where they were approved before the metre fix (70.74; the fixed reading's new warp pulls them early); user, Dec 7, after the metre fix moved them to 1:10.46 / 1:10.67 / 1:10.88: 'the taps that land earlier are definitively poorly timed'."
+    },
+    {
+      "score_start": 59.51,
+      "midi": 83,
+      "to": 71.08,
+      "why": "1:10.5-1:11.1: the first violins' 83 83 83 stay where they were approved before the metre fix (71.08; the fixed reading's new warp pulls them early); user, Dec 7, after the metre fix moved them to 1:10.46 / 1:10.67 / 1:10.88: 'the taps that land earlier are definitively poorly timed'."
     }
   ],
+  "thin": [],
   "time_map": [
     {
       "score_from": 54.84,
@@ -1032,6 +1035,13 @@
       "late": true,
       "keep_restrikes": true,
       "why": "0:24.8: the second violins' run tops out on 81 just before the flutes strike 81 again on the downbeat; both are played, so the run reaches the top instead of stopping on 80 with a gap (user, Nov 27: 'there's a run that ends on a K, with a gap after it before the next KFJD pattern. I still hear some movement in there')."
+    },
+    {
+      "staff": "Violins I",
+      "start": 57.88,
+      "end": 60.1,
+      "late": true,
+      "why": "1:09.1-1:11.7: the first violins' long 83s (83, then 83 83 83), as before the metre fix, not the second violins' 62 66 under them; user, Dec 7, after the metre fix was applied from m.1: '[1:05.5-1:08] worse. just missing notes that I hear', '[1:08-1:11.7] worse. previous chart was better'."
     }
   ],
   "no_ghosts": [
