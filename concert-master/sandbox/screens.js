@@ -162,11 +162,11 @@ async function showStarUp() {
 
 // the ring fills to the next step, then x2 lands (loops)
 async function showMultUp() {
-  await showPlaying('arabesque', 'more', { combo: 8, pace: 2.0 });
-  let combo = 8;
+  await showPlaying('arabesque', 'more', { combo: 16, pace: 2.0 });
+  let combo = 16;
   every(() => {
-    combo = combo >= 22 ? 8 : combo + 1;
-    if (combo === 8) app._hudMult = undefined;
+    combo = combo >= 30 ? 16 : combo + 1;
+    if (combo === 16) app._hudMult = undefined;
     app.stats.combo = combo;
     live(() => app._updateHudStats());
   }, 260);
@@ -174,11 +174,11 @@ async function showMultUp() {
 
 // the ring fills to the top step, x3 lands and the highlight starts spinning (loops)
 async function showMultTop() {
-  await showPlaying('jupiter', 'more', { wantHold: true, combo: 24, pace: 2.6 });
-  let combo = 24;
+  await showPlaying('jupiter', 'more', { wantHold: true, combo: 40, pace: 2.6 });
+  let combo = 40;
   every(() => {
-    combo = combo >= 44 ? 24 : combo + 1;
-    if (combo === 24) app._hudMult = undefined;
+    combo = combo >= 56 ? 40 : combo + 1;
+    if (combo === 40) app._hudMult = undefined;
     app.stats.combo = combo;
     live(() => app._updateHudStats());
   }, 260);
@@ -201,7 +201,7 @@ async function showResults({ id, density, ratio, total, misses, streak, newBest 
   const chart = buildChart(hydrateSidecarFeatures(sc, null), { keyMode: app.keyModeId, density });
   const base = app._baseScore(chart);
   const score = Math.round(ratio * base);
-  const { stars, virtuoso } = app._starsFor(score, base);
+  const { stars, virtuoso } = app._starsFor(score, base, density);
   $('res-title').textContent = title;
   $('res-sub').textContent = composer;
   const diff = $('res-diff');
@@ -283,7 +283,7 @@ const SCREENS = [
   { group: 'Playing', id: 'play-virtuoso', changed: true, label: 'Jupiter · Hard, Virtuoso reached', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 1180, earned: 2.8 }) },
   {
     group: 'Playing', id: 'play-great', changed: true, label: 'Arabesque · Hard, x2 streak',
-    run: () => showPlaying('arabesque', 'more', { combo: 23, pace: 2.0 }),
+    run: () => showPlaying('arabesque', 'more', { combo: 31, pace: 2.0 }),
   },
   {
     group: 'Playing', id: 'play-miss', changed: true, label: 'Sevens · Hard, Miss',

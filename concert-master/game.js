@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm290';
-import { StageRenderer } from './stage-renderer.js?v=cm290';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm290';
+} from './audio-engine.js?v=cm292';
+import { StageRenderer } from './stage-renderer.js?v=cm292';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm292';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -30,7 +30,7 @@ const PREVIEW_VOLUME = 0.55;
 const HIT_WINDOW = { more: 0.095, fewer: 0.138 };
 const NOTE_POINTS = 50;
 const HOLD_POINTS_PER_SEC = 25;
-const STREAK_STEP = 16;
+const STREAK_STEP = 24; // (user, Dec 8: x3 at 32 in a row came "a bit too fast"; now x2 at 24, x3 at 48)
 const MAX_MULTIPLIER = 3;
 const STAR_RATIOS = [0.4, 0.8, 1.2, 1.7, 2.2];
 const VIRTUOSO_RATIO = 2.75;
@@ -134,10 +134,11 @@ class ConcertMasterApp {
     return Math.max(1, base);
   }
 
-  // stars (0-5) and Virtuoso from score / base score
-  _starsFor(score, base) {
+  // stars (0-5) and Virtuoso from score / base score (Virtuoso is Hard only: user, Dec 8, "easy mode shouldn't have
+  // Virtuoso as a possibility")
+  _starsFor(score, base, density = this.activeDensity) {
     const r = score / Math.max(1, base);
-    return { stars: STAR_RATIOS.filter((x) => r >= x).length, virtuoso: r >= VIRTUOSO_RATIO };
+    return { stars: STAR_RATIOS.filter((x) => r >= x).length, virtuoso: density === 'more' && r >= VIRTUOSO_RATIO };
   }
 
   // how far the score is from the current star level to the next one (0-1; 0 once all five are earned)
@@ -1603,6 +1604,8 @@ class ConcertMasterApp {
   _loadBests() {
     try {
       this.bests = JSON.parse(localStorage.getItem(BESTS_KEY) || '{}') || {};
+      // (Virtuoso is Hard only now; drop it from any Easy records set before that)
+      for (const [k, b] of Object.entries(this.bests)) if (k.endsWith(':fewer') && b) b.virtuoso = false;
     } catch (_err) {
       this.bests = {};
     }
