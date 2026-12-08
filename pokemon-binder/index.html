@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Illustration Pokédex</title>
+  <meta name="description" content="A Kanto illustration binder: every Japanese art card for the original 151 Pokémon, with prices.">
+  <meta name="theme-color" content="#f3ece0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2ebe0'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23e0523f'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%2314110f'/%3E%3Ccircle cx='16' cy='16' r='4.6' fill='%23f2ebe0' stroke='%2314110f' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://tcgplayer-cdn.tcgplayer.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,50;1,9..144,300..600,50&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1 class="wordmark">Illustration Pokédex</h1>
+    <span class="wordmark__dots" aria-hidden="true"><i></i><i></i></span>
+  </header>
+
+  <div class="settings">
+    <button id="settings-btn" class="icon-btn settings__btn" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div id="settings-panel" class="settings__panel" role="group" aria-label="Settings" hidden>
+      <label class="toggle" for="opt-prices">
+        <span>Show prices</span>
+        <input type="checkbox" id="opt-prices" role="switch">
+        <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+      </label>
+      <label class="toggle" for="opt-sa">
+        <span>Special Arts</span>
+        <input type="checkbox" id="opt-sa" role="switch">
+        <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+      </label>
+      <label class="toggle" for="opt-fa">
+        <span>Full Arts</span>
+        <input type="checkbox" id="opt-fa" role="switch">
+        <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+      </label>
+      <label class="toggle" for="opt-tt">
+        <span>Tag Teams</span>
+        <input type="checkbox" id="opt-tt" role="switch">
+        <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+      </label>
+      <label class="toggle" for="opt-vm">
+        <span>VMAX &amp; VSTAR</span>
+        <input type="checkbox" id="opt-vm" role="switch">
+        <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+      </label>
+      <label class="toggle" for="opt-unpriced">
+        <span>Cards without prices</span>
+        <input type="checkbox" id="opt-unpriced" role="switch">
+        <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+      </label>
+    </div>
+  </div>
+
+  <main id="binder" class="binder" aria-label="Kanto Pokédex"></main>
+
+  <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-name" tabindex="-1" hidden>
+
+    <button id="viewer-close" class="icon-btn viewer__close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <h2 id="viewer-name" class="viewer__name"></h2>
+
+    <div class="viewer__stage">
+      <button id="viewer-prev" class="icon-btn viewer__nav viewer__nav--prev" aria-label="Previous card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <figure id="card" class="card">
+        <div class="card__inner">
+          <img id="card-img" class="card__img" alt="" draggable="false">
+          <span class="card__foil" aria-hidden="true"></span>
+          <span class="card__glare" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <button id="viewer-next" class="icon-btn viewer__nav viewer__nav--next" aria-label="Next card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <p id="viewer-price" class="viewer__price" aria-live="polite"></p>
+
+    <nav id="strip" class="strip" aria-label="Cards"></nav>
+  </div>
+
+  <script src="dex-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

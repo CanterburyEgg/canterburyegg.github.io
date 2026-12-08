@@ -1,0 +1,329 @@
+dex,mon,tag,kind,name,set,price,pid,art
+1,Bulbasaur,AR,base,Bulbasaur - 064/063,m1L: Mega Brave,5.72,647173,
+1,Bulbasaur,AR,base,Bulbasaur - 166/165,SV2a: Pokemon Card 151,15.56,566511,
+1,Bulbasaur,DECK,base,Bulbasaur - 050/049,"SV: Venusaur, Charizard & Blastoise Special Deck Set",88.77,589024,
+2,Ivysaur,AR,base,Ivysaur - 065/063,m1L: Mega Brave,4.4,647174,
+2,Ivysaur,AR,base,Ivysaur - 167/165,SV2a: Pokemon Card 151,12.66,566512,
+3,Venusaur,SR,sr,Venusaur ex - 184/165,SV2a: Pokemon Card 151,4.94,566527,plain
+3,Venusaur,SR,sr,Mega Venusaur ex - 076/063,m1L: Mega Brave,6.43,647185,plain
+3,Venusaur,SR,tt,Venusaur & Snivy GX - 065/064,SM11a: Remix Bout,26.89,575026,plain
+3,Venusaur,SR,tt,Celebi & Venusaur GX - 096/095,SM9: Tag Bolt,30.92,572630,plain
+3,Venusaur,SAR,base,Mega Venusaur ex - 087/063,m1L: Mega Brave,37.19,647196,
+3,Venusaur,SAR,base,Venusaur ex - 200/165,SV2a: Pokemon Card 151,96.84,566543,
+3,Venusaur,SR,tt,Celebi & Venusaur GX - 097/095,SM9: Tag Bolt,129.99,572631,special
+3,Venusaur,SR,tt,Venusaur & Snivy GX - 066/064,SM11a: Remix Bout,,575028,special
+4,Charmander,AR,base,Charmander - 168/165,SV2a: Pokemon Card 151,21.85,566513,
+4,Charmander,DECK,base,Charmander - 051/049,"SV: Venusaur, Charizard & Blastoise Special Deck Set",90.48,589028,
+5,Charmeleon,AR,base,Charmeleon - 169/165,SV2a: Pokemon Card 151,14.74,566514,
+6,Charizard,RRR,vm,Charizard VSTAR - 014/172,S12a: VSTAR Universe,4.31,571552,
+6,Charizard,RRR,vm,Charizard VSTAR - 015/100,S9: Star Birth,4.66,569643,
+6,Charizard,SR,sr,Charizard ex - 185/165,SV2a: Pokemon Card 151,18.17,566528,plain
+6,Charizard,CHR,base,Charizard - 187/184,S8b: VMAX Climax,18.22,571439,
+6,Charizard,SR,sr,Charizard ex - 125/108,SV3: Ruler of the Black Flame,18.79,567079,plain
+6,Charizard,MA,base,Mega Charizard X ex,M2a: High Class Pack: MEGA Dream ex,19.97,665894,
+6,Charizard,SR,sr,Charizard V - 102/100,S9: Star Birth,20.78,569730,plain
+6,Charizard,SR,sr,Mega Charizard X ex - 094/080,M2: Inferno X,21.93,655873,plain
+6,Charizard,SAR,base,Charizard V - 211/172,S12a: VSTAR Universe,44.29,571749,
+6,Charizard,SR,tt,Charizard & Braixen GX - 067/064,SM11a: Remix Bout,48.12,574971,plain
+6,Charizard,SAR,base,Charizard VSTAR - 212/172,S12a: VSTAR Universe,77.44,571750,
+6,Charizard,SR,tt,Reshiram & Charizard GX - 096/095,SM10: Double Blaze,81.0,573694,plain
+6,Charizard,SAR,base,Charizard ex - 134/108,SV3: Ruler of the Black Flame,177.9,567088,
+6,Charizard,SR,sr,Charizard V - 103/100,S9: Star Birth,193.23,569731,special
+6,Charizard,SAR,base,Charizard ex - 349/190,SV4a: Shiny Treasure ex,209.28,567748,
+6,Charizard,SAR,base,Charizard ex - 201/165,SV2a: Pokemon Card 151,340.43,566544,
+6,Charizard,SR,tt,Reshiram & Charizard GX - 097/095,SM10: Double Blaze,447.5,573695,special
+6,Charizard,SAR,base,Mega Charizard X ex - 110/080,M2: Inferno X,627.8,655886,
+6,Charizard,DECK,base,Mega Charizard Y ex -766/742,MC: Start Deck 100 Battle Collection,,670143,
+6,Charizard,SR,tt,Charizard & Braixen GX - 068/064,SM11a: Remix Bout,,574973,special
+6,Charizard,SR,sr,Charizard GX - 052/051,SM3H: To Have Seen the Battle Rainbow,,572448,plain
+7,Squirtle,AR,base,Squirtle - 170/165,SV2a: Pokemon Card 151,20.83,566515,
+7,Squirtle,DECK,base,Squirtle - 052/049,"SV: Venusaur, Charizard & Blastoise Special Deck Set",85.05,589059,
+8,Wartortle,AR,base,Wartortle - 171/165,SV2a: Pokemon Card 151,12.4,566516,
+9,Blastoise,SR,sr,Blastoise ex - 186/165,SV2a: Pokemon Card 151,8.27,566529,plain
+9,Blastoise,SR,sr,Blastoise GX - 057/054,SM9b: Full Metal Wall,26.9,574163,plain
+9,Blastoise,AR,base,Blastoise - 081/078,M7: Aura Seeker,31.4,735351,
+9,Blastoise,SR,tt,Blastoise & Piplup GX - 069/064,SM11a: Remix Bout,41.74,574967,plain
+9,Blastoise,SAR,base,Blastoise ex - 202/165,SV2a: Pokemon Card 151,103.13,566545,
+9,Blastoise,SR,tt,Blastoise & Piplup GX - 070/064,SM11a: Remix Bout,283.48,574968,special
+10,Caterpie,AR,base,Caterpie - 172/165,SV2a: Pokemon Card 151,4.98,566517,
+12,Butterfree,RRR,vm,Butterfree VMAX - 002/070,S2a: Explosive Walker,5.01,570275,
+12,Butterfree,SR,sr,Butterfree V - 071/070,S2a: Explosive Walker,,570345,plain
+15,Beedrill,SR,sr,Beedrill ex - 096/083,M4: Ninja Spinner,3.06,683747,plain
+15,Beedrill,SR,sr,Beedrill V - 068/067,S10P: Space Juggler,5.05,569911,plain
+15,Beedrill,SR,sr,Beedrill V - 069/067,S10P: Space Juggler,52.04,569912,special
+16,Pidgey,AR,base,Pidgey - 118/108,SV3: Ruler of the Black Flame,4.75,567072,
+17,Pidgeotto,AR,base,Pidgeotto - 119/108,SV3: Ruler of the Black Flame,3.45,567073,
+18,Pidgeot,SR,sr,Pidgeot ex - 128/108,SV3: Ruler of the Black Flame,1.91,567082,plain
+18,Pidgeot,SR,sr,Pidgeot V - 112/100,S11: Lost Abyss,2.26,570043,plain
+18,Pidgeot,SAR,base,Pidgeot ex - 136/108,SV3: Ruler of the Black Flame,27.09,567090,
+20,Raticate,AR,base,Raticate - 092/080,M3: Nihil Zero,1.0,674411,
+20,Raticate,AR,base,Team Rocket's Raticate - 108/098,SV10: The Glory of Team Rocket,2.2,629049,
+21,Spearow,AR,base,Spearow - 074/063,m1L: Mega Brave,1.72,647183,
+24,Arbok,SR,sr,Arbok ex - 187/165,SV2a: Pokemon Card 151,2.38,566530,plain
+24,Arbok,AR,base,Arbok - 079/071,SV5K: Wild Force,5.2,568413,
+25,Pikachu,RRR,vm,Pikachu VMAX - 031/100,S4: Amazing Volt Tackle,6.86,568857,
+25,Pikachu,RRR,vm,Pikachu VMAX - 046/184,S8b: VMAX Climax,7.03,571299,
+25,Pikachu,RRR,vm,Pikachu V-UNION - 025/028 (Top Left),S8a: 25th Anniversary Collection,8.5,571817,
+25,Pikachu,RRR,vm,Pikachu V-UNION - 026/028 (Top Right),S8a: 25th Anniversary Collection,9.1,571818,
+25,Pikachu,RRR,vm,Pikachu V-UNION - 027/028 (Bottom Left),S8a: 25th Anniversary Collection,11.47,571819,
+25,Pikachu,RRR,vm,Pikachu V-UNION - 028/028 (Bottom Right),S8a: 25th Anniversary Collection,11.68,571820,
+25,Pikachu,RRR,vm,Surfing Pikachu VMAX,S8a: 25th Anniversary Collection,12.25,571814,
+25,Pikachu,RRR,vm,Flying Pikachu VMAX,S8a: 25th Anniversary Collection,12.61,571816,
+25,Pikachu,AR,base,Pikachu - 173/165,SV2a: Pokemon Card 151,18.81,566518,
+25,Pikachu,SR,sr,Pikachu ex - 122/106,SV8: Super Electric Breaker,27.05,587694,plain
+25,Pikachu,CHR,base,Pikachu - 073/071,S10a: Dark Phantasma,32.05,570736,
+25,Pikachu,SAR,base,Pikachu ex - 126/103,M6a: MEGA Expansion 30th Celebration,32.55,716926,
+25,Pikachu,SAR,base,Pikachu ex - 127/103,M6a: MEGA Expansion 30th Celebration,41.76,716927,
+25,Pikachu,SR,sr,Pikachu V - 104/100,S4: Amazing Volt Tackle,51.68,568930,plain
+25,Pikachu,CSR,base,Pikachu V - 222/184,S8b: VMAX Climax,76.74,571474,
+25,Pikachu,SR,tt,Pikachu & Zekrom GX - 100/095,SM9: Tag Bolt,85.0,572634,plain
+25,Pikachu,CSR,base,Pikachu VMAX - 223/184,S8b: VMAX Climax,89.78,571475,
+25,Pikachu,SAR,base,Pikachu ex - 234/193,M2a: High Class Pack: MEGA Dream ex,131.65,665905,
+25,Pikachu,CHR,base,Pikachu - 054/049,SM11b: Dream League,150.98,574914,
+25,Pikachu,DECK,base,Pikachu V - 415/414,SI: Start Deck 100,200.0,596035,
+25,Pikachu,AR,base,Pikachu,S12a: VSTAR Universe,238.6,571743,
+25,Pikachu,SAR,base,Pikachu ex - 132/106,SV8: Super Electric Breaker,264.57,587699,
+25,Pikachu,DECK,base,Pikachu ex -764/742,MC: Start Deck 100 Battle Collection,899.94,670141,
+25,Pikachu,SR,tt,Pikachu & Zekrom GX - 101/095,SM9: Tag Bolt,,572635,special
+26,Raichu,SR,sr,Raichu V - 106/100,S9: Star Birth,4.93,569734,plain
+26,Raichu,AR,base,Raichu - 074/071,SV2D: Clay Burst,14.08,565936,
+26,Raichu,SR,sr,Raichu GX - 074/072,SM3+: Shining Legends,34.95,573988,plain
+26,Raichu,SR,tt,Raichu & Alolan Raichu GX - 056/054,SM10a: GG End,42.01,574232,plain
+26,Raichu,SR,tt,Raichu & Alolan Raichu GX - 057/054,SM10a: GG End,249.99,574233,special
+30,Nidorina,AR,base,Nidorina - 114/103,M6a: MEGA Expansion 30th Celebration,2.2,716916,
+34,Nidoking,AR,base,Nidoking - 174/165,SV2a: Pokemon Card 151,3.45,566519,
+34,Nidoking,SR,sr,Team Rocket's Nidoking ex - 116/098,SV10: The Glory of Team Rocket,3.95,629057,plain
+34,Nidoking,SAR,base,Team Rocket's Nidoking ex - 126/098,SV10: The Glory of Team Rocket,79.05,629067,
+35,Clefairy,AR,base,Clefairy - 086/080,M3: Nihil Zero,6.66,674405,
+35,Clefairy,SR,sr,Lillie's Clefairy ex - 115/100,SV9: Battle Partners,7.85,614991,plain
+35,Clefairy,SAR,base,Lillie's Clefairy ex - 126/100,SV9: Battle Partners,122.02,615002,
+35,Clefairy,DECK,base,Lillie's Clefairy ex -765/742,MC: Start Deck 100 Battle Collection,800.0,670142,
+36,Clefable,SR,sr,Mega Clefable ex - 096/080,M3: Nihil Zero,2.94,674415,plain
+36,Clefable,SAR,base,Mega Clefable ex - 112/080,M3: Nihil Zero,18.31,674431,
+37,Vulpix,RRR,vm,Alolan Vulpix VSTAR - 023/068,S11a: Incandescent Arcana,1.92,570786,
+37,Vulpix,AR,base,Vulpix - 067/063,m1L: Mega Brave,4.43,647176,
+37,Vulpix,SR,sr,Alolan Vulpix V - 077/068,S11a: Incandescent Arcana,6.94,570840,plain
+38,Ninetales,SR,sr,Ninetales ex - 188/165,SV2a: Pokemon Card 151,4.95,566531,plain
+38,Ninetales,AR,base,Ninetales - 080/078,M7: Aura Seeker,13.85,735469,
+38,Ninetales,AR,base,Ninetales - 110/108,SV3: Ruler of the Black Flame,15.24,567064,
+38,Ninetales,SR,sr,Alolan Ninetales GX - 053/050,SM7b: Fairy Rise,27.5,573904,plain
+38,Ninetales,SR,sr,Alolan Ninetales GX - 052/050,SM2K: Islands Await You,,574493,plain
+38,Ninetales,SR,sr,Ninetales V - 098/096,S2: Rebellion Crash,,568686,plain
+39,Jigglypuff,SR,tt,Mega Lopunny & Jigglypuff GX - 103/095,SM12: Alter Genesis,45.99,572240,plain
+39,Jigglypuff,SR,tt,Mega Lopunny & Jigglypuff GX - 104/095,SM12: Alter Genesis,199.99,572241,special
+40,Wigglytuff,SR,sr,Wigglytuff ex - 189/165,SV2a: Pokemon Card 151,2.38,566532,plain
+40,Wigglytuff,AR,base,Wigglytuff - 091/080,M2: Inferno X,2.49,655870,
+44,Gloom,AR,base,Gloom - 109/108,SV3: Ruler of the Black Flame,4.84,567063,
+45,Vileplume,SR,sr,Vileplume GX - 062/049,SM11b: Dream League,73.49,574945,special
+46,Paras,AR,base,Paras - 207/172,S12a: VSTAR Universe,20.43,571745,
+47,Parasect,CHR,base,Parasect - 072/071,S10a: Dark Phantasma,2.94,570735,
+49,Venomoth,SR,sr,Venomoth GX - 056/055,SM9a: Night Unison,6.63,574427,plain
+51,Dugtrio,AR,base,Team Rocket's Dugtrio - 206/193,M2a: High Class Pack: MEGA Dream ex,1.49,665877,
+51,Dugtrio,AR,base,Alolan Dugtrio - 116/106,SV8: Super Electric Breaker,3.87,587723,
+52,Meowth,AR,base,Meowth - 120/103,M6a: MEGA Expansion 30th Celebration,2.65,716921,
+52,Meowth,AR,base,Alolan Meowth - 115/103,M6a: MEGA Expansion 30th Celebration,2.66,716917,
+52,Meowth,AR,base,Galarian Meowth - 117/103,M6a: MEGA Expansion 30th Celebration,2.68,716919,
+52,Meowth,SR,sr,Meowth ex - 100/080,M3: Nihil Zero,8.48,674419,plain
+52,Meowth,AR,base,Team Rocket's Meowth - 109/098,SV10: The Glory of Team Rocket,10.98,629050,
+52,Meowth,SAR,base,Meowth ex - 114/080,M3: Nihil Zero,58.25,674433,
+53,Persian,SR,sr,Alolan Persian GX - 071/064,SM11a: Remix Bout,3.22,574961,plain
+53,Persian,SR,sr,Team Rocket's Persian ex - 118/098,SV10: The Glory of Team Rocket,4.04,629059,plain
+53,Persian,SR,sr,Persian GX - 104/095,SM10: Double Blaze,4.48,573702,plain
+53,Persian,AR,base,Persian - 075/064,SV6a: Night Wanderer,11.79,566326,
+53,Persian,AR,base,Persian - 089/078,M7: Aura Seeker,12.98,735475,
+54,Psyduck,AR,base,Psyduck - 199/193,M2a: High Class Pack: MEGA Dream ex,12.1,665870,
+54,Psyduck,AR,base,Psyduck - 175/165,SV2a: Pokemon Card 151,19.42,566520,
+54,Psyduck,AR,base,Misty's Psyduck - 071/063,SV9a: Heat Wave Arena,24.14,623319,
+54,Psyduck,SR,tt,Slowpoke & Psyduck GX - 095/094,SM11: Miracle Twin,136.65,574598,plain
+54,Psyduck,SR,tt,Slowpoke & Psyduck GX - 096/094,SM11: Miracle Twin,335.51,574599,special
+58,Growlithe,AR,base,Growlithe - 078/076,M6: Storm Emeralda,3.99,709231,
+58,Growlithe,AR,base,Hisuian Growlithe - 075/066,SV5a: Crimson Haze,6.77,566130,
+59,Arcanine,SR,sr,Hisuian Arcanine V - 104/098,S12: Paradigm Trigger,2.87,570162,plain
+59,Arcanine,CHR,base,Hisuian Arcanine - 075/071,S10a: Dark Phantasma,4.89,570738,
+59,Arcanine,SR,sr,Arcanine ex - 092/078,SV1V: Violet ex,14.44,568318,plain
+61,Poliwhirl,AR,base,Poliwhirl - 176/165,SV2a: Pokemon Card 151,11.83,566521,
+65,Alakazam,AR,base,Alakazam - 071/063,m1S: Mega Symphonia,2.72,647234,
+65,Alakazam,SR,sr,Alakazam ex - 190/165,SV2a: Pokemon Card 151,2.91,566533,plain
+65,Alakazam,SR,sr,Alakazam V - 105/100,S4: Amazing Volt Tackle,9.87,568931,plain
+65,Alakazam,SAR,base,Alakazam ex - 203/165,SV2a: Pokemon Card 151,51.75,566546,
+67,Machoke,AR,base,Machoke - 177/165,SV2a: Pokemon Card 151,5.03,566522,
+68,Machamp,RRR,vm,Machamp VMAX,S12a: VSTAR Universe,0.96,571610,
+68,Machamp,RRR,vm,Machamp VMAX - 033/067,S10D: Time Gazer,2.56,569788,
+68,Machamp,SR,tt,Marshadow & Machamp GX - 100/095,SM10: Double Blaze,19.94,573698,plain
+68,Machamp,SR,sr,Machamp V - 073/067,S10D: Time Gazer,99.3,569828,special
+68,Machamp,SR,tt,Marshadow & Machamp GX - 101/095,SM10: Double Blaze,135.25,573699,special
+68,Machamp,SR,sr,Machamp GX - 053/049,SM2+: Facing a New Trial,,573834,plain
+68,Machamp,SR,sr,Machamp V - 072/067,S10D: Time Gazer,,569827,plain
+69,Bellsprout,AR,base,Bellsprout - 079/078,M7: Aura Seeker,6.63,735468,
+76,Golem,SR,sr,Golem ex - 191/165,SV2a: Pokemon Card 151,2.41,566534,plain
+76,Golem,SR,sr,Alolan Golem GX - 051/050,SM4S: Awakened Heroes,15.99,573043,plain
+78,Rapidash,AR,base,Rapidash - 069/063,SV9a: Heat Wave Arena,5.13,623317,
+78,Rapidash,SR,sr,Galarian Rapidash V - 074/070,S6H: Silver Lance,12.67,569206,plain
+78,Rapidash,SR,sr,Galarian Rapidash V - 075/070,S6H: Silver Lance,67.15,569207,special
+79,Slowpoke,AR,base,Slowpoke - 082/078,SV1V: Violet ex,16.76,568308,
+79,Slowpoke,SR,tt,Slowpoke & Psyduck GX - 095/094,SM11: Miracle Twin,136.65,574598,plain
+79,Slowpoke,SR,tt,Slowpoke & Psyduck GX - 096/094,SM11: Miracle Twin,335.51,574599,special
+80,Slowbro,AR,base,Slowbro - 087/081,M5: Abyss Eye,3.21,695014,
+81,Magnemite,CHR,base,Magnemite - 055/049,SM11b: Dream League,18.03,574903,
+82,Magneton,AR,base,Magneton - 112/106,SV8: Super Electric Breaker,5.26,587725,
+87,Dewgong,AR,base,Dewgong - 084/080,M2: Inferno X,1.84,655863,
+89,Muk,SR,sr,Alolan Muk GX - 054/051,SM3H: To Have Seen the Battle Rainbow,16.59,572450,plain
+89,Muk,SR,tt,Muk & Alolan Muk GX - 098/095,SM10: Double Blaze,18.66,573696,plain
+89,Muk,SR,tt,Muk & Alolan Muk GX - 099/095,SM10: Double Blaze,53.82,573697,special
+92,Gastly,AR,base,Gastly - 080/071,SV5K: Wild Force,28.68,568414,
+93,Haunter,AR,base,Haunter - 022/021,MBG: MEGA Starter Set Mega Gengar ex,20.06,654108,
+94,Gengar,MA,base,Mega Gengar ex - 230/193,M2a: High Class Pack: MEGA Dream ex,15.05,665902,
+94,Gengar,CHR,base,Gengar - 074/071,S10a: Dark Phantasma,28.09,570737,
+94,Gengar,SR,sr,Gengar ex - 088/071,SV5K: Wild Force,40.56,568422,plain
+94,Gengar,SAR,base,Gengar ex - 131/103,M6a: MEGA Expansion 30th Celebration,44.03,719554,
+94,Gengar,SAR,base,Mega Gengar ex - 240/193,M2a: High Class Pack: MEGA Dream ex,234.56,665911,
+94,Gengar,SR,tt,Gengar & Mimikyu GX - 102/095,SM9: Tag Bolt,249.5,572636,plain
+94,Gengar,DECK,base,Gengar VMAX - 020/019,sGG: Gengar VMAX High-Class Deck,,593931,
+94,Gengar,SR,tt,Gengar & Mimikyu GX - 103/095,SM9: Tag Bolt,,572637,special
+96,Drowzee,AR,base,Drowzee - 086/078,SV1V: Violet ex,14.79,568312,
+100,Voltorb,AR,base,Hisuian Voltorb - 173/172,S12a: VSTAR Universe,1.76,571711,
+101,Electrode,SR,sr,Hisuian Electrode V - 078/071,S10a: Dark Phantasma,2.26,570741,plain
+101,Electrode,SR,sr,Electrode GX - 068/066,SM6b: Champion Road,,573123,plain
+102,Exeggcute,AR,base,Exeggcute - 065/064,SV7a: Paradise Dragona,3.0,579447,
+103,Exeggutor,AR,base,Exeggutor - 066/063,m1L: Mega Brave,1.57,647175,
+103,Exeggutor,SR,sr,Alolan Exeggutor ex - 081/064,SV7a: Paradise Dragona,1.96,579463,plain
+103,Exeggutor,AR,base,Alolan Exeggutor - 104/103,M6a: MEGA Expansion 30th Celebration,2.07,716906,
+103,Exeggutor,SR,sr,Alolan Exeggutor V - 072/071,S10b: Pokemon GO,2.84,576659,plain
+103,Exeggutor,SR,tt,Rowlet & Alolan Exeggutor GX - 055/054,SM10b: Sky Legend,15.44,573581,plain
+103,Exeggutor,SR,sr,Alolan Exeggutor GX - 054/050,SM4A: Ultradimensional Beasts,19.99,572050,plain
+103,Exeggutor,SAR,base,Alolan Exeggutor ex - 089/064,SV7a: Paradise Dragona,22.89,579471,
+103,Exeggutor,SR,tt,Rowlet & Alolan Exeggutor GX - 056/054,SM10b: Sky Legend,95.02,573582,special
+108,Lickitung,AR,base,Lickitung - 082/071,SV5M: Cyber Judge,9.04,566233,
+109,Koffing,CHR,base,Koffing - 056/049,SM11b: Dream League,28.3,574893,
+110,Weezing,AR,base,Team Rocket's Weezing - 105/098,SV10: The Glory of Team Rocket,3.18,629046,
+113,Chansey,AR,base,Chansey - 113/101,SV6: Transformation Mask,16.52,568103,
+114,Tangela,AR,base,Tangela - 178/165,SV2a: Pokemon Card 151,3.72,566523,
+114,Tangela,DECK,base,Erika's Tangela -743/742,MC: Start Deck 100 Battle Collection,110.0,670120,
+115,Kangaskhan,SR,sr,Kangaskhan ex - 192/165,SV2a: Pokemon Card 151,1.77,566535,plain
+115,Kangaskhan,SR,sr,Mega Kangaskhan ex - 080/063,m1S: Mega Symphonia,2.43,647239,plain
+115,Kangaskhan,AR,base,Kangaskhan - 110/098,SV10: The Glory of Team Rocket,4.93,629051,
+115,Kangaskhan,SAR,base,Mega Kangaskhan ex - 089/063,m1S: Mega Symphonia,23.41,647240,
+116,Horsea,AR,base,Horsea - 067/064,SV6a: Night Wanderer,6.92,566318,
+118,Goldeen,AR,base,Goldeen - 084/081,M5: Abyss Eye,2.12,695065,
+121,Starmie,SR,sr,Mega Starmie ex - 095/080,M3: Nihil Zero,2.59,674414,plain
+121,Starmie,SR,sr,Starmie V - 075/067,S9a: Battle Region,4.95,570645,plain
+121,Starmie,SAR,base,Mega Starmie ex - 111/080,M3: Nihil Zero,16.1,674430,
+121,Starmie,CSR,base,Starmie V - 083/067,S9a: Battle Region,112.97,570653,
+122,Mr. Mime,AR,base,Mr. Mime - 179/165,SV2a: Pokemon Card 151,2.56,566524,
+122,Mr. Mime,SR,sr,Mr. Mime GX - 069/066,SM6b: Champion Road,,573124,plain
+124,Jynx,SR,sr,Jynx ex - 193/165,SV2a: Pokemon Card 151,1.78,566536,plain
+124,Jynx,CHR,base,Jynx - 071/068,S11a: Incandescent Arcana,2.51,570834,
+127,Pinsir,AR,base,Pinsir - 067/066,SV5a: Crimson Haze,3.62,566122,
+128,Tauros,AR,base,Tauros - 094/083,M4: Ninja Spinner,1.75,683745,
+128,Tauros,AR,base,Paldean Tauros - 084/073,SV1a: Triplet Beat,3.37,568207,
+128,Tauros,SR,sr,Tauros GX - 064/060,SM1M: Collection Moon,10.0,573206,plain
+129,Magikarp,SR,tt,Magikarp & Wailord GX - 098/095,SM9: Tag Bolt,60.88,572632,plain
+129,Magikarp,AR,base,Magikarp - 080/073,SV1a: Triplet Beat,111.92,568203,
+129,Magikarp,SR,tt,Magikarp & Wailord GX - 099/095,SM9: Tag Bolt,585.0,572633,special
+130,Gyarados,RRR,vm,Gyarados VMAX - 021/067,S7R: Blue Sky Stream,4.14,569433,
+130,Gyarados,SR,sr,Gyarados V - 070/067,S7R: Blue Sky Stream,6.64,569482,plain
+130,Gyarados,SR,sr,Gyarados ex - 091/078,SV1S: Scarlet ex,9.59,567208,plain
+130,Gyarados,SR,sr,Gyarados GX - 051/050,SM4A: Ultradimensional Beasts,,572047,plain
+131,Lapras,RRR,vm,Lapras VMAX - 032/190,S4a: Shiny Star V,1.58,570947,
+131,Lapras,AR,base,Lapras - 106/103,M6a: MEGA Expansion 30th Celebration,3.3,716908,
+131,Lapras,RRR,vm,Lapras VMAX - 015/060,S1W: Sword,3.38,568528,
+131,Lapras,SR,sr,Lapras ex - 117/102,SV7: Stellar Miracle,4.19,567972,plain
+131,Lapras,AR,base,Lapras - 177/172,S12a: VSTAR Universe,6.71,571715,
+131,Lapras,SR,sr,Lapras GX - 061/060,SM1S: Collection Sun,6.99,573276,plain
+131,Lapras,SR,sr,Lapras V - 062/060,S1W: Sword,7.5,568575,plain
+131,Lapras,AR,base,Misty's Lapras - 072/063,SV9a: Heat Wave Arena,15.0,623320,
+132,Ditto,RRR,vm,Ditto VMAX - 141/190,S4a: Shiny Star V,1.93,571056,
+132,Ditto,AR,base,Ditto - 197/172,S12a: VSTAR Universe,5.66,571735,
+132,Ditto,AR,base,Ditto - 121/103,M6a: MEGA Expansion 30th Celebration,5.93,719645,
+133,Eevee,CHR,base,Eevee - 210/184,S8b: VMAX Climax,13.73,571462,
+133,Eevee,SAR,base,Eevee ex - 224/187,SV8a: Terastal Fest ex,17.72,602688,
+133,Eevee,SAR,base,Eevee ex - 223/187,SV8a: Terastal Fest ex,28.57,602687,
+133,Eevee,DECK,base,Eevee - 020/019,MEE: Starter Set ex Eevee ex,29.71,709271,
+133,Eevee,AR,base,Eevee - 078/066,SV5a: Crimson Haze,31.72,566133,
+133,Eevee,SR,sr,Eevee GX - 187/173,SM12a: TAG TEAM GX: Tag All Stars,45.02,572841,plain
+133,Eevee,SR,tt,Eevee & Snorlax GX - 106/095,SM9: Tag Bolt,78.19,572640,special
+133,Eevee,SR,sr,Eevee GX - 188/173,SM12a: TAG TEAM GX: Tag All Stars,112.59,572842,special
+133,Eevee,DECK,base,Eevee -755/742,MC: Start Deck 100 Battle Collection,140.3,670132,
+134,Vaporeon,CHR,base,Vaporeon - 189/184,S8b: VMAX Climax,13.66,571441,
+134,Vaporeon,SR,sr,Vaporeon V - 074/069,S6a: Eevee Heroes,15.39,570536,plain
+134,Vaporeon,SAR,base,Vaporeon ex - 205/187,SV8a: Terastal Fest ex,49.43,602669,
+134,Vaporeon,SR,sr,Vaporeon V - 075/069,S6a: Eevee Heroes,81.49,570537,special
+135,Jolteon,CHR,base,Jolteon - 193/184,S8b: VMAX Climax,12.1,571445,
+135,Jolteon,SR,sr,Jolteon V - 078/069,S6a: Eevee Heroes,12.22,570540,plain
+135,Jolteon,SAR,base,Jolteon ex - 209/187,SV8a: Terastal Fest ex,34.35,602673,
+135,Jolteon,SR,sr,Jolteon V - 079/069,S6a: Eevee Heroes,73.9,570541,special
+136,Flareon,SR,sr,Flareon V - 072/069,S6a: Eevee Heroes,11.34,570534,plain
+136,Flareon,CHR,base,Flareon - 188/184,S8b: VMAX Climax,15.32,571440,
+136,Flareon,SAR,base,Flareon ex - 202/187,SV8a: Terastal Fest ex,37.16,602666,
+136,Flareon,SR,sr,Flareon V - 073/069,S6a: Eevee Heroes,120.72,570535,special
+138,Omanyte,AR,base,Omanyte - 180/165,SV2a: Pokemon Card 151,3.4,566525,
+139,Omastar,SR,sr,Omastar V - 100/098,S12: Paradigm Trigger,1.86,570158,plain
+142,Aerodactyl,RRR,vm,Aerodactyl VSTAR - 057/100,S11: Lost Abyss,0.99,569988,
+142,Aerodactyl,SR,sr,Aerodactyl GX - 100/094,SM11: Miracle Twin,3.93,574603,plain
+142,Aerodactyl,SR,sr,Aerodactyl V - 105/100,S11: Lost Abyss,4.07,570036,plain
+142,Aerodactyl,SR,sr,Aerodactyl V - 106/100,S11: Lost Abyss,135.22,570037,special
+143,Snorlax,AR,base,Snorlax - 181/165,SV2a: Pokemon Card 151,11.87,577145,
+143,Snorlax,CHR,base,Snorlax - 077/071,S10a: Dark Phantasma,14.74,570740,
+143,Snorlax,RRR,vm,Snorlax VMAX - 046/060,S1H: Shield,33.77,568500,
+143,Snorlax,SR,tt,Eevee & Snorlax GX - 106/095,SM9: Tag Bolt,78.19,572640,special
+143,Snorlax,SR,sr,Snorlax V - 066/060,S1H: Shield,,568499,plain
+144,Articuno,AR,base,Articuno - 107/103,M6a: MEGA Expansion 30th Celebration,2.18,716909,
+144,Articuno,AR,base,Galarian Articuno - 182/172,S12a: VSTAR Universe,2.72,571720,
+144,Articuno,AR,base,Articuno - 102/100,SV9: Battle Partners,6.6,614978,
+144,Articuno,CSR,base,Galarian Articuno V - 230/184,S8b: VMAX Climax,7.3,571482,
+144,Articuno,SR,sr,Galarian Articuno V - 073/070,S5a: Peerless Fighters,8.33,570438,plain
+144,Articuno,SR,sr,Galarian Articuno V - 074/070,S5a: Peerless Fighters,45.77,570439,special
+144,Articuno,SR,tt,Moltres & Zapdos & Articuno GX - 059/054,SM10b: Sky Legend,45.77,573565,plain
+144,Articuno,SR,tt,Moltres & Zapdos & Articuno GX - 060/054,SM10b: Sky Legend,466.66,573566,special
+144,Articuno,SR,sr,Articuno GX - 067/066,SM6b: Champion Road,,573122,plain
+145,Zapdos,AR,base,Galarian Zapdos - 188/172,S12a: VSTAR Universe,1.96,571726,
+145,Zapdos,AR,base,Zapdos - 108/103,M6a: MEGA Expansion 30th Celebration,2.34,716910,
+145,Zapdos,SR,sr,Zapdos ex - 194/165,SV2a: Pokemon Card 151,3.58,566537,plain
+145,Zapdos,SR,sr,Galarian Zapdos V - 075/070,S5a: Peerless Fighters,5.73,570440,plain
+145,Zapdos,CSR,base,Galarian Zapdos V - 237/184,S8b: VMAX Climax,8.81,571489,
+145,Zapdos,SR,sr,Galarian Zapdos V - 076/070,S5a: Peerless Fighters,42.74,570441,special
+145,Zapdos,SR,tt,Moltres & Zapdos & Articuno GX - 059/054,SM10b: Sky Legend,45.77,573565,plain
+145,Zapdos,SAR,base,Zapdos ex - 204/165,SV2a: Pokemon Card 151,71.09,566547,
+145,Zapdos,SR,tt,Moltres & Zapdos & Articuno GX - 060/054,SM10b: Sky Legend,466.66,573566,special
+146,Moltres,AR,base,Moltres - 105/103,M6a: MEGA Expansion 30th Celebration,2.98,716907,
+146,Moltres,SR,sr,Team Rocket's Moltres ex - 112/098,SV10: The Glory of Team Rocket,5.68,629053,plain
+146,Moltres,AR,base,Galarian Moltres - 190/172,S12a: VSTAR Universe,8.4,571728,
+146,Moltres,CSR,base,Galarian Moltres V - 242/184,S8b: VMAX Climax,11.1,571494,
+146,Moltres,SR,sr,Galarian Moltres V - 077/070,S5a: Peerless Fighters,16.36,570442,plain
+146,Moltres,SR,tt,Moltres & Zapdos & Articuno GX - 059/054,SM10b: Sky Legend,45.77,573565,plain
+146,Moltres,SAR,base,Team Rocket's Moltres ex - 124/098,SV10: The Glory of Team Rocket,82.84,629065,
+146,Moltres,SR,sr,Galarian Moltres V - 078/070,S5a: Peerless Fighters,243.73,570443,special
+146,Moltres,SR,tt,Moltres & Zapdos & Articuno GX - 060/054,SM10b: Sky Legend,466.66,573566,special
+148,Dragonair,AR,base,Dragonair - 182/165,SV2a: Pokemon Card 151,9.64,566526,
+149,Dragonite,RRR,vm,Dragonite VSTAR - 050/071,S10b: Pokemon GO,1.73,576687,
+149,Dragonite,MA,base,Mega Dragonite ex - 232/193,M2a: High Class Pack: MEGA Dream ex,8.98,665895,
+149,Dragonite,SR,sr,Dragonite V - 078/071,S10b: Pokemon GO,10.65,576686,plain
+149,Dragonite,SR,sr,Dragonite GX - 103/094,SM11: Miracle Twin,22.92,574606,plain
+149,Dragonite,SAR,base,Mega Dragonite ex - 246/193,M2a: High Class Pack: MEGA Dream ex,131.63,665917,
+149,Dragonite,SR,sr,Dragonite V - 073/067,S7R: Blue Sky Stream,,569485,plain
+149,Dragonite,SR,sr,Dragonite V - 074/067,S7R: Blue Sky Stream,,569486,special
+149,Dragonite,SR,sr,Dragonite GX - 056/053,SM6a: Dragon Storm,,573771,plain
+150,Mewtwo,RRR,vm,Mewtwo VSTAR - 031/071,S10b: Pokemon GO,2.23,576710,
+150,Mewtwo,RRR,vm,Mewtwo VSTAR - 051/172,S12a: VSTAR Universe,2.35,571589,
+150,Mewtwo,SR,sr,Mewtwo V - 073/071,S10b: Pokemon GO,13.4,576709,plain
+150,Mewtwo,SR,sr,Team Rocket's Mewtwo ex - 114/098,SV10: The Glory of Team Rocket,17.55,629055,plain
+150,Mewtwo,AR,base,Mewtwo - 183/165,SV2a: Pokemon Card 151,18.08,577146,
+150,Mewtwo,SAR,base,Mewtwo ex - 128/103,M6a: MEGA Expansion 30th Celebration,23.48,719552,
+150,Mewtwo,SR,sr,Mewtwo V - 074/071,S10b: Pokemon GO,68.93,576708,special
+150,Mewtwo,SAR,base,Team Rocket's Mewtwo ex - 237/193,M2a: High Class Pack: MEGA Dream ex,72.24,665908,
+150,Mewtwo,SAR,base,Mewtwo VSTAR - 221/172,S12a: VSTAR Universe,101.18,571759,
+150,Mewtwo,SAR,base,Team Rocket's Mewtwo ex - 125/098,SV10: The Glory of Team Rocket,347.51,629066,
+150,Mewtwo,SR,sr,Mewtwo GX - 075/072,SM3+: Shining Legends,,573989,plain
+150,Mewtwo,SR,tt,Mewtwo & Mew GX - 097/094,SM11: Miracle Twin,,574600,plain
+150,Mewtwo,SR,tt,Mewtwo & Mew GX - 098/094,SM11: Miracle Twin,,574601,special
+151,Mew,RRR,vm,Mew VMAX,S12a: VSTAR Universe,6.52,571592,
+151,Mew,RRR,vm,Mew VMAX - 040/100,S8: Fusion Arts,7.7,569541,
+151,Mew,SR,sr,Mew ex - 195/165,SV2a: Pokemon Card 151,16.35,566538,plain
+151,Mew,SR,sr,Mew V - 105/100,S8: Fusion Arts,32.65,569606,plain
+151,Mew,AR,base,Mew - 183/172,S12a: VSTAR Universe,39.37,571721,
+151,Mew,SAR,base,Mew ex - 129/103,M6a: MEGA Expansion 30th Celebration,55.2,719553,
+151,Mew,SAR,base,Mew ex - 205/165,SV2a: Pokemon Card 151,195.36,577147,
+151,Mew,SAR,base,Mew ex - 347/190,SV4a: Shiny Treasure ex,481.09,567746,
+151,Mew,SR,sr,Mew V - 106/100,S8: Fusion Arts,,569607,special
+151,Mew,SR,tt,Mewtwo & Mew GX - 097/094,SM11: Miracle Twin,,574600,plain
+151,Mew,SR,tt,Mewtwo & Mew GX - 098/094,SM11: Miracle Twin,,574601,special
