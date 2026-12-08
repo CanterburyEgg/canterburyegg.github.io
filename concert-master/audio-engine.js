@@ -1425,6 +1425,7 @@ const LAYOUT_RULES = [
   ['ghostLanes', (n, l) => assignGhostLanes(n, l), 'ghosts'],
   ['halfStepNoLeap', (n, l) => applyHalfStepNoLeap(n, l)],
   ['cleanRunCycles', (n, l) => applyCleanRunCycles(n, l)],
+  ['turnsInRunsReturn', (n, l) => applyTurnsInRunsReturn(n, l)],
   ['flurryTurns', (n, l) => applyFlurryTurns(n, l), 'ghosts'],
   ['walkOffGhost', (n, l) => applyWalkOffGhost(n, l)],
   ['turnRoomBeyond', (n, l) => applyTurnRoomBeyond(n, l)],
@@ -1460,6 +1461,7 @@ const LAYOUT_RULES = [
   ['handoffsTakeTurns', (n, l, c) => { if (c.exactScore) applyHandoffsTakeTurns(n, l); }],
   ['tuneStatementsKeepShape', (n, l, c) => { if (c.exactScore) applyTuneStatementsKeepShape(n, l); }],
   ['quickCellsInPitchOrder', (n, l, c) => { if (c.exactScore) applyQuickCellsInPitchOrder(n, l); }],
+  ['heldNotesKeepRunKey', (n, l) => applyHeldNotesKeepRunKey(n, l)],
   // (a one-off pin onto the S ghost key: Mercury 0:23.3, the violins' run starts S D F after the bassoons' 47; user,
   // Nov 24: "I thought the run should start SDF and it seems to just go FJ")
   ['pinnedGhosts', (n, l, c) => { if (c.ghosts && l === 4) n.forEach((x) => { if (x.pinGhost && !x.isChordPartner) { x.lane = x.pinGhost === 'L' ? l + 1 : l; x.ghost = x.pinGhost; } }); }, 'ghosts'],
@@ -4991,6 +4993,83 @@ function applySlowNeighbourReturns(notes, lanes) {
     const nx = k + 2 < prim.length && prim[k + 2].time - z.time < 1.5 ? prim[k + 2] : null;
     if (nx && !reads(z, nx, x.lane, nx.lane)) continue;
     z.lane = x.lane;
+  }
+}
+
+/**
+ * Turns in runs return: at the end of a quick run, a turn x y x (a step away and back, under 0.5s, after a run of 4+
+ * notes each under 0.5s apart) whose second x sits on a different key from the first goes back to the first x's key,
+ * if that reads the right way from y; the note after follows on in its direction if it has to (the nearest key that
+ * way). Ride 0:27.4, the climb 70 72 73 75 77 78 77 75 73 75 into a held 70: the last 75 on F like the 75 before it,
+ * then the held 70 on D, as in the repeat at 0:32.8 (user, Nov 30: "the long held notes in the middle match notes from
+ * the previous sequence but aren't on the same keys"). The repeat's turn is quicker (0.36s) and the first-pass rule
+ * already caught it; this one catches the 0.44s turn, and only where another statement of the run already turns back onto one key.
+ */
+function applyTurnsInRunsReturn(notes, lanes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const reads = (p, q, lp, lq) => (p.midi === q.midi ? lp === lq : lp !== lq && Math.sign(lq - lp) === Math.sign(q.midi - p.midi));
+  const free = (q) => !(q.fixedLane || q.localPin || q.localHint || q.ghost || q.altRun);
+  for (let k = 5; k + 1 < prim.length; k++) {
+    const x = prim[k - 1], y = prim[k], z = prim[k + 1];
+    if (x.midi !== z.midi || y.midi === x.midi || Math.abs(y.midi - x.midi) > 2 || z.time - x.time >= 0.5) continue;
+    // (a turn that lands on a hold is a phrase ending, planned by phrasePlans: Arabesque 2:54.3's F60 J61 F60 D58 J60h)
+    if (z.type === 'hold') continue;
+    if (z.lane === x.lane || !free(z) || !reads(x, y, x.lane, y.lane) || !reads(y, z, y.lane, x.lane)) continue;
+    let run = true;
+    for (let j = k - 4; j < k; j++) if (prim[j].time - prim[j - 1].time >= 0.5) run = false;
+    if (!run) continue;
+    // (only where the same run comes round elsewhere and turns back onto one key there: the five notes up to the turn's
+    // end, same pitches, each gap within 40%)
+    const same = (a) => [0, 1, 2, 3, 4].every((q) => prim[a - q].midi === prim[k + 1 - q].midi) &&
+      [0, 1, 2, 3].every((q) => {
+        const g1 = prim[a - q].time - prim[a - q - 1].time, g2 = prim[k + 1 - q].time - prim[k - q].time;
+        return Math.abs(g1 - g2) <= 0.4 * Math.max(g1, g2);
+      });
+    let agrees = false;
+    for (let a = 5; a < prim.length; a++) {
+      if (Math.abs(prim[a].time - z.time) < 1 || !same(a)) continue;
+      if (prim[a].lane === prim[a - 2].lane) { agrees = true; break; }
+    }
+    if (!agrees) continue;
+    const nx = k + 2 < prim.length && prim[k + 2].time - z.time < 0.5 ? prim[k + 2] : null;
+    const nn = nx && k + 3 < prim.length && prim[k + 3].time - (nx.endTime || nx.time) < 0.5 ? prim[k + 3] : null;
+    let nxLane = nx ? nx.lane : null;
+    if (nx && !reads(z, nx, x.lane, nx.lane)) {
+      if (!free(nx)) continue;
+      const d = Math.sign(nx.midi - z.midi);
+      const cand = d === 0 ? [x.lane] : Array.from({ length: lanes }, (_, i) => x.lane + d * (i + 1)).filter((l) => l >= 0 && l < lanes);
+      nxLane = cand.find((l) => reads(z, nx, x.lane, l) && (!nn || reads(nx, nn, l, nn.lane)));
+      if (nxLane === undefined) continue;
+    }
+    z.lane = x.lane;
+    if (nx) nx.lane = nxLane;
+  }
+}
+
+/**
+ * Held notes keep their run's key: a hold that lands right after a quick run (each note under 0.5s apart) on a pitch the
+ * run just played (within 1s) takes the key that pitch had in the run, as long as it still reads the right way from the
+ * note before (and into the note after). Ride 0:34.25: the climb 70 72 73 75 77 78 77 75 73 75 lands on a held 77, J
+ * like the climb's own 77 at 0:33.53, not K (user, Nov 30: "the long held notes in the middle match notes from the
+ * previous sequence but aren't on the same keys").
+ */
+function applyHeldNotesKeepRunKey(notes, lanes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const reads = (p, q, lp, lq) => (p.midi === q.midi ? lp === lq : lp !== lq && Math.sign(lq - lp) === Math.sign(q.midi - p.midi));
+  for (let k = 2; k < prim.length; k++) {
+    const y = prim[k], w = prim[k - 1];
+    if (y.type !== 'hold' || y.fixedLane || y.localPin || y.localHint || y.ghost || y.altRun) continue;
+    if (y.time - w.time >= 0.5) continue;
+    let src = null;
+    for (let j = k - 1; j >= 0 && y.time - prim[j].time <= 1.0; j--) {
+      if (j < k - 1 && prim[j + 1].time - prim[j].time >= 0.5) break;
+      if (prim[j].midi === y.midi) { src = prim[j]; break; }
+    }
+    if (!src || src.type === 'hold' || src.lane === y.lane) continue;
+    if (!reads(w, y, w.lane, src.lane)) continue;
+    const nx = k + 1 < prim.length && prim[k + 1].time - (y.endTime || y.time) < 0.5 ? prim[k + 1] : null;
+    if (nx && !reads(y, nx, src.lane, nx.lane)) continue;
+    y.lane = src.lane;
   }
 }
 

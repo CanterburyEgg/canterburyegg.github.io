@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "label": "Mercury metre fix from m.1",
-    "saved_at": "2026-12-07T16:23:42"
+    "label": "Layout timing fix: Ride pins removed",
+    "saved_at": "2026-12-07T16:34:28"
   },
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
@@ -16156,7 +16156,7 @@
   },
   "ride": {
     "title": "Ride (Samuel R. Hazo)",
-    "sidecar_sha256": "4cc53f2515f58236aeec068c9205b2ff1325cef498bc966265838934acc1d7e9",
+    "sidecar_sha256": "df3a5414ef167060b8a8fa28eb377f41f65ed4ca8e18285c752ce38df2af5129",
     "mode": "4k:more",
     "notes": [
       {
