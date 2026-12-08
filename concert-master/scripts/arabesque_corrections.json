@@ -51,6 +51,12 @@
    "to": 311.18,
    "keep_length": true,
    "why": "5:11: the horns' walk-down 65 63 62 60 is written in even quarters; the 62 came out 0.12s late (the horns lean on the 63 in the recording), so it goes back on the line's pace, halfway between 63 and 60 (user, Dec 6: 'At 5:11, the F in the K J F D walkdown seems mis-timed')."
+  },
+  {
+   "score_start": 21.9,
+   "midi": 76,
+   "to": 22.81,
+   "why": "0:22.8: the flutes' held 76 at the end of 73 77 76 comes in on its own attack at 0:22.81, after the band's chord at ~0:22.65 that the alignment put it on (user, Dec 8, checking chart timing for the new hit window: 'Arabesque at 22.7 does seem a little late', the music's 76 after the chart note)."
   }
  ],
  "pitch": [

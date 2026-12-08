@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "label": "Five-note walk rule; Jupiter pins removed",
-    "saved_at": "2026-12-07T16:53:14"
+    "label": "Arabesque 0:22.8 timing",
+    "saved_at": "2026-12-08T12:50:52"
   },
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
-    "sidecar_sha256": "629c25d45dc43531c639b36e31c177482d94ebcd81c101e910bf64f97ffa3e00",
+    "sidecar_sha256": "2557772982c0e57cf419a971c69584dd4971036bc5c49aba637d4b7529152db3",
     "mode": "4k:more",
     "notes": [
       {
@@ -207,7 +207,7 @@
         "isChordPartner": false
       },
       {
-        "time": 22.7091,
+        "time": 22.81,
         "endTime": 23.3041,
         "type": "hold",
         "lane": 2,
