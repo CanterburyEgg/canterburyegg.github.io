@@ -14,5 +14,14 @@
    "to": 108.68,
    "why": "1:48.7: the four quarters 79 69 70 72 (clarinet, then oboes) are even in the recording (attacks ~0.58s apart); the oboes' 70 came out 0.12s early at 1:48.56 (user, Dec 7: 'can you check the spacing on the four quarters at 1:46?')."
   }
+ ],
+ "insert_notes": [
+  {
+   "time": 112.69,
+   "end": 112.83,
+   "midi": 69,
+   "staff": "Inserted (alto sax)",
+   "why": "1:52.7: the alto saxes' lick has a note between the charted G (1:52.55, with the band's last note of the figure before) and its B-flat: the recording attacks at 1:52.53 / 1:52.69 / 1:52.85 / 1:53.02, four even strikes where the chart had three. The second alto's A (G A B-flat C) fills it, so the lick climbs G A B-flat (user, Dec 8: 'it sounds like there's an alto sax note between the F and J at 1:52~', 'it's ascending. My instinct is it would go DFJ as the first three notes')."
+  }
  ]
 }

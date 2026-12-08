@@ -1,1 +1,6 @@
-[]
+[
+  {"song":"ride","label":"1:52.5 sax lick: D F J K, J K J F D F J","start":112.0,"end":114.6,"issue":"G A B♭ C, D E♭ D C B♭ C D"},
+  {"song":"ride","label":"3:03.7 top of the first run: J","start":182.9,"end":184.2,"issue":"was L"},
+  {"song":"ride","label":"3:05.8 top of the next run: J (and the K J K J after it)","start":184.9,"end":187.3,"issue":"was L; the alternation after it now starts on K"},
+  {"song":"ride","label":"1:47.5 holds F J D F, then J K","start":107.3,"end":110.8,"issue":"G A B♭ C held, then D E♭"}
+]

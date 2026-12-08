@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm280';
-import { StageRenderer } from './stage-renderer.js?v=cm280';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm280';
+} from './audio-engine.js?v=cm282';
+import { StageRenderer } from './stage-renderer.js?v=cm282';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm282';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -838,6 +838,11 @@ class ConcertMasterApp {
     } else if (kind === 'back') {
       // Low felt thunk
       tone('triangle', 220, now, 0.18, 0.14, 110);
+    } else if (kind === 'star') {
+      // A new star: a soft rising glockenspiel pair (a fifth), quiet under the music
+      tone('sine', 1318.5, now, 0.22, 0.06);
+      tone('sine', 1975.5, now + 0.07, 0.3, 0.055);
+      tone('sine', 3951, now + 0.07, 0.12, 0.012);
     }
   }
 
@@ -961,6 +966,8 @@ class ConcertMasterApp {
     this.stats.total = this.activeChart.notes.filter((n) => n.lane >= 0).length;
     this.baseScore = this._baseScore(this.activeChart);
     this.lastHitAt = {};
+    this._hudLevel = undefined;
+    this._hudMult = undefined;
     this.sectionAccuracyBuckets = new Array(48).fill(null).map(() => ({ sum: 0, count: 0 }));
     this.recentHitDeltasMs = [];
     this.scanCursor = 0;
@@ -1328,6 +1335,23 @@ class ConcertMasterApp {
     document.getElementById('hud-meter-fill').style.width = `${(fill * 100).toFixed(1)}%`;
     const { stars, virtuoso } = this._starsFor(s.score, this.baseScore || 1);
     this._paintStars(document.getElementById('hud-stars'), stars, virtuoso);
+    // (a new star level pulses the stars with a soft chime; a new multiplier step pulses the multiplier, silently)
+    const level = stars + (virtuoso ? 1 : 0);
+    if (this._hudLevel !== undefined && level > this._hudLevel && this.screenState === 'playing') {
+      this._pulse(document.getElementById('hud-stars-wrap'));
+      this._uiSound('star');
+    }
+    if (this._hudMult !== undefined && mult > this._hudMult && this.screenState === 'playing') {
+      this._pulse(document.getElementById('hud-mult'));
+    }
+    this._hudLevel = level;
+    this._hudMult = mult;
+  }
+
+  _pulse(el) {
+    el.classList.remove('pulse');
+    void el.offsetWidth; // restart the animation
+    el.classList.add('pulse');
   }
 
   _paintStars(el, stars, virtuoso) {

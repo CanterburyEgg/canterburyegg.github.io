@@ -1984,3 +1984,20 @@ kbd {
     animation: none;
   }
 }
+
+/* a new star level / multiplier step: a quick swell (animation only on the element that changed) */
+.stars-wrap.pulse,
+.hud-mult.pulse {
+  animation: hud-pulse 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.hud-mult {
+  display: inline-block;
+  transform-origin: right center;
+}
+
+@keyframes hud-pulse {
+  0%   { transform: scale(1); filter: brightness(1); }
+  40%  { transform: scale(1.22); filter: brightness(1.5); }
+  100% { transform: scale(1); filter: brightness(1); }
+}

@@ -1,0 +1,47 @@
+{
+  "why": "Ride, by ear. Pins: audio time, lane 0-3 = D F J K. 1:52.55-1:52.86: the alto saxes' lick starts G A B-flat on D F J, climbing (user, Dec 8: 'My instinct is it would go DFJ as the first three notes'). 3:03.70 and 3:05.77: the tops of the rising runs land on J, not the L ghost key (user, Dec 8: 'I'd like to eliminate the ghost notes at the TOP of the run. That L should just be a J I think'). 1:48.7-1:49.8: the climb B-flat C D E-flat goes D F J K straight up (user, Nov: 'it sounds like it should be ascending (DFJ)'; Dec 8: 'there's now a K K on ascending notes'); the four holds go F J D F (G, A, B-flat, C), the A on J so the D isn't struck twice (user, Dec 8: 'the holds should go F J D F. that's the best tradeoff here').",
+  "pins": [
+    [
+      107.54,
+      1
+    ],
+    [
+      108.12,
+      2
+    ],
+    [
+      108.68,
+      0
+    ],
+    [
+      109.2,
+      1
+    ],
+    [
+      109.77,
+      2
+    ],
+    [
+      112.55,
+      0
+    ],
+    [
+      112.69,
+      1
+    ],
+    [
+      112.86,
+      2
+    ],
+    [
+      183.7,
+      2
+    ],
+    [
+      185.77,
+      2
+    ]
+  ],
+  "windows": [],
+  "notes": []
+}
