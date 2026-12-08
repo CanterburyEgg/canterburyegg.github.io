@@ -5749,7 +5749,14 @@ function applyLinesKeepDirection(notes, lanes, ghosts) {
     // (or a step of a tone or less that skips a key -- Mars 7:24.1, the run's 66 67 69 came out D F-skipped J K; user,
     // Nov 20: "two two-note jumps that feel strange")
     const skips = run.map((x, j) => j && Math.abs(x.midi - run[j - 1].midi) <= 2 && Math.abs(kp(x.lane) - kp(run[j - 1].lane)) >= 2 && !wrapOK(run[j - 1], x)).slice(1);
-    if (!backs.some(Boolean) && !skips.some(Boolean)) continue;
+    // (or a five-note walk at a walking pace that wraps K to D partway: it steps back once at the start instead, F D F J
+    // K -- Jupiter 1:07.8 / 1:19.3, the horns' 66 67 69 71 74 came out K D F J K; user, Nov 28: "I think BOTH sections
+    // should be FDFJK", Dec 7: "I thought we had a rule that said on walk-ups of exactly five notes, the first should be
+    // a walk down instead")
+    // (a walk, steps of a minor 3rd or less -- not an arpeggio: Jupiter 1:23.1's 85 81 78 74 71 keeps F D K J F; user,
+    // Dec 7: "a lateral move at best, it reads kinda strange")
+    const walk5Wraps = run.length === 5 && run.every((x, j) => !j || Math.abs(x.midi - run[j - 1].midi) <= 3) && [...gaps].sort((x, y) => x - y)[2] >= 0.18 && run.some((x, j) => j && wrapOK(run[j - 1], x));
+    if (!backs.some(Boolean) && !skips.some(Boolean) && !walk5Wraps) continue;
     const k = run.length;
     const pv = a > 0 && run[0].time - prim[a - 1].time < 0.6 ? prim[a - 1] : null;
     const nx = b + 1 < n && prim[b + 1].time - run[k - 1].time < 0.6 ? prim[b + 1] : null;

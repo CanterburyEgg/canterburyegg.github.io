@@ -36486,7 +36486,7 @@
   },
   "jupiter": {
     "title": "Jupiter, the Bringer of Jollity (Gustav Holst)",
-    "sidecar_sha256": "6b8c01853527f6a752f8bcf7ab964136604ac5a11b6247d1307e053e7239da27",
+    "sidecar_sha256": "97116c9203967e5c5032331eecb8f4f523457495c8e2c65adec9a532bdccae6e",
     "mode": "4k:more",
     "notes": [
       {
@@ -38617,7 +38617,7 @@
         "time": 78.17,
         "endTime": 78.17,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 71,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -38626,7 +38626,7 @@
         "time": 78.3906,
         "endTime": 78.3906,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 74,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -38635,7 +38635,7 @@
         "time": 78.5995,
         "endTime": 79.1962,
         "type": "hold",
-        "lane": 3,
+        "lane": 2,
         "midi": 76,
         "isPercussionSolo": false,
         "isChordPartner": false
