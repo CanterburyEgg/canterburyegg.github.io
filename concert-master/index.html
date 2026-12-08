@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Music&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./index.css?v=cm270" />
+  <link rel="stylesheet" href="./index.css?v=cm280" />
 </head>
 <body>
   <!-- Full-Viewport 3D Concert Hall in Space Highway -->
@@ -114,12 +114,20 @@
         <div class="best-panel" id="best-panel">
           <span class="stat-label">Personal Best</span>
           <div class="best-row">
-            <span id="best-rank" class="best-rank"></span>
+            <div id="best-stars-wrap" class="stars-wrap">
+            <svg class="virtuoso-staff" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M8 10 C 60 2, 110 18, 160 8 S 220 4, 238 10" /><path pathLength="1" d="M4 17 C 58 9, 110 25, 160 15 S 220 11, 238 17" />
+              <path pathLength="1" d="M2 24 C 56 16, 110 32, 160 22 S 220 18, 238 24" /><path pathLength="1" d="M4 31 C 58 23, 110 39, 160 29 S 220 25, 238 31" />
+              <path pathLength="1" d="M8 38 C 60 30, 110 46, 160 36 S 220 32, 238 38" />
+            </svg>
+            <span class="virtuoso-clef" aria-hidden="true">𝄞</span>
+            <span id="best-stars" class="hud-stars" aria-label="Stars"><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span></span>
+          </div>
             <div class="best-figures">
               <span id="best-score" class="best-score">No record yet</span>
               <span id="best-acc" class="best-acc"></span>
             </div>
-            <span id="best-fc" class="best-fc hidden">FC</span>
+            <span id="best-fc" class="best-fc hidden">Flawless</span>
           </div>
         </div>
 
@@ -207,10 +215,19 @@
         <div class="hud-scorebox">
           <div id="hud-score" class="hud-score">0</div>
           <div class="hud-score-foot">
-            <span id="hud-stars" class="hud-stars" aria-label="Stars">
-              <span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span>
+            <div id="hud-stars-wrap" class="stars-wrap">
+            <svg class="virtuoso-staff" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M8 10 C 60 2, 110 18, 160 8 S 220 4, 238 10" /><path pathLength="1" d="M4 17 C 58 9, 110 25, 160 15 S 220 11, 238 17" />
+              <path pathLength="1" d="M2 24 C 56 16, 110 32, 160 22 S 220 18, 238 24" /><path pathLength="1" d="M4 31 C 58 23, 110 39, 160 29 S 220 25, 238 31" />
+              <path pathLength="1" d="M8 38 C 60 30, 110 46, 160 36 S 220 32, 238 38" />
+            </svg>
+            <span class="virtuoso-clef" aria-hidden="true">𝄞</span>
+            <span id="hud-stars" class="hud-stars" aria-label="Stars"><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span></span>
+          </div>
+            <span class="hud-mult-wrap">
+              <span id="hud-mult" class="hud-mult">x1</span>
+              <span class="hud-meter"><span id="hud-meter-fill" class="hud-meter-fill"></span></span>
             </span>
-            <span id="hud-accuracy" class="hud-accuracy">100.00%</span>
           </div>
         </div>
       </div>
@@ -268,39 +285,41 @@
        ===================================================================== -->
   <section id="results-screen" class="screen hidden">
     <div class="results-card game-panel">
+      <div id="res-new-best" class="new-best-banner hidden">New Best</div>
       <header class="results-head">
         <h2 id="res-title">Jupiter</h2>
         <p class="results-sub"><span id="res-sub">Gustav Holst</span> · <span id="res-diff" class="hud-diff hard">Hard</span></p>
       </header>
 
       <div class="results-hero">
-        <div id="res-rank" class="results-rank rank-stamp">S</div>
-        <span id="res-stars" class="hud-stars res-stars" aria-label="Stars">
-          <span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span>
-        </span>
-        <div id="res-score" class="results-score">384,200</div>
+        <div id="res-stars-wrap" class="stars-wrap big">
+            <svg class="virtuoso-staff" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M8 10 C 60 2, 110 18, 160 8 S 220 4, 238 10" /><path pathLength="1" d="M4 17 C 58 9, 110 25, 160 15 S 220 11, 238 17" />
+              <path pathLength="1" d="M2 24 C 56 16, 110 32, 160 22 S 220 18, 238 24" /><path pathLength="1" d="M4 31 C 58 23, 110 39, 160 29 S 220 25, 238 31" />
+              <path pathLength="1" d="M8 38 C 60 30, 110 46, 160 36 S 220 32, 238 38" />
+            </svg>
+            <span class="virtuoso-clef" aria-hidden="true">𝄞</span>
+            <span id="res-stars" class="hud-stars" aria-label="Stars"><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span><span class="hud-star">★</span></span>
+          </div>
+        <div id="res-score" class="results-score">0</div>
         <div class="results-chips">
-          <span id="res-fc" class="res-chip">Full Combo</span>
-          <span id="res-new-best" class="res-chip best hidden">New Best</span>
+          <span id="res-fc" class="res-chip">Flawless</span>
         </div>
       </div>
 
       <div class="results-stats">
         <div class="res-stat">
-          <span class="res-label">Accuracy</span>
-          <span id="res-acc" class="res-value">99.20%</span>
+          <span class="res-label">Notes Hit</span>
+          <span id="res-hit" class="res-value">0</span>
         </div>
         <div class="res-stat">
-          <span class="res-label">Max Combo</span>
-          <span id="res-combo" class="res-value">412</span>
+          <span class="res-label">Percentage</span>
+          <span id="res-hit-pct" class="res-value">0.0%</span>
         </div>
-      </div>
-
-      <div class="results-judgments">
-        <div class="res-stat"><span class="res-label judgment-perfect">Perfect</span><span id="res-perfect" class="res-value">0</span></div>
-        <div class="res-stat"><span class="res-label judgment-great">Great</span><span id="res-great" class="res-value">0</span></div>
-        <div class="res-stat"><span class="res-label judgment-good">Good</span><span id="res-good" class="res-value">0</span></div>
-        <div class="res-stat"><span class="res-label judgment-miss">Miss</span><span id="res-miss" class="res-value">0</span></div>
+        <div class="res-stat">
+          <span class="res-label">Best Streak</span>
+          <span id="res-streak" class="res-value">0</span>
+        </div>
       </div>
 
       <div class="results-actions">
@@ -340,6 +359,6 @@
     </div>
   </div>
 
-  <script type="module" src="./game.js?v=cm270"></script>
+  <script type="module" src="./game.js?v=cm280"></script>
 </body>
 </html>

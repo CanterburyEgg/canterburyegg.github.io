@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm270';
-import { StageRenderer } from './stage-renderer.js?v=cm270';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm270';
+} from './audio-engine.js?v=cm280';
+import { StageRenderer } from './stage-renderer.js?v=cm280';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm280';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -23,16 +23,19 @@ const PREVIEW_FADE_IN = 1500; // ms
 const PREVIEW_FADE_OUT = 2000; // ms (inside the 15s)
 const PREVIEW_VOLUME = 0.55;
 
-// Generous, crisp timing windows tuned for acoustic band/classical transients
-const TIMING_WINDOWS = {
-  perfect: 0.048, // ±48ms
-  great: 0.095,   // ±95ms
-  good: 0.138,    // ±138ms
-  missAfter: 0.145,
-};
-// Easy is more forgiving: every window 1.4x wider (good = +-193ms)
-const EASY_WINDOW_SCALE = 1.4;
-const EASY_TIMING_WINDOWS = Object.fromEntries(Object.entries(TIMING_WINDOWS).map(([k, v]) => [k, v * EASY_WINDOW_SCALE]));
+// Scoring (Dec 8 redesign): a note is hit or missed, inside one window per difficulty (Hard = the old Great window,
+// Easy = the old Good window). Every note is worth the same; a streak multiplier steps x1 -> x2 -> x3 every 16 notes in
+// a row. Holds: the press is a note, then points for every second held. Stars compare the score with the song's base
+// score (every note at x1, every hold held to the end); the top tier is Virtuoso.
+const HIT_WINDOW = { more: 0.095, fewer: 0.138 };
+const NOTE_POINTS = 50;
+const HOLD_POINTS_PER_SEC = 25;
+const STREAK_STEP = 16;
+const MAX_MULTIPLIER = 3;
+const STAR_RATIOS = [0.4, 0.8, 1.2, 1.7, 2.2];
+const VIRTUOSO_RATIO = 2.75;
+const KEY_BOUNCE = 0.05; // a repeat press this soon after a hit on the same key is ignored
+const BESTS_KEY = 'concertmaster_bests_v2'; // (v2: the new scoring; v1 bests were on the old scale and are dropped)
 
 class ConcertMasterApp {
   constructor() {
@@ -110,13 +113,31 @@ class ConcertMasterApp {
       score: 0,
       combo: 0,
       maxCombo: 0,
-      perfect: 0,
-      great: 0,
-      good: 0,
+      hit: 0,
       miss: 0,
-      weightedHits: 0,
-      judgedCount: 0,
+      total: 0,
     };
+  }
+
+  _multiplier() {
+    return Math.min(MAX_MULTIPLIER, 1 + Math.floor(this.stats.combo / STREAK_STEP));
+  }
+
+  // the song's base score: every note at x1, every hold held to the end
+  _baseScore(chart) {
+    let base = 0;
+    for (const n of chart.notes) {
+      if (n.lane < 0) continue;
+      base += NOTE_POINTS;
+      if (n.type === 'hold') base += HOLD_POINTS_PER_SEC * Math.max(0, n.endTime - n.time);
+    }
+    return Math.max(1, base);
+  }
+
+  // stars (0-5) and Virtuoso from score / base score
+  _starsFor(score, base) {
+    const r = score / Math.max(1, base);
+    return { stars: STAR_RATIOS.filter((x) => r >= x).length, virtuoso: r >= VIRTUOSO_RATIO };
   }
 
   _bindDOM() {
@@ -414,7 +435,7 @@ class ConcertMasterApp {
 
   // timing windows for the chart being played (Easy's are wider)
   _win() {
-    return this.activeChart && this.activeChart.density === 'fewer' ? EASY_TIMING_WINDOWS : TIMING_WINDOWS;
+    return HIT_WINDOW[this.activeChart && this.activeChart.density === 'fewer' ? 'fewer' : 'more'];
   }
 
   _ratingFor(trackId) {
@@ -453,7 +474,7 @@ class ConcertMasterApp {
           </div>
           <div class="wheel-card-right">
             <span class="rating-notes${rating >= 5 ? ' extra' : ''}">${this._ratingMarkup(rating)}</span>
-            ${t.wip ? '<span class="wip-tag">Rehearsal</span>' : `<span class="wheel-card-rank">${best ? best.rank + (best.fc ? ' · FC' : '') : ''}</span>`}
+            ${t.wip ? '<span class="wip-tag">Rehearsal</span>' : `<span class="wheel-card-rank">${best ? (best.virtuoso ? '<span class="wheel-clef">𝄞</span>' : '') + '★'.repeat(best.stars) : ''}</span>`}
           </div>`;
       } else {
         card.classList.add('custom');
@@ -553,9 +574,11 @@ class ConcertMasterApp {
       this.elDropZone.classList.add('hidden');
 
       const best = this.bests[`${t.id}:${this.density}`];
-      document.getElementById('best-rank').textContent = best ? best.rank : '';
+      this._paintStars(document.getElementById('best-stars'), best ? best.stars : 0, Boolean(best && best.virtuoso));
+      document.getElementById('best-stars-wrap').classList.toggle('empty', !best);
+      bestPanel.classList.toggle('no-record', !best);
       document.getElementById('best-score').textContent = best ? best.score.toLocaleString() : 'No record yet';
-      document.getElementById('best-acc').textContent = best ? `${best.acc.toFixed(2)}% accuracy` : 'Play it to set your first record';
+      document.getElementById('best-acc').textContent = best ? `${best.pct.toFixed(1)}%` : '';
       document.getElementById('best-fc').classList.toggle('hidden', !(best && best.fc));
     }
 
@@ -935,6 +958,9 @@ class ConcertMasterApp {
     });
 
     this.stats = this._freshStats();
+    this.stats.total = this.activeChart.notes.filter((n) => n.lane >= 0).length;
+    this.baseScore = this._baseScore(this.activeChart);
+    this.lastHitAt = {};
     this.sectionAccuracyBuckets = new Array(48).fill(null).map(() => ({ sum: 0, count: 0 }));
     this.recentHitDeltasMs = [];
     this.scanCursor = 0;
@@ -1202,87 +1228,73 @@ class ConcertMasterApp {
   _judgeInput({ lane, judgedTime }) {
     if (!this.activeChart) return;
     const notes = this.activeChart.notes;
+    const win = this._win();
 
     let bestNote = null;
     let bestAbsDiff = Infinity;
-
     for (let i = this.scanCursor; i < notes.length; i++) {
       const n = notes[i];
       if (n.hit || n.missed || n.completed) continue;
       const diff = n.time - judgedTime;
-      if (diff > this._win().good) break;
-
-      const matchesChannel = n.lane === lane;
-      if (!matchesChannel) continue;
-
+      if (diff > win) break;
+      if (n.lane !== lane) continue;
       const absDiff = Math.abs(diff);
-      if (absDiff <= this._win().good && absDiff < bestAbsDiff) {
+      if (absDiff <= win && absDiff < bestAbsDiff) {
         bestAbsDiff = absDiff;
         bestNote = n;
       }
     }
 
-    if (!bestNote) return;
-
-    let judgment = 'good';
-    let weight = 0.4;
-    let basePts = 350;
-    if (bestAbsDiff <= this._win().perfect) {
-      judgment = 'perfect';
-      weight = 1.0;
-      basePts = 1000;
-    } else if (bestAbsDiff <= this._win().great) {
-      judgment = 'great';
-      weight = 0.75;
-      basePts = 700;
+    if (!bestNote) {
+      // a stray press (nothing on this key within the window) breaks the streak on Hard; Easy forgives it, and so
+      // does a key bounce right after a hit on the same key
+      const bounced = this.lastHitAt && judgedTime - (this.lastHitAt[lane] ?? -9) < KEY_BOUNCE;
+      if (this.activeChart.density !== 'fewer' && !bounced && this.stats.combo > 0) {
+        this.stats.combo = 0;
+        this._updateHudStats();
+      }
+      return;
     }
 
-    // Track signed hit timing error (positive = tapped late = needs higher +ms offset)
+    // signed timing error, for calibration (positive = late)
     const signedErrMs = Math.round((judgedTime - bestNote.time) * 1000);
     this.recentHitDeltasMs.push(signedErrMs);
-    if (this.recentHitDeltasMs.length > 32) {
-      this.recentHitDeltasMs.shift();
-    }
+    if (this.recentHitDeltasMs.length > 32) this.recentHitDeltasMs.shift();
 
+    if (!this.lastHitAt) this.lastHitAt = {};
+    this.lastHitAt[lane] = judgedTime;
     bestNote.hit = true;
     if (bestNote.type === 'hold') {
       bestNote.holding = true;
-      bestNote.nextHoldTick = judgedTime + 0.2;
+      bestNote.holdScoredTo = Math.max(judgedTime, bestNote.time);
     } else {
       bestNote.completed = true;
     }
 
-    this._recordJudgment(judgment, weight, basePts, bestNote.time);
-    this.stage.triggerHitEffect({
-      lane,
-      totalLanes: this.activeChart.mode.lanes,
-      judgment,
-    });
+    this._recordJudgment('hit', bestNote.time);
+    this.stage.triggerHitEffect({ lane, totalLanes: this.activeChart.mode.lanes, judgment: 'perfect' });
   }
 
-  _recordJudgment(judgment, weight, basePts, noteTime) {
+  _recordJudgment(judgment, noteTime) {
     const s = this.stats;
-    s[judgment]++;
-    s.judgedCount++;
-    s.weightedHits += weight;
-
     if (judgment === 'miss') {
+      s.miss++;
       s.combo = 0;
     } else {
+      s.hit++;
+      s.score += NOTE_POINTS * this._multiplier();
       s.combo++;
       if (s.combo > s.maxCombo) s.maxCombo = s.combo;
-      const mult = 1 + Math.min(1.5, Math.floor(s.combo / 25) * 0.15);
-      s.score += Math.round(basePts * mult);
     }
 
-    // Track accuracy bucket for post-concert performance graph
+    // per-section hit rate (kept for a future practice-mode breakdown)
     if (this.activeTrackData) {
       const dur = Math.max(1, this.activeTrackData.features.duration);
       const bIdx = Math.min(
         this.sectionAccuracyBuckets.length - 1,
         Math.max(0, Math.floor((noteTime / dur) * this.sectionAccuracyBuckets.length))
       );
-      this.sectionAccuracyBuckets[bIdx].sum += weight;
+      this.sectionAccuracyBuckets[bIdx].sum += judgment === 'miss' ? 0 : 1;
       this.sectionAccuracyBuckets[bIdx].count += 1;
     }
 
@@ -1290,34 +1302,38 @@ class ConcertMasterApp {
     this._updateHudStats();
   }
 
+  // (no word on a hit, just the key flash and the streak; a miss shows a soft red "Miss")
   _showJudgmentCallout(judgment) {
-    const el = document.getElementById('hud-judgment');
-    el.className = `judgment-text show judgment-${judgment}`;
-    el.textContent = judgment.toUpperCase();
-
     const comboEl = document.getElementById('hud-combo');
     comboEl.style.transform = 'scale(1.1)';
     setTimeout(() => {
       comboEl.style.transform = 'scale(1)';
     }, 75);
-
+    if (judgment !== 'miss') return;
+    const el = document.getElementById('hud-judgment');
+    el.className = 'judgment-text show judgment-miss';
+    el.textContent = 'Miss';
     clearTimeout(this.judgmentTimer);
-    this.judgmentTimer = setTimeout(() => {
-      el.classList.remove('show');
-    }, 520);
+    this.judgmentTimer = setTimeout(() => el.classList.remove('show'), 520);
   }
 
   _updateHudStats() {
     const s = this.stats;
-    const acc = s.judgedCount > 0 ? (s.weightedHits / s.judgedCount) * 100 : 100;
     document.getElementById('hud-combo').textContent = String(s.combo);
-    document.getElementById('hud-accuracy').textContent = `${acc.toFixed(2)}%`;
-    document.getElementById('hud-score').textContent = s.score.toLocaleString();
-    // stars track the rank you're on course for: C 1, B 2, A 3, S 4, S+ 5 (gold)
-    const stars = acc >= 98 && s.miss === 0 ? 5 : acc >= 94 ? 4 : acc >= 87 ? 3 : acc >= 76 ? 2 : 1;
-    const elStars = document.getElementById('hud-stars');
-    elStars.classList.toggle('gold', stars === 5);
-    elStars.querySelectorAll('.hud-star').forEach((st, i) => st.classList.toggle('on', i < stars));
+    document.getElementById('hud-score').textContent = Math.round(s.score).toLocaleString();
+    const mult = this._multiplier();
+    document.getElementById('hud-mult').innerHTML = `<span class="mult-x">×</span>${mult}`;
+    // the meter fills toward the next step (full at the top step)
+    const fill = mult >= MAX_MULTIPLIER ? 1 : (s.combo % STREAK_STEP) / STREAK_STEP;
+    document.getElementById('hud-meter-fill').style.width = `${(fill * 100).toFixed(1)}%`;
+    const { stars, virtuoso } = this._starsFor(s.score, this.baseScore || 1);
+    this._paintStars(document.getElementById('hud-stars'), stars, virtuoso);
+  }
+
+  _paintStars(el, stars, virtuoso) {
+    el.querySelectorAll('.hud-star').forEach((st, i) => st.classList.toggle('on', i < stars));
+    const wrap = el.closest('.stars-wrap');
+    if (wrap) wrap.classList.toggle('virtuoso', virtuoso);
   }
 
   _getJudgedSongTime() {
@@ -1382,36 +1398,28 @@ class ConcertMasterApp {
       const n = notes[i];
       if (n.time > judgedTime + 0.25) break;
 
-      // Active Hold Ribbon sustain ticks
+      // Holds: points for every second held (times the multiplier), until the end or until the key is let go
       if (n.holding) {
+        const to = Math.min(judgedTime, n.endTime);
+        if (to > n.holdScoredTo) {
+          this.stats.score += HOLD_POINTS_PER_SEC * (to - n.holdScoredTo) * this._multiplier();
+          n.holdScoredTo = to;
+          this.stage.laneBeams[n.lane] = 0.55;
+          this._updateHudStats();
+        }
         if (judgedTime >= n.endTime - 0.04) {
           n.holding = false;
           n.completed = true;
-          this.stats.combo++;
-          if (this.stats.combo > this.stats.maxCombo) this.stats.maxCombo = this.stats.combo;
-          this.stats.score += 250;
-          this.stage.triggerHitEffect({
-            lane: n.lane,
-            totalLanes,
-            judgment: 'perfect',
-          });
-          this._updateHudStats();
-        } else if (judgedTime >= n.nextHoldTick) {
-          n.nextHoldTick += 0.2;
-          this.stats.combo++;
-          if (this.stats.combo > this.stats.maxCombo) this.stats.maxCombo = this.stats.combo;
-          this.stats.score += 120;
-          this.stage.laneBeams[n.lane] = 0.55;
-          this._updateHudStats();
+          this.stage.triggerHitEffect({ lane: n.lane, totalLanes, judgment: 'perfect' });
         }
         continue;
       }
 
       // Check unhit notes passing the miss threshold
-      if (!n.hit && !n.missed && !n.completed && judgedTime - n.time > this._win().missAfter) {
+      if (!n.hit && !n.missed && !n.completed && judgedTime - n.time > this._win()) {
         n.missed = true;
         if (n.type !== 'hold') n.completed = true;
-        this._recordJudgment('miss', 0, 0, n.time);
+        this._recordJudgment('miss', n.time);
       }
     }
   }
@@ -1462,52 +1470,32 @@ class ConcertMasterApp {
     this.audio.isPlaying = false;
 
     const s = this.stats;
-    const acc = s.judgedCount > 0 ? (s.weightedHits / s.judgedCount) * 100 : 100;
+    const score = Math.round(s.score);
+    const { stars, virtuoso } = this._starsFor(score, this.baseScore || 1);
+    const pct = s.total > 0 ? (s.hit / s.total) * 100 : 0;
+    const isFc = s.total > 0 && s.miss === 0;
 
-    let rank = 'C';
-    if (acc >= 98.0 && s.miss === 0) rank = 'S+';
-    else if (acc >= 94.0) rank = 'S';
-    else if (acc >= 87.0) rank = 'A';
-    else if (acc >= 76.0) rank = 'B';
-
-    const rankEl = document.getElementById('res-rank');
-    rankEl.textContent = rank;
-    rankEl.classList.remove('stamp-in');
     document.getElementById('res-title').textContent = this.activeTrackData.title;
     document.getElementById('res-sub').textContent = this.activeTrackData.composer;
     const elDiff = document.getElementById('res-diff');
     elDiff.textContent = DIFFICULTY_LABELS[this.activeDensity];
     elDiff.className = `hud-diff ${this.activeDensity === 'more' ? 'hard' : 'easy'}`;
+    this._paintStars(document.getElementById('res-stars'), stars, virtuoso);
+    document.getElementById('res-score').textContent = score.toLocaleString();
+    document.getElementById('res-hit').textContent = s.hit.toLocaleString();
+    document.getElementById('res-hit-pct').textContent = `${pct.toFixed(1)}%`;
+    document.getElementById('res-streak').textContent = s.maxCombo.toLocaleString();
+    document.getElementById('res-fc').classList.toggle('hidden', !isFc);
+    document.querySelector('.results-card').classList.toggle('no-chip', !isFc);
 
-    const isFc = s.judgedCount > 0 && s.miss === 0;
-    const fcEl = document.getElementById('res-fc');
-    fcEl.textContent = s.great === 0 && s.good === 0 ? 'All Perfect' : 'Full Combo';
-    fcEl.classList.toggle('hidden', !isFc);
-
-    // the same five stars as the HUD: C 1, B 2, A 3, S 4, S+ 5 (gold)
-    const stars = { C: 1, B: 2, A: 3, S: 4, 'S+': 5 }[rank];
-    const elStars = document.getElementById('res-stars');
-    elStars.classList.toggle('gold', stars === 5);
-    elStars.querySelectorAll('.hud-star').forEach((st, i) => st.classList.toggle('on', i < stars));
-
-    document.getElementById('res-acc').textContent = `${acc.toFixed(2)}%`;
-    document.getElementById('res-combo').textContent = s.maxCombo.toLocaleString();
-    document.getElementById('res-score').textContent = s.score.toLocaleString();
-    for (const k of ['perfect', 'great', 'good', 'miss']) document.getElementById(`res-${k}`).textContent = s[k].toLocaleString();
-
-    // Personal bests (per song x difficulty)
+    // personal bests (per song x difficulty)
     let isNewBest = false;
-    if (this.activeSongId && s.judgedCount > 0) {
+    if (this.activeSongId && s.total > 0) {
       const key = `${this.activeSongId}:${this.activeDensity}`;
       const prev = this.bests[key];
-      isNewBest = !prev || s.score > prev.score;
+      isNewBest = !prev || score > prev.score;
       if (isNewBest) {
-        this.bests[key] = {
-          score: s.score,
-          acc: Math.max(acc, prev ? prev.acc : 0),
-          rank,
-          fc: isFc || Boolean(prev && prev.fc),
-        };
+        this.bests[key] = { score, stars, virtuoso, pct: Math.max(pct, prev ? prev.pct : 0), fc: isFc || Boolean(prev && prev.fc) };
       } else if (isFc && !prev.fc) {
         prev.fc = true;
       }
@@ -1516,7 +1504,9 @@ class ConcertMasterApp {
     document.getElementById('res-new-best').classList.toggle('hidden', !isNewBest);
 
     this._setScreen('results');
-    requestAnimationFrame(() => rankEl.classList.add('stamp-in'));
+    const wrap = document.getElementById('res-stars-wrap');
+    wrap.classList.remove('draw-in');
+    requestAnimationFrame(() => wrap.classList.add('draw-in'));
   }
 
   _loadSavedPrefs() {
@@ -1562,7 +1552,7 @@ class ConcertMasterApp {
 
   _loadBests() {
     try {
-      this.bests = JSON.parse(localStorage.getItem('concertmaster_bests_v1') || '{}') || {};
+      this.bests = JSON.parse(localStorage.getItem(BESTS_KEY) || '{}') || {};
     } catch (_err) {
       this.bests = {};
     }
@@ -1570,7 +1560,7 @@ class ConcertMasterApp {
 
   _saveBests() {
     try {
-      localStorage.setItem('concertmaster_bests_v1', JSON.stringify(this.bests));
+      localStorage.setItem(BESTS_KEY, JSON.stringify(this.bests));
     } catch (_err) {
       // Ignore storage access errors
     }

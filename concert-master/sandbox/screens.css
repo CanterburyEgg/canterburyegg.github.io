@@ -224,3 +224,9 @@ textarea:focus, select:focus { outline: 2px solid hsla(44, 90%, 72%, 0.45); outl
 }
 
 .loading.hidden { display: none; }
+
+.changed-star {
+  margin-left: 4px;
+  font-size: 0.78rem;
+  color: var(--gold);
+}
