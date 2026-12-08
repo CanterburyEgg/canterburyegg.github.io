@@ -172,6 +172,18 @@ async function showMultUp() {
   }, 260);
 }
 
+// the ring fills to the top step, x3 lands and the highlight starts spinning (loops)
+async function showMultTop() {
+  await showPlaying('jupiter', 'more', { wantHold: true, combo: 24, pace: 2.6 });
+  let combo = 24;
+  every(() => {
+    combo = combo >= 44 ? 24 : combo + 1;
+    if (combo === 24) app._hudMult = undefined;
+    app.stats.combo = combo;
+    live(() => app._updateHudStats());
+  }, 260);
+}
+
 // the score passes the record: the bubble swipes up, waits, swipes away (loops)
 async function showNewBest() {
   await showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.85 });
@@ -265,6 +277,7 @@ const SCREENS = [
   },
   { group: 'Playing', id: 'play-starup', changed: true, label: 'Stars filling, fourth star lands', run: showStarUp },
   { group: 'Playing', id: 'play-multup', changed: true, label: 'Multiplier ring filling to x2', run: showMultUp },
+  { group: 'Playing', id: 'play-multtop', changed: true, label: 'Multiplier reaching x3', run: showMultTop },
   { group: 'Playing', id: 'play-newbest', changed: true, label: 'New Best bubble', run: showNewBest },
   { group: 'Playing', id: 'play-hard', changed: true, label: 'Jupiter · Hard, x3 streak', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.85 }) },
   { group: 'Playing', id: 'play-virtuoso', changed: true, label: 'Jupiter · Hard, Virtuoso reached', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 1180, earned: 2.8 }) },

@@ -615,8 +615,44 @@ input[type='range']::-webkit-slider-thumb:hover {
   filter: drop-shadow(0 0 5px hsla(44, 95%, 62%, 0.75));
 }
 
+/* at the top step a white highlight sweeps around the full ring: a conic gradient masked to the ring's band
+   (r 25.2-29.1px of the 31px half width), spinning */
+.mult-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--gold-primary) 0deg,
+    var(--gold-primary) 90deg,
+    var(--gold-bright) 210deg,
+    hsl(46, 100%, 90%) 300deg,
+    #fff 342deg,
+    var(--gold-primary) 360deg
+  );
+  -webkit-mask: radial-gradient(circle closest-side, transparent 80.5%, #000 81.5%, #000 93%, transparent 94%);
+  mask: radial-gradient(circle closest-side, transparent 80.5%, #000 81.5%, #000 93%, transparent 94%);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  animation: ring-spin 1.8s linear infinite;
+  pointer-events: none;
+}
+
+.mult-ring.top::after {
+  opacity: 1;
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mult-ring::after { animation: none; }
+}
+
 .hud-mult {
   position: relative;
+  z-index: 1;
   font-family: var(--font-logo);
   font-size: 1.35rem;
   font-weight: 800;
