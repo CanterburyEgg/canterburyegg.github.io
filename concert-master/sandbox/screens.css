@@ -173,7 +173,7 @@ textarea, select {
 textarea { resize: vertical; min-height: 92px; line-height: 1.45; }
 textarea:focus, select:focus { outline: 2px solid hsla(44, 90%, 72%, 0.45); outline-offset: 1px; }
 
-.notes-actions { display: flex; align-items: center; gap: 10px; }
+.notes-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .rail-btn { padding: 7px 12px; font-size: 0.82rem; }
 .copy-status { font-size: 0.78rem; color: var(--gold); }
 

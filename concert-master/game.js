@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm262';
-import { StageRenderer } from './stage-renderer.js?v=cm262';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm262';
+} from './audio-engine.js?v=cm270';
+import { StageRenderer } from './stage-renderer.js?v=cm270';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm270';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -230,7 +230,6 @@ class ConcertMasterApp {
     // Tap-to-Sync Calibrator & Live Tendency Auto-Adjust Buttons
     this.elSyncModal = document.getElementById('sync-modal');
     document.getElementById('btn-open-sync').addEventListener('click', () => this.openSyncCalibrator());
-    document.getElementById('btn-pause-open-sync').addEventListener('click', () => this.openSyncCalibrator());
     document.getElementById('btn-sync-reset').addEventListener('click', () => this._resetSyncTaps());
     document.getElementById('btn-sync-cancel').addEventListener('click', () => this.closeSyncCalibrator());
     document.getElementById('btn-sync-apply').addEventListener('click', () => {
@@ -239,24 +238,15 @@ class ConcertMasterApp {
       this._updatePauseTendencyUI();
       this.closeSyncCalibrator();
     });
-    document.getElementById('btn-apply-tendency').addEventListener('click', () => {
-      const med = this._computeMedianHitDeltaMs();
-      if (med !== null) {
-        this._setAudioOffsetMs(this.audioOffsetMs + med);
-        this.recentHitDeltasMs = [];
-        this._updatePauseTendencyUI();
-      }
-    });
 
     // Start / HUD / Pause / Results Buttons
     document.getElementById('btn-start-game').addEventListener('click', () => this._playSelected());
-    document.getElementById('btn-pause').addEventListener('click', () => this.pauseConcert());
-    document.getElementById('btn-lobby-hud').addEventListener('click', () => this.returnToLobby());
 
     this.pauseItems = [
       document.getElementById('btn-resume'),
       document.getElementById('btn-restart'),
       document.getElementById('btn-pause-lobby'),
+      document.getElementById('btn-pause-calibrate'),
     ];
     this.pauseItems.forEach((btn, idx) => btn.addEventListener('mouseenter', () => this._focusPauseItem(idx)));
     document.getElementById('btn-resume').addEventListener('click', () => this.resumeConcert());
@@ -265,6 +255,7 @@ class ConcertMasterApp {
       this._beginChartPlayback();
     });
     document.getElementById('btn-pause-lobby').addEventListener('click', () => this.returnToLobby());
+    document.getElementById('btn-pause-calibrate').addEventListener('click', () => this.openSyncCalibrator());
 
     document.getElementById('btn-replay').addEventListener('click', () => {
       this._uiSound('confirm');
@@ -536,7 +527,6 @@ class ConcertMasterApp {
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    document.getElementById('best-diff-label').textContent = DIFFICULTY_LABELS[this.density];
 
     const elRating = document.getElementById('detail-rating');
     const bestPanel = document.getElementById('best-panel');
@@ -558,12 +548,12 @@ class ConcertMasterApp {
       document.getElementById('detail-length').textContent = sc ? this._formatTime(sc.duration) : '—';
       const rating = this._ratingFor(t.id);
       elRating.className = `rating-notes${rating >= 5 ? ' extra' : ''}`;
-      elRating.innerHTML = this._ratingMarkup(rating, true);
+      elRating.innerHTML = this._ratingMarkup(rating);
       bestPanel.classList.remove('hidden');
       this.elDropZone.classList.add('hidden');
 
       const best = this.bests[`${t.id}:${this.density}`];
-      document.getElementById('best-rank').textContent = best ? best.rank : '—';
+      document.getElementById('best-rank').textContent = best ? best.rank : '';
       document.getElementById('best-score').textContent = best ? best.score.toLocaleString() : 'No record yet';
       document.getElementById('best-acc').textContent = best ? `${best.acc.toFixed(2)}% accuracy` : 'Play it to set your first record';
       document.getElementById('best-fc').classList.toggle('hidden', !(best && best.fc));
@@ -953,18 +943,13 @@ class ConcertMasterApp {
     // Populate HUD headers
     document.getElementById('hud-title').textContent = title;
     this._baseHudSubtitle = `${composer} · ${DIFFICULTY_LABELS[this.density]}`;
-    document.getElementById('hud-subtitle').textContent = this._baseHudSubtitle;
-    const elPill = document.getElementById('hud-engine-pill');
-    if (elPill) {
-      if (features.isNeuralSidecar) {
-        const isScore = String(features.sidecarGenerator || '').startsWith('score_dtw');
-        elPill.textContent = isScore ? 'SCORE SYNCED' : 'NEURAL ML';
-        elPill.className = `engine-pill ${isScore ? 'score' : 'neural'}`;
-      } else {
-        elPill.textContent = 'LIVE DSP';
-        elPill.className = 'engine-pill dsp';
-      }
-    }
+    // (the difficulty in soft red / green: Hard / Easy)
+    const elSub = document.getElementById('hud-subtitle');
+    elSub.textContent = `${composer} · `;
+    const elDiff = document.createElement('span');
+    elDiff.className = `hud-diff ${this.density === 'more' ? 'hard' : 'easy'}`;
+    elDiff.textContent = DIFFICULTY_LABELS[this.density];
+    elSub.appendChild(elDiff);
     document.getElementById('time-total').textContent = this._formatTime(features.duration);
 
     this._updateHudStats();
@@ -1110,7 +1095,7 @@ class ConcertMasterApp {
         this.closeSyncCalibrator();
         return;
       }
-      if (e.code === 'Enter' && this.syncTapOffsetsMs.length >= 3) {
+      if (e.code === 'Enter' && this.syncDone) {
         e.preventDefault();
         this._setAudioOffsetMs(this.syncDetectedMs);
         this.recentHitDeltasMs = [];
@@ -1325,9 +1310,14 @@ class ConcertMasterApp {
   _updateHudStats() {
     const s = this.stats;
     const acc = s.judgedCount > 0 ? (s.weightedHits / s.judgedCount) * 100 : 100;
-    document.getElementById('hud-combo').textContent = s.combo > 0 ? String(s.combo) : '—';
+    document.getElementById('hud-combo').textContent = String(s.combo);
     document.getElementById('hud-accuracy').textContent = `${acc.toFixed(2)}%`;
     document.getElementById('hud-score').textContent = s.score.toLocaleString();
+    // stars track the rank you're on course for: C 1, B 2, A 3, S 4, S+ 5 (gold)
+    const stars = acc >= 98 && s.miss === 0 ? 5 : acc >= 94 ? 4 : acc >= 87 ? 3 : acc >= 76 ? 2 : 1;
+    const elStars = document.getElementById('hud-stars');
+    elStars.classList.toggle('gold', stars === 5);
+    elStars.querySelectorAll('.hud-star').forEach((st, i) => st.classList.toggle('on', i < stars));
   }
 
   _getJudgedSongTime() {
@@ -1485,21 +1475,25 @@ class ConcertMasterApp {
     rankEl.classList.remove('stamp-in');
     document.getElementById('res-title').textContent = this.activeTrackData.title;
     document.getElementById('res-sub').textContent = this.activeTrackData.composer;
-    document.getElementById('res-diff').textContent = DIFFICULTY_LABELS[this.activeDensity];
+    const elDiff = document.getElementById('res-diff');
+    elDiff.textContent = DIFFICULTY_LABELS[this.activeDensity];
+    elDiff.className = `hud-diff ${this.activeDensity === 'more' ? 'hard' : 'easy'}`;
 
     const isFc = s.judgedCount > 0 && s.miss === 0;
     const fcEl = document.getElementById('res-fc');
-    if (isFc) {
-      fcEl.textContent = s.great === 0 && s.good === 0 ? 'All Perfect · 100% Pure' : 'Full Combo · Zero Misses';
-      fcEl.style.display = 'inline-block';
-    } else {
-      fcEl.style.display = 'none';
-    }
+    fcEl.textContent = s.great === 0 && s.good === 0 ? 'All Perfect' : 'Full Combo';
+    fcEl.classList.toggle('hidden', !isFc);
+
+    // the same five stars as the HUD: C 1, B 2, A 3, S 4, S+ 5 (gold)
+    const stars = { C: 1, B: 2, A: 3, S: 4, 'S+': 5 }[rank];
+    const elStars = document.getElementById('res-stars');
+    elStars.classList.toggle('gold', stars === 5);
+    elStars.querySelectorAll('.hud-star').forEach((st, i) => st.classList.toggle('on', i < stars));
 
     document.getElementById('res-acc').textContent = `${acc.toFixed(2)}%`;
-    document.getElementById('res-combo').textContent = String(s.maxCombo);
+    document.getElementById('res-combo').textContent = s.maxCombo.toLocaleString();
     document.getElementById('res-score').textContent = s.score.toLocaleString();
-    document.getElementById('res-breakdown').textContent = `${s.perfect} / ${s.great} / ${s.good} / ${s.miss}`;
+    for (const k of ['perfect', 'great', 'good', 'miss']) document.getElementById(`res-${k}`).textContent = s[k].toLocaleString();
 
     // Personal bests (per song x difficulty)
     let isNewBest = false;
@@ -1522,57 +1516,7 @@ class ConcertMasterApp {
     document.getElementById('res-new-best').classList.toggle('hidden', !isNewBest);
 
     this._setScreen('results');
-    requestAnimationFrame(() => {
-      rankEl.classList.add('stamp-in');
-      this._drawResultsGraph();
-    });
-  }
-
-  _drawResultsGraph() {
-    const canvas = document.getElementById('results-graph-canvas');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = canvas.clientWidth || 560;
-    const h = canvas.clientHeight || 76;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    // Draw background dynamic contour silhouette
-    const prof = this.activeTrackData.features.elevationProfile;
-    ctx.fillStyle = 'hsla(41, 65%, 60%, 0.16)';
-    ctx.beginPath();
-    ctx.moveTo(0, h);
-    for (let i = 0; i < prof.length; i++) {
-      const x = (i / (prof.length - 1)) * w;
-      const y = h - (0.1 + prof[i] * 0.82) * h;
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(w, h);
-    ctx.closePath();
-    ctx.fill();
-
-    // Draw accuracy line across buckets
-    const buckets = this.sectionAccuracyBuckets;
-    ctx.strokeStyle = 'hsl(43, 92%, 74%)';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i < buckets.length; i++) {
-      if (buckets[i].count === 0) continue;
-      const acc = buckets[i].sum / buckets[i].count;
-      const x = ((i + 0.5) / buckets.length) * w;
-      const y = h - (0.12 + acc * 0.78) * h;
-      if (!started) {
-        ctx.moveTo(x, y);
-        started = true;
-      } else {
-        ctx.lineTo(x, y);
-      }
-    }
-    ctx.stroke();
+    requestAnimationFrame(() => rankEl.classList.add('stamp-in'));
   }
 
   _loadSavedPrefs() {
@@ -1658,12 +1602,16 @@ class ConcertMasterApp {
   }
 
   openSyncCalibrator() {
-    const ctx = this.audio.ensureContext();
+    this.audio.ensureContext();
     this.syncActive = true;
     this._resetSyncTaps();
     this.elSyncModal.classList.remove('hidden');
+  }
 
-    // Start steady 80 BPM woodblock scheduler 0.35s from now
+  // steady 80 BPM woodblock, starting 0.35s from now
+  _startSyncMetronome() {
+    this._stopSyncMetronome();
+    const ctx = this.audio.ensureContext();
     this.syncAnchorCtxTime = ctx.currentTime + 0.35;
     this.syncNextBeatIndex = 0;
     const scheduleAhead = () => {
@@ -1680,30 +1628,34 @@ class ConcertMasterApp {
     this.syncSchedulerId = setInterval(scheduleAhead, 90);
   }
 
-  closeSyncCalibrator() {
-    this.syncActive = false;
+  _stopSyncMetronome() {
     if (this.syncSchedulerId) {
       clearInterval(this.syncSchedulerId);
       this.syncSchedulerId = null;
     }
+  }
+
+  closeSyncCalibrator() {
+    this.syncActive = false;
+    this._stopSyncMetronome();
     this.elSyncModal.classList.add('hidden');
   }
 
+  // (Reset: empty dots, metronome running again)
   _resetSyncTaps() {
     this.syncTapOffsetsMs = [];
     this.syncDetectedMs = this.audioOffsetMs;
-    document.getElementById('sync-tap-count').textContent = '0 / 8';
-    document.getElementById('sync-detected-val').textContent = '—';
-    document.getElementById('sync-pips-layer').innerHTML = '';
-    document.getElementById('sync-median-marker').classList.add('hidden');
-    document.getElementById('sync-last-tap-msg').textContent = 'Waiting for first tap...';
-    const applyBtn = document.getElementById('btn-sync-apply');
-    applyBtn.disabled = true;
-    applyBtn.textContent = 'Apply Offset';
+    this.syncDone = false;
+    document.querySelectorAll('#sync-dots .sync-dot').forEach((d) => d.classList.remove('filled'));
+    const res = document.getElementById('sync-result');
+    res.textContent = 'Keep tapping…';
+    res.classList.add('pending');
+    document.getElementById('btn-sync-apply').disabled = true;
+    if (this.syncActive) this._startSyncMetronome();
   }
 
   _recordSyncTap() {
-    if (!this.audio.ctx) return;
+    if (!this.audio.ctx || this.syncDone) return;
     const tapCtxTime = this.audio.ctx.currentTime;
     const elapsed = tapCtxTime - this.syncAnchorCtxTime;
     if (elapsed < -0.25) return;
@@ -1733,33 +1685,16 @@ class ConcertMasterApp {
       trimmed.length % 2 === 1 ? trimmed[mid] : Math.round((trimmed[mid - 1] + trimmed[mid]) * 0.5);
     this.syncDetectedMs = medianMs;
 
-    // Update UI meter (-150ms .. +350ms => 500ms span, 0ms sits at 30%)
+    // a dot per tap; on the eighth the offset (from all the taps, above) shows under the dots and the metronome stops
     const count = this.syncTapOffsetsMs.length;
-    document.getElementById('sync-tap-count').textContent = `${count} / 8`;
-    const fmtMed = `${medianMs > 0 ? '+' : ''}${medianMs}ms`;
-    document.getElementById('sync-detected-val').textContent = fmtMed;
-
-    const pct = Math.max(2, Math.min(98, ((clampedDelta + 150) / 500) * 100));
-    const pip = document.createElement('div');
-    pip.className = 'sync-pip';
-    pip.style.left = `${pct}%`;
-    document.getElementById('sync-pips-layer').appendChild(pip);
-
-    const medPct = Math.max(2, Math.min(98, ((medianMs + 150) / 500) * 100));
-    const marker = document.getElementById('sync-median-marker');
-    marker.style.left = `${medPct}%`;
-    marker.classList.remove('hidden');
-
-    const fmtTap = `${clampedDelta > 0 ? '+' : ''}${clampedDelta}ms`;
-    document.getElementById('sync-last-tap-msg').textContent =
-      count >= 8
-        ? `Locked in at ${fmtMed} (last tap ${fmtTap}) · Press Enter or click Apply!`
-        : `Last tap: ${fmtTap} · Keep tapping (${8 - count} more recommended)`;
-
-    const applyBtn = document.getElementById('btn-sync-apply');
-    if (count >= 3) {
-      applyBtn.disabled = false;
-      applyBtn.textContent = `Apply ${fmtMed}`;
+    document.querySelectorAll('#sync-dots .sync-dot').forEach((d, i) => d.classList.toggle('filled', i < count));
+    if (count >= 8) {
+      this.syncDone = true;
+      this._stopSyncMetronome();
+      const res = document.getElementById('sync-result');
+      res.textContent = `${medianMs > 0 ? '+' : ''}${medianMs} ms`;
+      res.classList.remove('pending');
+      document.getElementById('btn-sync-apply').disabled = false;
     }
   }
 
@@ -1770,22 +1705,8 @@ class ConcertMasterApp {
     return sorted.length % 2 === 1 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) * 0.5);
   }
 
-  _updatePauseTendencyUI() {
-    const row = document.getElementById('pause-live-tendency');
-    const txt = document.getElementById('pause-tendency-text');
-    const btn = document.getElementById('btn-apply-tendency');
-    const med = this._computeMedianHitDeltaMs();
-    if (med === null || Math.abs(med) < 6) {
-      row.classList.add('hidden');
-      return;
-    }
-    const dir = med > 0 ? `${med}ms late` : `${Math.abs(med)}ms early`;
-    const nextOff = Math.max(-200, Math.min(350, this.audioOffsetMs + med));
-    const fmtNext = `${nextOff > 0 ? '+' : ''}${nextOff}ms`;
-    txt.textContent = `Recent hits: ${dir}`;
-    btn.textContent = `Set ${fmtNext}`;
-    row.classList.remove('hidden');
-  }
+  // (the pause screen's "recent hits" row was removed, Dec 7: "remove recent hits: ... bar entirely")
+  _updatePauseTendencyUI() {}
 
   _formatTime(sec) {
     const total = Math.max(0, Math.floor(sec));

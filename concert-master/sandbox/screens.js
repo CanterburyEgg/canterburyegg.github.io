@@ -39,7 +39,6 @@ function resetCommon() {
   clearTimers();
   app.closeSyncCalibrator();
   $('lobby-error').classList.add('hidden');
-  $('pause-live-tendency').classList.add('hidden');
   app.showRehearsal = false;
   $('rehearsal-toggle').checked = false;
   app.customFile = null;
@@ -103,12 +102,9 @@ async function showPlaying(id, density, { judgment = 'perfect', combo = 214, acc
   chart.notes.forEach((n) => { if (n.holding && n.lane >= 0) app.pressedLanes[n.lane] = true; });
   app._getJudgedSongTime = () => T;
 
-  app.stats = { ...app._freshStats(), combo, maxCombo: combo, score, judgedCount: 1000, weightedHits: acc * 10 };
+  app.stats = { ...app._freshStats(), combo, maxCombo: Math.max(combo, 120), score, judgedCount: 1000, weightedHits: acc * 10, miss: judgment === 'miss' ? 4 : 0 };
   $('hud-title').textContent = title;
-  $('hud-subtitle').textContent = `${composer} · ${density === 'more' ? 'Hard' : 'Easy'}`;
-  const pill = $('hud-engine-pill');
-  pill.textContent = 'SCORE SYNCED';
-  pill.className = 'engine-pill score';
+  $('hud-subtitle').innerHTML = `${composer} · <span class="hud-diff ${density === 'more' ? 'hard' : 'easy'}">${density === 'more' ? 'Hard' : 'Easy'}</span>`;
   $('time-total').textContent = app._formatTime(features.duration);
   $('time-current').textContent = app._formatTime(T);
   app._updateHudStats();
@@ -118,7 +114,6 @@ async function showPlaying(id, density, { judgment = 'perfect', combo = 214, acc
   const j = $('hud-judgment');
   j.className = judgment ? `judgment-text show judgment-${judgment}` : 'judgment-text';
   j.textContent = judgment ? judgment.toUpperCase() : '';
-  if (judgment === 'miss') $('hud-combo').textContent = '—';
 
   await nextFrame();
   app._drawTimelineScrubber(T);
@@ -136,35 +131,39 @@ async function showPlaying(id, density, { judgment = 'perfect', combo = 214, acc
 }
 
 async function showResults({ id, density, rank, acc, combo, score, counts, fc, newBest }) {
-  const { sc, title, composer } = await loadTrack(id);
-  const t = { title, composer };
-  app.activeTrackData = { features: hydrateSidecarFeatures(sc, null), title, composer };
-  // a believable accuracy line: high, with a dip or two where the piece gets busy
-  app.sectionAccuracyBuckets = Array.from({ length: 48 }, (_, i) => {
-    const prof = app.activeTrackData.features.elevationProfile;
-    const busy = prof[Math.floor((i / 48) * prof.length)] || 0.4;
-    const base = acc / 100 - busy * (1 - acc / 100) * 1.4 - (i % 11 === 7 ? 0.04 : 0);
-    return { sum: Math.max(0.3, Math.min(1, base)), count: 1 };
-  });
-  $('res-title').textContent = t.title;
-  $('res-sub').textContent = t.composer;
-  $('res-diff').textContent = density === 'more' ? 'Hard' : 'Easy';
+  const { title, composer } = await loadTrack(id);
+  $('res-title').textContent = title;
+  $('res-sub').textContent = composer;
+  const diff = $('res-diff');
+  diff.textContent = density === 'more' ? 'Hard' : 'Easy';
+  diff.className = `hud-diff ${density === 'more' ? 'hard' : 'easy'}`;
   const fcEl = $('res-fc');
-  fcEl.style.display = fc ? 'inline-block' : 'none';
-  fcEl.textContent = fc === 'pure' ? 'All Perfect · 100% Pure' : 'Full Combo · Zero Misses';
-  $('res-acc').textContent = `${acc.toFixed(2)}%`;
-  $('res-combo').textContent = String(combo);
-  $('res-score').textContent = score.toLocaleString();
-  $('res-breakdown').textContent = counts.join(' / ');
+  fcEl.textContent = fc === 'pure' ? 'All Perfect' : 'Full Combo';
+  fcEl.classList.toggle('hidden', !fc);
   $('res-new-best').classList.toggle('hidden', !newBest);
+  const stars = { C: 1, B: 2, A: 3, S: 4, 'S+': 5 }[rank];
+  const elStars = $('res-stars');
+  elStars.classList.toggle('gold', stars === 5);
+  elStars.querySelectorAll('.hud-star').forEach((st, i) => st.classList.toggle('on', i < stars));
+  $('res-acc').textContent = `${acc.toFixed(2)}%`;
+  $('res-combo').textContent = combo.toLocaleString();
+  $('res-score').textContent = score.toLocaleString();
+  ['perfect', 'great', 'good', 'miss'].forEach((k, i) => { $(`res-${k}`).textContent = counts[i].toLocaleString(); });
   const rankEl = $('res-rank');
   rankEl.textContent = rank;
   rankEl.classList.remove('stamp-in');
   app._setScreen('results');
-  win.requestAnimationFrame(() => {
-    rankEl.classList.add('stamp-in');
-    app._drawResultsGraph();
-  });
+  win.requestAnimationFrame(() => rankEl.classList.add('stamp-in'));
+}
+
+function showCalibrate(taps, offsetMs) {
+  app._setScreen('settings');
+  $('sync-modal').classList.remove('hidden');
+  doc.querySelectorAll('#sync-dots .sync-dot').forEach((d, i) => d.classList.toggle('filled', i < taps));
+  const res = $('sync-result');
+  res.textContent = offsetMs === null ? 'Keep tapping…' : `${offsetMs > 0 ? '+' : ''}${offsetMs} ms`;
+  res.classList.toggle('pending', offsetMs === null);
+  $('btn-sync-apply').disabled = offsetMs === null;
 }
 
 function showSelect(id, density, { best = null, rehearsal = false, error = null } = {}) {
@@ -201,25 +200,8 @@ const SCREENS = [
   },
   { group: 'Menus', id: 'select-rehearsal', label: 'Song select · Rehearsal on', run: () => showSelect('maslanka4', 'more', { rehearsal: true }) },
   { group: 'Menus', id: 'settings', label: 'Settings', run: () => { app.settingsIndex = 1; app._setScreen('settings'); } },
-  {
-    group: 'Menus', id: 'calibrate', label: 'Calibrate (mid-tapping)',
-    run: () => {
-      app._setScreen('settings');
-      $('sync-modal').classList.remove('hidden');
-      const taps = [38, 51, 29, 44, 47, 40];
-      const pct = (ms) => Math.max(2, Math.min(98, ((ms + 150) / 500) * 100));
-      $('sync-pips-layer').innerHTML = taps.map((ms) => `<div class="sync-pip" style="left:${pct(ms)}%"></div>`).join('');
-      const marker = $('sync-median-marker');
-      marker.style.left = `${pct(42)}%`;
-      marker.classList.remove('hidden');
-      $('sync-tap-count').textContent = '6 / 8';
-      $('sync-detected-val').textContent = '+42ms';
-      $('sync-last-tap-msg').textContent = 'Last tap: +40ms · Keep tapping (2 more recommended)';
-      const apply = $('btn-sync-apply');
-      apply.disabled = false;
-      apply.textContent = 'Apply +42ms';
-    },
-  },
+  { group: 'Menus', id: 'calibrate', label: 'Calibrate (mid-tapping)', run: () => showCalibrate(5, null) },
+  { group: 'Menus', id: 'calibrate-done', label: 'Calibrate (eight taps, done)', run: () => showCalibrate(8, 42) },
   {
     group: 'Loading', id: 'loading', label: 'Reading the score',
     run: () => {
@@ -246,9 +228,6 @@ const SCREENS = [
     group: 'Playing', id: 'pause', label: 'Paused (Intermission)',
     run: async () => {
       await showPlaying('jupiter', 'more', { judgment: null, pause: true, wantHold: true });
-      $('pause-tendency-text').textContent = 'Recent hits: 18ms late';
-      $('btn-apply-tendency').textContent = 'Set +18ms';
-      $('pause-live-tendency').classList.remove('hidden');
     },
   },
   {
@@ -332,6 +311,14 @@ document.getElementById('btn-copy-notes').addEventListener('click', async () => 
     status.textContent = 'Copy failed';
   }
   setTimeout(() => { status.textContent = ''; }, 1800);
+});
+
+document.getElementById('btn-clear-notes').addEventListener('click', () => {
+  const n = SCREENS.filter((s) => (notes[s.id] || '').trim()).length;
+  if (!n || !confirm(`Clear notes on ${n} screen${n === 1 ? '' : 's'}?`)) return;
+  Object.keys(notes).forEach((k) => delete notes[k]);
+  localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+  syncList();
 });
 
 document.getElementById('btn-prev').addEventListener('click', () => go(current - 1));
