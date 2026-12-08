@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concert Master · Screen Mockups</title>
+  <meta name="description" content="Flip through every Concert Master screen with frozen example data and leave feedback per screen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./screens.css?v=1" />
+</head>
+<body>
+  <aside class="rail" aria-label="Screens">
+    <header class="rail-head">
+      <p class="rail-kicker">Concert Master</p>
+      <h1 class="rail-title">Screen Mockups</h1>
+      <p class="rail-sub">The real game, frozen on example data. Clicks and keys inside the frame are off.</p>
+    </header>
+
+    <div class="pager">
+      <button type="button" id="btn-prev" class="pager-btn" aria-label="Previous screen">←</button>
+      <span id="pager-count" class="pager-count">1 / 1</span>
+      <button type="button" id="btn-next" class="pager-btn" aria-label="Next screen">→</button>
+    </div>
+
+    <nav id="screen-list" class="screen-list"></nav>
+
+    <section class="notes">
+      <label for="note-box" class="notes-label">Notes on <span id="note-target">this screen</span></label>
+      <textarea id="note-box" rows="5" placeholder="What should change here?"></textarea>
+      <div class="notes-actions">
+        <button type="button" id="btn-copy-notes" class="rail-btn">Copy all notes</button>
+        <span id="copy-status" class="copy-status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="frame-size">
+      <label for="size-select" class="notes-label">Frame size</label>
+      <select id="size-select">
+        <option value="fit">Fit to window</option>
+        <option value="1280x720">1280 × 720</option>
+        <option value="1440x900">1440 × 900</option>
+        <option value="1920x1080">1920 × 1080</option>
+      </select>
+    </section>
+
+    <footer class="rail-foot"><kbd>←</kbd><kbd>→</kbd> flip · notes save in this browser</footer>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="frame-wrap" id="frame-wrap">
+      <iframe id="game-frame" title="Concert Master screen" src="../index.html?mock=screens"></iframe>
+    </div>
+    <div id="loading" class="loading">Loading the game…</div>
+  </main>
+
+  <script type="module" src="./screens.js?v=1"></script>
+</body>
+</html>

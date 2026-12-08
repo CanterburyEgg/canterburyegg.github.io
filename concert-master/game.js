@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm261';
-import { StageRenderer } from './stage-renderer.js?v=cm261';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm261';
+} from './audio-engine.js?v=cm262';
+import { StageRenderer } from './stage-renderer.js?v=cm262';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm262';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -1796,5 +1796,6 @@ class ConcertMasterApp {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  new ConcertMasterApp();
+  // (exposed for sandbox/screens.html, which drives the real UI into each screen with frozen example data)
+  window.__cmApp = new ConcertMasterApp();
 });
