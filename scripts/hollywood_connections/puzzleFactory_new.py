@@ -48,6 +48,17 @@ movies_df = pd.read_csv('lists/hc_movies.csv').fillna('')
 shows_df = pd.read_csv('lists/hc_shows.csv').fillna('')
 roles_df = pd.read_csv('lists/hc_roles.csv').fillna('')
 
+# Specialty actors: non-actors famous for a handful of roles (athletes in sports movies). They're restricted
+# (options=1), so they only ever appear in the hand group that lists them, never in name groups.
+SPECIALTY = [
+    dict(name="LeBron James", profile_path="/wcAzgD7NFT61iUJURIY26FaCVyB.jpg", first_name="LeBron", last_name="James", initials="LJ"),
+    dict(name="Michael Jordan", profile_path="/ffwq9sh7213MuPojsjc3x86QGOQ.jpg", first_name="Michael", last_name="Jordan", initials="MJ"),
+    dict(name="Harold Ramis", profile_path="/kmTMTxthkDAsygk3Am4IUSVYYRi.jpg", first_name="Harold", last_name="Ramis", initials="HR"),
+    dict(name="Shaquille O'Neal", profile_path="/dPpPU1y7JEOQHVGv6vNLcCDJhLP.jpg", first_name="Shaquille", last_name="O'Neal", initials="SO"),
+]
+df = pd.concat([df, pd.DataFrame([dict(s, rank=len(df) + i + 1, options=1, anchored_show='', movie_credits='', tv_shows='')
+                                  for i, s in enumerate(SPECIALTY)])], ignore_index=True).fillna('')
+
 
 def _split(v):
     return set(x.strip() for x in str(v).split('|') if x.strip())
@@ -63,6 +74,8 @@ MOVIE_SET = {n: _split(v) for n, v in zip(df['name'], df['movie_credits'])}
 # movie_credits is ordered best-known first (buildUniverse sorts by role score)
 TOP_MOVIES = {n: [x.strip() for x in str(v).split('|') if x.strip()][:FRANCHISE_TOP_CREDITS]
               for n, v in zip(df['name'], df['movie_credits'])}
+TOP8_MOVIES = {n: [x.strip() for x in str(v).split('|') if x.strip()][:8]
+               for n, v in zip(df['name'], df['movie_credits'])}
 TV_SET = {n: _split(v) for n, v in zip(df['name'], df['tv_shows'])}
 OPTIONS = dict(zip(df['name'], df['options']))
 ANCHORED = {n: s for n, s in zip(df['name'], df['anchored_show']) if s}
@@ -232,6 +245,198 @@ HAND = {
     "Dated Ben Affleck": dict(family="life", diff=0.55, picks=[
         "Jennifer Lopez", "Jennifer Garner", "Gwyneth Paltrow", "Ana de Armas"],
         extra=["Ben Affleck"]),
+    "Married a Music Star": dict(family="life", diff=0.55, picks=[
+        "Gwyneth Paltrow", "Nicole Kidman", "Jessica Biel", "Jennifer Lopez", "Priyanka Chopra Jonas",
+        "Sophie Turner", "Liam Hemsworth", "Sean Penn", "Nicolas Cage", "Cameron Diaz", "Russell Brand",
+        "David Harbour"],
+        roles={"Gwyneth Paltrow": "Chris Martin", "Nicole Kidman": "Keith Urban", "Jessica Biel": "Justin Timberlake",
+               "Jennifer Lopez": "Marc Anthony", "Priyanka Chopra Jonas": "Nick Jonas", "Sophie Turner": "Joe Jonas",
+               "Liam Hemsworth": "Miley Cyrus", "Sean Penn": "Madonna", "Nicolas Cage": "Lisa Marie Presley",
+               "Cameron Diaz": "Benji Madden", "Russell Brand": "Katy Perry", "David Harbour": "Lily Allen"},
+        extra=["Kate Hudson", "Julia Roberts", "Renée Zellweger", "Zooey Deschanel", "Halle Berry", "Josh Duhamel",
+               "Michelle Williams", "Ellen Pompeo", "Elizabeth Olsen", "Christina Applegate", "Mandy Moore",
+               "Beyoncé", "Selena Gomez", "Carey Mulligan", "Kat Dennings", "Liv Tyler", "Keira Knightley",
+               "Elisabeth Moss", "Madonna"]),
+    "Famous Commercial Faces": dict(family="career", diff=0.45, picks=[
+        "Matthew McConaughey", "Ryan Reynolds", "Jeff Goldblum", "Jamie Lee Curtis", "Samuel L. Jackson",
+        "Jennifer Garner", "Nicole Kidman", "Ben Affleck", "Morgan Freeman", "Matt Damon"],
+        roles={"Matthew McConaughey": "Lincoln", "Ryan Reynolds": "Mint Mobile", "Jeff Goldblum": "Apartments.com",
+               "Jamie Lee Curtis": "Activia", "Samuel L. Jackson": "Capital One", "Jennifer Garner": "Capital One",
+               "Nicole Kidman": "AMC Theatres", "Ben Affleck": "Dunkin'", "Morgan Freeman": "Visa",
+               "Matt Damon": "Crypto.com"},
+        extra=["Jennifer Aniston", "George Clooney", "Brad Pitt", "Charlize Theron", "Alec Baldwin", "Bill Murray",
+               "Will Ferrell", "Paul Rudd", "John Krasinski", "Danny DeVito", "Bryan Cranston", "Kevin Bacon",
+               "Josh Duhamel", "Dwayne Johnson", "Keanu Reeves"]),
+    "Has a Twin": dict(family="life", diff=0.75, picks=[
+        "Scarlett Johansson", "Ashton Kutcher", "Vin Diesel", "Rami Malek", "Kiefer Sutherland",
+        "Linda Hamilton", "Billy Dee Williams"],
+        roles={"Scarlett Johansson": "Hunter", "Ashton Kutcher": "Michael", "Vin Diesel": "Paul",
+               "Rami Malek": "Sami", "Kiefer Sutherland": "Rachel", "Linda Hamilton": "Leslie",
+               "Billy Dee Williams": "Loretta"},
+        extra=[]),
+    # ---- staple role groups (Dec 2026 grill). Picks were vetted for knowability; extras are everyone
+    # else who arguably fits. Groups in DISTINCT_ROLES never use two actors from the same movie.
+    "Sang in a Movie Musical": dict(family="role", diff=0.4, picks=[
+        "Hugh Jackman", "Anne Hathaway", "Meryl Streep", "Emma Stone", "Ryan Gosling", "Zac Efron",
+        "Amanda Seyfried", "Russell Crowe", "Nicole Kidman", "Ewan McGregor", "Catherine Zeta-Jones",
+        "Renée Zellweger", "John Travolta", "Bradley Cooper", "Timothée Chalamet", "Johnny Depp",
+        "Helena Bonham Carter", "Pierce Brosnan", "Eddie Redmayne", "Julie Andrews", "Emily Blunt"],
+        roles={"Hugh Jackman": "The Greatest Showman", "Anne Hathaway": "Les Misérables", "Meryl Streep": "Mamma Mia!",
+               "Emma Stone": "La La Land", "Ryan Gosling": "La La Land", "Zac Efron": "The Greatest Showman",
+               "Amanda Seyfried": "Mamma Mia!", "Russell Crowe": "Les Misérables", "Nicole Kidman": "Moulin Rouge!",
+               "Ewan McGregor": "Moulin Rouge!", "Catherine Zeta-Jones": "Chicago", "Renée Zellweger": "Chicago",
+               "John Travolta": "Grease", "Bradley Cooper": "A Star Is Born", "Timothée Chalamet": "Wonka",
+               "Johnny Depp": "Sweeney Todd", "Helena Bonham Carter": "Sweeney Todd", "Pierce Brosnan": "Mamma Mia!",
+               "Eddie Redmayne": "Les Misérables", "Julie Andrews": "The Sound of Music",
+               "Emily Blunt": "Mary Poppins Returns"},
+        extra=["Ansel Elgort", "Beyoncé", "Jamie Foxx", "Jennifer Hudson", "Queen Latifah", "Richard Gere",
+               "Ariana Grande", "Cynthia Erivo", "Rachel Zegler", "Lady Gaga", "Joaquin Phoenix", "Reese Witherspoon",
+               "Austin Butler", "Taron Egerton", "Anna Kendrick", "Rebel Wilson", "Chris Pine", "James Corden",
+               "Taylor Swift", "Judi Dench", "Idris Elba", "Ian McKellen", "Colin Firth", "Stellan Skarsgård",
+               "Christine Baranski", "Lily James", "Cher", "Andy Garcia", "Michelle Pfeiffer", "Amanda Bynes",
+               "James Marsden", "Amy Adams", "Christopher Walken", "Zendaya", "Michelle Williams",
+               "Rebecca Ferguson", "Vanessa Hudgens", "Andrew Garfield", "Gerard Butler", "Emmy Rossum",
+               "Patrick Wilson", "Madonna", "Antonio Banderas", "Jonathan Pryce", "Lin-Manuel Miranda",
+               "Alan Rickman", "Sacha Baron Cohen", "Christina Aguilera", "Stanley Tucci", "Cameron Diaz",
+               "Rose Byrne", "Sam Elliott", "Hugh Grant", "Olivia Colman", "Keegan-Michael Key", "Rowan Atkinson",
+               "Jim Broadbent", "John Leguizamo", "Ben Whishaw", "Julie Walters", "Dominic Cooper",
+               "Halle Bailey", "Melissa McCarthy", "Javier Bardem", "Emma Watson", "Dan Stevens", "Luke Evans",
+               "Josh Gad", "Kevin Kline", "Emma Thompson", "Will Smith", "Naomi Scott", "Gal Gadot",
+               "Michelle Yeoh", "Jeff Goldblum", "Jonathan Bailey", "Selena Gomez", "Zoe Saldaña",
+               "Sarah Jessica Parker", "Bette Midler", "Kathy Najimy", "Jason Segel", "Tim Curry",
+               "Susan Sarandon", "Will Ferrell", "Rachel McAdams", "Hailee Steinfeld", "Kristin Chenoweth"]),
+    "Played a Spy": dict(family="role", diff=0.3, picks=[
+        "Daniel Craig", "Pierce Brosnan", "Sean Connery", "Tom Cruise", "Matt Damon", "Scarlett Johansson",
+        "Mike Myers", "Brad Pitt", "Angelina Jolie", "Jennifer Lawrence", "Charlize Theron", "Steve Carell",
+        "Arnold Schwarzenegger", "Taron Egerton", "Colin Firth", "Melissa McCarthy"],
+        roles={"Daniel Craig": "Bond", "Pierce Brosnan": "Bond", "Sean Connery": "Bond", "Tom Cruise": "Mission: Impossible",
+               "Matt Damon": "Bourne", "Scarlett Johansson": "Black Widow", "Mike Myers": "Austin Powers",
+               "Brad Pitt": "Mr. & Mrs. Smith", "Angelina Jolie": "Salt", "Jennifer Lawrence": "Red Sparrow",
+               "Charlize Theron": "Atomic Blonde", "Steve Carell": "Get Smart", "Arnold Schwarzenegger": "True Lies",
+               "Taron Egerton": "Kingsman", "Colin Firth": "Kingsman", "Melissa McCarthy": "Spy"},
+        extra=["Gary Oldman", "Henry Cavill", "Ryan Gosling", "Jason Statham", "Jude Law", "Rose Byrne", "Halle Berry",
+               "Rebecca Ferguson", "Simon Pegg", "Ving Rhames", "Jeremy Renner", "Vin Diesel", "Chris Evans",
+               "Ana de Armas", "Florence Pugh", "Kevin Costner", "Liam Neeson", "Denzel Washington", "Mark Strong",
+               "Samuel L. Jackson", "Tom Hardy", "Chris Pine", "Ben Affleck", "Harrison Ford", "Alec Baldwin",
+               "John Krasinski", "Mila Kunis", "Kate McKinnon", "Ashton Kutcher", "Robert Redford", "Kevin Hart",
+               "Dwayne Johnson", "John Malkovich", "Bruce Willis", "Helen Mirren", "Morgan Freeman",
+               "Michael Caine", "Jessica Chastain", "Penélope Cruz", "Lupita Nyong'o", "Owen Wilson",
+               "Eddie Murphy", "Jackie Chan", "Jamie Lee Curtis", "Bill Paxton", "Julia Stiles", "Joan Allen",
+               "Léa Seydoux", "Judi Dench", "Ralph Fiennes", "Ben Whishaw", "Naomie Harris", "Anne Hathaway",
+               "Dwayne Johnson", "Henry Cavill", "Armie Hammer", "Alicia Vikander", "Elizabeth Debicki",
+               "John David Washington", "Robert Pattinson", "Kurt Russell", "Cobie Smulders", "Sebastian Stan"]),
+    "Played a Gangster": dict(family="role", diff=0.55, picks=[
+        "Al Pacino", "Marlon Brando", "Robert De Niro", "Joe Pesci", "Ray Liotta", "James Gandolfini",
+        "Denzel Washington", "Leonardo DiCaprio", "Daniel Day-Lewis"],
+        roles={"Al Pacino": "The Godfather", "Marlon Brando": "The Godfather", "Robert De Niro": "Goodfellas",
+               "Joe Pesci": "Goodfellas", "Ray Liotta": "Goodfellas", "James Gandolfini": "The Sopranos",
+               "Denzel Washington": "American Gangster", "Leonardo DiCaprio": "Gangs of New York",
+               "Daniel Day-Lewis": "Gangs of New York"},
+        extra=["Johnny Depp", "Tom Hardy", "Jack Nicholson", "Cillian Murphy", "Sylvester Stallone", "James Caan",
+               "Andy Garcia", "Robert Duvall", "Tom Hanks", "Paul Newman", "Daniel Craig", "Jude Law",
+               "Jason Statham", "Colin Farrell", "Brendan Gleeson", "Ray Winstone", "Benicio del Toro", "Matt Damon",
+               "Harvey Keitel", "Tim Roth", "Samuel L. Jackson", "John Travolta", "Ving Rhames",
+               "Christopher Walken", "Wesley Snipes", "Sharon Stone", "Brad Pitt", "Vince Vaughn", "Sean Penn",
+               "Michael Imperioli", "Steve Buscemi", "Michael Shannon", "Liam Neeson", "Jon Bernthal", "Idris Elba",
+               "Dennis Hopper", "Gary Oldman", "Mickey Rourke", "Edie Falco", "Lorraine Bracco", "Diane Keaton",
+               "Michael Caine", "Josh Brolin", "Ryan Gosling", "Emma Stone", "Kevin Costner", "Sean Connery"]),
+    "Played a Teacher": dict(family="role", diff=0.4, picks=[
+        "Robin Williams", "Jack Black", "Cameron Diaz", "J.K. Simmons", "Tina Fey", "Bryan Cranston",
+        "Samuel L. Jackson", "Alan Rickman", "Maggie Smith", "Michelle Pfeiffer"],
+        roles={"Robin Williams": "Dead Poets Society", "Jack Black": "School of Rock", "Cameron Diaz": "Bad Teacher",
+               "J.K. Simmons": "Whiplash", "Tina Fey": "Mean Girls", "Bryan Cranston": "Breaking Bad",
+               "Samuel L. Jackson": "Coach Carter", "Alan Rickman": "Harry Potter", "Maggie Smith": "Harry Potter",
+               "Michelle Pfeiffer": "Dangerous Minds"},
+        extra=["Hilary Swank", "Julia Roberts", "Paul Giamatti", "Kevin Hart", "Richard Dreyfuss",
+               "Morgan Freeman", "Jason Segel", "Justin Timberlake", "Matthew Broderick", "Michael Caine",
+               "Kenneth Branagh", "Emma Thompson", "Jim Broadbent", "Michael Gambon", "Richard Harris",
+               "David Thewlis", "Imelda Staunton", "Brendan Gleeson", "Robbie Coltrane", "Hugh Jackman",
+               "Sidney Poitier", "Denzel Washington", "Patrick Stewart", "James McAvoy", "Kevin Kline",
+               "Cate Blanchett", "Judi Dench", "Ryan Gosling", "Edward James Olmos", "Kathy Bates",
+               "Gary Oldman", "Ralph Fiennes", "Jenna Ortega", "Catherine Zeta-Jones", "Will Ferrell",
+               "Mila Kunis", "Kristen Bell", "Kirsten Dunst", "Lisa Kudrow", "Jason Sudeikis"]),
+    "Played a Lawyer": dict(family="role", diff=0.4, picks=[
+        "Tom Cruise", "Denzel Washington", "Tom Hanks", "Reese Witherspoon", "Matthew McConaughey",
+        "Bob Odenkirk", "Julia Roberts", "Jim Carrey", "Joe Pesci"],
+        roles={"Tom Cruise": "A Few Good Men", "Denzel Washington": "Philadelphia", "Tom Hanks": "Philadelphia",
+               "Reese Witherspoon": "Legally Blonde", "Matthew McConaughey": "The Lincoln Lawyer",
+               "Bob Odenkirk": "Better Call Saul", "Julia Roberts": "The Pelican Brief", "Jim Carrey": "Liar Liar",
+               "Joe Pesci": "My Cousin Vinny"},
+        extra=["Keanu Reeves", "Al Pacino", "George Clooney", "Paul Newman", "Richard Gere", "Edward Norton",
+               "Gregory Peck", "Ben Affleck", "Sandra Bullock", "Kevin Spacey", "Demi Moore", "Kevin Bacon",
+               "Gene Hackman", "Robert Duvall", "Robert Downey Jr.", "Glenn Close", "John Travolta", "Viola Davis",
+               "Kerry Washington", "Sarah Paulson", "David Schwimmer", "Courtney B. Vance", "Harrison Ford",
+               "Jake Gyllenhaal", "Mark Ruffalo", "Anne Hathaway", "Jessica Lange", "Laura Linney",
+               "Matthew Broderick", "Sigourney Weaver", "Jennifer Garner", "Charlie Day", "Jeremy Strong",
+               "Marisa Tomei", "Diane Lane", "Holly Hunter", "Jeanne Tripplehorn", "Rosamund Pike", "Liam Neeson",
+               "Ed Harris", "Michael Douglas", "Alicia Silverstone", "Ethan Hawke", "Jared Leto"]),
+    "Played a Princess": dict(family="role", diff=0.25, picks=[
+        "Emma Watson", "Lily James", "Kristen Stewart", "Anne Hathaway", "Carrie Fisher", "Robin Wright",
+        "Amy Adams", "Elle Fanning"],
+        roles={"Emma Watson": "Belle", "Lily James": "Cinderella", "Kristen Stewart": "Snow White",
+               "Anne Hathaway": "The Princess Diaries", "Carrie Fisher": "Leia", "Robin Wright": "Buttercup",
+               "Amy Adams": "Enchanted", "Elle Fanning": "Aurora"},
+        extra=["Natalie Portman", "Gal Gadot", "Florence Pugh", "Kirsten Dunst", "Emma Corrin", "Charlize Theron",
+               "Julia Roberts", "Lily Collins", "Rachel Zegler", "Naomi Scott", "Halle Bailey", "Drew Barrymore",
+               "Julie Andrews", "Mandy Moore", "Kristen Bell", "Liv Tyler", "Cate Blanchett", "Selena Gomez",
+               "Demi Lovato", "Margot Robbie", "Saoirse Ronan", "Vanessa Hudgens", "Millie Bobby Brown",
+               "Joey King", "Zendaya", "Rebecca Ferguson", "Claire Danes", "Keira Knightley", "Daisy Ridley",
+               "Angelina Jolie", "Hilary Duff", "Claire Foy", "Vanessa Kirby", "Olivia Colman", "Helen Mirren"]),
+    "Played a Real Athlete": dict(family="role", diff=0.6, picks=[
+        "Will Smith", "Chadwick Boseman", "Margot Robbie", "Robert De Niro", "Christian Bale"],
+        roles={"Will Smith": "Ali", "Chadwick Boseman": "Jackie Robinson", "Margot Robbie": "Tonya Harding",
+               "Robert De Niro": "Raging Bull", "Christian Bale": "Ford v Ferrari"},
+        extra=["Mark Wahlberg", "Chris Hemsworth", "Zac Efron", "Dwayne Johnson", "Matt Damon", "Taron Egerton",
+               "Emma Stone", "Steve Carell", "Brad Pitt", "Russell Crowe", "Daniel Brühl", "Mark Ruffalo",
+               "Channing Tatum", "Miles Teller", "Shia LaBeouf", "John Goodman", "Tommy Lee Jones",
+               "Dennis Quaid", "Liev Schreiber", "Harrison Ford", "Kurt Russell", "Jeremy Allen White",
+               "Sebastian Stan", "Paul Walter Hauser", "Allison Janney", "Jared Leto", "Adam Driver",
+               "Andrew Garfield", "Penélope Cruz", "Will Ferrell", "Cuba Gooding Jr.", "Keanu Reeves"]),
+    # ---- staple award / career groups
+    "Best Supporting Actor Oscar Winners": dict(family="award", diff=0.7, picks=[
+        "Heath Ledger", "Christoph Waltz", "J.K. Simmons", "Mahershala Ali", "Brad Pitt", "Robert Downey Jr.",
+        "Sam Rockwell", "Kieran Culkin", "Christian Bale", "Javier Bardem", "Jared Leto", "Morgan Freeman",
+        "Tommy Lee Jones", "Cuba Gooding Jr.", "Joe Pesci", "Robin Williams"],
+        extra=["Daniel Kaluuya", "Denzel Washington", "Jack Nicholson", "George Clooney", "Alan Arkin",
+               "Benicio del Toro", "Tim Robbins", "Michael Caine", "Gene Hackman", "Jim Broadbent", "Mark Rylance",
+               "Chris Cooper", "Kevin Spacey", "Ke Huy Quan", "Troy Kotsur", "Christopher Plummer", "Kevin Kline",
+               "Martin Landau", "Sean Connery", "Robert De Niro", "Jack Palance", "Louis Gossett Jr.",
+               "Timothy Hutton", "Walter Matthau", "Jason Robards"]),
+    "Best Supporting Actress Oscar Winners": dict(family="award", diff=0.7, picks=[
+        "Anne Hathaway", "Viola Davis", "Lupita Nyong'o", "Octavia Spencer", "Penélope Cruz", "Angelina Jolie",
+        "Jamie Lee Curtis", "Laura Dern", "Allison Janney", "Whoopi Goldberg", "Catherine Zeta-Jones"],
+        extra=["Cate Blanchett", "Jennifer Hudson", "Jennifer Connelly", "Alicia Vikander", "Patricia Arquette",
+               "Tilda Swinton", "Rachel Weisz", "Marisa Tomei", "Kim Basinger", "Judi Dench", "Marcia Gay Harden",
+               "Renée Zellweger", "Anna Paquin", "Melissa Leo", "Mo'Nique", "Regina King", "Zoe Saldaña",
+               "Da'Vine Joy Randolph", "Ariana DeBose", "Youn Yuh-jung", "Mira Sorvino", "Juliette Binoche",
+               "Dianne Wiest", "Geena Davis", "Jessica Lange", "Meryl Streep", "Brenda Fricker", "Mercedes Ruehl"]),
+    "Frat Pack": dict(family="career", diff=0.5, picks=[
+        "Will Ferrell", "Ben Stiller", "Vince Vaughn", "Owen Wilson", "Luke Wilson", "Jack Black", "Steve Carell"],
+        extra=["Paul Rudd"]),
+    # ---- exact-four non-media groups (each can only run once)
+    "Three-Time Acting Oscar Winners": dict(family="award", diff=0.8, picks=[
+        "Daniel Day-Lewis", "Meryl Streep", "Jack Nicholson", "Frances McDormand"],
+        extra=["Katharine Hepburn", "Ingrid Bergman", "Walter Brennan"]),
+    "Directed a Best Picture Winner": dict(family="career", diff=0.65, picks=[
+        "Mel Gibson", "Kevin Costner", "Clint Eastwood", "Ben Affleck"],
+        roles={"Mel Gibson": "Braveheart", "Kevin Costner": "Dances with Wolves", "Clint Eastwood": "Unforgiven",
+               "Ben Affleck": "Argo"},
+        extra=["Robert Redford", "Laurence Olivier"]),
+    "Daughter of a Music Legend": dict(family="life", diff=0.6, picks=[
+        "Zoë Kravitz", "Liv Tyler", "Rashida Jones", "Maya Rudolph"],
+        roles={"Zoë Kravitz": "Lenny Kravitz", "Liv Tyler": "Steven Tyler", "Rashida Jones": "Quincy Jones",
+               "Maya Rudolph": "Minnie Riperton"},
+        extra=["Lily Collins", "Tracee Ellis Ross", "Miley Cyrus", "Liza Minnelli", "Willow Smith", "Kate Hudson"]),
+    "Former Mouseketeers": dict(family="career", diff=0.5, picks=[
+        "Ryan Gosling", "Justin Timberlake", "Keri Russell", "Christina Aguilera"],
+        extra=["Britney Spears"]),
+    "Dated Taylor Swift": dict(family="life", diff=0.45, picks=[
+        "Jake Gyllenhaal", "Tom Hiddleston", "Harry Styles", "Taylor Lautner"],
+        extra=["Joe Jonas", "Joe Alwyn", "John Mayer"]),
+    "Known by One Name": dict(family="career", diff=0.2, picks=[
+        "Zendaya", "Common", "Ludacris", "Awkwafina", "Ice-T", "Cher", "Madonna", "Eminem", "Rihanna",
+        "Beyoncé", "Sting"],
+        extra=[]),
     # ---- life facts
     "Child Stars": dict(family="life", diff=0.45, picks=[
         "Macaulay Culkin", "Haley Joel Osment", "Drew Barrymore", "Dakota Fanning", "Millie Bobby Brown",
@@ -463,6 +668,90 @@ HAND = {
         roles={'Anthony Hopkins': 'The Two Popes', 'Jonathan Pryce': 'The Two Popes', 'Jude Law': 'The Young Pope',
                'John Malkovich': 'The New Pope'},
         extra=['Ralph Fiennes', 'Stanley Tucci', 'John Lithgow', 'Isabella Rossellini']),
+    # ---- sports movie stars (roles = the movie shown on reveal)
+    "Baseball Movie Stars": dict(family="role", diff=0.45, picks=[
+        'Kevin Costner', 'Tom Hanks', 'Brad Pitt', 'Charlie Sheen', 'Chadwick Boseman',
+        'Wesley Snipes'],
+        roles={'Kevin Costner': 'Field of Dreams', 'Tom Hanks': 'A League of Their Own', 'Brad Pitt': 'Moneyball',
+               'Charlie Sheen': 'Major League', 'Chadwick Boseman': '42', 'Dennis Quaid': 'The Rookie',
+               'Wesley Snipes': 'Major League', 'Tim Robbins': 'Bull Durham', 'Susan Sarandon': 'Bull Durham'},
+        extra=['Susan Sarandon', 'Tim Robbins', 'Dennis Quaid', 'Jonah Hill', 'Clint Eastwood', 'Keanu Reeves', 'Philip Seymour Hoffman', 'Harrison Ford', 'Ray Liotta',
+               'James Earl Jones', 'Tom Berenger', 'Rene Russo', 'Geena Davis', 'Madonna', 'Lori Petty',
+               'Rosie O\'Donnell', 'Robert Redford', 'Glenn Close', 'Robert De Niro', 'Billy Crystal', 'Amy Adams',
+               'Justin Timberlake', 'Corbin Bernsen', 'Chris Pratt', 'Jon Lovitz', 'Bill Pullman', 'Tom Selleck']),
+    "Football Movie Stars": dict(family="role", diff=0.45, picks=[
+        'Sandra Bullock', 'Denzel Washington', 'Adam Sandler', 'Keanu Reeves', 'Al Pacino', 'Tom Cruise', 'Cuba Gooding Jr.'],
+        roles={'Sandra Bullock': 'The Blind Side', 'Denzel Washington': 'Remember the Titans',
+               'Adam Sandler': 'The Waterboy', 'Keanu Reeves': 'The Replacements', 'Al Pacino': 'Any Given Sunday',
+               'Will Smith': 'Concussion', 'Mark Wahlberg': 'Invincible', 'Tom Cruise': 'Jerry Maguire',
+               'Cuba Gooding Jr.': 'Jerry Maguire', 'Dwayne Johnson': 'Gridiron Gang'},
+        extra=['Dwayne Johnson', 'Mark Wahlberg', 'Will Smith', 'Kevin Costner', 'Chris Rock', 'Billy Bob Thornton', 'Kyle Chandler', 'Jamie Foxx', 'Cameron Diaz',
+               'Ryan Gosling', 'Kathy Bates', 'Gene Hackman', 'Terry Crews', 'Sean Astin', 'Burt Reynolds',
+               'Dennis Quaid', 'Renée Zellweger', 'Quinton Aaron', 'Tim McGraw', 'Henry Winkler', 'Jason Lee',
+               'Nick Nolte', 'Carl Weathers', 'Jon Voight', 'LL Cool J', 'Matthew McConaughey', 'Greg Kinnear']),
+    "Basketball Movie Stars": dict(family="role", diff=0.45, picks=[
+        'Woody Harrelson', 'Wesley Snipes', 'Gene Hackman', 'Samuel L. Jackson', 'Adam Sandler', 'Will Ferrell', 'LeBron James', 'Michael Jordan', "Shaquille O'Neal"],
+        roles={'Woody Harrelson': "White Men Can't Jump", 'Wesley Snipes': "White Men Can't Jump",
+               'Gene Hackman': 'Hoosiers', 'Samuel L. Jackson': 'Coach Carter', 'Denzel Washington': 'He Got Game',
+               'Adam Sandler': 'Hustle', 'Matt Damon': 'Air', 'Ben Affleck': 'Air', 'Will Ferrell': 'Semi-Pro',
+               'LeBron James': 'Space Jam: A New Legacy', 'Michael Jordan': 'Space Jam', "Shaquille O'Neal": 'Kazaam'},
+        extra=['Denzel Washington', 'Ben Affleck', 'Matt Damon', 'Nick Nolte', 'Bill Murray', 'Viola Davis', 'Jason Bateman', 'Chris Messina', 'Rosie Perez',
+               'Dennis Hopper', 'Barbara Hershey', 'Robert Ri\'chard', 'Ashanti', 'Ray Allen', 'Queen Latifah',
+               'Common', 'Don Cheadle', 'Kareem Abdul-Jabbar', 'Kevin Garnett', 'André Benjamin', 'Woody Allen']),
+    # ---- shared roles
+    "Played a Witch": dict(family="role", diff=0.5, picks=[
+        'Nicole Kidman', 'Sandra Bullock', 'Michelle Pfeiffer', 'Susan Sarandon', 'Anjelica Huston', 'Anne Hathaway',
+        'Emma Watson', 'Sarah Paulson'],
+        roles={'Nicole Kidman': 'Practical Magic', 'Sandra Bullock': 'Practical Magic',
+               'Michelle Pfeiffer': 'The Witches of Eastwick', 'Susan Sarandon': 'The Witches of Eastwick',
+               'Anjelica Huston': 'The Witches', 'Anne Hathaway': 'The Witches', 'Emma Watson': 'Harry Potter', 'Sarah Paulson': 'American Horror Story: Coven',
+               'Anya Taylor-Joy': 'The Witch'},
+        extra=['Anya Taylor-Joy', 'Cher', 'Bette Midler', 'Sarah Jessica Parker', 'Kathy Najimy', 'Angelina Jolie', 'Helena Bonham Carter',
+               'Maggie Smith', 'Evanna Lynch', 'Bonnie Wright', 'Tilda Swinton', 'Kiernan Shipka', 'Mia Farrow',
+               'Jessica Lange', 'Emma Roberts', 'Kathryn Hahn', 'Ariana Grande', 'Cynthia Erivo',
+               'Fairuza Balk', 'Neve Campbell', 'Robin Tunney', 'Alyssa Milano', 'Rose McGowan', 'Shannen Doherty',
+               'Imelda Staunton', 'Julia Roberts', 'Charlize Theron', 'Michelle Yeoh', 'Gal Gadot', 'Eva Green']),
+    "Played a Pilot": dict(family="role", diff=0.45, picks=[
+        'Tom Cruise', 'Val Kilmer', 'Miles Teller', 'Denzel Washington', 'Tom Hanks', 'Will Smith', 'Leonardo DiCaprio',
+        'Harrison Ford', 'Brie Larson'],
+        roles={'Tom Cruise': 'Top Gun', 'Val Kilmer': 'Top Gun', 'Miles Teller': 'Top Gun: Maverick',
+               'Denzel Washington': 'Flight', 'Tom Hanks': 'Sully', 'Will Smith': 'Independence Day',
+               'Leonardo DiCaprio': 'The Aviator', 'Harrison Ford': 'Star Wars', 'Brie Larson': 'Captain Marvel'},
+        extra=['Glen Powell', 'Anthony Edwards', 'Meg Ryan', 'Jennifer Connelly', 'Jon Hamm', 'Ben Affleck',
+               'Josh Hartnett', 'Kurt Russell', 'Bill Pullman', 'Randy Quaid', 'Michael Fassbender', 'Leslie Nielsen',
+               'Robert Hays', 'Tom Hardy', 'Chris Pratt', 'Will Poulter', 'Jake Gyllenhaal', 'Monica Barbaro',
+               'Lewis Pullman', 'Hilary Swank', 'Aaron Eckhart', 'Dennis Quaid', 'Bradley Cooper', 'Dwayne Johnson',
+               'Cuba Gooding Jr.', 'Liam Neeson', 'Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain',
+               'Samuel L. Jackson', 'Woody Harrelson', 'Nicolas Cage', 'John Malkovich', 'Gerard Butler', 'Jodie Foster']),
+    "Played a Wizard": dict(family="role", diff=0.45, picks=[
+        'Daniel Radcliffe', 'Rupert Grint', 'Ian McKellen', 'Richard Harris', 'Michael Gambon', 'Jude Law'],
+        roles={'Daniel Radcliffe': 'Harry Potter', 'Rupert Grint': 'Harry Potter', 'Ian McKellen': 'Gandalf',
+               'Richard Harris': 'Dumbledore', 'Michael Gambon': 'Dumbledore', 'Jude Law': 'Dumbledore',
+               'Benedict Cumberbatch': 'Doctor Strange', 'Nicolas Cage': "The Sorcerer's Apprentice",
+               'Jay Baruchel': "The Sorcerer's Apprentice"},
+        extra=['Jay Baruchel', 'Nicolas Cage', 'Benedict Cumberbatch', 'Alan Rickman', 'Ralph Fiennes', 'Tom Felton', 'Matthew Lewis', 'Gary Oldman', 'David Thewlis',
+               'Eddie Redmayne', 'Johnny Depp', 'Mads Mikkelsen', 'Colin Farrell', 'Kenneth Branagh', 'Jason Isaacs',
+               'Christopher Lee', 'Benedict Wong', 'Chiwetel Ejiofor', 'Tilda Swinton', 'James Franco', 'Sam Neill',
+               'Matthew McConaughey', 'Idris Elba', 'Jeff Goldblum', 'Alfred Molina', 'Rachel Weisz', 'Tom Holland',
+               'Chris Pratt', 'Brendan Gleeson', 'Robbie Coltrane', 'Timothy Spall', 'Ezra Miller', 'Dan Fogler']),
+    # ---- seasonal (only shown in the holiday window; see SEASONAL)
+    "Starred in a Christmas Movie": dict(family="role", diff=0.4, picks=[
+        'Macaulay Culkin', 'Will Ferrell', 'Tim Allen', 'Jim Carrey', 'Bill Murray', 'Vince Vaughn',
+        'Arnold Schwarzenegger', 'Cameron Diaz', 'Kate Winslet', 'Hugh Grant'],
+        roles={'Macaulay Culkin': 'Home Alone', 'Will Ferrell': 'Elf', 'Tim Allen': 'The Santa Clause',
+               'Jim Carrey': 'How the Grinch Stole Christmas', 'Bill Murray': 'Scrooged',
+               'Vince Vaughn': 'Four Christmases', 'Arnold Schwarzenegger': 'Jingle All the Way',
+               'Cameron Diaz': 'The Holiday', 'Kate Winslet': 'The Holiday', 'Hugh Grant': 'Love Actually'},
+        extra=['Jude Law', 'Jack Black', 'Reese Witherspoon', 'Emma Thompson', 'Alan Rickman', 'Liam Neeson',
+               'Keira Knightley', 'Colin Firth', 'Bill Nighy', 'Martin Freeman', 'Joe Pesci', 'Daniel Stern',
+               "Catherine O'Hara", 'Zooey Deschanel', 'James Caan', 'Kurt Russell', 'David Harbour', 'J.K. Simmons',
+               'Dwayne Johnson', 'Chris Evans', 'Mel Gibson', 'Paul Giamatti', 'Billy Bob Thornton', 'Tom Hanks',
+               'Chevy Chase', 'Seth Rogen', 'Joseph Gordon-Levitt', 'Anthony Mackie', 'Jason Bateman',
+               'Jennifer Aniston', 'T.J. Miller', 'Kate McKinnon', 'Danny DeVito', 'Matthew Broderick',
+               'Emilia Clarke', 'Rachel McAdams', 'Sarah Jessica Parker', 'Diane Keaton', 'Luke Wilson',
+               'Claire Danes', 'Sinbad', 'Phil Hartman', 'Ed Asner', 'Mary Steenburgen', 'Rob Schneider',
+               'Tim Curry', 'John Heard', 'Robert Downey Jr.', 'Ben Affleck', 'Ice Cube', 'Kristen Bell',
+               'Michael Caine', 'Jim Broadbent', 'Gary Oldman', 'Colin Hanks', 'Anna Kendrick', 'Kevin James']),
     "Played Sherlock Holmes": dict(family="role", diff=0.3, picks=[
         "Robert Downey Jr.", "Benedict Cumberbatch", "Henry Cavill", "Ian McKellen", "Will Ferrell"], extra=[]),
     "Played the Joker": dict(family="role", diff=0.25, picks=[
@@ -598,11 +887,118 @@ FRANCHISES = {
     "Voiced a Shrek Character": (0.5, lambda t: t.startswith("Shrek")),
 }
 
+# "Starred in a ___ Movie": picks are hand-approved leads (actor -> film shown on reveal); everyone who appeared in
+# any of the director's films at any billing is a member, so no second foursome can sneak onto a board.
+DIRECTORS = {
+    "Starred in a Tarantino Movie": ['Reservoir Dogs', 'Pulp Fiction', 'Jackie Brown', 'Kill Bill: Vol. 1',
+        'Kill Bill: Vol. 2', 'Death Proof', 'Inglourious Basterds', 'Django Unchained', 'The Hateful Eight',
+        'Once Upon a Time in... Hollywood'],
+    "Starred in a Christopher Nolan Movie": ['Memento', 'Insomnia', 'Batman Begins', 'The Prestige', 'The Dark Knight',
+        'Inception', 'The Dark Knight Rises', 'Interstellar', 'Dunkirk', 'Tenet', 'Oppenheimer'],
+    "Starred in a Scorsese Movie": ['Taxi Driver', 'Raging Bull', 'GoodFellas', 'Casino', 'Gangs of New York',
+        'The Aviator', 'The Departed', 'Shutter Island', 'The Wolf of Wall Street', 'The Irishman',
+        'Killers of the Flower Moon', 'Cape Fear', 'Hugo'],
+}
+DIRECTOR_PICKS = {
+    "Starred in a Tarantino Movie": {
+        'Samuel L. Jackson': 'Pulp Fiction', 'John Travolta': 'Pulp Fiction', 'Uma Thurman': 'Kill Bill',
+        'Brad Pitt': 'Inglourious Basterds', 'Leonardo DiCaprio': 'Django Unchained', 'Jamie Foxx': 'Django Unchained',
+        'Christoph Waltz': 'Django Unchained', 'Margot Robbie': 'Once Upon a Time in Hollywood',
+        'Lucy Liu': 'Kill Bill'},
+    "Starred in a Christopher Nolan Movie": {
+        'Christian Bale': 'The Dark Knight', 'Heath Ledger': 'The Dark Knight', 'Michael Caine': 'The Dark Knight',
+        'Gary Oldman': 'The Dark Knight', 'Aaron Eckhart': 'The Dark Knight', 'Leonardo DiCaprio': 'Inception',
+        'Joseph Gordon-Levitt': 'Inception', 'Tom Hardy': 'Inception', 'Cillian Murphy': 'Oppenheimer',
+        'Emily Blunt': 'Oppenheimer', 'Matt Damon': 'Oppenheimer', 'Matthew McConaughey': 'Interstellar',
+        'Anne Hathaway': 'Interstellar', 'Hugh Jackman': 'The Prestige', 'Robert Pattinson': 'Tenet',
+        'John David Washington': 'Tenet'},
+    "Starred in a Scorsese Movie": {
+        'Robert De Niro': 'GoodFellas', 'Joe Pesci': 'GoodFellas', 'Ray Liotta': 'GoodFellas',
+        'Leonardo DiCaprio': 'The Departed', 'Jack Nicholson': 'The Departed', 'Matt Damon': 'The Departed',
+        'Jonah Hill': 'The Wolf of Wall Street', 'Margot Robbie': 'The Wolf of Wall Street',
+        'Al Pacino': 'The Irishman', 'Jodie Foster': 'Taxi Driver', 'Mark Ruffalo': 'Shutter Island',
+        'Daniel Day-Lewis': 'Gangs of New York'},
+}
+
 # ==========================================
 # 3. GROUP TEMPLATES
 # A template is a possible group: everyone who qualifies (members) and who may be chosen (picks).
 # ==========================================
 NAME_FIRSTS = set(df['first_name'])
+
+# ==========================================
+# 2b. SQUADS: iconic exact-four groups (The Plastics, the Wolfpack). Each can only ever run once.
+# title -> (source movie or show for difficulty and cooldown sharing, {actor: character})
+# ==========================================
+SQUADS = {
+    "The Wolfpack (The Hangover)": ("The Hangover", {
+        "Bradley Cooper": "Phil", "Ed Helms": "Stu", "Zach Galifianakis": "Alan", "Justin Bartha": "Doug"}),
+    "The Four Horsemen (Now You See Me)": ("Now You See Me", {
+        "Jesse Eisenberg": "Atlas", "Woody Harrelson": "Merritt", "Dave Franco": "Jack", "Isla Fisher": "Henley"}),
+    "The Avatars (Jumanji: Welcome to the Jungle)": ("Jumanji: Welcome to the Jungle", {
+        "Dwayne Johnson": "Dr. Bravestone", "Kevin Hart": "Mouse Finbar", "Jack Black": "Professor Oberon",
+        "Karen Gillan": "Ruby Roundhouse"}),
+    "The Misters (Reservoir Dogs)": ("Reservoir Dogs", {
+        "Steve Buscemi": "Mr. Pink", "Harvey Keitel": "Mr. White", "Tim Roth": "Mr. Orange", "Michael Madsen": "Mr. Blonde"}),
+    "The Angels and Bosley (Charlie's Angels)": ("Charlie's Angels (2000)", {
+        "Cameron Diaz": "Natalie", "Drew Barrymore": "Dylan", "Lucy Liu": "Alex", "Bill Murray": "Bosley"}),
+    "Shrek, Donkey, Fiona and Puss (Shrek 2)": ("Shrek 2", {
+        "Mike Myers": "Shrek", "Eddie Murphy": "Donkey", "Cameron Diaz": "Fiona", "Antonio Banderas": "Puss in Boots"}),
+    "The Guys (The Big Bang Theory)": ("The Big Bang Theory", {
+        "Johnny Galecki": "Leonard", "Jim Parsons": "Sheldon", "Simon Helberg": "Howard", "Kunal Nayyar": "Raj"}),
+    "The Housewives (Desperate Housewives)": ("Desperate Housewives", {
+        "Teri Hatcher": "Susan", "Felicity Huffman": "Lynette", "Marcia Cross": "Bree", "Eva Longoria": "Gabrielle"}),
+    "The Bluth Siblings (Arrested Development)": ("Arrested Development", {
+        "Jason Bateman": "Michael", "Will Arnett": "GOB", "Portia de Rossi": "Lindsay", "Tony Hale": "Buster"}),
+    "The Plastics (Mean Girls)": ("Mean Girls", {
+        "Lindsay Lohan": "Cady", "Rachel McAdams": "Regina", "Amanda Seyfried": "Karen", "Lacey Chabert": "Gretchen"}),
+    "The Ghostbusters (Ghostbusters, 1984)": ("Ghostbusters (1984)", {
+        "Bill Murray": "Venkman", "Dan Aykroyd": "Stantz", "Harold Ramis": "Spengler", "Ernie Hudson": "Zeddemore"}),
+    "The Hobbits (The Lord of the Rings)": ("The Lord of the Rings: The Fellowship of the Ring", {
+        "Elijah Wood": "Frodo", "Sean Astin": "Sam", "Dominic Monaghan": "Merry", "Billy Boyd": "Pippin"}),
+    "The March Sisters (Little Women, 2019)": ("Little Women", {
+        "Saoirse Ronan": "Jo", "Emma Watson": "Meg", "Florence Pugh": "Amy", "Eliza Scanlen": "Beth"}),
+    "The Fantastic Four (2005)": ("Fantastic Four (2005)", {
+        "Ioan Gruffudd": "Mr. Fantastic", "Jessica Alba": "Invisible Woman", "Chris Evans": "Human Torch",
+        "Michael Chiklis": "The Thing"}),
+    "The Channel 4 News Team (Anchorman)": ("Anchorman: The Legend of Ron Burgundy", {
+        "Will Ferrell": "Ron Burgundy", "Paul Rudd": "Brian Fantana", "Steve Carell": "Brick Tamland",
+        "David Koechner": "Champ Kind"}),
+    "The Loft Guys (New Girl)": ("New Girl", {
+        "Jake Johnson": "Nick", "Max Greenfield": "Schmidt", "Lamorne Morris": "Winston", "Damon Wayans Jr.": "Coach"}),
+    "The Party (Stranger Things)": ("Stranger Things", {
+        "Finn Wolfhard": "Mike", "Gaten Matarazzo": "Dustin", "Caleb McLaughlin": "Lucas", "Noah Schnapp": "Will"}),
+    "Mystery Inc. (Scooby-Doo)": ("Scooby-Doo", {
+        "Freddie Prinze Jr.": "Fred", "Sarah Michelle Gellar": "Daphne", "Matthew Lillard": "Shaggy",
+        "Linda Cardellini": "Velma"}),
+    "The Ghostbusters (Ghostbusters, 2016)": ("Ghostbusters (2016)", {
+        "Melissa McCarthy": "Abby", "Kristen Wiig": "Erin", "Kate McKinnon": "Holtzmann", "Leslie Jones": "Patty"}),
+    "The Fantastic Four (2025)": ("The Fantastic 4: First Steps", {
+        "Pedro Pascal": "Mr. Fantastic", "Vanessa Kirby": "Invisible Woman", "Joseph Quinn": "Human Torch",
+        "Ebon Moss-Bachrach": "The Thing"}),
+    "The Sisterhood of the Traveling Pants": ("The Sisterhood of the Traveling Pants", {
+        "Blake Lively": "Bridget", "Alexis Bledel": "Lena", "America Ferrera": "Carmen", "Amber Tamblyn": "Tibby"}),
+    "The Flossy Posse (Girls Trip)": ("Girls Trip", {
+        "Regina Hall": "Ryan", "Jada Pinkett Smith": "Lisa", "Queen Latifah": "Sasha", "Tiffany Haddish": "Dina"}),
+    "Anna, Elsa, Kristoff and Olaf (Frozen)": ("Frozen (2013)", {
+        "Kristen Bell": "Anna", "Idina Menzel": "Elsa", "Jonathan Groff": "Kristoff", "Josh Gad": "Olaf"}),
+    "The Golden Girls": ("The Golden Girls", {
+        "Bea Arthur": "Dorothy", "Betty White": "Rose", "Rue McClanahan": "Blanche", "Estelle Getty": "Sophia"}),
+    "The Liars (Pretty Little Liars)": ("Pretty Little Liars", {
+        "Lucy Hale": "Aria", "Troian Bellisario": "Spencer", "Ashley Benson": "Hanna", "Shay Mitchell": "Emily"}),
+    "Jerry, Elaine, George and Kramer (Seinfeld)": ("Seinfeld", {
+        "Jerry Seinfeld": "Jerry", "Julia Louis-Dreyfus": "Elaine", "Jason Alexander": "George",
+        "Michael Richards": "Kramer"}),
+    "Carrie, Samantha, Charlotte and Miranda (Sex and the City)": ("Sex and the City", {
+        "Sarah Jessica Parker": "Carrie", "Kim Cattrall": "Samantha", "Kristin Davis": "Charlotte",
+        "Cynthia Nixon": "Miranda"}),
+    "The Roses (Schitt's Creek)": ("Schitt's Creek", {
+        "Eugene Levy": "Johnny", "Catherine O'Hara": "Moira", "Dan Levy": "David", "Annie Murphy": "Alexis"}),
+    "J.D., Turk, Elliot and Dr. Cox (Scrubs)": ("Scrubs", {
+        "Zach Braff": "J.D.", "Donald Faison": "Turk", "Sarah Chalke": "Elliot", "John C. McGinley": "Dr. Cox"}),
+}
+# These shows' whole pool cast is the squad, so the squad replaces their plain TV group
+SQUAD_REPLACES_TV = {"Seinfeld", "Sex and the City", "Schitt's Creek", "Scrubs"}
 
 
 def _norm(n):
@@ -639,7 +1035,10 @@ def build_templates():
             picks = [n for n in names if (n, m) not in DEEP]
             add(f"In the movie '{m}'", 'screen', 'movie', names, picks, None, ref=m)
     for s, names in by_show.items():
-        add(f"In the TV show '{s}'", 'screen', 'tv', names, names, None, ref=s)
+        if s not in SQUAD_REPLACES_TV:
+            add(f"In the TV show '{s}'", 'screen', 'tv', names, names, None, ref=s)
+    for title, (src, roles) in SQUADS.items():
+        add(title, 'screen', 'squad', list(roles), list(roles), None, ref=src, roles=roles)
     for title, (diff, rule) in FRANCHISES.items():
         voice = title in VOICE_FRANCHISES
         def fits(n, allow_deep):
@@ -655,6 +1054,15 @@ def build_templates():
         members = [n for n in ALL_NAMES if fits(n, True)]
         names = [n for n in members if fits(n, False) and known_for(n)]
         add(title, 'screen', 'franchise', members, names, diff, ref=title)
+    for title, films in DIRECTORS.items():
+        fs = set(films)
+        def in_film(t, fs=fs):
+            return re.sub(r' \(\d{4}\)$', '', t) in fs
+        members = {n for n in ALL_NAMES if any(in_film(t) for t in MOVIE_SET[n])}
+        members |= {r.name for r in roles_df.itertuples() if r.kind == 'movie' and in_film(r.title)}
+        leads = DIRECTOR_PICKS[title]
+        members |= set(leads)
+        add(title, 'screen', 'director', members, list(leads), 0.45, ref=title, roles=leads)
     for title, g in HAND.items():
         slot = 'screen' if g['family'] == 'role' else 'other'
         add(title, slot, g['family'], set(g['picks']) | set(g['extra']), g['picks'], g['diff'], roles=g.get('roles'))
@@ -727,6 +1135,13 @@ def difficulty(t, names):
         # TV vote counts run ~3x lower than movies for the same fame
         votes = SHOW_VOTES.get(t['ref'], 2000) * 3
         return 0.42 - (math.log10(votes) - 4.0) * 0.25 + billing_adj(names, t['ref']) + fame_adj(names)
+    if t['family'] == 'squad':
+        # Like the source movie or show, a bit easier since the four are the iconic ones
+        if t['ref'] in SHOW_VOTES:
+            votes = SHOW_VOTES[t['ref']] * 3
+        else:
+            votes = MOVIE_VOTES.get(t['ref'], 3000)
+        return 0.37 - (math.log10(votes) - 4.0) * 0.25 + billing_adj(names, t['ref']) + fame_adj(names)
     if t['family'] == 'franchise':
         # Same lead/supporting and fame adjustments as movies, on top of how well known the franchise is
         adj = [-0.08 if o <= 2 else 0.0 if o <= 5 else 0.08 for o in franchise_orders(names, t['ref'])]
@@ -748,8 +1163,33 @@ FIXED_TIER = {
     "Played an Astronaut": 1, "Played a TV Doctor": 1,
     "Australians": 1, "Also Directed Movies": 1, "Rappers Turned Actors": 1, "Pop Stars Turned Actors": 1,
     "Played a Vampire": 1, "Former Pro Athletes": 1, "Played a Pirate": 1,
+    "Baseball Movie Stars": 1, "Football Movie Stars": 1, "Basketball Movie Stars": 1, "Played a Pilot": 1,
+    "Played a Wizard": 1, "Starred in a Tarantino Movie": 1, "Starred in a Christopher Nolan Movie": 1,
+    "Starred in a Scorsese Movie": 1, "Starred in a Christmas Movie": 1,
     # blue
+    "Played a Witch": 2,
     "Canadians": 2, "Irish": 2, "Famous Parent": 2, "Played Santa": 2, "Dated Brad Pitt": 2, "Dated Ben Affleck": 2,
+    "Married a Music Star": 2, "Famous Commercial Faces": 1, "Has a Twin": 3, "Known by One Name": 0,
+    "Sang in a Movie Musical": 1, "Played a Spy": 0, "Played a Gangster": 2, "Played a Teacher": 1,
+    "Played a Lawyer": 1, "Played a Princess": 0, "Played a Real Athlete": 2, "Frat Pack": 2,
+    "Best Supporting Actor Oscar Winners": 3, "Best Supporting Actress Oscar Winners": 3,
+    "Three-Time Acting Oscar Winners": 3, "Directed a Best Picture Winner": 2, "Daughter of a Music Legend": 2,
+    "Former Mouseketeers": 1, "Dated Taylor Swift": 1,
+    # Squads: hand tiers (TMDB votes undercount classic TV and comedies, so computed tiers misfire)
+    **{t: 0 for t in ["The Golden Girls", "The Housewives (Desperate Housewives)", "The Guys (The Big Bang Theory)",
+                      "The Ghostbusters (Ghostbusters, 1984)", "The Party (Stranger Things)",
+                      "Shrek, Donkey, Fiona and Puss (Shrek 2)", "Anna, Elsa, Kristoff and Olaf (Frozen)",
+                      "The Angels and Bosley (Charlie's Angels)", "Jerry, Elaine, George and Kramer (Seinfeld)",
+                      "Carrie, Samantha, Charlotte and Miranda (Sex and the City)"]},
+    **{t: 1 for t in ["The Wolfpack (The Hangover)", "The Avatars (Jumanji: Welcome to the Jungle)",
+                      "The Plastics (Mean Girls)", "The Hobbits (The Lord of the Rings)", "Mystery Inc. (Scooby-Doo)",
+                      "The Ghostbusters (Ghostbusters, 2016)", "The March Sisters (Little Women, 2019)",
+                      "The Channel 4 News Team (Anchorman)", "The Liars (Pretty Little Liars)",
+                      "The Roses (Schitt's Creek)", "J.D., Turk, Elliot and Dr. Cox (Scrubs)"]},
+    **{t: 2 for t in ["The Four Horsemen (Now You See Me)", "The Bluth Siblings (Arrested Development)",
+                      "The Loft Guys (New Girl)", "The Fantastic Four (2005)", "The Fantastic Four (2025)",
+                      "The Flossy Posse (Girls Trip)", "The Sisterhood of the Traveling Pants"]},
+    "The Misters (Reservoir Dogs)": 3,
     "Played Themselves": 2, "Played a Magician": 2, "Also Rock Musicians": 2, "Played a Robot or Android": 2,
     "Played an Evil Queen": 2, "Played a Chef": 2, "Played a Nun": 2, "Played Dracula": 2,
     "Hidden Colors": 2, "Scream Queens": 2, "Played a Boxer": 2, "Played the President": 2,
@@ -793,6 +1233,36 @@ ONE_OFFS = {"Played Themselves", "Played a Vampire", "Played a Magician", "Playe
             "Played an Evil Queen", "Played a Chef", "Played a Nun", "Played Dracula", "Played the Pope",
             "Played Santa", "Dated Brad Pitt", "Dated Ben Affleck"}
 SIMPLE_NAME_PREFIXES = ('First Name', 'Last Name', 'Initials')
+# Role groups that never use two actors from the same movie or show
+DISTINCT_ROLES = {"Sang in a Movie Musical", "Played a Spy", "Played a Gangster", "Played a Teacher",
+                  "Played a Lawyer", "Played a Princess", "Played a Real Athlete"}
+# Holiday groups only appear from Nov 20 through Dec 31 (by the puzzle's date)
+SEASONAL = {"Starred in a Christmas Movie", "Played Santa"}
+
+# Niche groups are fun once in a while and stale if they keep coming back. Max uses per batch
+# (730 days), spaced evenly. Everything not listed (movies, TV, franchises, directors, nationalities,
+# Oscar winners, career staples, name groups) recycles on cooldowns alone.
+_CAP3 = ["Has a Twin", "Hosted the Oscars", "Knighted or Made a Dame", "People's Sexiest Man Alive",
+         "Dated Brad Pitt", "Dated Ben Affleck", "Played Jesus", "Played the Devil", "Played Catwoman",
+         "Played Lex Luthor", "Played Dr. Watson", "Played Robin Hood", "Played Jack Ryan", "Played Elvis Presley"]
+_CAP4 = ["Played Sherlock Holmes", "Played the Joker", "Played Batman", "Played James Bond", "Played the Hulk",
+         "Played Spider-Man", "Played Superman", "Hidden Colors"]
+_CAP5 = ["Married a Music Star", "Famous Commercial Faces", "Played Both a Marvel and DC Character",
+         "Played a Batman Villain", "Played a Bond Villain", "Bond Girls", "Played the President", "Played a Boxer",
+         "Played a Sports Coach", "Played a Real Musician", "Played an Astronaut", "Played a TV Doctor",
+         "Played a Witch", "Played a Pilot", "Played a Wizard", "Baseball Movie Stars", "Football Movie Stars",
+         "Basketball Movie Stars", "Scream Queens", "Known by One Name"]
+_CAP8 = ["Played a Princess", "Frat Pack"]
+MAX_USES = {**{t: 8 for t in _CAP8}, **{t: 3 for t in _CAP3 + sorted(ONE_OFFS - SEASONAL)}, **{t: 4 for t in _CAP4}, **{t: 5 for t in _CAP5}}
+_MAX_RNG = random.Random(11)
+# First allowed day: a random spot inside the first gap, so capped groups don't all open on day 1
+CAP_START = {t: _MAX_RNG.randrange(max(1, TARGET // n)) for t, n in MAX_USES.items()}
+
+
+def in_holiday_window(idx):
+    from datetime import timedelta
+    d = START_DATE + timedelta(days=idx)
+    return (d.month == 11 and d.day >= 20) or d.month == 12
 
 
 def group_kind(t):
@@ -806,10 +1276,21 @@ def group_kind(t):
     return t['family']
 
 
+def shadows(t):
+    """Idents of groups that share a source with t (a squad and its movie or show group)."""
+    if not t.get('ref'):
+        return []
+    if t['family'] == 'squad':
+        return [f"In the movie '{t['ref']}'", f"In the TV show '{t['ref']}'"]
+    if t['family'] in ('movie', 'tv'):
+        return [s for s, (src, _) in SQUADS.items() if src == t['ref']]
+    return []
+
+
 class Tracker:
     # Days before the same group can return (by family, overridden by kind)
-    COOLDOWN = {'movie': 50, 'tv': 30, 'franchise': 30, 'role': 21, 'award': 30, 'career': 21,
-                'archetype': 21, 'life': 21, 'name': 21}
+    COOLDOWN = {'movie': 50, 'tv': 60, 'franchise': 30, 'role': 21, 'award': 30, 'career': 21,
+                'archetype': 21, 'life': 21, 'name': 21, 'director': 30, 'squad': 30}
     KIND_COOLDOWN = {'simple_name': 21, 'wordplay': 21, 'oneoff': 30, 'charname': 30}
     TRIO_WINDOW = 150           # the same 3 actors can't anchor the same group within this many puzzles
 
@@ -820,14 +1301,26 @@ class Tracker:
         self.last_four = {}         # group -> its most recent 4 actors
         self.history = []           # per puzzle: [(group, kind, family, tier)]
         self.last_kind = {}         # kind -> last puzzle index
+        self.uses = {}              # group -> times used
+        self.cd_scale = 1.0         # last resort on a stuck day: shorter cooldowns for uncapped groups
 
     def cooldown(self, t):
-        return self.KIND_COOLDOWN.get(group_kind(t), self.COOLDOWN[t['family']])
+        base = self.KIND_COOLDOWN.get(group_kind(t), self.COOLDOWN[t['family']])
+        if t['title'] in MAX_USES:
+            return max(base, int(TARGET / MAX_USES[t['title']] * 0.75))   # spread capped groups out
+        return int(base * self.cd_scale)
 
     def ok(self, t, names, idx):
+        cap = MAX_USES.get(t['title'])
+        if cap is not None and (self.uses.get(t['ident'], 0) >= cap or idx < CAP_START[t['title']]):
+            return False
         last = self.last_used.get(t['ident'])
         if last is not None and idx - last < self.cooldown(t):
             return False
+        # A squad and its source movie/show group share a cooldown so they never feel like repeats
+        for sh in shadows(t):
+            if idx - self.last_used.get(sh, -10**9) < 50:
+                return False
         if (tuple(sorted(names)), t['ident']) in self.foursomes:
             return False
         # A reprise never shares 3+ actors with the group's previous appearance, however long ago it was
@@ -837,6 +1330,9 @@ class Tracker:
                        for trio in itertools.combinations(sorted(names), 3))
 
     def add(self, t, names, idx):
+        for sh in shadows(t):
+            self.last_used[sh] = idx
+        self.uses[t['ident']] = self.uses.get(t['ident'], 0) + 1
         self.last_used[t['ident']] = idx
         self.foursomes.add((tuple(sorted(names)), t['ident']))
         self.last_four[t['ident']] = set(names)
@@ -859,13 +1355,15 @@ SINGLE_USE_AFTER = {title: round((k + 0.5) * TARGET / len(_single)) for k, title
 # ==========================================
 # 6. PUZZLE ASSEMBLY
 # ==========================================
-SCREEN_W = {'movie': 0.42, 'tv': 0.22, 'franchise': 0.12, 'role': 0.24}
+SCREEN_W = {'movie': 0.34, 'tv': 0.28, 'squad': 0.06, 'franchise': 0.11, 'role': 0.24, 'director': 0.08}
 OTHER_W = {'name': 0.32, 'award': 0.12, 'archetype': 0.12, 'career': 0.2, 'life': 0.24}
 SIMPLE_NAME_SHARE = 0.5        # "find the four Chrises" in at most about half of puzzles
 CANDIDATES = 6                 # valid boards built per day; the most interesting one ships
 BY_FAMILY = defaultdict(list)
 for _t in TEMPLATES:
     BY_FAMILY[_t['family']].append(_t)
+SEASONAL_T = [t for t in TEMPLATES if t['title'] in SEASONAL]
+SQUAD_T = [t for t in TEMPLATES if t['family'] == 'squad']
 
 
 def pick_template(weights):
@@ -922,18 +1420,34 @@ def herrings(t, names, board):
 def try_group(t, used_tiers, puzzle, idx):
     board = {n for _, ns, _ in puzzle for n in ns}
     picks = [p for p in t['picks'] if p not in board]
-    n_restricted = sum(n in RESTRICTED for n in board)
+    n_restricted = sum(n in RESTRICTED for pt, ns, _ in puzzle if pt['family'] not in ('tv', 'squad') for n in ns)
     n_low = sum(n in LOW_OPTION for n in board)
     for _ in range(8):
         if len(picks) < 4:
             return None
         names = random.sample(picks, 4)
-        if n_restricted + sum(n in RESTRICTED for n in names) > 1:
+        r_new = sum(n in RESTRICTED for n in names)
+        # A squad made mostly of squad-only actors gives itself away, so nobody else restricted shares its board
+        heavy = any(pt['family'] == 'squad' and sum(n in RESTRICTED for n in ns) >= 3 for pt, ns, _ in puzzle)
+        if (heavy and r_new) or (t['family'] == 'squad' and r_new >= 3 and any(n in RESTRICTED for n in board)):
+            continue
+        if t['family'] == 'squad':
+            pass
+        elif t['family'] == 'tv':
+            # TV-first actors (one-show sitcom casts) only live in their show's group. Up to 3 per
+            # group, so at least one cast member is somebody who could belong elsewhere.
+            if r_new > 3:
+                continue
+        elif n_restricted + r_new > 1:
             continue
         if any(n in ANCHORED and t['ref'] != ANCHORED[n] for n in names):
             continue
         if n_low + sum(n in LOW_OPTION for n in names) > 2:
             continue
+        if t['title'] in DISTINCT_ROLES:
+            films = [f.strip() for n in names for f in t['roles'].get(n, n).split('/')]
+            if len(films) != len(set(films)):
+                continue  # e.g. never Emma Stone + Ryan Gosling (both La La Land) in one musical group
         if t['family'] == 'name' and not t['title'].startswith('Last Name') and len({LAST[n] for n in names}) < 4:
             continue  # e.g. no Will Smith + Maggie Smith in "Last Name Is a Job"
         if not tracker.ok(t, names, idx):
@@ -953,14 +1467,21 @@ def allowed(t, puzzle, idx, simple_ok, franchise_ok, relax=0):
     k = group_kind(t)
     if any(g['ident'] == t['ident'] for g, _, _ in puzzle):
         return False
+    if t.get('ref') and t['family'] in ('squad', 'movie', 'tv') and any(
+            g.get('ref') == t['ref'] for g, _, _ in puzzle):
+        return False                                   # never a squad next to its own movie or show
     if idx < SINGLE_USE_AFTER.get(t['title'], 0):
         return False                                   # single-use group: wait for its slot in the year
+    if t['title'] in SEASONAL and not in_holiday_window(idx):
+        return False                                   # holiday groups only around the holidays
     if t['family'] == 'movie' and fams.count('movie') >= (3 if relax else 2):
         return False
     if t['family'] == 'tv' and ('tv' in fams or (relax < 2 and tracker.history
                                                  and any(f == 'tv' for _, _, f, _ in tracker.history[-1]))):
         return False                                   # one TV group, never two days running
     if t['family'] == 'franchise' and (not franchise_ok or 'franchise' in fams):
+        return False
+    if t['family'] == 'director' and 'director' in fams:
         return False
     if k == 'simple_name' and ((not simple_ok and relax < 2) or 'simple_name' in kinds):
         return False
@@ -989,6 +1510,8 @@ def interest(final, idx):
     since = idx - tracker.last_kind.get('oneoff', -100)
     if 'oneoff' in kinds:
         s += 1.5 if since >= 5 else -1.0                          # a one-off texture group about weekly
+    if any(t['title'] in SEASONAL for t, *_ in final):
+        s += 2.0                                                  # it's the holidays: feature holiday groups
     for t, *_ in final:
         last = tracker.last_used.get(t['ident'])
         if last is not None and idx - last <= 90:
@@ -1010,6 +1533,14 @@ def generate_puzzle(idx, attempts=4000, relax=0):
                 if kind == 'screen' and n_screen >= MAX_SCREEN:
                     kind = 'other'
                 t = pick_template(SCREEN_W if kind == 'screen' else OTHER_W)
+                if kind == 'screen' and in_holiday_window(idx) and random.random() < 0.2:
+                    t = random.choice(SEASONAL_T)          # holiday groups get a real shot in their window
+                elif kind == 'screen' and random.random() < 0.15:
+                    # squads whose slot in the batch has arrived get a real shot, so they don't bunch up late
+                    due = [s for s in SQUAD_T if idx >= SINGLE_USE_AFTER.get(s['title'], 0)
+                           and s['ident'] not in tracker.uses]
+                    if due:
+                        t = random.choice(due)
                 if t is None or not allowed(t, puzzle, idx, simple_ok, franchise_ok, relax):
                     continue
                 res = try_group(t, used_tiers, puzzle, idx)
@@ -1076,8 +1607,9 @@ def main():
     relaxed = Counter()
     while len(new) < TARGET:
         p = None
-        for relax in (0, 1, 2):     # strict rules first; loosen only if the day can't be filled
-            p = generate_puzzle(len(new), attempts=1500 if relax < 2 else 4000, relax=relax)
+        for relax in (0, 1, 2, 3):  # strict rules first; loosen only if the day can't be filled
+            tracker.cd_scale = 0.5 if relax == 3 else 1.0
+            p = generate_puzzle(len(new), attempts=1500 if relax < 2 else 4000, relax=min(relax, 2))
             if p is not None:
                 relaxed[relax] += 1
                 break
@@ -1087,7 +1619,7 @@ def main():
         new.append(p)
         if len(new) % 50 == 0:
             print(f'  [{len(new)}/{TARGET}]', flush=True)
-    print(f'Rule loosening: {relaxed[0]} strict, {relaxed[1]} allowed a 3rd movie, {relaxed[2]} fully relaxed')
+    print(f'Rule loosening: {relaxed[0]} strict, {relaxed[1]} allowed a 3rd movie, {relaxed[2]} fully relaxed, {relaxed[3]} with half cooldowns')
 
     with open(OUTPUT, 'w') as f:
         json.dump(new, f, indent=1)

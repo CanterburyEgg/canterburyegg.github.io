@@ -59,6 +59,7 @@ MUST_INCLUDE_SHOWS = [
     "Succession", "Mad Men", "Arrested Development", "Big Little Lies", "That '70s Show",
     "New Girl", "This Is Us", "24", "Star Trek: The Next Generation", "Cheers", "Frasier",
     "The West Wing", "Everybody Loves Raymond", "30 Rock", "Curb Your Enthusiasm", "Veep", "Scrubs",
+    "Gilmore Girls", "Schitt's Creek", "ER", "The Golden Girls",
 ]
 
 # Shows that clear the cutoff but don't belong: anthologies (new cast each season) and
@@ -92,6 +93,96 @@ ANCHOR_MIN_MULTI = 3
 MUST_INCLUDE = [
     "Steve Martin", "Tina Fey", "Amy Poehler", "Jennifer Lopez", "Maggie Smith",
     "Macaulay Culkin", "Daisy Ridley", "Harry Styles",
+]
+
+# TV stars of guessable shows. The movie-driven ranking leaves out most of a sitcom's cast, so
+# shows like New Girl never reach 4 pool members. These are forced in on top of POOL_SIZE (nobody
+# else is pushed out). One-show actors end up restricted to their show's group.
+TV_MUST_INCLUDE = [
+    # New Girl
+    "Max Greenfield", "Lamorne Morris", "Hannah Simone",
+    # Sex and the City
+    "Sarah Jessica Parker", "Kim Cattrall", "Cynthia Nixon", "Kristin Davis",
+    # The Sopranos
+    "James Gandolfini", "Edie Falco", "Michael Imperioli", "Lorraine Bracco",
+    # The Big Bang Theory
+    "Jim Parsons", "Kaley Cuoco", "Simon Helberg", "Kunal Nayyar", "Mayim Bialik",
+    # Modern Family
+    "Sofía Vergara", "Ed O'Neill", "Julie Bowen", "Eric Stonestreet", "Jesse Tyler Ferguson", "Sarah Hyland",
+    # How I Met Your Mother
+    "Josh Radnor", "Jason Segel", "Alyson Hannigan",
+    # Scrubs
+    "Zach Braff", "Donald Faison", "Sarah Chalke", "John C. McGinley",
+    # Community
+    "Joel McHale", "Gillian Jacobs", "Ken Jeong", "Chevy Chase", "Danny Pudi",
+    # Succession
+    "Jeremy Strong", "Kieran Culkin", "Sarah Snook",
+    # Ted Lasso
+    "Hannah Waddingham", "Brett Goldstein",
+    # Parks and Recreation
+    "Aziz Ansari", "Adam Scott", "Rob Lowe",
+    # The Office
+    "B.J. Novak", "Mindy Kaling", "Angela Kinsey",
+    # Cheers / The Good Place
+    "Ted Danson", "Rhea Perlman", "Kirstie Alley", "Shelley Long", "George Wendt",
+    "William Jackson Harper", "Jameela Jamil", "D'Arcy Carden", "Manny Jacinto",
+    # Frasier
+    "David Hyde Pierce", "Jane Leeves", "John Mahoney",
+    # 30 Rock
+    "Tracy Morgan", "Jane Krakowski", "Jack McBrayer",
+    # Arrested Development
+    "Portia de Rossi", "Tony Hale", "Jessica Walter",
+    # Lost
+    "Matthew Fox", "Josh Holloway", "Terry O'Quinn", "Jorge Garcia", "Dominic Monaghan",
+    # Desperate Housewives
+    "Teri Hatcher", "Felicity Huffman", "Marcia Cross", "Eva Longoria",
+    # Seinfeld
+    "Jerry Seinfeld", "Jason Alexander", "Michael Richards",
+    # The Fresh Prince of Bel-Air
+    "Alfonso Ribeiro", "James Avery", "Tatyana Ali", "Karyn Parsons",
+    # Euphoria
+    "Sydney Sweeney", "Jacob Elordi", "Hunter Schafer",
+    # The Boys / Gossip Girl
+    "Antony Starr", "Jack Quaid", "Erin Moriarty", "Chace Crawford",
+    "Leighton Meester", "Penn Badgley", "Ed Westwick",
+    # Stranger Things
+    "Joe Keery", "Sadie Sink", "Gaten Matarazzo",
+    # Yellowstone
+    "Kelly Reilly", "Luke Grimes",
+    # Law & Order: SVU
+    "Mariska Hargitay", "Ice-T",
+    # This Is Us
+    "Milo Ventimiglia", "Sterling K. Brown", "Chrissy Metz", "Justin Hartley",
+    # Better Call Saul / Severance / WandaVision
+    "Rhea Seehorn", "Patricia Arquette", "Britt Lower", "Kat Dennings",
+    # Everybody Loves Raymond
+    "Patricia Heaton", "Brad Garrett", "Doris Roberts", "Peter Boyle",
+    # Mad Men
+    "Christina Hendricks", "John Slattery",
+    # The Crown
+    "Claire Foy", "Matt Smith",
+    # Gilmore Girls
+    "Lauren Graham", "Alexis Bledel", "Scott Patterson", "Kelly Bishop",
+    # Schitt's Creek
+    "Eugene Levy", "Catherine O'Hara", "Dan Levy", "Annie Murphy",
+    # ER
+    "Julianna Margulies", "Noah Wyle", "Anthony Edwards", "Eriq La Salle",
+    # Game of Thrones
+    "Sophie Turner", "Maisie Williams",
+    # For hand groups (one-name stars, married a music star, has a twin)
+    "Cher", "Madonna", "Eminem", "Rihanna", "Beyoncé", "Sting", "Mo'Nique",
+    "Kiefer Sutherland", "Priyanka Chopra Jonas", "Russell Brand", "Taika Waititi", "Josh Duhamel",
+    # Pool members from before the TV additions, kept so no existing group loses anyone
+    "Aubrey Plaza", "Charlie Day", "Tim Curry", "Matthew Modine", "Bradley Whitford",
+    "Tom Hollander", "Anthony Michael Hall", "Michael Ironside", "Kristin Scott Thomas", "Richard Armitage",
+    "Seth MacFarlane",
+    # Squad members (exact-four groups in puzzleFactory_new.py SQUADS)
+    "Lacey Chabert", "Harold Ramis", "Billy Boyd", "Eliza Scanlen", "Michael Chiklis", "David Koechner",
+    "Damon Wayans Jr.", "Caleb McLaughlin", "Noah Schnapp", "Freddie Prinze Jr.", "Matthew Lillard",
+    "Kate McKinnon", "Leslie Jones", "Joseph Quinn", "Ebon Moss-Bachrach", "America Ferrera", "Amber Tamblyn",
+    "Queen Latifah", "Tiffany Haddish", "Idina Menzel", "Jonathan Groff", "Bea Arthur", "Betty White",
+    "Rue McClanahan", "Estelle Getty", "Lucy Hale", "Troian Bellisario", "Ashley Benson", "Shay Mitchell",
+    "Christina Aguilera", "Taylor Lautner",
 ]
 
 # Character actors whose score is propped up by many supporting parts but whose names most
@@ -221,7 +312,9 @@ def load_hand_lists():
     src = open(os.path.join(HERE, "puzzleFactory_new.py")).read()
     for node in ast.parse(src).body:
         if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "HAND":
-            hand = eval(compile(ast.Expression(node.value), "HAND", "eval"), {"dict": dict})
+            # extras don't count as options, so helpers that build them can be stubbed out
+            hand = eval(compile(ast.Expression(node.value), "HAND", "eval"),
+                        {"dict": dict, "_nationality_extras": lambda *a, **k: []})
             return [set(g["picks"]) for g in hand.values()]
     return []
 
@@ -371,8 +464,11 @@ def main():
     name_to_id = {}
     for pid in sorted(everyone, key=lambda x: -total[x]):
         name_to_id.setdefault(people[pid]["name"], pid)
-    forced = [name_to_id[n] for n in MUST_INCLUDE if n in name_to_id]
-    missing = [n for n in MUST_INCLUDE if n not in name_to_id]
+    tv_forced = [name_to_id[n] for n in TV_MUST_INCLUDE if n in name_to_id]
+    forced = list(dict.fromkeys([name_to_id[n] for n in MUST_INCLUDE if n in name_to_id] + tv_forced))
+    global POOL_SIZE
+    POOL_SIZE += len(tv_forced)              # TV additions come on top, nobody else is pushed out
+    missing = [n for n in MUST_INCLUDE + TV_MUST_INCLUDE if n not in name_to_id]
     if missing:
         print("  MUST_INCLUDE names not found:", missing)
 

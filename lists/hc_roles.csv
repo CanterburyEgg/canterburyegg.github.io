@@ -2421,6 +2421,9 @@ Val Kilmer,movie,Top Gun,2,False
 Val Kilmer,movie,Heat,2,False
 Val Kilmer,movie,Batman Forever,0,False
 Val Kilmer,movie,Déjà Vu,2,False
+Alyson Hannigan,movie,American Pie,3,False
+Alyson Hannigan,movie,American Pie 2,4,False
+Alyson Hannigan,movie,American Reunion,1,False
 Jeff Goldblum,movie,Thor: Ragnarok,5,False
 Jeff Goldblum,movie,Jurassic Park,2,False
 Jeff Goldblum,movie,The Grand Budapest Hotel,6,False
@@ -2602,6 +2605,8 @@ Vince Vaughn,movie,Into the Wild,6,False
 Vince Vaughn,movie,The Lost World: Jurassic Park,5,False
 Johnny Galecki,movie,In Time,6,False
 Johnny Galecki,movie,Hancock,8,False
+Jason Segel,movie,Despicable Me,1,True
+Jason Segel,movie,Bad Teacher,2,False
 Charlie Sheen,movie,Platoon,0,False
 Charlie Sheen,movie,Being John Malkovich,11,False
 Orlando Bloom,movie,The Lord of the Rings: The Fellowship of the Ring,11,False
@@ -2674,6 +2679,7 @@ Renée Zellweger,movie,Shark Tale,2,True
 Renée Zellweger,movie,Bridget Jones's Diary,0,False
 Renée Zellweger,movie,Bee Movie,1,True
 Renée Zellweger,movie,Monsters vs Aliens,12,True
+Jim Parsons,movie,Hidden Figures,5,False
 Clint Eastwood,movie,Gran Torino,0,False
 Clint Eastwood,movie,Million Dollar Baby,0,False
 Clint Eastwood,movie,The Mule,0,False
@@ -2687,6 +2693,8 @@ Jon Bernthal,movie,The Accountant,3,False
 Jon Bernthal,movie,Night at the Museum: Battle of the Smithsonian,10,False
 Jon Bernthal,movie,Spider-Man: Brand New Day,5,False
 Jon Bernthal,movie,Wind River,4,False
+Kiefer Sutherland,movie,Stand by Me,4,False
+Kiefer Sutherland,movie,Monsters vs Aliens,5,True
 Domhnall Gleeson,movie,Star Wars: The Force Awakens,9,False
 Domhnall Gleeson,movie,The Revenant,2,False
 Domhnall Gleeson,movie,Star Wars: The Last Jedi,8,False
@@ -2856,6 +2864,9 @@ Jackie Chan,movie,Kung Fu Panda 2,4,True
 Jackie Chan,movie,Kung Fu Panda 3,5,True
 Jackie Chan,movie,The Karate Kid (2010),1,False
 Jackie Chan,movie,Rush Hour,0,False
+Melissa McCarthy,movie,The Hangover Part III,6,False
+Melissa McCarthy,movie,Ghostbusters (2016),1,False
+Melissa McCarthy,movie,Spy,0,False
 Peter Stormare,movie,John Wick: Chapter 2,6,False
 Peter Stormare,movie,The Big Lebowski,9,False
 Peter Stormare,movie,Minority Report,5,False
@@ -3181,6 +3192,9 @@ Martin Sheen,movie,The Amazing Spider-Man,4,False
 Martin Sheen,movie,Catch Me If You Can,3,False
 Martin Sheen,movie,The Departed,4,False
 Martin Sheen,movie,Apocalypse Now,0,False
+Jason Alexander,movie,Pretty Woman,3,False
+Jason Alexander,movie,Hachi: A Dog's Tale,7,False
+Jason Alexander,movie,The Hunchback of Notre Dame,6,True
 Tim Robbins,movie,The Shawshank Redemption,0,False
 Tim Robbins,movie,Top Gun,9,False
 Tim Robbins,movie,War of the Worlds,4,False
@@ -3207,6 +3221,14 @@ Justin Timberlake,movie,In Time,1,False
 Justin Timberlake,movie,Shrek the Third,5,True
 Justin Timberlake,movie,Friends with Benefits,0,False
 Justin Timberlake,movie,Bad Teacher,1,False
+Catherine O'Hara,movie,Home Alone,5,False
+Catherine O'Hara,movie,Home Alone 2: Lost in New York,3,False
+Catherine O'Hara,movie,The Nightmare Before Christmas,2,True
+Catherine O'Hara,movie,Beetlejuice,3,False
+Catherine O'Hara,movie,The Wild Robot,8,True
+Catherine O'Hara,movie,Elemental,5,True
+Catherine O'Hara,movie,Lemony Snicket's A Series of Unfortunate Events,9,False
+Catherine O'Hara,movie,Over the Hedge,9,True
 James Cromwell,movie,The Green Mile,4,False
 James Cromwell,movie,Big Hero 6,7,True
 James Cromwell,movie,Spider-Man 3,8,False
@@ -3323,6 +3345,9 @@ Rupert Grint,movie,Harry Potter and the Deathly Hallows: Part 1,2,False
 Sandra Oh,movie,Raya and the Last Dragon,8,True
 Sandra Oh,movie,Turning Red,1,True
 Sandra Oh,movie,The Princess Diaries,8,False
+Linda Cardellini,movie,Green Book,2,False
+Linda Cardellini,movie,Brokeback Mountain,5,False
+Linda Cardellini,movie,The Founder,3,False
 Juliette Lewis,movie,Nerve,4,False
 Juliette Lewis,movie,From Dusk Till Dawn,3,False
 Juliette Lewis,movie,Due Date,4,False
@@ -3391,6 +3416,7 @@ Sam Claflin,movie,The Huntsman: Winter's War,5,False
 Rainn Wilson,movie,The Meg,2,False
 Rainn Wilson,movie,Juno,8,False
 Rainn Wilson,movie,Monsters vs Aliens,3,True
+Matthew Fox,movie,World War Z,5,False
 Rosario Dawson,movie,Men in Black II,5,False
 Rosario Dawson,movie,Sin City,12,False
 Rosario Dawson,movie,Percy Jackson & the Olympians: The Lightning Thief,7,False
@@ -3545,9 +3571,6 @@ Billy Crudup,movie,Spotlight,13,False
 Billy Crudup,movie,Big Fish,2,False
 Billy Crudup,movie,Mission: Impossible III,3,False
 Billy Crudup,movie,Public Enemies,5,False
-Linda Cardellini,movie,Green Book,2,False
-Linda Cardellini,movie,Brokeback Mountain,5,False
-Linda Cardellini,movie,The Founder,3,False
 Simon Baker,movie,The Devil Wears Prada,4,False
 Simon Baker,movie,L.A. Confidential,14,False
 Carey Mulligan,movie,Drive,1,False
@@ -3679,14 +3702,6 @@ Tessa Thompson,movie,Thor: Love and Thunder,3,False
 Tessa Thompson,movie,Creed,2,False
 Tessa Thompson,movie,Creed II,2,False
 Tessa Thompson,movie,Men in Black: International,1,False
-Catherine O'Hara,movie,Home Alone,5,False
-Catherine O'Hara,movie,Home Alone 2: Lost in New York,3,False
-Catherine O'Hara,movie,The Nightmare Before Christmas,2,True
-Catherine O'Hara,movie,Beetlejuice,3,False
-Catherine O'Hara,movie,The Wild Robot,8,True
-Catherine O'Hara,movie,Elemental,5,True
-Catherine O'Hara,movie,Lemony Snicket's A Series of Unfortunate Events,9,False
-Catherine O'Hara,movie,Over the Hedge,9,True
 Kaya Scodelario,movie,The Maze Runner,1,False
 Kaya Scodelario,movie,Pirates of the Caribbean: Dead Men Tell No Tales,4,False
 Kaya Scodelario,movie,Maze Runner: The Scorch Trials,1,False
@@ -3739,6 +3754,8 @@ Michael Stuhlbarg,movie,Call Me by Your Name,2,False
 Michael Stuhlbarg,movie,Men in Black 3,5,False
 Michael Stuhlbarg,movie,Doctor Strange in the Multiverse of Madness,8,False
 Michael Stuhlbarg,movie,Hugo,8,False
+Sharon Stone,movie,Casino,1,False
+Sharon Stone,movie,Total Recall (1990),2,False
 Neve Campbell,movie,Scream (1996),0,False
 Neve Campbell,movie,Skyscraper,1,False
 Neve Campbell,movie,Scream 2,0,False
@@ -3777,6 +3794,7 @@ Embeth Davidtz,movie,The Amazing Spider-Man 2,8,False
 Embeth Davidtz,movie,Bridget Jones's Diary,8,False
 Embeth Davidtz,movie,Old,10,False
 Embeth Davidtz,movie,Matilda,3,False
+Teri Hatcher,movie,Coraline,1,True
 Terence Stamp,movie,Star Wars: Episode I - The Phantom Menace,12,False
 Terence Stamp,movie,Miss Peregrine's Home for Peculiar Children,8,False
 Terence Stamp,movie,Wanted,3,False
@@ -3850,9 +3868,6 @@ Giovanni Ribisi,movie,Lost in Translation,2,False
 Giovanni Ribisi,movie,Ted 2,4,False
 Giovanni Ribisi,movie,Gone in Sixty Seconds,2,False
 Giovanni Ribisi,movie,Public Enemies,9,False
-Melissa McCarthy,movie,The Hangover Part III,6,False
-Melissa McCarthy,movie,Ghostbusters (2016),1,False
-Melissa McCarthy,movie,Spy,0,False
 Elliot Page,movie,Inception,4,False
 Elliot Page,movie,X-Men: Days of Future Past,9,False
 Elliot Page,movie,X-Men: The Last Stand,12,False
@@ -3862,6 +3877,7 @@ Rene Russo,movie,Thor,13,False
 Rene Russo,movie,Thor: The Dark World,10,False
 Rene Russo,movie,Nightcrawler,1,False
 Rene Russo,movie,The Intern,2,False
+James Gandolfini,movie,Zero Dark Thirty,7,False
 Michael Sheen,movie,Alice in Wonderland (2010),8,True
 Michael Sheen,movie,Passengers,2,False
 Michael Sheen,movie,The Twilight Saga: New Moon,4,False
@@ -3970,6 +3986,7 @@ Amy Poehler,movie,Inside Out,0,True
 Amy Poehler,movie,Mean Girls,12,False
 Amy Poehler,movie,Inside Out 2,0,True
 Amy Poehler,movie,Monsters vs Aliens,10,True
+Patricia Arquette,movie,Boyhood,1,False
 Ray Romano,movie,Ice Age,0,True
 Ray Romano,movie,Ice Age: The Meltdown,0,True
 Ray Romano,movie,Ice Age: Dawn of the Dinosaurs,0,True
@@ -4024,11 +4041,14 @@ Tim Allen,movie,Toy Story,1,True
 Tim Allen,movie,Toy Story 3,1,True
 Tim Allen,movie,Toy Story 2,1,True
 Tim Allen,movie,Toy Story 4,1,True
+Penn Badgley,movie,Easy A,1,False
 Stephen Lang,movie,Avatar,3,False
 Stephen Lang,movie,Avatar: The Way of Water,3,False
 Stephen Lang,movie,Don't Breathe,0,False
 Stephen Lang,movie,Mortal Engines,7,False
 Stephen Lang,movie,Public Enemies,7,False
+Kyle MacLachlan,movie,Inside Out,8,True
+Kyle MacLachlan,movie,Inside Out 2,13,True
 Kevin Kline,movie,Beauty and the Beast (2017),4,False
 Kevin Kline,movie,The Hunchback of Notre Dame,2,True
 Kevin Kline,movie,No Strings Attached,2,False
@@ -4138,6 +4158,8 @@ Will Poulter,movie,Guardians of the Galaxy Vol. 3,9,False
 Will Poulter,movie,Maze Runner: The Death Cure,7,False
 Will Poulter,movie,Midsommar,3,False
 Will Poulter,movie,The Chronicles of Narnia: The Voyage of the Dawn Treader,3,False
+Anthony Edwards,movie,Zodiac,2,False
+Anthony Edwards,movie,Top Gun,3,False
 Brad Dourif,movie,One Flew Over the Cuckoo's Nest,1,False
 Brad Dourif,movie,Alien Resurrection,9,False
 Joe Pantoliano,movie,The Matrix,5,False
@@ -4220,6 +4242,7 @@ Doug Jones,movie,Fantastic Four: Rise of the Silver Surfer,6,False
 Doug Jones,movie,Hellboy (2004),2,False
 Doug Jones,movie,Hellboy II: The Golden Army,2,False
 Doug Jones,movie,Crimson Peak,8,False
+Sarah Jessica Parker,movie,Mars Attacks!,6,False
 Joe Mantegna,movie,Cars 2,7,True
 Joe Mantegna,movie,The Godfather Part III,5,False
 Katherine Waterston,movie,Fantastic Beasts and Where to Find Them,1,False
@@ -4233,6 +4256,8 @@ Lizzy Caplan,movie,Cloverfield,0,False
 Lizzy Caplan,movie,The Interview,2,False
 Marlon Brando,movie,The Godfather,0,False
 Marlon Brando,movie,Apocalypse Now,1,False
+Ed O'Neill,movie,Wreck-It Ralph,13,True
+Ed O'Neill,movie,Finding Dory,2,True
 James Badge Dale,movie,Iron Man 3,7,False
 James Badge Dale,movie,World War Z,3,False
 James Badge Dale,movie,The Departed,10,False
@@ -4257,6 +4282,7 @@ Elizabeth Olsen,movie,Godzilla (2014),1,False
 Elizabeth Olsen,movie,Wind River,1,False
 Meg Ryan,movie,Top Gun,13,False
 Meg Ryan,movie,Anastasia,0,True
+Jerry Seinfeld,movie,Bee Movie,0,True
 Wesley Snipes,movie,Deadpool & Wolverine,10,False
 Wesley Snipes,movie,Blade,0,False
 Wesley Snipes,movie,The Expendables 3,5,False
@@ -4297,6 +4323,7 @@ Eva Mendes,movie,Training Day,11,False
 Eva Mendes,movie,Ghost Rider,1,False
 Eva Mendes,movie,Hitch,1,False
 Eva Mendes,movie,The Place Beyond the Pines,2,False
+Lauren Graham,movie,Cloudy with a Chance of Meatballs,10,True
 Mélanie Laurent,movie,Inglourious Basterds,1,False
 Mélanie Laurent,movie,Now You See Me,5,False
 Mélanie Laurent,movie,Enemy,1,False
@@ -4458,6 +4485,8 @@ BD Wong,movie,Bird Box,10,False
 BD Wong,movie,Mulan (1998),2,True
 BD Wong,movie,Focus,5,False
 BD Wong,movie,Jurassic World Dominion,9,False
+Maura Tierney,movie,Liar Liar,1,False
+Maura Tierney,movie,Insomnia,3,False
 Alison Brie,movie,The Lego Movie,6,True
 Alison Brie,movie,The Post,8,False
 Jared Harris,movie,The Curious Case of Benjamin Button,7,False
@@ -4493,6 +4522,9 @@ Luis Guzmán,movie,Lemony Snicket's A Series of Unfortunate Events,13,False
 Jonathan Banks,movie,Incredibles 2,14,True
 Jonathan Banks,movie,El Camino: A Breaking Bad Movie,9,False
 Jonathan Banks,movie,Airplane!,11,False
+Jaden Smith,movie,The Pursuit of Happyness,1,False
+Jaden Smith,movie,After Earth,0,False
+Jaden Smith,movie,The Karate Kid (2010),0,False
 Tina Fey,movie,Soul,1,True
 Tina Fey,movie,Mean Girls,8,False
 Tina Fey,movie,Megamind,2,True
@@ -4811,6 +4843,8 @@ Hank Azaria,movie,Anastasia,4,True
 Richard Schiff,movie,Man of Steel,7,False
 Richard Schiff,movie,The Lost World: Jurassic Park,9,False
 Richard Schiff,movie,Geostorm,11,False
+Goran Višnjić,movie,Ice Age,3,True
+Goran Višnjić,movie,The Girl with the Dragon Tattoo,9,False
 David Schwimmer,movie,Madagascar,2,True
 David Schwimmer,movie,Madagascar: Escape 2 Africa,2,True
 David Schwimmer,movie,Madagascar 3: Europe's Most Wanted,2,True
@@ -4819,6 +4853,10 @@ John Cho,movie,Star Trek Into Darkness,0,False
 John Cho,movie,Star Trek Beyond,5,False
 John Cho,movie,Total Recall (2012),4,False
 John Cho,movie,American Reunion,8,False
+Jason Biggs,movie,American Pie,0,False
+Jason Biggs,movie,American Pie 2,0,False
+Jason Biggs,movie,American Reunion,0,False
+Milo Ventimiglia,movie,Creed II,10,False
 Christopher Mintz-Plasse,movie,How to Train Your Dragon (2010),5,True
 Christopher Mintz-Plasse,movie,Kick-Ass,6,False
 Christopher Mintz-Plasse,movie,How to Train Your Dragon 2,6,True
@@ -4851,6 +4889,7 @@ Wilmer Valderrama,movie,Onward,10,True
 Whoopi Goldberg,movie,The Lion King (1994),8,True
 Whoopi Goldberg,movie,Teenage Mutant Ninja Turtles (2014),11,False
 Whoopi Goldberg,movie,Ghost,2,False
+Joel McHale,movie,Ted,3,False
 Regina Hall,movie,Scary Movie (2000),1,False
 Regina Hall,movie,Law Abiding Citizen,7,False
 Regina Hall,movie,Scary Movie 2,1,False
@@ -4884,6 +4923,8 @@ Maggie Gyllenhaal,movie,White House Down,2,False
 Will Patton,movie,Armageddon,4,False
 Will Patton,movie,Halloween (2018),6,False
 Will Patton,movie,Gone in Sixty Seconds,8,False
+Ming-Na Wen,movie,Mulan (1998),0,True
+Ming-Na Wen,movie,Mulan (2020),9,False
 Tye Sheridan,movie,Ready Player One,0,False
 Tye Sheridan,movie,X-Men: Apocalypse,9,False
 Tye Sheridan,movie,Dark Phoenix,3,False
@@ -4897,6 +4938,10 @@ John Rhys-Davies,movie,Indiana Jones and the Last Crusade,4,False
 Chris Tucker,movie,Silver Linings Playbook,5,False
 Chris Tucker,movie,Jackie Brown,7,False
 Chris Tucker,movie,Rush Hour,1,False
+Julie Bowen,movie,Horrible Bosses,9,False
+Ted Danson,movie,Saving Private Ryan,9,False
+Christopher McDonald,movie,Requiem for a Dream,4,False
+Christopher McDonald,movie,The Iron Giant,5,True
 Kate Hudson,movie,Glass Onion: A Knives Out Mystery,5,False
 Kate Hudson,movie,Kung Fu Panda 3,9,True
 Kate Hudson,movie,Deepwater Horizon,5,False
@@ -4912,6 +4957,7 @@ Dominic Purcell,movie,Equilibrium,8,False
 Annette Bening,movie,Captain Marvel,4,False
 Annette Bening,movie,American Beauty,1,False
 Annette Bening,movie,Mars Attacks!,2,False
+Peter Boyle,movie,Taxi Driver,4,False
 Donald Sutherland,movie,The Hunger Games,7,False
 Donald Sutherland,movie,The Hunger Games: Catching Fire,5,False
 Donald Sutherland,movie,The Hunger Games: Mockingjay - Part 1,9,False
@@ -4948,6 +4994,8 @@ Amy Ryan,movie,Birdman or (The Unexpected Virtue of Ignorance),6,False
 Amy Ryan,movie,Bridge of Spies,2,False
 Amy Ryan,movie,Central Intelligence,2,False
 Amy Ryan,movie,Escape Plan,8,False
+Jacob Elordi,movie,The Kissing Booth,2,False
+Jacob Elordi,movie,The Kissing Booth 2,1,False
 Luke Wilson,movie,Zombieland: Double Tap,7,False
 Luke Wilson,movie,The Royal Tenenbaums,4,False
 Linda Hamilton,movie,The Terminator,2,False
@@ -5089,6 +5137,7 @@ Kim Dickens,movie,The Blind Side,6,False
 Ron Livingston,movie,The Conjuring,3,False
 Ron Livingston,movie,The 5th Wave,4,False
 Ron Livingston,movie,The Flash,4,False
+Edie Falco,movie,Avatar: The Way of Water,8,False
 Aldis Hodge,movie,Hidden Figures,13,False
 Aldis Hodge,movie,Black Adam,1,False
 Aldis Hodge,movie,Die Hard: With a Vengeance,11,False
@@ -5123,6 +5172,7 @@ Daniel Brühl,movie,Captain America: Civil War,13,False
 Daniel Brühl,movie,The Bourne Ultimatum,10,False
 Daniel Brühl,movie,Rush,1,False
 Daniel Brühl,movie,The King's Man,6,False
+Josh Holloway,movie,Mission: Impossible - Ghost Protocol,10,False
 Juno Temple,movie,Maleficent,5,False
 Juno Temple,movie,Maleficent: Mistress of Evil,10,False
 Juno Temple,movie,Mr. Nobody,7,False
@@ -5186,6 +5236,13 @@ Lance Henriksen,movie,Aliens,4,False
 Lance Henriksen,movie,Tarzan,7,True
 Lance Henriksen,movie,Alien³,9,False
 Lance Henriksen,movie,AVP: Alien vs. Predator,1,False
+Jonathan Rhys Meyers,movie,Mission: Impossible III,5,False
+Eric Idle,movie,Shrek the Third,12,True
+Eric Idle,movie,Monty Python and the Holy Grail,2,False
+Eric Idle,movie,Life of Brian,3,False
+Eric Idle,movie,Casper,4,False
+Matthew Lillard,movie,Scream (1996),3,False
+Matthew Lillard,movie,Five Nights at Freddy's,3,False
 John David Washington,movie,Tenet,0,False
 John David Washington,movie,BlacKkKlansman,0,False
 John Heard,movie,Home Alone,3,False
@@ -5217,6 +5274,7 @@ Charlie Day,movie,The Super Mario Bros. Movie,2,True
 Charlie Day,movie,The Lego Movie,8,True
 Charlie Day,movie,Horrible Bosses,1,False
 Charlie Day,movie,Pacific Rim: Uprising,8,False
+Michael Emerson,movie,Saw,8,False
 Anthony Michael Hall,movie,The Dark Knight,14,False
 Anthony Michael Hall,movie,Edward Scissorhands,3,False
 Anthony Michael Hall,movie,The Breakfast Club,3,False
@@ -5236,11 +5294,178 @@ Bradley Whitford,movie,Get Out,3,False
 Bradley Whitford,movie,The Cabin in the Woods,6,False
 Bradley Whitford,movie,Godzilla: King of the Monsters,5,False
 Bradley Whitford,movie,The Post,5,False
+Jennifer Ehle,movie,Fifty Shades of Grey,2,False
+Jennifer Ehle,movie,The King's Speech,6,False
+Jennifer Ehle,movie,Fifty Shades Freed,8,False
+Jennifer Ehle,movie,Fifty Shades Darker,6,False
+Jennifer Ehle,movie,Contagion,5,False
+Jennifer Ehle,movie,RoboCop (2014),6,False
+Jennifer Ehle,movie,Zero Dark Thirty,3,False
+Taylor Lautner,movie,Twilight,9,False
+Taylor Lautner,movie,The Twilight Saga: New Moon,2,False
+Taylor Lautner,movie,The Twilight Saga: Breaking Dawn - Part 2,2,False
+Taylor Lautner,movie,The Twilight Saga: Breaking Dawn - Part 1,2,False
+Taylor Lautner,movie,The Twilight Saga: Eclipse,2,False
+Jack Quaid,movie,Rampage,9,False
+Adam Scott,movie,The Secret Life of Walter Mitty,4,False
+Adam Scott,movie,The Aviator,10,False
+Kelly Reilly,movie,Sherlock Holmes,7,False
+Kelly Reilly,movie,Sherlock Holmes: A Game of Shadows,6,False
+Kelly Reilly,movie,Pride & Prejudice,12,False
+Kelly Reilly,movie,Flight,2,False
+Lorraine Bracco,movie,GoodFellas,3,False
+Josh Duhamel,movie,Transformers,5,False
+Josh Duhamel,movie,Transformers: Revenge of the Fallen,5,False
+Josh Duhamel,movie,Transformers: Dark of the Moon,6,False
+Josh Duhamel,movie,Transformers: The Last Knight,5,False
+Josh Duhamel,movie,"Love, Simon",2,False
+Idina Menzel,movie,Frozen (2013),1,True
+Idina Menzel,movie,Frozen II,1,True
+Idina Menzel,movie,Ralph Breaks the Internet,13,True
+Idina Menzel,movie,Enchanted,4,False
+Idina Menzel,movie,Uncut Gems,4,False
+Rob Lowe,movie,Contact,10,False
+Jonathan Groff,movie,Frozen (2013),2,True
+Jonathan Groff,movie,Frozen II,4,True
+Jonathan Groff,movie,The Matrix Resurrections,3,False
+Ashley Benson,movie,Pixels,13,False
+Jeremy Strong,movie,The Big Short,9,False
+Jeremy Strong,movie,The Gentlemen,3,False
+Luke Grimes,movie,Fifty Shades of Grey,5,False
+Luke Grimes,movie,Fifty Shades Freed,5,False
+Luke Grimes,movie,Fifty Shades Darker,7,False
+Luke Grimes,movie,Taken 2,7,False
+Luke Grimes,movie,The Magnificent Seven (2016),9,False
+Kate McKinnon,movie,Finding Dory,10,True
+Kate McKinnon,movie,Barbie,5,False
+Kate McKinnon,movie,Ghostbusters (2016),2,False
+B.J. Novak,movie,Inglourious Basterds,10,False
+B.J. Novak,movie,The Amazing Spider-Man 2,13,False
+B.J. Novak,movie,The Founder,4,False
+John Mahoney,movie,The Iron Giant,6,True
+John Mahoney,movie,Atlantis: The Lost Empire,10,True
+Matt Smith,movie,Terminator Genisys,6,False
+Matt Smith,movie,Morbius,1,False
+John Slattery,movie,Iron Man 2,8,False
+John Slattery,movie,Ant-Man,13,False
+John Slattery,movie,Spotlight,4,False
+John Slattery,movie,Ted 2,10,False
+John Slattery,movie,The Adjustment Bureau,3,False
+Eric Stonestreet,movie,The Secret Life of Pets,1,True
+Eric Stonestreet,movie,Bad Teacher,10,False
+Queen Latifah,movie,Ice Age: The Meltdown,3,True
+Queen Latifah,movie,Ice Age: Dawn of the Dinosaurs,6,True
+Queen Latifah,movie,Ice Age: Continental Drift,8,True
+Queen Latifah,movie,Ice Age: Collision Course,14,True
+Sadie Sink,movie,Spider-Man: Brand New Day,1,False
+Sadie Sink,movie,The Whale,1,False
+Alexis Bledel,movie,Sin City,6,False
+Lamorne Morris,movie,Game Night,5,False
+Lamorne Morris,movie,Bloodshot,5,False
+Ken Jeong,movie,The Hangover,7,False
+Ken Jeong,movie,Despicable Me 2,7,True
+Ken Jeong,movie,The Hangover Part II,5,False
+Ken Jeong,movie,The Hangover Part III,4,False
+Ken Jeong,movie,Transformers: Dark of the Moon,14,False
+Dominic Monaghan,movie,The Lord of the Rings: The Fellowship of the Ring,9,False
+Dominic Monaghan,movie,The Lord of the Rings: The Return of the King,5,False
+Dominic Monaghan,movie,The Lord of the Rings: The Two Towers,9,False
+Dominic Monaghan,movie,X-Men Origins: Wolverine,5,False
+Russell Brand,movie,Despicable Me,2,True
+Russell Brand,movie,Despicable Me 2,6,True
+Sterling K. Brown,movie,Black Panther,8,False
+Sterling K. Brown,movie,Frozen II,5,True
+Sterling K. Brown,movie,The Predator,2,False
+Michael Chiklis,movie,Fantastic Four (2005),3,False
+Michael Chiklis,movie,Don't Look Up,14,False
+Michael Chiklis,movie,Fantastic Four: Rise of the Silver Surfer,3,False
+Eugene Levy,movie,Finding Dory,5,True
+Eugene Levy,movie,American Pie,8,False
+Eugene Levy,movie,American Pie 2,11,False
+Eugene Levy,movie,American Reunion,10,False
+Eugene Levy,movie,Over the Hedge,8,True
 Maggie Smith,movie,Harry Potter and the Philosopher's Stone,7,False
 Maggie Smith,movie,Harry Potter and the Prisoner of Azkaban,14,False
 Maggie Smith,movie,Harry Potter and the Half-Blood Prince,13,False
 Maggie Smith,movie,Hook,4,False
+Rihanna,movie,Ocean's Eight,6,False
+Rihanna,movie,Valerian and the City of a Thousand Planets,3,False
+Rihanna,movie,This Is the End,11,False
+Rihanna,movie,Battleship,2,False
+Michael Imperioli,movie,Bad Boys,12,False
+Michael Imperioli,movie,Shark Tale,9,True
+Michael Imperioli,movie,The Lovely Bones,6,False
+Mindy Kaling,movie,Inside Out,5,True
+Mindy Kaling,movie,Despicable Me,14,True
+Mindy Kaling,movie,Wreck-It Ralph,7,True
+Mindy Kaling,movie,Ocean's Eight,3,False
+Mindy Kaling,movie,This Is the End,8,False
+Mindy Kaling,movie,No Strings Attached,9,False
+Brad Garrett,movie,Finding Nemo,5,True
+Brad Garrett,movie,Ratatouille,6,True
+Brad Garrett,movie,Tangled,6,True
+Brad Garrett,movie,A Bug's Life,14,True
+Brad Garrett,movie,Casper,7,True
+Tony Hale,movie,Toy Story 4,3,True
+Tony Hale,movie,Inside Out 2,4,True
+Tony Hale,movie,"Love, Simon",9,False
+America Ferrera,movie,How to Train Your Dragon (2010),3,True
+America Ferrera,movie,Barbie,2,False
+America Ferrera,movie,How to Train Your Dragon 2,4,True
+America Ferrera,movie,How to Train Your Dragon: The Hidden World,1,True
+David Hyde Pierce,movie,A Bug's Life,6,True
+William Jackson Harper,movie,Midsommar,2,False
+William Jackson Harper,movie,Ant-Man and the Wasp: Quantumania,9,False
+Christina Hendricks,movie,Drive,5,False
+Christina Hendricks,movie,Toy Story 4,6,True
+Aziz Ansari,movie,Ice Age: Continental Drift,12,True
+Max Greenfield,movie,Ice Age: Collision Course,5,True
+David Koechner,movie,Paul,10,False
+Sophie Turner,movie,X-Men: Apocalypse,8,False
+Sophie Turner,movie,Dark Phoenix,0,False
+Jack McBrayer,movie,Despicable Me,12,True
+Jack McBrayer,movie,Wreck-It Ralph,2,True
+Jack McBrayer,movie,Ralph Breaks the Internet,4,True
+John C. McGinley,movie,The Rock,8,False
+John C. McGinley,movie,Platoon,9,False
+Sarah Snook,movie,Predestination,1,False
+Tracy Morgan,movie,Rio,11,True
+Zach Braff,movie,Oz the Great and Powerful,4,False
+Betty White,movie,The Proposal,5,False
+Jesse Tyler Ferguson,movie,Ice Age: Collision Course,4,True
+Rhea Perlman,movie,Matilda,2,False
+Kieran Culkin,movie,Scott Pilgrim vs. the World,3,False
+Erin Moriarty,movie,Captain Fantastic,14,False
+Eriq La Salle,movie,Logan,8,False
+Priyanka Chopra Jonas,movie,Baywatch,2,False
+Priyanka Chopra Jonas,movie,The Matrix Resurrections,7,False
+Jane Krakowski,movie,Ice Age,10,True
+Jane Krakowski,movie,Pixels,9,False
+Kat Dennings,movie,Thor,5,False
+Kat Dennings,movie,Thor: The Dark World,12,False
+Kat Dennings,movie,The 40 Year-Old Virgin,10,False
+Lacey Chabert,movie,Mean Girls,3,False
+Beyoncé,movie,The Lion King (2019),6,True
+Leslie Jones,movie,Ghostbusters (2016),3,False
+Damon Wayans Jr.,movie,Big Hero 6,5,True
+Eminem,movie,8 Mile,0,False
+Joe Keery,movie,Free Guy,3,False
+Rue McClanahan,movie,Starship Troopers,9,False
+Donald Faison,movie,Kick-Ass 2,10,False
+Donald Faison,movie,Clueless,4,False
+Eliza Scanlen,movie,Little Women,3,False
+Eliza Scanlen,movie,Old,8,False
+Amber Tamblyn,movie,127 Hours,2,False
+Amber Tamblyn,movie,The Ring,6,False
+Claire Foy,movie,First Man,1,False
 Harry Styles,movie,Dunkirk,6,False
+Billy Boyd,movie,The Lord of the Rings: The Fellowship of the Ring,8,False
+Billy Boyd,movie,The Lord of the Rings: The Return of the King,6,False
+Billy Boyd,movie,The Lord of the Rings: The Two Towers,10,False
+Noah Wyle,movie,Donnie Darko,8,False
+Manny Jacinto,movie,Top Gun: Maverick,13,False
+Kelly Bishop,movie,Dirty Dancing,6,False
+Sting,movie,Bee Movie,10,True
 Tom Hanks,tv,The Pacific,17,False
 Will Smith,tv,The Fresh Prince of Bel-Air,0,False
 Sylvester Stallone,tv,Tulsa King,0,False
@@ -5298,6 +5523,8 @@ Laura Dern,tv,Big Little Lies,3,False
 Blake Lively,tv,Gossip Girl,0,False
 Zooey Deschanel,tv,New Girl,0,False
 Brian Cox,tv,Succession,4,False
+Alyson Hannigan,tv,How I Met Your Mother,3,False
+Alyson Hannigan,tv,Buffy the Vampire Slayer,2,False
 Anthony Mackie,tv,The Falcon and the Winter Soldier,0,False
 Karl Urban,tv,The Boys,0,False
 James Marsden,tv,Westworld,6,False
@@ -5310,6 +5537,7 @@ Nathan Fillion,tv,Firefly,0,False
 Nathan Fillion,tv,Castle,0,False
 Hugh Laurie,tv,House,0,False
 Johnny Galecki,tv,The Big Bang Theory,0,False
+Jason Segel,tv,How I Met Your Mother,2,False
 Charlie Sheen,tv,Two and a Half Men,1,False
 Vincent D'Onofrio,tv,Marvel's Daredevil,6,False
 Shailene Woodley,tv,Big Little Lies,2,False
@@ -5317,8 +5545,11 @@ Pedro Pascal,tv,The Mandalorian,0,False
 Pedro Pascal,tv,The Last of Us,164,False
 Pedro Pascal,tv,Narcos,1,False
 Pedro Pascal,tv,The Book of Boba Fett,548,False
+Jim Parsons,tv,The Big Bang Theory,1,False
+Jim Parsons,tv,Young Sheldon,9,False
 Jon Bernthal,tv,Marvel's The Punisher,0,False
 Jon Bernthal,tv,The Pacific,7,False
+Kiefer Sutherland,tv,24,0,False
 Carrie-Anne Moss,tv,Marvel's Jessica Jones,5,False
 Jim Caviezel,tv,Person of Interest,0,False
 Andy Samberg,tv,Brooklyn Nine-Nine,0,False
@@ -5327,6 +5558,7 @@ Michael Cera,tv,Arrested Development,3,False
 Sarah Michelle Gellar,tv,Buffy the Vampire Slayer,0,False
 John Turturro,tv,Severance,9,False
 Ashton Kutcher,tv,That '70s Show,2,False
+Melissa McCarthy,tv,Gilmore Girls,3,False
 Angela Bassett,tv,9-1-1,0,False
 Alexander Skarsgård,tv,True Blood,2,False
 Alexander Skarsgård,tv,Big Little Lies,10,False
@@ -5341,6 +5573,8 @@ Rami Malek,tv,The Pacific,5,False
 Asa Butterfield,tv,Sex Education,0,False
 Mads Mikkelsen,tv,Hannibal,0,False
 Catherine Zeta-Jones,tv,Wednesday,21,False
+Jared Padalecki,tv,Supernatural,1,False
+Jared Padalecki,tv,Gilmore Girls,8,False
 Nina Dobrev,tv,The Vampire Diaries,0,False
 Zendaya,tv,Euphoria,0,False
 Lisa Kudrow,tv,Friends,2,False
@@ -5354,17 +5588,22 @@ Andrew Lincoln,tv,The Walking Dead,0,False
 T.J. Miller,tv,Silicon Valley,1,False
 Jake Johnson,tv,New Girl,1,False
 Martin Sheen,tv,The West Wing,0,False
+Jason Alexander,tv,Seinfeld,1,False
 Tim Robbins,tv,Silo,15,False
 Elisabeth Moss,tv,The Handmaid's Tale,0,False
 Elisabeth Moss,tv,Mad Men,1,False
 Ellen Pompeo,tv,Grey's Anatomy,0,False
+Catherine O'Hara,tv,Schitt's Creek,1,False
 Michelle Yeoh,tv,Star Trek: Discovery,649,False
 Jeffrey Wright,tv,Westworld,3,False
 Dominic West,tv,The Wire,0,False
 Sandra Oh,tv,Grey's Anatomy,2,False
+Linda Cardellini,tv,Hawkeye,565,False
+Linda Cardellini,tv,ER,14,False
 Emily Watson,tv,Chernobyl,2,False
 Alan Tudyk,tv,Firefly,2,False
 Rainn Wilson,tv,The Office,1,False
+Matthew Fox,tv,Lost,0,False
 Rosario Dawson,tv,Marvel's Luke Cage,5,False
 Florence Pugh,tv,Hawkeye,575,False
 Sebastian Stan,tv,The Falcon and the Winter Soldier,1,False
@@ -5376,7 +5615,6 @@ Christian Slater,tv,Mr. Robot,1,False
 Terry Crews,tv,Brooklyn Nine-Nine,2,False
 Carl Weathers,tv,The Mandalorian,604,False
 Lauren Cohan,tv,The Walking Dead,3,False
-Linda Cardellini,tv,Hawkeye,565,False
 Simon Baker,tv,The Mentalist,0,False
 Lance Reddick,tv,Fringe,2,False
 Lance Reddick,tv,The Wire,1,False
@@ -5389,6 +5627,7 @@ Mahershala Ali,tv,House of Cards,24,False
 Zoë Kravitz,tv,Big Little Lies,4,False
 Kathryn Hahn,tv,WandaVision,2,False
 Tessa Thompson,tv,Westworld,4,False
+Kim Cattrall,tv,Sex and the City,1,False
 F. Murray Abraham,tv,Moon Knight,6,False
 F. Murray Abraham,tv,Homeland,24,False
 Emmy Rossum,tv,Shameless,0,False
@@ -5398,6 +5637,7 @@ Patrick Dempsey,tv,Grey's Anatomy,5,False
 Lisa Edelstein,tv,House,1,False
 Kelsey Grammer,tv,Cheers,8,False
 Kelsey Grammer,tv,Frasier,0,False
+Teri Hatcher,tv,Desperate Housewives,0,False
 Julia Louis-Dreyfus,tv,Seinfeld,3,False
 Julia Louis-Dreyfus,tv,Veep,0,False
 Olivia Wilde,tv,House,9,False
@@ -5407,6 +5647,7 @@ Jeffrey Tambor,tv,Arrested Development,7,False
 Selena Gomez,tv,Only Murders in the Building,2,False
 Kit Harington,tv,Game of Thrones,1,False
 Elliot Page,tv,The Umbrella Academy,1,False
+James Gandolfini,tv,The Sopranos,0,False
 Michael Sheen,tv,Good Omens,0,False
 Wes Bentley,tv,Yellowstone,3,False
 Diego Luna,tv,Andor,0,False
@@ -5418,22 +5659,36 @@ Walton Goggins,tv,Fallout,5,False
 Jesse Spencer,tv,House,5,False
 Jesse Spencer,tv,Chicago Fire,1,False
 Amy Poehler,tv,Parks and Recreation,0,False
+Patricia Arquette,tv,The Act,0,False
+Patricia Arquette,tv,Severance,4,False
 Ray Romano,tv,Everybody Loves Raymond,0,False
 Charles Dance,tv,Game of Thrones,14,False
 Holt McCallany,tv,MINDHUNTER,1,False
+Penn Badgley,tv,You,0,False
+Penn Badgley,tv,Gossip Girl,2,False
+Kyle MacLachlan,tv,Fallout,4,False
+Kyle MacLachlan,tv,Twin Peaks,0,False
+Kyle MacLachlan,tv,Desperate Housewives,14,False
 Nikolaj Coster-Waldau,tv,Game of Thrones,5,False
 Hiroyuki Sanada,tv,Shōgun,0,False
 Hayley Atwell,tv,Marvel's Agent Carter,0,False
 Rhys Ifans,tv,House of the Dragon,25,False
 Millie Bobby Brown,tv,Stranger Things,3,False
 William Fichtner,tv,Prison Break,4,False
+Anthony Edwards,tv,ER,0,False
 Joey King,tv,The Act,1,False
 Michael Kelly,tv,House of Cards,2,False
 Doug Jones,tv,Star Trek: Discovery,1,False
+Sarah Jessica Parker,tv,Sex and the City,0,False
 Joe Mantegna,tv,Criminal Minds,1,False
+Ed O'Neill,tv,Modern Family,0,False
 James Badge Dale,tv,The Pacific,0,False
 Elizabeth Olsen,tv,WandaVision,0,False
+Jerry Seinfeld,tv,Seinfeld,0,False
+Josh Radnor,tv,How I Met Your Mother,0,False
 Zachary Quinto,tv,Heroes,4,False
+Sofía Vergara,tv,Modern Family,1,False
+Lauren Graham,tv,Gilmore Girls,0,False
 Rose McGowan,tv,Charmed,3,False
 Jeffrey Dean Morgan,tv,The Walking Dead,8,False
 Anna Paquin,tv,True Blood,0,False
@@ -5444,9 +5699,12 @@ Colman Domingo,tv,Euphoria,764,False
 Colman Domingo,tv,Fear the Walking Dead,3,False
 David Cross,tv,Arrested Development,6,False
 Matt LeBlanc,tv,Friends,3,False
+Mariska Hargitay,tv,Law & Order: Special Victims Unit,0,False
+Ice-T,tv,Law & Order: Special Victims Unit,1,False
 Norman Reedus,tv,The Walking Dead,4,False
 BD Wong,tv,Mr. Robot,8,False
 BD Wong,tv,Law & Order: Special Victims Unit,14,False
+Maura Tierney,tv,ER,3,False
 Alison Brie,tv,Community,2,False
 Alison Brie,tv,Mad Men,692,False
 Jared Harris,tv,Chernobyl,0,False
@@ -5457,10 +5715,12 @@ Jonathan Banks,tv,Breaking Bad,9,False
 Jonathan Banks,tv,Better Call Saul,1,False
 Tina Fey,tv,30 Rock,0,False
 Cobie Smulders,tv,How I Met Your Mother,4,False
+Lucy Hale,tv,Pretty Little Liars,0,False
 Christopher Meloni,tv,Law & Order: Special Victims Unit,2,False
 Justin Chambers,tv,Grey's Anatomy,3,False
 Steve Martin,tv,Only Murders in the Building,0,False
 Colm Feore,tv,The Umbrella Academy,11,False
+Simon Helberg,tv,The Big Bang Theory,3,False
 Frank Grillo,tv,Peacemaker,6,False
 Frank Grillo,tv,Tulsa King,9,False
 Finn Wolfhard,tv,Stranger Things,3,False
@@ -5468,12 +5728,17 @@ Rashida Jones,tv,Parks and Recreation,1,False
 Olivia Colman,tv,The Crown,3,False
 Olivia Colman,tv,Fleabag,510,False
 Caitríona Balfe,tv,Outlander,0,False
+Kaley Cuoco,tv,The Big Bang Theory,2,False
 Will Arnett,tv,Arrested Development,2,False
 David Wenham,tv,Marvel's Iron Fist,6,False
 John Cena,tv,Peacemaker,0,False
 Dominic Cooper,tv,Marvel's Agent Carter,641,False
 Kate Mara,tv,House of Cards,6,False
+Leighton Meester,tv,Gossip Girl,1,False
+James Avery,tv,The Fresh Prince of Bel-Air,1,False
 Matthew Macfadyen,tv,Succession,5,False
+Holly Marie Combs,tv,Pretty Little Liars,16,False
+Holly Marie Combs,tv,Charmed,1,False
 William Sadler,tv,The Pacific,6,False
 Richard Madden,tv,Game of Thrones,4,False
 Garrett Hedlund,tv,Tulsa King,18,False
@@ -5482,17 +5747,32 @@ Laura Prepon,tv,Orange Is the New Black,1,False
 Laura Prepon,tv,That '70s Show,4,False
 Richard Schiff,tv,The Good Doctor,9,False
 Richard Schiff,tv,The West Wing,3,False
+Goran Višnjić,tv,ER,1,False
 David Schwimmer,tv,Friends,5,False
 David Schwimmer,tv,Band of Brothers,331,False
+Milo Ventimiglia,tv,Heroes,5,False
+Milo Ventimiglia,tv,This Is Us,0,False
+Jensen Ackles,tv,The Boys,18,False
+Jensen Ackles,tv,Supernatural,3,False
 Maggie Grace,tv,Fear the Walking Dead,34,False
 Wilmer Valderrama,tv,NCIS,3,False
 Wilmer Valderrama,tv,That '70s Show,5,False
+Joel McHale,tv,Community,0,False
 Melissa Fumero,tv,Brooklyn Nine-Nine,1,False
 Omar Epps,tv,House,3,False
+Ming-Na Wen,tv,Marvel's Agents of S.H.I.E.L.D.,4,False
+Ming-Na Wen,tv,The Book of Boba Fett,1,False
+Ming-Na Wen,tv,ER,16,False
 Jenna Fischer,tv,The Office,3,False
+Julie Bowen,tv,Modern Family,2,False
+Ted Danson,tv,The Good Place,1,False
+Ted Danson,tv,Cheers,0,False
 Dominic Purcell,tv,Prison Break,2,False
+Peter Boyle,tv,Everybody Loves Raymond,7,False
 Hayden Christensen,tv,Obi-Wan Kenobi,562,False
+Jacob Elordi,tv,Euphoria,3,False
 Steven Yeun,tv,The Walking Dead,7,False
+Terry O'Quinn,tv,Lost,2,False
 Lennie James,tv,Fear the Walking Dead,1,False
 Joel Kinnaman,tv,House of Cards,25,False
 Dean Norris,tv,Breaking Bad,4,False
@@ -5513,9 +5793,11 @@ Iain Armitage,tv,Young Sheldon,0,False
 Iain Armitage,tv,Big Little Lies,9,False
 Kim Dickens,tv,Fear the Walking Dead,2,False
 Ron Livingston,tv,Band of Brothers,4,False
+Edie Falco,tv,The Sopranos,1,False
 Jenna Ortega,tv,Wednesday,0,False
 Mark Boone Junior,tv,Sons of Anarchy,5,False
 Daniel Brühl,tv,The Falcon and the Winter Soldier,4,False
+Josh Holloway,tv,Lost,3,False
 Juno Temple,tv,Ted Lasso,14,False
 Joe Lo Truglio,tv,Brooklyn Nine-Nine,3,False
 Donald Glover,tv,Community,3,False
@@ -5525,7 +5807,121 @@ Iain Glen,tv,Silo,11,False
 Giancarlo Esposito,tv,Breaking Bad,6,False
 Giancarlo Esposito,tv,The Mandalorian,609,False
 Giancarlo Esposito,tv,Better Call Saul,7,False
+Michael Emerson,tv,Lost,157,False
+Michael Emerson,tv,Person of Interest,1,False
 Aubrey Plaza,tv,Parks and Recreation,5,False
+Troian Bellisario,tv,Pretty Little Liars,1,False
 Matthew Modine,tv,Stranger Things,160,False
 Bradley Whitford,tv,The Handmaid's Tale,763,False
 Bradley Whitford,tv,The West Wing,6,False
+Kirstie Alley,tv,Cheers,1,False
+Jack Quaid,tv,The Boys,1,False
+Felicity Huffman,tv,Desperate Housewives,1,False
+Adam Scott,tv,Severance,0,False
+Adam Scott,tv,Parks and Recreation,7,False
+Adam Scott,tv,Big Little Lies,5,False
+Kelly Reilly,tv,Yellowstone,2,False
+Lorraine Bracco,tv,The Sopranos,4,False
+Rob Lowe,tv,Parks and Recreation,8,False
+Rob Lowe,tv,The West Wing,1,False
+Jonathan Groff,tv,MINDHUNTER,0,False
+Ashley Benson,tv,Pretty Little Liars,2,False
+Scott Patterson,tv,Gilmore Girls,2,False
+Jeremy Strong,tv,Succession,0,False
+Luke Grimes,tv,Yellowstone,1,False
+B.J. Novak,tv,The Office,4,False
+John Mahoney,tv,Frasier,4,False
+Matt Smith,tv,House of the Dragon,0,False
+Gillian Jacobs,tv,Community,1,False
+Julianna Margulies,tv,ER,2,False
+John Slattery,tv,Mad Men,14,False
+Eric Stonestreet,tv,Modern Family,5,False
+Michael Richards,tv,Seinfeld,2,False
+Sadie Sink,tv,Stranger Things,8,False
+Alfonso Ribeiro,tv,The Fresh Prince of Bel-Air,3,False
+Alexis Bledel,tv,Gilmore Girls,1,False
+Kristin Davis,tv,Sex and the City,3,False
+Lamorne Morris,tv,New Girl,3,False
+Ken Jeong,tv,Community,10,False
+Dominic Monaghan,tv,Lost,9,False
+Sterling K. Brown,tv,This Is Us,2,False
+Sydney Sweeney,tv,Euphoria,2,False
+Ebon Moss-Bachrach,tv,Marvel's The Punisher,1,False
+Ebon Moss-Bachrach,tv,The Bear,1,False
+Chace Crawford,tv,The Boys,7,False
+Chace Crawford,tv,Gossip Girl,3,False
+Eugene Levy,tv,Schitt's Creek,0,False
+Kunal Nayyar,tv,The Big Bang Theory,4,False
+Michael Imperioli,tv,The Sopranos,5,False
+Mindy Kaling,tv,The Office,13,False
+Brad Garrett,tv,Everybody Loves Raymond,2,False
+Eva Longoria,tv,Desperate Housewives,3,False
+Jane Leeves,tv,Frasier,1,False
+Shay Mitchell,tv,Pretty Little Liars,3,False
+Tony Hale,tv,Arrested Development,5,False
+Tony Hale,tv,Veep,2,False
+Cynthia Nixon,tv,Sex and the City,2,False
+Marcia Cross,tv,Desperate Housewives,2,False
+David Hyde Pierce,tv,Frasier,2,False
+William Jackson Harper,tv,The Good Place,2,False
+Christina Hendricks,tv,Mad Men,4,False
+Aziz Ansari,tv,Parks and Recreation,2,False
+Hannah Waddingham,tv,Sex Education,594,False
+Hannah Waddingham,tv,Ted Lasso,1,False
+Max Greenfield,tv,New Girl,2,False
+Portia de Rossi,tv,Arrested Development,1,False
+Sophie Turner,tv,Game of Thrones,15,False
+Jorge Garcia,tv,Lost,5,False
+Jack McBrayer,tv,30 Rock,4,False
+John C. McGinley,tv,Scrubs,2,False
+Sarah Snook,tv,Succession,3,False
+Tracy Morgan,tv,30 Rock,2,False
+Rhea Seehorn,tv,Better Call Saul,3,False
+Zach Braff,tv,Scrubs,0,False
+Betty White,tv,The Golden Girls,1,False
+Jesse Tyler Ferguson,tv,Modern Family,4,False
+Chrissy Metz,tv,This Is Us,3,False
+Tatyana Ali,tv,The Fresh Prince of Bel-Air,5,False
+Patricia Heaton,tv,Everybody Loves Raymond,1,False
+Chevy Chase,tv,Community,7,False
+Rhea Perlman,tv,Cheers,4,False
+Kieran Culkin,tv,Succession,2,False
+Karyn Parsons,tv,The Fresh Prince of Bel-Air,4,False
+Erin Moriarty,tv,The Boys,3,False
+Eriq La Salle,tv,ER,8,False
+Shelley Long,tv,Cheers,2,False
+Jane Krakowski,tv,30 Rock,3,False
+Kat Dennings,tv,WandaVision,5,False
+Antony Starr,tv,The Boys,2,False
+Hunter Schafer,tv,Euphoria,1,False
+Ed Westwick,tv,Gossip Girl,4,False
+Bea Arthur,tv,The Golden Girls,0,False
+Mayim Bialik,tv,The Big Bang Theory,6,False
+Joe Keery,tv,Stranger Things,11,False
+Rue McClanahan,tv,The Golden Girls,2,False
+Donald Faison,tv,Scrubs,1,False
+Hannah Simone,tv,New Girl,4,False
+Maisie Williams,tv,Game of Thrones,10,False
+Claire Foy,tv,The Crown,564,False
+Jameela Jamil,tv,She-Hulk: Attorney at Law,2,False
+Jameela Jamil,tv,The Good Place,3,False
+Gaten Matarazzo,tv,Stranger Things,4,False
+Justin Hartley,tv,This Is Us,4,False
+George Wendt,tv,Cheers,5,False
+Estelle Getty,tv,The Golden Girls,3,False
+Sarah Hyland,tv,Modern Family,6,False
+Noah Wyle,tv,ER,12,False
+Manny Jacinto,tv,The Good Place,4,False
+Kelly Bishop,tv,Gilmore Girls,10,False
+Angela Kinsey,tv,The Office,20,False
+Danny Pudi,tv,Community,6,False
+Britt Lower,tv,Severance,1,False
+Doris Roberts,tv,Everybody Loves Raymond,6,False
+Dan Levy,tv,Schitt's Creek,2,False
+Annie Murphy,tv,Schitt's Creek,3,False
+Brett Goldstein,tv,Ted Lasso,4,False
+D'Arcy Carden,tv,The Good Place,5,False
+Caleb McLaughlin,tv,Stranger Things,6,False
+Noah Schnapp,tv,Stranger Things,7,False
+Jessica Walter,tv,Arrested Development,8,False
+Sarah Chalke,tv,Scrubs,3,False
