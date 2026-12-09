@@ -418,6 +418,13 @@ def measure_role(notes, tune, tune_onsets):
     if tune and on_tune >= 0.6 * len(notes) and covered >= 0.5 * len(tune):
         return "melody"
     mids = [int(n["midi"]) for n in notes]
+    # (a rip -- the whole measure one quick run of three or more notes stepping the same way -- is a moving figure, even
+    # in the tune's rhythm: user, Dec 9, Sevens 3:27: "the instrument I ACTUALLY hear on the rip here is the horns")
+    srt = sorted(notes, key=lambda n: float(n["start"]))
+    sm = [int(n["midi"]) for n in srt]
+    if len(srt) >= 3 and all(float(b["start"]) - float(a["start"]) <= 0.15 for a, b in zip(srt, srt[1:])) and \
+            all(0 < abs(b - a) <= 3 for a, b in zip(sm, sm[1:])) and len({(b > a) for a, b in zip(sm, sm[1:])}) == 1:
+        return "counter"
     # (moving in the tune's own rhythm is a harmony, repeated notes or not -- user, Dec 9, Sevens 3:05: the flutes and
     # clarinets doubling the trumpets' F F F, then a third above on G G G, are still the line, not an accompaniment)
     same_rhythm = sum(1 for n in notes if any(k(n["start"]) + d in tune_onsets for d in (-1, 0, 1)))
@@ -511,7 +518,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                     # (but a moving figure beats a held note: Sevens m.69, the trumpets' answer in a call and answer
                     # while the horns hold; user, Dec 9, 1:49: "the call and answer are appropriately split")
                     prev_r == "held" and best >= ROLE_RANK["counter"] and max(
-                        len(info[p][j][0]) for r, p in cands if ROLE_RANK[r] == best) >= 5
+                        len(info[p][j][0]) for r, p in cands if ROLE_RANK[r] == best) >= 4
                     # (unless the held notes are the tune's own: Sevens m.119, the tune itself holds)
                     and not (tune_by_m[j][0] and sum(1 for (tk, pc) in tune_by_m[j][0] if any(
                         round(float(n["start"]) * 20) - tk in (-1, 0, 1) and int(n["midi"]) % 12 == pc
@@ -743,6 +750,10 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             holding = [st["name"] for st in parts[x] if info[st["name"]][j][1] == "held"]
             if not playing or len(playing) > max(2, 0.3 * len(parts[x])) or len(parts[x]) < 3:
                 continue
+            # (only the woodwinds give a figure up: brass carries over whatever doubles it -- user, Dec 9, Sevens 2:33
+            # the trumpet scream, and 1:38 the horns' lick)
+            if not all(any(w in q.lower() for w in ("flute", "piccolo", "oboe", "clarinet", "sax", "bassoon")) for q in playing):
+                continue
             if choice[x][j][0] not in playing:
                 continue  # (the section isn't on that figure anyway)
             mine = set()
@@ -750,6 +761,10 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                 mine |= pcs_onsets(info[p][j][0])
             for y in secs:
                 if y == x:
+                    continue
+                # (but the brass never gives a figure up to woodwinds doubling it: a lone trumpet carries over them --
+                # user, Dec 9, Sevens 2:33: "I hear a trumpet scream hold at the K here")
+                if x == "upper-brass" and y == "upper-winds":
                     continue
                 theirs, their_n = set(), 0
                 for st in parts[y]:
@@ -775,6 +790,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                         choice[x][j] = (None, "rest")
                     break
 
+    dump("s3")
     # 4. an interjection between the tune's phrases goes to one section: where a section's own line pauses for a
     # measure or two and it would fill the gap with a part shadowing another section's tune figure, it rests --
     # user, Dec 9, Sevens 0:52: "for interjections like this, I want only one section to play it, even if both
@@ -800,6 +816,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                     choice[x][j] = (None, "rest")
                     break
 
+    dump("s4")
     # 5. Upper Winds takes a run most of the woodwinds play, for that measure, while another section keeps the tune --
     # user, Dec 9, Sevens 1:03: "I hear a run here in the woodwinds?" (seven of nine parts climb C E-flat F C E-flat F
     # A-flat B-flat over the trumpets' held F-G); the early rule: favour runs in the high woodwinds
@@ -821,6 +838,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                 pick = min(runners, key=lambda p: ("piccolo" in p.lower(), -max(int(n["midi"]) for n in info[p][j][0])))
                 choice[x][j] = (pick, "counter")
 
+    dump("s5")
     # 6. woodwinds down in the brass's octave, doubling what another chart already plays, note for note in the same
     # octave, can't be heard: Upper Winds takes a woodwind part with the line in another octave if there is one, else
     # drops out -- user, Dec 9, Sevens 1:40: the clarinets and altos double the horns' lick at F4, "drop out if the
@@ -874,6 +892,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
         if fired:
             print("    -> low woodwinds doubling another chart in its octave: " + ", ".join(fired))
 
+    dump("s6")
     # (a pickup belongs with the bar it leads into: where a section takes a new part, that part's quick notes running
     # straight into the bar come with it -- Sevens 1:40, the horns' F G A-flat into their G F E-flat F lick; and a
     # section that drops out of a doubled lick drops its pickup too)
@@ -904,7 +923,9 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             theirs = set()
             for y in secs:
                 if y != section:
-                    theirs |= {(round(float(n["start"]) * 20), int(n["midi"])) for n in pickup(y, j)}
+                    # (what the other chart plays leading into the bar: its pickup, or its own part going on)
+                    src = pickup(y, j) or (info[choice[y][j][0]][j - 1][0] if choice[y][j][0] and choice[y][j - 1][0] == choice[y][j][0] else [])
+                    theirs |= {(round(float(n["start"]) * 20), int(n["midi"])) for n in src}
             if theirs:
                 pick_drop[j - 1] = theirs
 
@@ -929,6 +950,20 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
     shift, prev_p = 0, None
     for j in range(M):
         p, r = choice[section][j]
+        # (a hand-over inside a bar: the part that had the tune plays it up to where the new part comes in on it --
+        # user, Dec 9, Sevens 1:38: Trumpet 1's G F, then the horns' F G A-flat into their lick; "can I not play both?")
+        handover = []
+        if p and prev_p and p != prev_p and tune_by_m[j][0] and r == "melody":
+            tn = tune_by_m[j][0]
+            is_t = lambda n: any((round(float(n["start"]) * 20) + d, int(n["midi"]) % 12) in tn for d in (-1, 0, 1))  # noqa: E731
+            pn = sorted((n for n in info[p][j][0] if not n.get("is_grace")), key=lambda n: float(n["start"]))
+            entry = next((n for n in pn if is_t(n)), None)
+            if entry is not None:
+                e0 = float(entry["start"])
+                qn = [n for n in info[prev_p][j][0] if float(n["start"]) < e0 - 0.02]
+                if qn and all(is_t(n) for n in qn if not n.get("is_grace")) and not any(
+                        is_t(n) for n in pn if float(n["start"]) < e0 - 0.02):
+                    handover = [dict(n, staff=prev_p, midi=int(n["midi"]) + shift, end=min(float(n["end"]), e0)) for n in qn]
         if p and prev_p and p != prev_p:
             d = doubled_shift(prev_p, p, (j - 1, j))
             shift = shift + d if d is not None else 0
@@ -938,6 +973,10 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             shift = 0
         if p:
             seg = info[p][j][0]
+            if handover:
+                h0 = max(float(n["start"]) for n in handover)
+                seg = [n for n in seg if float(n["start"]) > h0 + 0.02]
+                lead += handover
             if j in pick_drop:
                 seg = [n for n in seg if not any((round(float(n["start"]) * 20) + d, int(n["midi"])) in pick_drop[j] for d in (-1, 0, 1))]
             lead += [dict(n, staff=p, midi=int(n["midi"]) + shift) for n in seg]
