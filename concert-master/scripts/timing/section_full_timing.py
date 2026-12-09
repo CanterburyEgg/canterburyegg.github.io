@@ -19,6 +19,44 @@ def run(ns):
     full_path = audio_path.with_suffix(".cadenza.json")
     if not full_path.exists():
         return
+    # first, the full chart's clock (<recording>.timemap.json, written by the full build): each note goes where its
+    # score time falls on the full chart's own score-to-recording line
+    tm_path = audio_path.with_suffix(".timemap.json")
+    warped = ns.get("warped")
+    if tm_path.exists() and isinstance(warped, list) and len(warped) == len(mo):
+        pairs = json.loads(tm_path.read_text(encoding="utf-8"))
+        xs, ys = [], []
+        for s_, a_ in pairs:
+            if xs and s_ <= xs[-1] + 1e-4:
+                continue
+            if ys and a_ < ys[-1]:
+                continue
+            xs.append(s_)
+            ys.append(a_)
+
+        def clock(sc):
+            i = bisect.bisect_left(xs, sc)
+            if i <= 0:
+                return ys[0] + (sc - xs[0])
+            if i >= len(xs):
+                return ys[-1] + (sc - xs[-1])
+            x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
+            return y0 + (y1 - y0) * (sc - x0) / (x1 - x0)
+
+        moved = 0
+        for r, w in zip(mo, warped):
+            if w.get("score_start") is None:
+                continue
+            to = clock(float(w["score_start"]))
+            d = to - float(r[0])
+            if abs(d) > 0.0005:
+                r[0] = round(to, 4)
+                r[1] = round(max(to + 0.04, float(r[1]) + d), 4)
+                moved += 1
+        order = sorted(range(len(mo)), key=lambda k: float(mo[k][0]))
+        mo[:] = [mo[k] for k in order]
+        warped[:] = [warped[k] for k in order]
+        print(f"    -> section notes on the full chart's clock: {moved} moved")
     full = json.loads(full_path.read_text(encoding="utf-8")).get("melodyNotes", [])
     ft = [float(r[0]) for r in full]
     same = beat = 0
@@ -30,8 +68,19 @@ def run(ns):
             continue
         match = [f for f in near if int(f[2]) % 12 == int(r[2]) % 12]
         if match:
-            to = float(min(match, key=lambda f: abs(float(f[0]) - t))[0])
+            f = min(match, key=lambda f: abs(float(f[0]) - t))
+            to = float(f[0])
             same += 1
+            # (a note the full chart also plays takes its length too, so a tap stays a tap -- user, Dec 9: the last
+            # note "shouldn't be a hold. It's not in the main chart")
+            if not (k > 0 and to <= float(mo[k - 1][0])) and not (k + 1 < len(mo) and to >= float(mo[k + 1][0])):
+                r[0] = round(to, 4)
+                r[1] = round(float(f[1]), 4)
+                if len(r) > 8 and len(f) <= 8:
+                    r[8] = 0
+                elif len(r) > 8 and len(f) > 8:
+                    r[8] = f[8]
+            continue
         else:
             f = min(near, key=lambda f: abs(float(f[0]) - t))
             if abs(float(f[0]) - t) >= 0.05:

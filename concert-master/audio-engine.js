@@ -1162,6 +1162,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
     notes.splice(0, notes.length, ...merged);
   } else runLayoutRules(notes, lanes, layoutCtx);
   if (isDense) addCounterLine(notes, features.counterNotes || [], lanes);
+  fixGraceKeys(notes, lanes);
   setupTrills(notes, lanes);
 
   // Add Demucs drum/bass stem impacts -> Percussion-Solo Handoff (F/J)
@@ -1818,6 +1819,37 @@ export function buildChart(features, { keyMode = '4k', density = 'fewer' } = {})
     density,
     notes,
   };
+}
+
+// Grace notes keep the direction into their main note: a grace below its note sits on a key below it (or on the key just
+// played), one above on a key above -- never the wrong way round (user, Dec 9, Sevens Upper Winds 2:13: G up to A-flat
+// read J then D, "from above"; "for grace notes, it can be the key I just played. so J JK is a fine pattern"). A grace:
+// a quick note (under 0.09s) that runs straight into the next note, a step or two away, after a gap.
+function fixGraceKeys(notes, lanes) {
+  const prim = notes.filter((n) => !n.isChordPartner && n.lane >= 0 && n.lane < lanes && !n.isPercussionSolo);
+  for (let i = 1; i + 1 < prim.length; i++) {
+    const g = prim[i];
+    const m = prim[i + 1];
+    const pv = prim[i - 1];
+    if (m.time - g.time > 0.09 || g.type !== 'tap' || g.time - pv.time < 0.12) continue;
+    const dir = Math.sign(m.midi - g.midi);
+    if (!dir || Math.abs(m.midi - g.midi) > 2) continue;
+    if (Math.sign(m.lane - g.lane) === dir) continue;
+    if (Math.sign(m.lane - pv.lane) === dir) g.lane = pv.lane;
+    else if (m.lane - dir >= 0 && m.lane - dir < lanes) g.lane = m.lane - dir;
+    else {
+      // (the main note sits on the edge key, with no room for the grace on the right side: the main moves in a key
+      // and the grace takes its old key, if the note after it still goes the same way -- Sevens Upper Winds 2:13,
+      // a grace from below into D came out J D; user, Dec 9: "is the grace note here really from above? J->D?")
+      const nx = prim[i + 2];
+      const moved = m.lane + dir;
+      if (moved >= 0 && moved < lanes && (!nx || nx.lane < 0 || nx.lane >= lanes ||
+          Math.sign(nx.lane - moved) === Math.sign(nx.midi - m.midi) || nx.time - m.endTime > 1.5)) {
+        g.lane = m.lane;
+        m.lane = moved;
+      }
+    }
+  }
 }
 
 // Trills (Hard): a held note marked as a trill gets rapid taps on the key above (user, Dec 8: "hold J plus tap K a
@@ -2913,7 +2945,9 @@ function assignGhostLanes(notes, lanes) {
     const run = prim.slice(s0, b + 1);
     // a scale-like run (steps of a 3rd or less -- a major 3rd only with clean joins, below -- not leaps: Ride 2:11's fall
     // stays on four keys)...
-    const stepwise = run.every((x, j) => j === 0 || Math.abs(x.midi - run[j - 1].midi) <= 4);
+    // (one perfect 4th is allowed as the first step: a pickup into a scale, e.g. Sevens Upper Winds 1:53's F B-flat C
+    // E-flat F; user, Dec 9: "we have ghost notes, that should definitely be triggering on this five-note run")
+    const stepwise = run.every((x, j) => j === 0 || Math.abs(x.midi - run[j - 1].midi) <= 4 || (j === 1 && Math.abs(x.midi - run[0].midi) === 5));
     // ...that stands on its own, not five notes partway through a long flurry
     let pa = s0;
     while (pa > 0 && prim[pa].time - prim[pa - 1].time < 0.2) pa--;

@@ -3,6 +3,7 @@
 (Moved verbatim from sync_score.process_pair: a post-warp timing rule; runs on the shared namespace.)
 """
 import os
+from pathlib import Path
 
 from timing import MISSING
 
@@ -65,6 +66,15 @@ def run(ns):
         payload["songEnd"] = round(float(ns["song_end"]), 3)  # (corrections_song_end: the game stops here)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, separators=(",", ":"))
+    # (the full chart's clock: where each of its notes' score times landed in the recording, for section charts to
+    # keep exactly the same timing, endings included -- user, Dec 9: Sevens Upper Winds' "end is egregiously
+    # mis-timed", the section's own alignment crammed the last bars that the full chart's rules had placed)
+    warped_ = ns.get("warped")
+    if not os.environ.get("CM_SECTION") and isinstance(warped_, list) and len(warped_) == len(melody_out):
+        pairs = sorted({(round(float(w.get("score_start", 0.0)), 4), round(float(r[0]), 4)) for w, r in zip(warped_, melody_out)})
+        tm_path = Path(str(out_path).replace(".cadenza.json", ".timemap.json"))
+        with open(tm_path, "w", encoding="utf-8") as f:
+            json.dump(pairs, f, separators=(",", ":"))
 
     if elev is not MISSING:
         ns['elev'] = elev

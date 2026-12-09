@@ -418,10 +418,15 @@ def measure_role(notes, tune, tune_onsets):
     if tune and on_tune >= 0.6 * len(notes) and covered >= 0.5 * len(tune):
         return "melody"
     mids = [int(n["midi"]) for n in notes]
+    # (moving in the tune's own rhythm is a harmony, repeated notes or not -- user, Dec 9, Sevens 3:05: the flutes and
+    # clarinets doubling the trumpets' F F F, then a third above on G G G, are still the line, not an accompaniment)
+    same_rhythm = sum(1 for n in notes if any(k(n["start"]) + d in tune_onsets for d in (-1, 0, 1)))
+    if tune_onsets and same_rhythm >= 0.7 * len(notes) and len(notes) >= 3 and \
+            sum(1 for t in tune_onsets if any(k(n["start"]) - t in (-1, 0, 1) for n in notes)) >= 0.7 * len(tune_onsets):
+        return "harmony"
     repeats = sum(1 for a, b in zip(mids, mids[1:]) if a == b) / max(1, len(mids) - 1)
     if len(notes) >= 3 and (repeats >= 0.6 or len(set(mids)) <= 2):
         return "accomp"
-    same_rhythm = sum(1 for n in notes if any(k(n["start"]) + d in tune_onsets for d in (-1, 0, 1)))
     if tune_onsets and same_rhythm >= 0.7 * len(notes) and len(notes) >= 3:
         return "harmony"
     if len(notes) <= 2:
@@ -450,13 +455,48 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             per = []
             for j, (a, b) in enumerate(bounds):
                 seg = ns[bisect.bisect_left(starts, a):bisect.bisect_left(starts, b)]
-                per.append((seg, measure_role(seg, *tune_by_m[j])))
+                per.append((seg, measure_role([n for n in seg if not n.get("is_grace")], *tune_by_m[j])))
             info[st["name"]] = per
+
+    # (OMR slips: where parts double each other -- the same rhythm, mostly the same notes -- a part that disagrees
+    # with the others takes the majority's notes in its own octave; user, Dec 9, Sevens 1:18: Flute 1's repeated F's
+    # read as held notes while every other part doubling it plays F F F F G F E-flat)
+    def sig(seg):
+        return tuple(sorted((round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in seg if not n.get("is_grace")))
+    for j in range(M):
+        groups = {}
+        for x in secs:
+            for st in parts[x]:
+                seg = info[st["name"]][j][0]
+                if len(seg) >= 3:
+                    groups.setdefault(sig(seg), []).append(st["name"])
+        for key, members in list(groups.items()):
+            # (only toward the biggest group, and only a bigger one than the part's own: Sevens m.54, piccolo and Flute
+            # 1 misread the same way while oboe and two clarinets agree -- the three win; user, Dec 9: "I think I'm
+            # still missing notes here")
+            if len(members) < 2 or len(members) < max(len(v) for v in groups.values()):
+                continue
+            for x in secs:
+                for st in parts[x]:
+                    p = st["name"]
+                    seg = info[p][j][0]
+                    own = groups.get(sig(seg), [])
+                    if p in members or len(seg) < 2 or len(own) >= len(members):
+                        continue
+                    mine = set(sig(seg))
+                    if len(mine & set(key)) >= 0.6 * min(len(mine), len(key)) and len(mine ^ set(key)) <= 3:
+                        src = info[members[0]][j][0]
+                        mid_mine = sorted(int(n["midi"]) for n in seg)[len(seg) // 2]
+                        mid_src = sorted(int(n["midi"]) for n in src)[len(src) // 2]
+                        shift = 12 * round((mid_mine - mid_src) / 12)
+                        fixed = [dict(n, midi=int(n["midi"]) + shift) for n in src]
+                        info[p][j] = (fixed, measure_role(fixed, *tune_by_m[j]))
 
     # 1. each section's choice per measure: its best role, the part that played it last measure if it still can
     choice = {x: [None] * M for x in secs}  # (part name, role)
     for x in secs:
         prev = None
+        last_mid = None
         for j in range(M):
             cands = [(info[st["name"]][j][1], st["name"]) for st in parts[x]]
             best = max((ROLE_RANK[r] for r, _ in cands), default=0)
@@ -471,9 +511,19 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                 # (no melody to take: stay on the line being played rather than hop parts every measure)
                 pick = prev
             else:
-                pick = max(top, key=lambda p: interest(info[p][j][0], x))
+                # (among parts doubling the same line, the one nearest the register being played, so a hand-over
+                # isn't an octave jump; piccolo only when nothing else plays it -- user, Dec 9, Sevens 0:15: the
+                # piccolo-to-clarinet hand-over dropped two octaves and reshuffled the keys)
+                def reg(p):
+                    mids = [int(n["midi"]) for n in info[p][j][0]]
+                    return sorted(mids)[len(mids) // 2] if mids else 60
+                ref = last_mid if last_mid is not None else 74
+                pick = min(top, key=lambda p: (abs(reg(p) - ref) // 6, "piccolo" in p.lower(), -interest(info[p][j][0], x)))
             choice[x][j] = (pick, [r for r, p in cands if p == pick][0])
             prev = pick
+            mids = [int(n["midi"]) for n in info[pick][j][0]]
+            if mids:
+                last_mid = sorted(mids)[len(mids) // 2]
 
     # (no one- or two-measure detours: if the same part is chosen on both sides of a short stretch and plays through
     # it, it keeps going -- a measure the analysis reads as a held note or a harmony is still the same line)
@@ -482,7 +532,10 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             for j in range(1, M - width):
                 p0, p1 = choice[x][j - 1][0], choice[x][j + width][0]
                 if p0 and p0 == p1 and any(choice[x][k][0] != p0 for k in range(j, j + width)) and all(
-                        info[p0][k][1] != "rest" for k in range(j, j + width)):
+                        info[p0][k][1] != "rest" for k in range(j, j + width)) and not any(
+                        # (but never over the melody arriving where that part doesn't have it: Sevens m.112, the flutes
+                        # and clarinets enter on the tune while the altos hold a note)
+                        choice[x][k][1] == "melody" and info[p0][k][1] != "melody" for k in range(j, j + width)):
                     for k in range(j, j + width):
                         r = info[p0][k][1]
                         choice[x][k] = (p0, "melody" if choice[x][j - 1][1] == "melody" and choice[x][j + width][1] == "melody" else r)
@@ -493,17 +546,39 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
     def dump(tag):
         if _dbg:
             for x in secs:
-                print(f"[{tag}] {x:12s} " + " ".join(f"{j+1}:{(c[0] or '-')[:6]}/{c[1][:3]}" for j, c in enumerate(choice[x]) if j < 40))
+                print(f"[{tag}] {x:12s} " + " ".join(f"{j+1}:{(c[0] or '-')[:6]}/{c[1][:3]}" for j, c in enumerate(choice[x]) if int(_os.environ.get("CM_SECTION_DEBUG_FROM", "0")) <= j < int(_os.environ.get("CM_SECTION_DEBUG_FROM", "0")) + 40))
 
     dump("pick")
+    if _dbg and _os.environ.get("CM_SECTION_DEBUG_ROLES"):
+        lo, hi = (int(v) for v in _os.environ["CM_SECTION_DEBUG_ROLES"].split("-"))
+        for x in secs:
+            for st in parts[x]:
+                p = st["name"]
+                print(f"[role] {p[:16]:16s} " + " ".join(f"{j+1}:{info[p][j][1][:3]}{len(info[p][j][0])}" for j in range(lo - 1, min(hi, M))))
+    if _dbg and _os.environ.get("CM_SECTION_DEBUG_NOTES"):
+        for jm in (int(v) for v in _os.environ["CM_SECTION_DEBUG_NOTES"].split(",")):
+            j = jm - 1
+            print(f"[notes] m.{jm} tune: " + " ".join(f"{tk/20:.2f}/{pc}" for tk, pc in sorted(tune_by_m[j][0])))
+            for x in secs:
+                for st in parts[x]:
+                    p = st["name"]
+                    print(f"[notes] m.{jm} {p[:16]:16s} " + " ".join(f"{float(n['start']):.2f}/{int(n['midi'])%12}{'g' if n.get('is_grace') else ''}" for n in info[p][j][0]))
 
     def alt_part(x, js):
         """This section's best line other than the melody over measures js: (score, part) or None."""
         best = None
         for st in parts[x]:
             p = st["name"]
-            playing = [j for j in js if info[p][j][1] in ("counter", "held", "harmony")]
-            if len(playing) < max(1, len(js) // 2):
+            # (a real countermelody only -- not held notes or an accompaniment; user, Dec 9: 0:33's oboe held notes and
+            # 0:53's repeated E-flats weren't worth leaving the melody for)
+            # (and continuous: most of the stretch, not bursts -- user, Dec 9, Sevens 3:05: the flute doubling the
+            # trumpet is the line, not the altos' fragments)
+            playing = [j for j in js if info[p][j][1] == "counter"]
+            # (and more than a one-measure blip: Sevens m.115, a three-note figure pulled the woodwinds off the
+            # flutes-and-clarinets tune for a bar; user, Dec 9: "flipping between melody/countermelody a lot")
+            if len(playing) < 2:
+                continue
+            if len(playing) < max(1, 0.75 * len(js)):
                 continue
             notes = [n for j in js for n in info[p][j][0]]
             sc = interest(notes, x) + sum(ROLE_RANK[info[p][j][1]] for j in js) / len(js)
@@ -536,8 +611,15 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                     for st in parts[x]:
                         p = st["name"]
                         for j in js[1:]:
-                            if info[p][j][1] in ("counter", "held") and info[p][j - 1][1] == "rest":
-                                if entry is None or j < entry[0]:
+                            # (a held line counts only outside Upper Winds: the horns' long notes at Sevens 0:05 are
+                            # a vivid countermelody; the altos under the horns aren't the woodwinds' line)
+                            if (info[p][j][1] == "counter" or (info[p][j][1] == "held" and x != "upper-winds")) \
+                                    and info[p][j - 1][1] == "rest":
+                                # (a real line, carried through the rest of the stretch -- not fragments: Sevens 3:05,
+                                # the altos' bits under the flutes and trumpets)
+                                rest_js = [k for k in js if k >= j]
+                                carried = sum(1 for k in rest_js if info[p][k][1] in ("counter", "held"))
+                                if carried >= 0.75 * len(rest_js) and (entry is None or j < entry[0]):
                                     entry = (j, x, p)
                                 break
                 if entry:
@@ -562,12 +644,29 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                         mover = b
                     p = (alt_a if mover == a else alt_b)[1]
                 for j in span:
-                    if info[p][j][1] != "rest":
+                    # (only while that line is a line: where it turns to accompaniment or rests, back to the melody)
+                    if info[p][j][1] in ("counter", "held", "harmony"):
                         choice[mover][j] = (p, info[p][j][1])
                         moved[mover][j] = True
                 last = (span[-1], mover)
 
     dump("share")
+    # (a flourish or countermelody finishes before the section rejoins the melody: while the part it was following
+    # keeps playing into the next measure, the section stays with it to the figure's end -- user, Dec 9, Sevens 0:45:
+    # the woodwinds' flourish ends on a trill in m.35; "flourishes finish before rejoining the melody")
+    for x in secs:
+        for j in range(M - 1):
+            p, r = choice[x][j]
+            if not p or r != "counter":
+                continue
+            nxt = info[p][j + 1]
+            if nxt[1] == "rest" or choice[x][j + 1][0] == p:
+                continue
+            seg = [n for n in nxt[0] if not n.get("is_grace")]
+            ends_held = seg and float(seg[-1]["end"]) - float(seg[-1]["start"]) >= 0.4
+            rests_after = j + 2 >= M or info[p][j + 2][1] == "rest"
+            if ends_held or rests_after:
+                choice[x][j + 1] = (p, nxt[1])
     # 3. a lone part's figure, mirrored in another section, while the rest of this section rests: rest
     def pcs_onsets(notes):
         return {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in notes}
