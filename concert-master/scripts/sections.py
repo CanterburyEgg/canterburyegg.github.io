@@ -990,6 +990,19 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             lead = [dict(n, end=t0) if float(n["start"]) < t0 < float(n["end"]) else n for n in lead]
             lead += [dict(n, staff=choice[section][j + 1][0]) for n in pick_add[j + 1]]
     lead.sort(key=lambda n: float(n["start"]))
+    # (a held note that another part's figure cuts off within half a second is dropped, so the chart goes straight into
+    # the figure -- user, Dec 9, Sevens 1:45: the horns' held G swallowed the trumpets' entrance on the same G, "jumping
+    # weirdly from a single hold into a different figure")
+    keep = []
+    for i, n in enumerate(lead):
+        nxt = next((m for m in lead[i + 1:] if float(m["start"]) > float(n["start"]) + 0.02), None)
+        if nxt is not None and nxt.get("staff") != n.get("staff") and float(n["end"]) - float(n["start"]) >= 0.4 \
+                and float(nxt["start"]) < float(n["end"]) - 0.05 and float(nxt["start"]) - float(n["start"]) <= 0.5 \
+                and int(nxt["midi"]) % 12 == int(n["midi"]) % 12 \
+                and not any(abs(float(m["start"]) - float(n["start"])) < 0.02 and m is not n for m in lead):
+            continue  # (the figure comes in on the held note's own pitch, so the hold would swallow its first note)
+        keep.append(n)
+    lead = keep
     report = []
     run = None
     for j in range(M + 1):
