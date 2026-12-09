@@ -1382,14 +1382,73 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
     score_dur = max(n["end"] for st in staves for n in st["notes"])
     print(f"    -> {len(staves)} melodic staves, {len(drum_notes)} percussion events, score_dur={score_dur:.1f}s")
 
+    # A section build (CM_SECTION / --section, see sections.py): the whole score still lines up with the recording,
+    # but the lead comes only from the section's parts, and the full chart's corrections (written for its lead) give
+    # way to the section's own, <song>.<section>_corrections.json / _restore.json, read through a renamed score path.
+    section = os.environ.get("CM_SECTION")
+    lead_staves = staves
+    sec_staves = staves
+    if section:
+        import sections as _sections
+        # (a band version's parts read separately, scores/<song>.concert_parts.json -- e.g. Sevens: the recording is
+        # the concert-band version, the synced score the fanfare-band one; the concert parts, read by OMR from the
+        # scanned parts, stand in for every pitched section; the score still does the lining up)
+        cp_path = score_path.with_name(f"{score_path.stem}.concert_parts.json")
+        if cp_path.exists():
+            cps = json.loads(cp_path.read_text(encoding="utf-8"))["staves"]
+            sec_staves = [st for st in staves if _sections.section_of(st["name"]) == "percussion"] + [
+                st for st in cps if _sections.section_of(st["name"]) != "percussion"]
+            print(f"    -> using {len(cps)} concert parts from {cp_path.name}")
+        lead_staves = _sections.filter_staves(sec_staves, section)
+        if section == "percussion":
+            ds = _sections.drum_staff(raw_staves)
+            if ds:
+                lead_staves = lead_staves + [ds]
+        if not lead_staves:
+            raise SystemExit(f"no parts in section '{section}' (this score has: {', '.join(_sections.sections_for(staves))})")
+        full_score_path = score_path
+        score_path = score_path.with_name(f"{score_path.stem}.{section}{score_path.suffix}")
+        print(f"    -> section '{section}': {', '.join(st['name'] for st in lead_staves)}")
+        if True:
+            # (section charts never take drum-led passages: drums are only in the Percussion chart, as their own staff)
+            os.environ["CM_SKIP"] = ",".join(x for x in [os.environ.get("CM_SKIP", ""), "drum_led_passages"] if x)
+
     print("  [2/4] Conducting Lead-Melody voice handoffs across score staves...")
-    lead_score_notes = conduct_lead_melody_from_score(staves, score_dur, score_path)
+    lead_score_notes = conduct_lead_melody_from_score(lead_staves, score_dur, score_path)
 
     _ctx = _SimpleNamespace(
-        staves=staves, raw_staves=raw_staves, score_duration=score_dur, score_path=score_path, lead_notes=lead_score_notes, drum_passages=[]
+        staves=lead_staves, raw_staves=raw_staves, score_duration=score_dur, score_path=score_path, lead_notes=lead_score_notes, drum_passages=[]
     )
     _run_after_pick(_ctx)
     lead_score_notes, drum_passages = _ctx.lead_notes, _ctx.drum_passages
+    if section:
+        # (a section plan by ear, scripts/<song>_sections.txt, decides the line where it has one; else the rules)
+        lead_score_notes, _planned = _sections.apply_plan(section, score_path.stem.split(".")[0], lead_staves, lead_score_notes)
+        _shared = []
+        _from_parts = None
+        if not _planned and sec_staves is not staves:
+            # (band parts read separately: build the section from its parts, measure by measure)
+            import meter_grid as _mg
+            _grid = [(g[0], g[1]) for g in _mg.grid()]
+            # (the tune: the full chart's lead, picked the same way as the full build, after-pick rules included)
+            _tctx = _SimpleNamespace(staves=staves, raw_staves=raw_staves, score_duration=score_dur, score_path=full_score_path,
+                                     lead_notes=conduct_lead_melody_from_score(staves, score_dur, full_score_path), drum_passages=[])
+            _skip_env = os.environ.get("CM_SKIP", "")
+            os.environ["CM_SKIP"] = ""
+            _run_after_pick(_tctx)
+            os.environ["CM_SKIP"] = _skip_env
+            _tune = _tctx.lead_notes
+            _from_parts, _runs = _sections.build_from_parts(section, sec_staves, _tune, _grid)
+            if _from_parts is not None:
+                lead_score_notes = _from_parts
+                for m0_, m1_, (p_, r_) in _runs:
+                    print(f"    -> m.{m0_}-{m1_}: {r_} ({p_ or '-'})")
+        if not _planned and _from_parts is None:
+            lead_score_notes, _shared = _sections.share_tunes(section, sec_staves, score_dur, score_path, lead_score_notes, conduct_lead_melody_from_score)
+        else:
+            print(f"    -> section plan by ear: {section}")
+        for s0_, s1_, oth_, what_ in _shared:
+            print(f"    -> tune sharing {s0_:7.2f}-{s1_:7.2f} (score s) with {oth_}: {what_}")
 
     staff_counts = Counter(n["staff"] for n in lead_score_notes)
     top_staves = ", ".join(f"{k}({v})" for k, v in staff_counts.most_common(6))
@@ -1408,7 +1467,10 @@ def main():
     parser.add_argument("audio", help="Path to audio file (.mp3, .m4a, .flac, .wav, .ogg)")
     parser.add_argument("score", help="Path to score file (.mid, .midi, .mscz, .mscx, .mxl, .musicxml, .xml)")
     parser.add_argument("-o", "--output", help="Optional output .cadenza.json path")
+    parser.add_argument("--section", help="build one section's chart (sections.py), e.g. upper-brass")
     args = parser.parse_args()
+    if args.section:
+        os.environ["CM_SECTION"] = args.section
     process_pair(Path(args.audio), Path(args.score), Path(args.output) if args.output else None)
 
 

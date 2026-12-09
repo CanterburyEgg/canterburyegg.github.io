@@ -8,12 +8,15 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm305';
-import { StageRenderer } from './stage-renderer.js?v=cm305';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm305';
+} from './audio-engine.js?v=cm307';
+import { StageRenderer } from './stage-renderer.js?v=cm307';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm307';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
+// Section charts (scripts/sections.py): a song's track entry lists its parts; 'full' is the whole-band chart
+const PART_LABELS = { full: 'Full', 'upper-winds': 'Upper Winds', 'upper-brass': 'Upper Brass', 'low-winds': 'Low Winds', percussion: 'Percussion', strings: 'Strings' };
+const REST_MIN = 4; // seconds: a rest this long shows the Rest marker
 const MENU_SCREENS = ['title', 'menu', 'select', 'settings'];
 const PREVIEW_LENGTH = 15; // seconds of looping preview on Song Select (the most exciting 15s of the piece)
 const PREVIEW_EDGE = 30; // ...never from the first or last 30s
@@ -45,6 +48,7 @@ class ConcertMasterApp {
     // Player settings — Concert Master plays exclusively on D F J K (Easy = Fewer Notes, Hard = More Notes)
     this.keyModeId = '4k';
     this.density = 'more';
+    this.part = 'full';
     this.approachTime = 1.38; // seconds from horizon to strike line
     this.audioOffsetMs = 0;
 
@@ -217,6 +221,10 @@ class ConcertMasterApp {
     );
     document.querySelectorAll('.diff-btn').forEach((btn) => {
       btn.addEventListener('click', () => this._setDensity(btn.dataset.density));
+    });
+    document.getElementById('part-switch').addEventListener('click', (e) => {
+      const b = e.target.closest('.part-btn');
+      if (b) this._setPart(b.dataset.part);
     });
 
     // Custom Track drop zone
@@ -553,6 +561,18 @@ class ConcertMasterApp {
     this._schedulePreview(en.type === 'builtin' ? en.track : null);
   }
 
+  // personal bests: per song, difficulty and part (the full chart keeps its old key)
+  _bestKey(id, density, part = 'full') {
+    return part && part !== 'full' ? `${id}:${density}:${part}` : `${id}:${density}`;
+  }
+
+  _setPart(part) {
+    if (!PART_LABELS[part] || part === this.part) return;
+    this._uiSound('move');
+    this.part = part;
+    this._renderSelectDetail();
+  }
+
   _setDensity(density) {
     if (density !== 'fewer' && density !== 'more') return;
     if (density !== this.density) this._uiSound('move');
@@ -570,7 +590,7 @@ class ConcertMasterApp {
     const isCustom = en.type === 'custom';
     this.elErrorBanner.classList.add('hidden');
 
-    document.querySelectorAll('.diff-btn').forEach((btn) => {
+    document.querySelectorAll('.diff-btn[data-density]').forEach((btn) => {
       const on = btn.dataset.density === this.density;
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -600,7 +620,17 @@ class ConcertMasterApp {
       bestPanel.classList.remove('hidden');
       this.elDropZone.classList.add('hidden');
 
-      const best = this.bests[`${t.id}:${this.density}`];
+      // (the Part row: Full, then the song's sections; hidden for songs without any)
+      const parts = t.parts || [];
+      if (!parts.includes(this.part)) this.part = 'full';
+      const elPart = document.getElementById('part-switch');
+      elPart.classList.toggle('hidden', !parts.length);
+      elPart.style.gridTemplateColumns = `repeat(${parts.length + 1}, 1fr)`;
+      elPart.innerHTML = ['full', ...parts]
+        .map((p) => `<button type="button" class="diff-btn part-btn${p === this.part ? ' active' : ''}" data-part="${p}" role="radio" aria-checked="${p === this.part}">${PART_LABELS[p]}</button>`)
+        .join('');
+
+      const best = this.bests[this._bestKey(t.id, this.density, this.part)];
       this._paintStars(document.getElementById('best-stars'), best ? best.stars : 0, Boolean(best && best.virtuoso));
       document.getElementById('best-stars-wrap').classList.toggle('empty', !best);
       bestPanel.classList.toggle('no-record', !best);
@@ -911,14 +941,18 @@ class ConcertMasterApp {
         title = t.title;
         composer = t.composer;
         updateProgress(0.03, `Loading ${t.title}...`);
-        sidecarJson = this.sidecarCache.get(t.id) || null;
-        const baseSidecar = t.sidecarUrl || t.url.replace(/\.[^/.]+$/, '.cadenza.json');
-        const sidecarUrl = `${baseSidecar}?v=${Date.now()}`;
+        // (a section chart has its own sidecar beside the full one: <song>.<part>.cadenza.json)
+        const part = (t.parts || []).includes(this.part) ? this.part : 'full';
+        const cacheKey = part === 'full' ? t.id : `${t.id}:${part}`;
+        sidecarJson = this.sidecarCache.get(cacheKey) || null;
+        let baseSidecar = t.sidecarUrl || t.url.replace(/\.[^/.]+$/, '.cadenza.json');
+        if (part !== 'full') baseSidecar = baseSidecar.replace(/\.cadenza\.json/, `.${part}.cadenza.json`);
+        const sidecarUrl = `${baseSidecar.split('?')[0]}?v=${Date.now()}`;
         if (!sidecarJson) {
           const sidecarResp = await fetch(sidecarUrl, { cache: 'no-store' }).catch(() => null);
           if (sidecarResp && sidecarResp.ok) {
             sidecarJson = await sidecarResp.json().catch(() => null);
-            if (sidecarJson) this.sidecarCache.set(t.id, sidecarJson);
+            if (sidecarJson) this.sidecarCache.set(cacheKey, sidecarJson);
           }
         }
 
@@ -984,6 +1018,7 @@ class ConcertMasterApp {
   _beginChartPlayback() {
     const { features, title, composer } = this.activeTrackData;
     this.activeDensity = this.density;
+    this.activePart = this.activeSongId ? this.part : 'full';
     this.activeChart = buildChart(features, {
       keyMode: this.keyModeId,
       density: this.density,
@@ -996,7 +1031,7 @@ class ConcertMasterApp {
     this._hudLevel = undefined;
     this._hudMult = undefined;
     // (the record to beat: the New Best bubble shows once when the score passes it; none on a first play)
-    const prevBest = this.activeSongId ? this.bests[`${this.activeSongId}:${this.activeDensity}`] : null;
+    const prevBest = this.activeSongId ? this.bests[this._bestKey(this.activeSongId, this.activeDensity, this.activePart)] : null;
     this._runBest = prevBest ? prevBest.score : null;
     this._newBestShown = false;
     document.getElementById('hud-new-best').classList.remove('show');
@@ -1015,6 +1050,9 @@ class ConcertMasterApp {
     elDiff.className = `hud-diff ${this.density === 'more' ? 'hard' : 'easy'}`;
     elDiff.textContent = DIFFICULTY_LABELS[this.density];
     elSub.appendChild(elDiff);
+    if (this.activePart && this.activePart !== 'full') elSub.appendChild(document.createTextNode(` · ${PART_LABELS[this.activePart]}`));
+    this._restShown = null;
+    document.getElementById('hud-rest').classList.remove('show');
     document.getElementById('time-total').textContent = this._formatTime(features.duration);
 
     this._updateHudStats();
@@ -1463,9 +1501,34 @@ class ConcertMasterApp {
     requestAnimationFrame((nextTs) => this._loop(nextTs));
   }
 
+  // Rest marker (section charts rest, sometimes for long stretches): during a rest of REST_MIN+ seconds, a quiet "Rest"
+  // and a count of seconds to the next entry, so the track never looks stalled (user, Dec 8)
+  _updateRest(judgedTime) {
+    const notes = this.activeChart.notes;
+    let next = null;
+    let lastEnd = -Infinity;
+    for (let i = Math.max(0, this.scanCursor - 4); i < notes.length; i++) {
+      const n = notes[i];
+      if (n.lane < 0) continue;
+      if (n.time <= judgedTime) { lastEnd = Math.max(lastEnd, n.endTime || n.time); continue; }
+      next = n.time;
+      break;
+    }
+    const el = document.getElementById('hud-rest');
+    const left = next === null ? Infinity : next - judgedTime;
+    const resting = next !== null && next - Math.max(lastEnd, 0) >= REST_MIN && judgedTime - lastEnd > 0.6 && left > 1.2;
+    const label = resting ? `Rest · ${Math.ceil(left)}` : null;
+    if (label !== this._restShown) {
+      this._restShown = label;
+      if (label) el.textContent = label;
+      el.classList.toggle('show', Boolean(label));
+    }
+  }
+
   _stepGameplay(judgedTime) {
     const notes = this.activeChart.notes;
     const totalLanes = this.activeChart.mode.lanes;
+    this._updateRest(judgedTime);
 
     // Advance scanCursor past fully resolved notes
     while (this.scanCursor < notes.length) {
@@ -1574,7 +1637,7 @@ class ConcertMasterApp {
     // personal bests (per song x difficulty)
     let isNewBest = false;
     if (this.activeSongId && s.total > 0) {
-      const key = `${this.activeSongId}:${this.activeDensity}`;
+      const key = this._bestKey(this.activeSongId, this.activeDensity, this.activePart);
       const prev = this.bests[key];
       isNewBest = !prev || score > prev.score;
       if (isNewBest) {

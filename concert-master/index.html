@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Music&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./index.css?v=cm305" />
+  <link rel="stylesheet" href="./index.css?v=cm307" />
 </head>
 <body>
   <!-- Full-Viewport 3D Concert Hall in Space Highway -->
@@ -110,6 +110,8 @@
           <button type="button" id="diff-easy" class="diff-btn" data-density="fewer" role="radio">Easy</button>
           <button type="button" id="diff-hard" class="diff-btn" data-density="more" role="radio">Hard</button>
         </div>
+
+        <div id="part-switch" class="difficulty-switch part-switch hidden" role="radiogroup" aria-label="Part"></div>
 
         <div class="best-panel" id="best-panel">
           <span class="stat-label">Personal Best</span>
@@ -237,6 +239,7 @@
       <div id="hud-combo" class="combo-number">—</div>
       <div class="combo-label">Combo</div>
       <div id="hud-judgment" class="judgment-text">PERFECT</div>
+      <div id="hud-rest" class="hud-rest" aria-live="polite"></div>
     </div>
   </section>
 
@@ -359,6 +362,6 @@
     </div>
   </div>
 
-  <script type="module" src="./game.js?v=cm305"></script>
+  <script type="module" src="./game.js?v=cm307"></script>
 </body>
 </html>

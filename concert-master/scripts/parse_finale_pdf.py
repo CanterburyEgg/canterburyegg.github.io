@@ -1068,7 +1068,7 @@ def parse_finale_pdf_score(pdf_path: Path) -> list[dict]:
                     rep_evs = []
                     for rel_s, rel_e, mp, vel, is_tr in prev_evs:
                         staves_by_name[cname]["q_notes"].append(
-                            (global_q_cursor + rel_s, global_q_cursor + rel_e, mp, vel, is_tr, 0.0, 0.0)
+                            (global_q_cursor + rel_s, global_q_cursor + rel_e, mp, vel, is_tr, 0.0, 0.0, None)
                         )
                         rep_evs.append((rel_s, rel_e, mp, vel, is_tr))
                     last_bar_events[(cname, global_meas_idx)] = rep_evs
@@ -1316,7 +1316,7 @@ def parse_finale_pdf_score(pdf_path: Path) -> list[dict]:
                                     tied_to_prev = True
 
                         if tied_to_prev:
-                            pq0, _, pmp, pvel, ptr, _, _ = prev_list[-1]
+                            pq0, _, pmp, pvel, ptr, _, _, pdp = prev_list[-1]
                             prev_list[-1] = (
                                 pq0,
                                 global_q_cursor + q_local + sounded_q,
@@ -1325,6 +1325,7 @@ def parse_finale_pdf_score(pdf_path: Path) -> list[dict]:
                                 ptr or has_tr,
                                 ev_x,
                                 top_y,
+                                pdp,
                             )
                         else:
                             prev_list.append(
@@ -1336,6 +1337,10 @@ def parse_finale_pdf_score(pdf_path: Path) -> list[dict]:
                                     has_tr,
                                     ev_x,
                                     top_y,
+                                    # (drum parts: the top notehead's staff position, steps above the bottom line, which
+                                    # says which drum it is -- for the Percussion section chart's key per drum)
+                                    int(round((top_y - ps["y_bot"]) / ps["step_pt"]))
+                                    if ps["is_drum"] and cname != "Timpani" else None,
                                 )
                             )
                         bar_saved.append((q_local, q_local + sounded_q, top_midi, 92, has_tr))
@@ -1375,7 +1380,7 @@ def parse_finale_pdf_score(pdf_path: Path) -> list[dict]:
             continue
         q_notes.sort(key=lambda x: x[0])
         notes_sec = []
-        for qs, qe, mp, vel, has_tr, _, _ in q_notes:
+        for qs, qe, mp, vel, has_tr, _, _, dpos in q_notes:
             s_sec = float(q_to_sec(qs))
             e_sec = float(max(s_sec + 0.04, q_to_sec(qe)))
             # Fuse touching whole-note ties (dur >= 3.8 beats touching identical pitch across barline)
@@ -1398,6 +1403,7 @@ def parse_finale_pdf_score(pdf_path: Path) -> list[dict]:
                     "vel": int(vel),
                     "trill": bool(has_tr),
                     "_q_dur": qe - qs,
+                    **({"drum_pos": dpos} if dpos is not None else {}),
                 }
             )
         for item in notes_sec:

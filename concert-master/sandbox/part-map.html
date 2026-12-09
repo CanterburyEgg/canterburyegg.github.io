@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concert Master · Who plays what</title>
+<style>
+  :root {
+    --bg: hsl(222, 30%, 6%);
+    --panel: hsl(222, 26%, 10%);
+    --line: hsl(222, 18%, 22%);
+    --text: hsl(40, 20%, 90%);
+    --muted: hsl(220, 10%, 62%);
+    --melody: hsl(43, 82%, 54%);
+    --harmony: hsl(120, 32%, 55%);
+    --counter: hsl(215, 70%, 60%);
+    --held: hsl(265, 45%, 64%);
+    --accomp: hsl(0, 0%, 58%);
+    --rest: hsl(222, 22%, 14%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 32px 40px;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.4 "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 16px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 10px; }
+  table { border-collapse: separate; border-spacing: 2px; }
+  th.name {
+    position: sticky; left: 0; z-index: 1;
+    background: var(--panel);
+    text-align: left; font-weight: 500; white-space: nowrap;
+    padding-right: 12px; font-size: 13px;
+  }
+  tr.sec th { text-align: left; color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 10px; }
+  th.m { font-weight: 400; font-size: 10px; color: var(--muted); min-width: 12px; text-align: left; }
+  td { width: 12px; height: 18px; border-radius: 2px; padding: 0; }
+  td:hover { outline: 2px solid var(--text); }
+  .melody { background: var(--melody); }
+  .harmony { background: var(--harmony); }
+  .counter { background: var(--counter); }
+  .held { background: var(--held); }
+  .accomp { background: var(--accomp); }
+  .rest { background: var(--rest); }
+  #tip {
+    position: fixed; pointer-events: none; display: none;
+    background: hsl(222, 30%, 4%); border: 1px solid var(--line); border-radius: 6px;
+    padding: 6px 9px; font-size: 12px; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<h1 id="title">Who plays what</h1>
+<div class="sub" id="sub"></div>
+<div class="legend" id="legend"></div>
+<div class="wrap"><table id="map"></table></div>
+<div id="tip"></div>
+<script>document.write(`<script src="./part-map-data.js?t=${Date.now()}"><\/script>`);</script>
+<script>
+  const D = window.PART_MAP;
+  const ROLES = {
+    melody: 'Melody',
+    harmony: "Harmony (melody's rhythm)",
+    counter: 'Countermelody',
+    held: 'Held line',
+    accomp: 'Accompaniment / repeated notes',
+    rest: 'Rest',
+  };
+  const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+  document.getElementById('title').textContent = `${D.song}: who plays what`;
+  document.getElementById('sub').textContent = `From the ${D.source}. Top: what each section chart follows. Below: one row per part. One column per measure; hover a cell for the measure, time, part and role.`;
+  document.getElementById('legend').innerHTML = Object.entries(ROLES)
+    .map(([k, v]) => `<span><i class="sw ${k}"></i>${v}</span>`).join('');
+
+  const table = document.getElementById('map');
+  let html = '<tr><th class="name"></th>' + D.measures
+    .map((m) => `<th class="m">${m.m === 1 || m.m % 4 === 1 ? m.m : ''}</th>`).join('') + '</tr>';
+  // (the section charts built from the parts: which line each follows, measure by measure)
+  if (D.charts) {
+    html += `<tr class="sec"><th class="name">Section charts</th></tr>`;
+    for (const c of D.charts) {
+      html += `<tr><th class="name">${c.name}</th>` + c.roles
+        .map((r, i) => `<td class="${r}" data-p="${c.name}${c.parts[i] ? ': ' + c.parts[i] : ''}" data-i="${i}" data-r="${r}"></td>`).join('') + '</tr>';
+    }
+  }
+  let sec = null;
+  for (const p of D.parts) {
+    if (p.section !== sec) {
+      sec = p.section;
+      html += `<tr class="sec"><th class="name">${sec}</th></tr>`;
+    }
+    html += `<tr><th class="name">${p.name}</th>` + p.roles
+      .map((r, i) => `<td class="${r}" data-p="${p.name}" data-i="${i}" data-r="${r}"></td>`).join('') + '</tr>';
+  }
+  table.innerHTML = html;
+
+  const tip = document.getElementById('tip');
+  table.addEventListener('mousemove', (e) => {
+    const td = e.target.closest('td');
+    if (!td) { tip.style.display = 'none'; return; }
+    const m = D.measures[+td.dataset.i];
+    tip.textContent = `${td.dataset.p} · m.${m.m} (${fmt(m.t)}) · ${ROLES[td.dataset.r]}`;
+    tip.style.display = 'block';
+    tip.style.left = `${e.clientX + 14}px`;
+    tip.style.top = `${e.clientY + 14}px`;
+  });
+  table.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+</script>
+</body>
+</html>

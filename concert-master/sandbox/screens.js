@@ -247,10 +247,11 @@ function showCalibrate(taps, offsetMs) {
   $('btn-sync-apply').disabled = offsetMs === null;
 }
 
-function showSelect(id, density, { best = null, rehearsal = false, error = null } = {}) {
+function showSelect(id, density, { best = null, rehearsal = false, error = null, part = 'full' } = {}) {
   app.showRehearsal = rehearsal;
   $('rehearsal-toggle').checked = rehearsal;
-  const key = `${id}:${density}`;
+  app.part = part;
+  const key = app._bestKey(id, density, part);
   if (best) app.bests[key] = best;
   else delete app.bests[key];
   app.density = density;
@@ -280,6 +281,8 @@ const SCREENS = [
     run: () => showSelect('ride', 'more', { error: 'Could not load ./audio/ride.mp3 (HTTP 404). Drop any local MP3/M4A/WAV file to play!' }),
   },
   { group: 'Menus', id: 'select-rehearsal', label: 'Song select · Rehearsal on', run: () => showSelect('maslanka4', 'more', { rehearsal: true }) },
+  { group: 'Menus', id: 'select-part', changed: true, label: 'Song select · Sevens, Upper Brass part', run: () => showSelect('sevens', 'more', { part: 'upper-brass', best: { score: 61240, stars: 3, virtuoso: false, pct: 94.2, fc: false } }) },
+  { group: 'Menus', id: 'select-part-new', changed: true, label: 'Song select · Sevens, Percussion, no record', run: () => showSelect('sevens', 'fewer', { part: 'percussion' }) },
   { group: 'Menus', id: 'settings', label: 'Settings', run: () => { app.settingsIndex = 1; app._setScreen('settings'); } },
   { group: 'Menus', id: 'calibrate', label: 'Calibrate (mid-tapping)', run: () => showCalibrate(5, null) },
   { group: 'Menus', id: 'calibrate-done', label: 'Calibrate (eight taps, done)', run: () => showCalibrate(8, 42) },
@@ -291,24 +294,24 @@ const SCREENS = [
       $('analysis-progress-fill').style.width = '62%';
     },
   },
-  { group: 'Playing', id: 'play-trill', changed: true, label: 'Trill (mock): hold plus taps on the key above', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.6, trill: true }) },
-  { group: 'Playing', id: 'play-starup', changed: true, label: 'Stars filling, fourth star lands', run: showStarUp },
-  { group: 'Playing', id: 'play-multup', changed: true, label: 'Multiplier ring filling to x2', run: showMultUp },
-  { group: 'Playing', id: 'play-multtop', changed: true, label: 'Multiplier reaching x3', run: showMultTop },
-  { group: 'Playing', id: 'play-newbest', changed: true, label: 'New Best bubble', run: showNewBest },
-  { group: 'Playing', id: 'play-hard', changed: true, label: 'Jupiter · Hard, x3 streak', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.85 }) },
-  { group: 'Playing', id: 'play-virtuoso', changed: true, label: 'Jupiter · Hard, Virtuoso reached', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 1180, earned: 2.8 }) },
+  { group: 'Playing', id: 'play-trill', label: 'Trill (mock): hold plus taps on the key above', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.6, trill: true }) },
+  { group: 'Playing', id: 'play-starup', label: 'Stars filling, fourth star lands', run: showStarUp },
+  { group: 'Playing', id: 'play-multup', label: 'Multiplier ring filling to x2', run: showMultUp },
+  { group: 'Playing', id: 'play-multtop', label: 'Multiplier reaching x3', run: showMultTop },
+  { group: 'Playing', id: 'play-newbest', label: 'New Best bubble', run: showNewBest },
+  { group: 'Playing', id: 'play-hard', label: 'Jupiter · Hard, x3 streak', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.85 }) },
+  { group: 'Playing', id: 'play-virtuoso', label: 'Jupiter · Hard, Virtuoso reached', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 1180, earned: 2.8 }) },
   {
-    group: 'Playing', id: 'play-great', changed: true, label: 'Arabesque · Hard, x2 streak',
+    group: 'Playing', id: 'play-great', label: 'Arabesque · Hard, x2 streak',
     run: () => showPlaying('arabesque', 'more', { combo: 31, pace: 2.0 }),
   },
   {
-    group: 'Playing', id: 'play-miss', changed: true, label: 'Sevens · Hard, Miss',
+    group: 'Playing', id: 'play-miss', label: 'Sevens · Hard, Miss',
     run: () => showPlaying('sevens', 'more', { miss: true, combo: 0, pace: 1.5 }),
   },
-  { group: 'Playing', id: 'play-ghost', changed: true, label: 'Mercury · Hard, ghost keys', run: () => showPlaying('mercury', 'more', { wantGhost: true, combo: 356 }) },
+  { group: 'Playing', id: 'play-ghost', label: 'Mercury · Hard, ghost keys', run: () => showPlaying('mercury', 'more', { wantGhost: true, combo: 356 }) },
   {
-    group: 'Playing', id: 'play-easy', changed: true, label: 'Mars · Easy, x1',
+    group: 'Playing', id: 'play-easy', label: 'Mars · Easy, x1',
     run: () => showPlaying('mars', 'fewer', { combo: 9, pace: 1.1 }),
   },
   {

@@ -2,6 +2,8 @@
 
 (Moved verbatim from sync_score.process_pair: a post-warp timing rule; runs on the shared namespace.)
 """
+import os
+
 from timing import MISSING
 
 
@@ -40,6 +42,11 @@ def run(ns):
         "melodyNotes": melody_out,
         "impacts": impacts,
     }
+    if os.environ.get("CM_SECTION") and os.environ.get("CM_SECTION") != "percussion":
+        payload["impacts"] = []  # (section charts: recorded drum hits only become taps in the Percussion chart)
+        payload["section"] = os.environ["CM_SECTION"]
+    elif os.environ.get("CM_SECTION"):
+        payload["section"] = "percussion"
     if chord_notes:
         payload["chordNotes"] = chord_notes
     if chord_hits:

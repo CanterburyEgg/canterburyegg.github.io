@@ -1,0 +1,614 @@
+"""Section charts: play one section of the band (user, Dec 8: section charts are mainly the base for 2-4 player co-op,
+one player per section; plan in section_charts_plan.md).
+
+A section build lines the whole score up with the recording as usual, then hands the lead picker only the section's
+parts, so every later rule (timing, holds, trills, layout) runs unchanged and the full chart is untouched.
+
+Sections (user, Dec 8: "Upper Winds, Upper Brass, Low Winds, Percussion, Strings"; horns with Upper Brass; harp and
+celesta with Percussion, organ left out). A song only offers the sections its score has parts for.
+"""
+import bisect
+import re
+
+SECTIONS = {
+    "upper-winds": "Upper Winds",
+    "upper-brass": "Upper Brass",
+    "low-winds": "Low Winds",
+    "percussion": "Percussion",
+    "strings": "Strings",
+}
+
+# (checked in this order: the first match wins, so "English horn" is a wind, not brass, and "bass clarinet" is low)
+_RULES = [
+    ("strings", r"violin|viola|cello|contrabass|double bass|^strings"),
+    ("percussion", r"timpani|mallet|glock|xylo|marimba|celesta|harp|percussion|drum|cymbal|vibraphone|chimes|bells"),
+    ("upper-winds", r"english horn"),
+    ("upper-brass", r"horn"),
+    ("low-winds", r"bass clarinet|contrabass clarinet|contra alto clarinet|string bass|bassoon|tenor sax|baritone sax|trombone|euphonium|baritone|tuba|"
+                  r"^[be]b bass$|bass oboe"),
+    ("upper-brass", r"trumpet|cornet|flugel"),
+    ("upper-winds", r"picc|flute|oboe|clarinet|soprano sax|alto sax|sax"),
+]
+
+
+def section_of(part_name: str) -> str | None:
+    n = (part_name or "").lower().strip()
+    for sec, rx in _RULES:
+        if re.search(rx, n):
+            return sec
+    return None  # (organ and anything unknown: in no section)
+
+
+def filter_staves(staves: list[dict], section: str) -> list[dict]:
+    if section not in SECTIONS:
+        raise ValueError(f"unknown section '{section}' (one of {', '.join(SECTIONS)})")
+    return [st for st in staves if section_of(st["name"]) == section]
+
+
+def sections_for(staves: list[dict]) -> list[str]:
+    have = {section_of(st["name"]) for st in staves}
+    return [s for s in SECTIONS if s in have]
+
+
+# Drums in the Percussion chart go by instrument, each drum on its own key the whole way through (user, Dec 8: "By
+# instrument: each drum gets its own key", e.g. bass drum D, snare F, cymbals J, toms or auxiliary K). The score
+# reader gives each drum note's staff position (steps above the bottom line); in standard drum notation the bass drum
+# sits in the bottom space, the snare in the third space, and cymbals on or above the top line.
+def drum_lane(pos: int | None) -> int:
+    if pos is None:
+        return 1
+    if pos <= 2:
+        return 0  # bass drum: D
+    if pos == 5:
+        return 1  # snare: F
+    if pos >= 8:
+        return 2  # cymbals: J
+    return 3  # toms and auxiliary percussion: K
+
+
+def drum_staff(raw_staves: list[dict]) -> dict | None:
+    """The unpitched drum parts as one staff for the Percussion chart's lead picker: each note keyed to its drum
+    (local_hint = key, a one-off pin) and given a stand-in pitch per key so the picker sees a line, not one note."""
+    notes = []
+    for st in raw_staves:
+        if not st.get("is_drum") or "timp" in st["name"].lower():
+            continue
+        for n in st["notes"]:
+            lane = drum_lane(n.get("drum_pos"))
+            notes.append(dict(n, midi=60 + 3 * lane, local_hint=lane))
+    if not notes:
+        return None
+    notes.sort(key=lambda n: float(n["start"]))
+    return {"name": "Drums", "notes": notes}
+
+
+# How a section chart is built (user, Dec 8):
+#   1. "for each section, if there's an instrument playing the melodic line, take that. do that through the piece."
+#      Wherever one of the section's parts plays the full chart's tune (same notes, any octave), the section plays it;
+#      elsewhere it plays its own most prominent line (the lead picker on its parts alone).
+#   2. "for each section, if there are parts doubled, see if one instrument has an available harmony or countermelody
+#      line. If only one section does, take that. If BOTH sections do, weigh which one is more interesting." Where two
+#      sections both play the tune, each looks for a part playing something else (a harmony is fine here: the other
+#      section stays on the tune -- "I'm happy with alto line IF another section is already on the melody"). Only one
+#      has one: that section takes it. Both do: the one whose line is more interesting takes it; a near tie goes to
+#      the decoupling rule, then to whoever didn't have the tune just before ("yyyyyes" to interest first). But
+#      continuity comes before all of that: within 3s of the pair's last split, the same section stays off the tune
+#      if it can ("we do have to favor continuity section over section").
+#   3. "favor runs in the high woodwinds": runs count extra toward an Upper Winds line's interest (only ever where
+#      the tune is doubled: "only when the tune is doubled").
+#   4. "favor decoupling high woodwinds from trumpets/horns, which often dominate unison sections": on a near tie
+#      between Upper Winds and Upper Brass, Upper Winds is the one that leaves the tune ("E) yes").
+# Every section's build makes the same decisions (they're worked out from all sections at once), so the charts agree.
+
+def _key(n):
+    return round(float(n["start"]) * 20)
+
+
+def _index(notes):
+    idx = {}
+    for n in notes:
+        idx.setdefault(_key(n), []).append(n)
+    return idx
+
+
+def _find(idx, n):
+    for d in (0, -1, 1):
+        for m in idx.get(_key(n) + d, ()):
+            if int(m["midi"]) % 12 == int(n["midi"]) % 12:
+                return m
+    return None
+
+
+def interest(notes, section):
+    """How interesting a line is to play: distinct notes, melodic movement, rhythmic variety, not just held notes; and
+    for Upper Winds, runs (4+ quick notes stepping one way)."""
+    if len(notes) < 2:
+        return 0.0
+    notes = sorted(notes, key=lambda n: float(n["start"]))
+    mids = [int(n["midi"]) for n in notes]
+    durs = [float(n["end"]) - float(n["start"]) for n in notes]
+    distinct = len(set(mids))
+    moving = sum(1 for a, b in zip(mids, mids[1:]) if a != b) / (len(mids) - 1)
+    rhythms = len({round(d * 8) for d in durs})
+    held = sum(1 for d in durs if d >= 0.5) / len(durs)
+    runs = 0
+    k = 0
+    while k < len(notes) - 3:
+        j = k
+        while (j + 1 < len(notes) and float(notes[j + 1]["start"]) - float(notes[j]["start"]) < 0.2
+               and 0 < abs(mids[j + 1] - mids[j]) <= 3
+               and (j == k or (mids[j + 1] - mids[j]) * (mids[j] - mids[j - 1]) > 0)):
+            j += 1
+        if j - k >= 3:
+            runs += 1
+            k = j
+        else:
+            k += 1
+    score = distinct + 3.0 * moving + rhythms - 2.0 * held
+    if section == "upper-winds":
+        score += 2.5 * runs
+    return score
+
+
+def share_tunes(section, staves, score_dur, score_path, lead, conduct_fn):
+    if section == "percussion":
+        return lead, []
+
+    def conduct(sts):
+        out = conduct_fn(sts, score_dur, score_path)
+        if len(sts) == 1:
+            out = [dict(n, staff=sts[0]["name"]) for n in out]  # (one staff comes back unlabelled)
+        return out
+
+    full_lead = conduct(staves)
+    secs = [x for x in SECTIONS if x != "percussion" and any(section_of(st["name"]) == x for st in staves)]
+    parts = {x: [st for st in staves if section_of(st["name"]) == x] for x in secs}
+
+    # 1. each section's line: its own lead, with the full chart's tune wherever one of its parts plays it
+    on_tune = {}
+    lines = {}
+    for x in secs:
+        base = lead if x == section else conduct(parts[x])
+        idxs = [(st["name"], _index(st["notes"])) for st in parts[x]]
+        flags, tune_notes, prefer = [], [], None
+        for fn in full_lead:
+            hit = None
+            for name, idx in sorted(idxs, key=lambda q: q[0] != prefer):
+                m = _find(idx, fn)
+                if m is not None:
+                    hit = dict(m, staff=name)
+                    prefer = name
+                    break
+            flags.append(hit)
+        # (stretches of 3+ tune notes, gaps under 1s; up to 2 tune notes the section's part skips inside a stretch are
+        # rests, not a hop to another part for one note -- Sevens 0:05.4, the soprano sax's tied E-flat)
+        runs, cur, miss = [], [], 0
+        for fn, h in zip(full_lead, flags):
+            if h is not None and (not cur or float(fn["start"]) - float(cur[-1][0]["start"]) < 1.0):
+                cur.append((fn, h))
+                miss = 0
+            elif h is None and cur and miss < 2 and float(fn["start"]) - float(cur[-1][0]["start"]) < 0.6:
+                miss += 1
+            else:
+                if len(cur) >= 3:
+                    runs.append(cur)
+                cur = [(fn, h)] if h is not None else []
+                miss = 0
+        if len(cur) >= 3:
+            runs.append(cur)
+        keep = set()
+        out = list(base)
+        for r in runs:
+            s0, s1 = float(r[0][1]["start"]), float(r[-1][1]["start"])
+            out = [n for n in out if not (s0 - 0.05 <= float(n["start"]) <= s1 + 0.05)] + [h for _, h in r]
+            keep.update(id(fn) for fn, _ in r)
+        out.sort(key=lambda n: float(n["start"]))
+        lines[x] = out
+        on_tune[x] = [id(fn) in keep for fn in full_lead]
+
+    # 2-4. where two sections both play the tune, one may take a harmony / countermelody instead
+    def alternative(x, s0, s1, tune_idx):
+        best = None
+        for st in parts[x]:
+            seg = [n for n in st["notes"] if s0 - 0.05 <= float(n["start"]) <= s1 + 0.05]
+            if len(seg) < 2 or sum(1 for n in seg if _find(tune_idx, n) is not None) >= 0.5 * len(seg):
+                continue
+            sc = interest(seg, x)
+            if best is None or sc > best[0]:
+                best = (sc, st["name"], seg)
+        return best
+
+    report = []
+    times = [float(fn["start"]) for fn in full_lead]
+    full_sec = [section_of(fn.get("staff", "")) for fn in full_lead]
+    decisions = []
+    for a_i, a in enumerate(secs):
+        for b in secs[a_i + 1:]:
+            both = [p and q for p, q in zip(on_tune[a], on_tune[b])]
+            spans, cur = [], []
+            for k, f in enumerate(both):
+                if f and (not cur or times[k] - times[cur[-1]] < 1.0):
+                    cur.append(k)
+                else:
+                    if len(cur) >= 4:
+                        spans.append(cur)
+                    cur = [k] if f else []
+            if len(cur) >= 4:
+                spans.append(cur)
+            # A new line entering partway through a doubled stretch (a part that was resting comes in with something
+            # else) wins it: both sections stay on the tune until it enters, then its section moves to it, and the
+            # other keeps the tune the whole way (user, Dec 8: "the horns counter-melody is critical to have ... parts
+            # can be doubled if one section breaks to a new line partway through the segment" -- Sevens 0:00-0:18,
+            # soprano sax and flugelhorn together until the horns come in at 0:05.7).
+            segs, cur_seg = [], []
+            for sp in spans:
+                if cur_seg and times[sp[0]] - times[cur_seg[-1][-1]] < 3.0:
+                    cur_seg.append(sp)
+                else:
+                    if cur_seg:
+                        segs.append(cur_seg)
+                    cur_seg = [sp]
+            if cur_seg:
+                segs.append(cur_seg)
+            handled = set()
+            for seg in segs:
+                g0, g1 = times[seg[0][0]], times[seg[-1][-1]]
+                tune_idx = _index([full_lead[k] for sp in seg for k in sp])
+                best = None
+                for x in (a, b):
+                    for st in parts[x]:
+                        ns_ = sorted(st["notes"], key=lambda n: float(n["start"]))
+                        entry = next((float(n["start"]) for n in ns_ if g0 + 0.5 < float(n["start"]) <= g1), None)
+                        if entry is None or any(entry - 1.5 <= float(n["start"]) < entry for n in ns_):
+                            continue  # (not an entrance: it was already playing)
+                        line = [n for n in ns_ if entry - 0.01 <= float(n["start"]) <= g1 + 0.05]
+                        if len(line) < 3 or sum(1 for n in line if _find(tune_idx, n) is not None) >= 0.5 * len(line):
+                            continue
+                        sc = interest(line, x)
+                        if best is None or (entry, -sc) < (best[0], -best[1]):
+                            best = (entry, sc, x, st["name"], line)
+                if best is None:
+                    continue
+                entry, sc, mover, name, line = best
+                decisions.append((entry, g1, mover, b if mover == a else a, (sc, name, line)))
+                handled.update(id(sp) for sp in seg)
+            last = None  # (end, mover) of this pair's previous split
+            for sp in spans:
+                if id(sp) in handled:
+                    continue
+                s0, s1 = times[sp[0]], times[sp[-1]]
+                tune_idx = _index([full_lead[k] for k in sp])
+                alt_a, alt_b = alternative(a, s0, s1, tune_idx), alternative(b, s0, s1, tune_idx)
+                if not alt_a and not alt_b:
+                    continue
+                if last and s0 - last[0] < 3.0 and (alt_a if last[1] == a else alt_b):
+                    # (continuity first: right after a split, the section that left the tune stays off it, rather than
+                    # the two swapping -- user, Dec 8: "the jump down from the alto harmony to the main melody is SUPER
+                    # awkward ... we do have to favor continuity section over section")
+                    mover = last[1]
+                elif alt_a and not alt_b:
+                    mover = a
+                elif alt_b and not alt_a:
+                    mover = b
+                elif abs(alt_a[0] - alt_b[0]) > 0.1 * max(alt_a[0], alt_b[0], 1e-6):
+                    mover = a if alt_a[0] > alt_b[0] else b
+                elif {a, b} == {"upper-winds", "upper-brass"}:
+                    mover = "upper-winds"
+                else:
+                    # (near tie: whoever didn't carry the tune in the 4s before moves)
+                    before = [full_sec[k] for k in range(len(times)) if s0 - 4.0 <= times[k] < s0 - 0.05]
+                    mover = a if before.count(a) < before.count(b) else b
+                alt = alt_a if mover == a else alt_b
+                decisions.append((s0, s1, mover, b if mover == a else a, alt))
+                last = (s1, mover)
+    # (somebody always keeps the tune: a move is dropped if the section meant to keep the tune is itself moving off
+    # it over the same stretch -- decided in a fixed order, so every section's build agrees)
+    moving = []
+    for s0, s1, mover, keeper, alt in sorted(decisions, key=lambda d: (d[0], SECTIONS_ORDER.index(d[2]))):
+        if any(m == keeper and not (e < s0 or s > s1) for s, e, m in moving):
+            continue
+        moving.append((s0, s1, mover))
+        if mover != section:
+            continue
+        # (only where the keeper really is on the tune: a section never leaves the tune where it's the only one on it)
+        kept = [times[k] for k in range(len(times)) if s0 - 0.05 <= times[k] <= s1 + 0.05 and on_tune[keeper][k]]
+        if not kept:
+            continue
+        def covered(t, kept=kept):
+            i = bisect.bisect_left(kept, t - 0.6)
+            return i < len(kept) and kept[i] <= t + 0.6
+        lines[section] = sorted(
+            [n for n in lines[section] if not (s0 - 0.05 <= float(n["start"]) <= s1 + 0.05 and covered(float(n["start"])))]
+            + [dict(n, staff=alt[1]) for n in alt[2] if covered(float(n["start"]))],
+            key=lambda n: float(n["start"]),
+        )
+        report.append((s0, s1, keeper, f"plays {alt[1]} (interest {alt[0]:.1f})"))
+    return lines[section], report
+
+
+SECTIONS_ORDER = list(SECTIONS)
+
+
+# A song's section plan, by ear (user, Dec 8: "for Sevens, let me just give you the exact 'who plays what when'"):
+# scripts/<song>_sections.txt. Where a section has a plan, the plan decides its line and the tune-sharing rules
+# don't run for it. Format:
+#   [upper-winds]
+#   1-16: soprano          (measures 1 to 16 inclusive: the part whose name holds every word, e.g. "soprano")
+#   17: alto
+#   18.3-20: flugel 1      (a measure.beat start or end: from beat 3 of m.18)
+#   21-24: rest            (nothing)
+#   # comments
+# Measures not listed keep what the rules give.
+def load_plan(stem: str):
+    from pathlib import Path
+    f = Path(__file__).resolve().parent / f"{stem.lower()}_sections.txt"
+    if not f.exists():
+        return {}
+    plan, cur = {}, None
+    for raw in f.read_text(encoding="utf-8").splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            cur = line[1:-1].strip()
+            plan.setdefault(cur, [])
+            continue
+        rng, part = (x.strip() for x in line.split(":", 1))
+        a, _, b = rng.partition("-")
+        plan[cur].append((a.strip(), (b or a).strip(), part.lower()))
+    return plan
+
+
+def _pos_to_sec(pos: str, grid, end=False):
+    m, _, beat = pos.partition(".")
+    m = int(m)
+    s0, s1, num, den = grid[min(m, len(grid)) - 1]
+    if not beat:
+        return s1 if end else s0
+    return s0 + (s1 - s0) * (float(beat) - 1) / max(1, num)
+
+
+def apply_plan(section, stem, staves, lead):
+    """Returns (lead, applied?) -- the section's planned parts replacing its lead measure by measure."""
+    import meter_grid
+    entries = load_plan(stem).get(section)
+    if not entries:
+        return lead, False
+    grid = meter_grid.grid()
+    mine = [st for st in staves if section_of(st["name"]) == section or (section == "percussion" and st["name"] == "Drums")]
+    for a, b, part in entries:
+        s0 = _pos_to_sec(a, grid) - 0.02
+        s1 = _pos_to_sec(b, grid, end="." not in b) - 0.02
+        lead = [n for n in lead if not (s0 <= float(n["start"]) < s1)]
+        if part == "rest":
+            continue
+        words = part.split()
+        src = next((st for st in mine if all(w in st["name"].lower() for w in words)), None)
+        if src is None:
+            raise SystemExit(f"section plan: no {section} part matching '{part}' (parts: {', '.join(st['name'] for st in mine)})")
+        lead += [dict(n, staff=src["name"], by_ear=True) for n in src["notes"] if s0 <= float(n["start"]) < s1]
+    lead.sort(key=lambda n: float(n["start"]))
+    return lead, True
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Building a section from its parts (user, Dec 8: "take each part and generate its track, then merge them ... you'll
+# clearly see what's overlapping, what's harmony underneath a consistent line, and what's a true countermelody; we
+# won't miss out on any solos or part handoffs"). Each part is read measure by measure and given a role (melody,
+# countermelody, held line, harmony, accompaniment, rest); each section then follows its most important line, part by
+# part, with the tune-sharing rules between sections on top:
+#   - melody first: any part on the melody wins, even a lone one under everyone else's harmony (Sevens m.17: "only the
+#     Bb Clarinet is playing the melody and every other instrument is playing harmony -> follow the melody");
+#   - a lone part's figure that another section plays too, while the rest of this section rests, is that other
+#     section's: rest (Sevens m.26: "the Alto Sax plays notes in the climb but the ENTIRE rest of the section rests
+#     for one measure AND that part is mirrored in the horns: the woodwinds should rest there");
+#   - where two sections both have the melody: the doubled-tune rules (continuity, an entering line, only one with
+#     another line, interest, Upper Winds leaving on a tie with Upper Brass, never everyone off the tune).
+ROLE_RANK = {"melody": 5, "counter": 4, "held": 3, "harmony": 2, "accomp": 1, "rest": 0}
+
+
+def measure_role(notes, tune, tune_onsets):
+    if not notes:
+        return "rest"
+    k = lambda t: round(float(t) * 20)  # noqa: E731
+    on_tune = sum(1 for n in notes if any((k(n["start"]) + d, int(n["midi"]) % 12) in tune for d in (-1, 0, 1)))
+    # (and it has to cover the tune: most of the measure's tune notes -- a held note that happens to match one tune
+    # note isn't the melody; Sevens m.11-18, the horns' long notes)
+    covered = sum(1 for (tk, pc) in tune if any(k(n["start"]) - tk in (-1, 0, 1) and int(n["midi"]) % 12 == pc for n in notes))
+    if tune and on_tune >= 0.6 * len(notes) and covered >= 0.5 * len(tune):
+        return "melody"
+    mids = [int(n["midi"]) for n in notes]
+    repeats = sum(1 for a, b in zip(mids, mids[1:]) if a == b) / max(1, len(mids) - 1)
+    if len(notes) >= 3 and (repeats >= 0.6 or len(set(mids)) <= 2):
+        return "accomp"
+    same_rhythm = sum(1 for n in notes if any(k(n["start"]) + d in tune_onsets for d in (-1, 0, 1)))
+    if tune_onsets and same_rhythm >= 0.7 * len(notes) and len(notes) >= 3:
+        return "harmony"
+    if len(notes) <= 2:
+        return "held"
+    return "counter"
+
+
+def build_from_parts(section, sec_staves, tune_lead, grid):
+    """Returns the section's lead notes (score seconds), or None for sections this doesn't handle."""
+    if section == "percussion":
+        return None, []
+    secs = [x for x in SECTIONS if x != "percussion" and any(section_of(st["name"]) == x for st in sec_staves)]
+    parts = {x: [st for st in sec_staves if section_of(st["name"]) == x] for x in secs}
+    M = len(grid)
+    bounds = [(float(a) - 0.02, float(b) - 0.02) for a, b in grid]  # (grid: each measure's (start, end), score s)
+    tune_by_m = []
+    for a, b in bounds:
+        tn = [n for n in tune_lead if a <= float(n["start"]) < b]
+        tune_by_m.append(({(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in tn}, {round(float(n["start"]) * 20) for n in tn}))
+    # per part, per measure: notes and role
+    info = {}
+    for x in secs:
+        for st in parts[x]:
+            ns = sorted(st["notes"], key=lambda n: float(n["start"]))
+            starts = [float(n["start"]) for n in ns]
+            per = []
+            for j, (a, b) in enumerate(bounds):
+                seg = ns[bisect.bisect_left(starts, a):bisect.bisect_left(starts, b)]
+                per.append((seg, measure_role(seg, *tune_by_m[j])))
+            info[st["name"]] = per
+
+    # 1. each section's choice per measure: its best role, the part that played it last measure if it still can
+    choice = {x: [None] * M for x in secs}  # (part name, role)
+    for x in secs:
+        prev = None
+        for j in range(M):
+            cands = [(info[st["name"]][j][1], st["name"]) for st in parts[x]]
+            best = max((ROLE_RANK[r] for r, _ in cands), default=0)
+            if best == 0:
+                choice[x][j] = (None, "rest")
+                continue
+            top = [p for r, p in cands if ROLE_RANK[r] == best]
+            prev_r = next((r for r, p in cands if p == prev), "rest")
+            if prev in top:
+                pick = prev
+            elif prev and best < ROLE_RANK["melody"] and ROLE_RANK[prev_r] >= ROLE_RANK["harmony"]:
+                # (no melody to take: stay on the line being played rather than hop parts every measure)
+                pick = prev
+            else:
+                pick = max(top, key=lambda p: interest(info[p][j][0], x))
+            choice[x][j] = (pick, [r for r, p in cands if p == pick][0])
+            prev = pick
+
+    # (no one- or two-measure detours: if the same part is chosen on both sides of a short stretch and plays through
+    # it, it keeps going -- a measure the analysis reads as a held note or a harmony is still the same line)
+    for x in secs:
+        for width in (1, 2):
+            for j in range(1, M - width):
+                p0, p1 = choice[x][j - 1][0], choice[x][j + width][0]
+                if p0 and p0 == p1 and any(choice[x][k][0] != p0 for k in range(j, j + width)) and all(
+                        info[p0][k][1] != "rest" for k in range(j, j + width)):
+                    for k in range(j, j + width):
+                        r = info[p0][k][1]
+                        choice[x][k] = (p0, "melody" if choice[x][j - 1][1] == "melody" and choice[x][j + width][1] == "melody" else r)
+
+    import os as _os
+    _dbg = _os.environ.get("CM_SECTION_DEBUG")
+
+    def dump(tag):
+        if _dbg:
+            for x in secs:
+                print(f"[{tag}] {x:12s} " + " ".join(f"{j+1}:{(c[0] or '-')[:6]}/{c[1][:3]}" for j, c in enumerate(choice[x]) if j < 40))
+
+    dump("pick")
+
+    def alt_part(x, js):
+        """This section's best line other than the melody over measures js: (score, part) or None."""
+        best = None
+        for st in parts[x]:
+            p = st["name"]
+            playing = [j for j in js if info[p][j][1] in ("counter", "held", "harmony")]
+            if len(playing) < max(1, len(js) // 2):
+                continue
+            notes = [n for j in js for n in info[p][j][0]]
+            sc = interest(notes, x) + sum(ROLE_RANK[info[p][j][1]] for j in js) / len(js)
+            if best is None or sc > best[0]:
+                best = (sc, p)
+        return best
+
+    # 2. the melody shared between sections
+    moved = {x: [False] * M for x in secs}
+    for ai, a in enumerate(secs):
+        for b in secs[ai + 1:]:
+            both = [choice[a][j][1] == "melody" and choice[b][j][1] == "melody" for j in range(M)]
+            segs, j = [], 0
+            while j < M:
+                if both[j]:
+                    k = j
+                    while k + 1 < M and both[k + 1]:
+                        k += 1
+                    segs.append(list(range(j, k + 1)))
+                    j = k + 1
+                else:
+                    j += 1
+            last = None
+            for js in segs:
+                if any(moved[a][j] or moved[b][j] for j in js):
+                    continue  # (one already off the tune here)
+                # an entering line: a part (of either) that starts a non-melody line partway through, after resting
+                entry = None
+                for x in (a, b):
+                    for st in parts[x]:
+                        p = st["name"]
+                        for j in js[1:]:
+                            if info[p][j][1] in ("counter", "held") and info[p][j - 1][1] == "rest":
+                                if entry is None or j < entry[0]:
+                                    entry = (j, x, p)
+                                break
+                if entry:
+                    j0, mover, p = entry
+                    span = [j for j in js if j >= j0]
+                else:
+                    alt_a, alt_b = alt_part(a, js), alt_part(b, js)
+                    if not alt_a and not alt_b:
+                        continue
+                    span = js
+                    if last and js[0] - last[0] <= 2 and (alt_a if last[1] == a else alt_b):
+                        mover = last[1]
+                    elif alt_a and not alt_b:
+                        mover = a
+                    elif alt_b and not alt_a:
+                        mover = b
+                    elif abs(alt_a[0] - alt_b[0]) > 0.1 * max(alt_a[0], alt_b[0], 1e-6):
+                        mover = a if alt_a[0] > alt_b[0] else b
+                    elif {a, b} == {"upper-winds", "upper-brass"}:
+                        mover = "upper-winds"
+                    else:
+                        mover = b
+                    p = (alt_a if mover == a else alt_b)[1]
+                for j in span:
+                    if info[p][j][1] != "rest":
+                        choice[mover][j] = (p, info[p][j][1])
+                        moved[mover][j] = True
+                last = (span[-1], mover)
+
+    dump("share")
+    # 3. a lone part's figure, mirrored in another section, while the rest of this section rests: rest
+    def pcs_onsets(notes):
+        return {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in notes}
+    for x in secs:
+        for j in range(M):
+            playing = [st["name"] for st in parts[x] if info[st["name"]][j][1] != "rest"]
+            if not playing or len(playing) > max(2, 0.3 * len(parts[x])) or len(parts[x]) < 3:
+                continue
+            mine = set()
+            for p in playing:
+                mine |= pcs_onsets(info[p][j][0])
+            for y in secs:
+                if y == x:
+                    continue
+                theirs, their_n = set(), 0
+                for st in parts[y]:
+                    o = pcs_onsets(info[st["name"]][j][0])
+                    if o & mine:
+                        their_n += 1
+                    theirs |= o
+                # (it's theirs if more of their section plays it: Sevens m.26, both horns parts vs the two altos of
+                # nine woodwinds; the horns' own held line at m.5 stays theirs)
+                if mine and len(mine & theirs) >= 0.7 * len(mine) and their_n / len(parts[y]) > len(playing) / len(parts[x]):
+                    choice[x][j] = (None, "rest")
+                    break
+
+    lead = []
+    for j in range(M):
+        p, r = choice[section][j]
+        if p:
+            lead += [dict(n, staff=p) for n in info[p][j][0]]
+    lead.sort(key=lambda n: float(n["start"]))
+    report = []
+    run = None
+    for j in range(M + 1):
+        cur = choice[section][j] if j < M else (None, None)
+        key = (cur[0], cur[1] if cur[1] != "rest" else "rest")
+        if run and run[2] == key:
+            run[1] = j
+        else:
+            if run:
+                report.append((run[0] + 1, run[1] + 1, run[2]))
+            run = [j, j, key] if j < M else None
+    return lead, report

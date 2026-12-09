@@ -1820,6 +1820,43 @@ kbd {
   box-shadow: 0 6px 18px -8px hsla(158, 70%, 45%, 0.6);
 }
 
+/* the Part row (section charts): same switch, smaller two-line labels, gold when chosen */
+.part-switch {
+  margin-top: 8px;
+}
+
+.part-btn {
+  padding: 8px 4px;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  margin-right: 0;
+  line-height: 1.25;
+}
+
+.part-btn.active {
+  color: hsl(44, 100%, 90%);
+  background: linear-gradient(180deg, hsla(42, 60%, 36%, 0.92), hsla(36, 58%, 22%, 0.92));
+  box-shadow: 0 6px 18px -8px hsla(42, 85%, 50%, 0.6);
+}
+
+/* Rest marker: a quiet word under the combo during a long rest in a section chart */
+.hud-rest {
+  margin-top: 10px;
+  font-family: var(--font-logo);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  text-transform: uppercase;
+  color: hsla(40, 30%, 85%, 0.7);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hud-rest.show {
+  opacity: 1;
+}
+
 .diff-btn.active[data-density='more'] {
   color: hsl(14, 100%, 90%);
   background: linear-gradient(180deg, hsla(12, 70%, 42%, 0.92), hsla(4, 66%, 26%, 0.92));
