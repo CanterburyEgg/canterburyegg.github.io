@@ -1,0 +1,273 @@
+{
+ "key": "mcu",
+ "name": "Marvel Studios",
+ "updated": "2026-12-08",
+ "films": [
+  {
+   "id": "1726",
+   "title": "Iron Man",
+   "year": 2008,
+   "date": "2008-04-30",
+   "poster": "posters/mcu/1726.jpg"
+  },
+  {
+   "id": "1724",
+   "title": "The Incredible Hulk",
+   "year": 2008,
+   "date": "2008-06-12",
+   "poster": "posters/mcu/1724.jpg"
+  },
+  {
+   "id": "10138",
+   "title": "Iron Man 2",
+   "year": 2010,
+   "date": "2010-04-28",
+   "poster": "posters/mcu/10138.jpg"
+  },
+  {
+   "id": "10195",
+   "title": "Thor",
+   "year": 2011,
+   "date": "2011-04-27",
+   "poster": "posters/mcu/10195.jpg"
+  },
+  {
+   "id": "1771",
+   "title": "Captain America: The First Avenger",
+   "year": 2011,
+   "date": "2011-07-22",
+   "poster": "posters/mcu/1771.jpg"
+  },
+  {
+   "id": "24428",
+   "title": "The Avengers",
+   "year": 2012,
+   "date": "2012-04-25",
+   "poster": "posters/mcu/24428.jpg"
+  },
+  {
+   "id": "68721",
+   "title": "Iron Man 3",
+   "year": 2013,
+   "date": "2013-04-18",
+   "poster": "posters/mcu/68721.jpg"
+  },
+  {
+   "id": "76338",
+   "title": "Thor: The Dark World",
+   "year": 2013,
+   "date": "2013-10-30",
+   "poster": "posters/mcu/76338.jpg"
+  },
+  {
+   "id": "100402",
+   "title": "Captain America: The Winter Soldier",
+   "year": 2014,
+   "date": "2014-03-20",
+   "poster": "posters/mcu/100402.jpg"
+  },
+  {
+   "id": "118340",
+   "title": "Guardians of the Galaxy",
+   "year": 2014,
+   "date": "2014-07-30",
+   "poster": "posters/mcu/118340.jpg"
+  },
+  {
+   "id": "99861",
+   "title": "Avengers: Age of Ultron",
+   "year": 2015,
+   "date": "2015-04-22",
+   "poster": "posters/mcu/99861.jpg"
+  },
+  {
+   "id": "102899",
+   "title": "Ant-Man",
+   "year": 2015,
+   "date": "2015-07-14",
+   "poster": "posters/mcu/102899.jpg"
+  },
+  {
+   "id": "271110",
+   "title": "Captain America: Civil War",
+   "year": 2016,
+   "date": "2016-04-27",
+   "poster": "posters/mcu/271110.jpg"
+  },
+  {
+   "id": "284052",
+   "title": "Doctor Strange",
+   "year": 2016,
+   "date": "2016-10-25",
+   "poster": "posters/mcu/284052.jpg"
+  },
+  {
+   "id": "283995",
+   "title": "Guardians of the Galaxy Vol. 2",
+   "year": 2017,
+   "date": "2017-04-25",
+   "poster": "posters/mcu/283995.jpg"
+  },
+  {
+   "id": "315635",
+   "title": "Spider-Man: Homecoming",
+   "year": 2017,
+   "date": "2017-07-05",
+   "poster": "posters/mcu/315635.jpg"
+  },
+  {
+   "id": "284053",
+   "title": "Thor: Ragnarok",
+   "year": 2017,
+   "date": "2017-10-24",
+   "poster": "posters/mcu/284053.jpg"
+  },
+  {
+   "id": "284054",
+   "title": "Black Panther",
+   "year": 2018,
+   "date": "2018-02-13",
+   "poster": "posters/mcu/284054.jpg"
+  },
+  {
+   "id": "299536",
+   "title": "Avengers: Infinity War",
+   "year": 2018,
+   "date": "2018-04-25",
+   "poster": "posters/mcu/299536.jpg"
+  },
+  {
+   "id": "363088",
+   "title": "Ant-Man and the Wasp",
+   "year": 2018,
+   "date": "2018-07-04",
+   "poster": "posters/mcu/363088.jpg"
+  },
+  {
+   "id": "299537",
+   "title": "Captain Marvel",
+   "year": 2019,
+   "date": "2019-03-06",
+   "poster": "posters/mcu/299537.jpg"
+  },
+  {
+   "id": "299534",
+   "title": "Avengers: Endgame",
+   "year": 2019,
+   "date": "2019-04-24",
+   "poster": "posters/mcu/299534.jpg"
+  },
+  {
+   "id": "429617",
+   "title": "Spider-Man: Far From Home",
+   "year": 2019,
+   "date": "2019-06-28",
+   "poster": "posters/mcu/429617.jpg"
+  },
+  {
+   "id": "497698",
+   "title": "Black Widow",
+   "year": 2021,
+   "date": "2021-07-07",
+   "poster": "posters/mcu/497698.jpg"
+  },
+  {
+   "id": "566525",
+   "title": "Shang-Chi and the Legend of the Ten Rings",
+   "year": 2021,
+   "date": "2021-09-01",
+   "poster": "posters/mcu/566525.jpg"
+  },
+  {
+   "id": "524434",
+   "title": "Eternals",
+   "year": 2021,
+   "date": "2021-11-03",
+   "poster": "posters/mcu/524434.jpg"
+  },
+  {
+   "id": "634649",
+   "title": "Spider-Man: No Way Home",
+   "year": 2021,
+   "date": "2021-12-15",
+   "poster": "posters/mcu/634649.jpg"
+  },
+  {
+   "id": "453395",
+   "title": "Doctor Strange in the Multiverse of Madness",
+   "year": 2022,
+   "date": "2022-05-04",
+   "poster": "posters/mcu/453395.jpg"
+  },
+  {
+   "id": "616037",
+   "title": "Thor: Love and Thunder",
+   "year": 2022,
+   "date": "2022-07-06",
+   "poster": "posters/mcu/616037.jpg"
+  },
+  {
+   "id": "505642",
+   "title": "Black Panther: Wakanda Forever",
+   "year": 2022,
+   "date": "2022-11-09",
+   "poster": "posters/mcu/505642.jpg"
+  },
+  {
+   "id": "640146",
+   "title": "Ant-Man and the Wasp: Quantumania",
+   "year": 2023,
+   "date": "2023-02-15",
+   "poster": "posters/mcu/640146.jpg"
+  },
+  {
+   "id": "447365",
+   "title": "Guardians of the Galaxy Vol. 3",
+   "year": 2023,
+   "date": "2023-05-03",
+   "poster": "posters/mcu/447365.jpg"
+  },
+  {
+   "id": "609681",
+   "title": "The Marvels",
+   "year": 2023,
+   "date": "2023-11-08",
+   "poster": "posters/mcu/609681.jpg"
+  },
+  {
+   "id": "533535",
+   "title": "Deadpool & Wolverine",
+   "year": 2024,
+   "date": "2024-07-24",
+   "poster": "posters/mcu/533535.jpg"
+  },
+  {
+   "id": "822119",
+   "title": "Captain America: Brave New World",
+   "year": 2025,
+   "date": "2025-02-12",
+   "poster": "posters/mcu/822119.jpg"
+  },
+  {
+   "id": "986056",
+   "title": "Thunderbolts*",
+   "year": 2025,
+   "date": "2025-04-30",
+   "poster": "posters/mcu/986056.jpg"
+  },
+  {
+   "id": "617126",
+   "title": "The Fantastic 4: First Steps",
+   "year": 2025,
+   "date": "2025-07-23",
+   "poster": "posters/mcu/617126.jpg"
+  },
+  {
+   "id": "969681",
+   "title": "Spider-Man: Brand New Day",
+   "year": 2026,
+   "date": "2026-07-29",
+   "poster": "posters/mcu/969681.jpg"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-list="disney">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Movie Ranker</title>
+<script>
+	// pick the list theme before anything paints
+	(function () {
+		var lists = ["disney", "pixar", "mcu"];
+		var k = location.hash.replace("#", "");
+		if (lists.indexOf(k) < 0) { try { k = localStorage.getItem("movie-ranker-list"); } catch (e) {} }
+		if (lists.indexOf(k) < 0) k = "disney";
+		document.documentElement.setAttribute("data-list", k);
+		// favicon: a clapperboard with a star, in the list's colors
+		var COLORS = { disney: ["#121a3f", "#f3cf7a"], pixar: ["#1f6fd1", "#ffc928"], mcu: ["#18151a", "#ec1d24"] };
+		window.movieRankerIcon = function (list) {
+			var c = COLORS[list] || COLORS.disney, b = c[0], a = c[1];
+			var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" +
+				"<g transform='rotate(-16 4 13)'><rect x='3' y='6.5' width='26' height='6' rx='1.5' fill='" + b + "'/>" +
+				"<path d='M8 6.5h4l-3 6H5zM16 6.5h4l-3 6h-4zM24 6.5h4l-3 6h-4z' fill='" + a + "'/></g>" +
+				"<rect x='3' y='13.5' width='26' height='16' rx='3' fill='" + b + "'/>" +
+				"<polygon points='16,16.6 17.6,20 21.3,20.4 18.5,22.9 19.3,26.6 16,24.7 12.7,26.6 13.5,22.9 10.7,20.4 14.4,20' fill='" + a + "'/></svg>";
+			return "data:image/svg+xml," + encodeURIComponent(svg);
+		};
+		var link = document.createElement("link");
+		link.rel = "icon";
+		link.id = "favicon";
+		link.href = window.movieRankerIcon(k);
+		document.head.appendChild(link);
+	})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Fredoka:wght@500;600&family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<div class="gallery" id="gallery" aria-hidden="true">
+	<div class="gcol left"><div class="gtrack"></div></div>
+	<div class="gcol right"><div class="gtrack"></div></div>
+</div>
+
+<div class="wrap">
+	<header class="top">
+		<h1 class="display" id="homeTitle" title="Back to the start screen">Movie Ranker</h1>
+		<div class="sub" id="subline">Two movies at a time. Crown your favorite.</div>
+		<div class="flourish">✦</div>
+	</header>
+
+	<div class="loading" id="loading">Rolling the film…</div>
+
+	<section class="screen" id="setup">
+		<div class="panel intro">
+			<p class="intro-copy" id="introCopy"></p>
+			<div class="opts">
+				<div class="opt">
+					<label>Rank</label>
+					<div class="seg" id="listSeg"><span class="thumb"></span><button data-v="disney"><span class="long">Disney Animation</span><span class="short">Disney</span></button><button data-v="pixar">Pixar</button><button data-v="mcu">Marvel</button></div>
+				</div>
+				<div class="opt">
+					<label>Find your</label>
+					<div class="seg" id="modeSeg"><span class="thumb"></span><button data-v="winner">#1</button><button data-v="top10">Top 10</button><button data-v="all">All</button></div>
+				</div>
+			</div>
+			<div class="mode-hint" id="modeHint"></div>
+			<div class="seen-note" id="seenNote"></div>
+			<button class="btn accent begin" id="beginBtn">Begin</button>
+		</div>
+	</section>
+
+	<section class="screen" id="seen"><div id="seenWrap"></div></section>
+
+	<section class="screen" id="arena">
+		<div class="arena-grid">
+			<div>
+				<div class="panel stage-bar">
+					<button class="icon-btn" id="homeBtn" aria-label="Back to the start screen" title="Back to the start screen">←</button>
+					<div class="stage-title display" id="stageTitle"></div>
+					<div class="stage-right">
+						<div>
+							<div class="stage-count" id="stageCount"></div>
+							<div class="stage-track"><div class="stage-fill" id="stageFill"></div></div>
+						</div>
+						<button class="btn ghost small" id="undoBtn">Undo</button>
+					</div>
+				</div>
+				<div class="duel" id="duel"></div>
+			</div>
+			<aside class="panel board">
+				<h3 class="display">The Standings</h3>
+				<div class="hint">Spots fill in as they're decided.</div>
+				<div id="standings"></div>
+				<div class="board-foot">
+					<button class="btn" id="finishBtn">See results</button>
+					<button class="btn" id="resetBtn">Start over</button>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="screen" id="finale">
+		<div class="panel finale-card">
+			<div class="eyebrow" id="finaleEyebrow"></div>
+			<h2 class="display" id="finaleTitle"></h2>
+			<div class="finale-note" id="finaleNote"></div>
+			<div id="finaleTop"></div>
+			<div class="finale-list" id="finaleList"></div>
+			<div class="actions">
+				<button class="btn accent" id="moreBtn">Find 5 more</button>
+				<button class="btn" id="shareBtn">Share image</button>
+				<button class="btn" id="copyBtn">Copy list</button>
+				<button class="btn" id="resetBtn2">Start over</button>
+			</div>
+			<button class="text-link" id="undoBtn2">Undo last pick</button>
+		</div>
+	</section>
+</div>
+
+<footer class="credit">Posters and film data from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="panel modal" id="shareModal" role="dialog" aria-label="Share image">
+	<div class="preview" id="sharePreview"></div>
+	<div class="row-btns">
+		<a class="btn accent" id="shareDownload" download="my-ranking.png" href="#">Download</a>
+		<button class="btn" id="shareCopy">Copy</button>
+		<button class="btn ghost" id="shareClose">Close</button>
+	</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

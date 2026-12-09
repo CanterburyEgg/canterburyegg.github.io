@@ -1,0 +1,224 @@
+{
+ "key": "pixar",
+ "name": "Pixar",
+ "updated": "2026-12-08",
+ "films": [
+  {
+   "id": "862",
+   "title": "Toy Story",
+   "year": 1995,
+   "date": "1995-11-22",
+   "poster": "posters/pixar/862.jpg"
+  },
+  {
+   "id": "9487",
+   "title": "A Bug's Life",
+   "year": 1998,
+   "date": "1998-11-25",
+   "poster": "posters/pixar/9487.jpg"
+  },
+  {
+   "id": "863",
+   "title": "Toy Story 2",
+   "year": 1999,
+   "date": "1999-10-30",
+   "poster": "posters/pixar/863.jpg"
+  },
+  {
+   "id": "585",
+   "title": "Monsters, Inc.",
+   "year": 2001,
+   "date": "2001-11-01",
+   "poster": "posters/pixar/585.jpg"
+  },
+  {
+   "id": "12",
+   "title": "Finding Nemo",
+   "year": 2003,
+   "date": "2003-05-30",
+   "poster": "posters/pixar/12.jpg"
+  },
+  {
+   "id": "9806",
+   "title": "The Incredibles",
+   "year": 2004,
+   "date": "2004-10-27",
+   "poster": "posters/pixar/9806.jpg"
+  },
+  {
+   "id": "920",
+   "title": "Cars",
+   "year": 2006,
+   "date": "2006-06-08",
+   "poster": "posters/pixar/920.jpg"
+  },
+  {
+   "id": "2062",
+   "title": "Ratatouille",
+   "year": 2007,
+   "date": "2007-06-28",
+   "poster": "posters/pixar/2062.jpg"
+  },
+  {
+   "id": "10681",
+   "title": "WALL·E",
+   "year": 2008,
+   "date": "2008-06-26",
+   "poster": "posters/pixar/10681.jpg"
+  },
+  {
+   "id": "14160",
+   "title": "Up",
+   "year": 2009,
+   "date": "2009-05-28",
+   "poster": "posters/pixar/14160.jpg"
+  },
+  {
+   "id": "10193",
+   "title": "Toy Story 3",
+   "year": 2010,
+   "date": "2010-06-16",
+   "poster": "posters/pixar/10193.jpg"
+  },
+  {
+   "id": "49013",
+   "title": "Cars 2",
+   "year": 2011,
+   "date": "2011-06-11",
+   "poster": "posters/pixar/49013.jpg"
+  },
+  {
+   "id": "62177",
+   "title": "Brave",
+   "year": 2012,
+   "date": "2012-06-21",
+   "poster": "posters/pixar/62177.jpg"
+  },
+  {
+   "id": "62211",
+   "title": "Monsters University",
+   "year": 2013,
+   "date": "2013-06-19",
+   "poster": "posters/pixar/62211.jpg"
+  },
+  {
+   "id": "150540",
+   "title": "Inside Out",
+   "year": 2015,
+   "date": "2015-06-17",
+   "poster": "posters/pixar/150540.jpg"
+  },
+  {
+   "id": "105864",
+   "title": "The Good Dinosaur",
+   "year": 2015,
+   "date": "2015-11-14",
+   "poster": "posters/pixar/105864.jpg"
+  },
+  {
+   "id": "127380",
+   "title": "Finding Dory",
+   "year": 2016,
+   "date": "2016-06-16",
+   "poster": "posters/pixar/127380.jpg"
+  },
+  {
+   "id": "260514",
+   "title": "Cars 3",
+   "year": 2017,
+   "date": "2017-06-15",
+   "poster": "posters/pixar/260514.jpg"
+  },
+  {
+   "id": "354912",
+   "title": "Coco",
+   "year": 2017,
+   "date": "2017-10-27",
+   "poster": "posters/pixar/354912.jpg"
+  },
+  {
+   "id": "260513",
+   "title": "Incredibles 2",
+   "year": 2018,
+   "date": "2018-06-14",
+   "poster": "posters/pixar/260513.jpg"
+  },
+  {
+   "id": "301528",
+   "title": "Toy Story 4",
+   "year": 2019,
+   "date": "2019-06-19",
+   "poster": "posters/pixar/301528.jpg"
+  },
+  {
+   "id": "508439",
+   "title": "Onward",
+   "year": 2020,
+   "date": "2020-02-29",
+   "poster": "posters/pixar/508439.jpg"
+  },
+  {
+   "id": "508442",
+   "title": "Soul",
+   "year": 2020,
+   "date": "2020-12-25",
+   "poster": "posters/pixar/508442.jpg"
+  },
+  {
+   "id": "508943",
+   "title": "Luca",
+   "year": 2021,
+   "date": "2021-06-17",
+   "poster": "posters/pixar/508943.jpg"
+  },
+  {
+   "id": "508947",
+   "title": "Turning Red",
+   "year": 2022,
+   "date": "2022-03-10",
+   "poster": "posters/pixar/508947.jpg"
+  },
+  {
+   "id": "718789",
+   "title": "Lightyear",
+   "year": 2022,
+   "date": "2022-06-15",
+   "poster": "posters/pixar/718789.jpg"
+  },
+  {
+   "id": "976573",
+   "title": "Elemental",
+   "year": 2023,
+   "date": "2023-06-14",
+   "poster": "posters/pixar/976573.jpg"
+  },
+  {
+   "id": "1022789",
+   "title": "Inside Out 2",
+   "year": 2024,
+   "date": "2024-06-11",
+   "poster": "posters/pixar/1022789.jpg"
+  },
+  {
+   "id": "1022787",
+   "title": "Elio",
+   "year": 2025,
+   "date": "2025-06-18",
+   "poster": "posters/pixar/1022787.jpg"
+  },
+  {
+   "id": "1327819",
+   "title": "Hoppers",
+   "year": 2026,
+   "date": "2026-03-04",
+   "poster": "posters/pixar/1327819.jpg"
+  },
+  {
+   "id": "1084244",
+   "title": "Toy Story 5",
+   "year": 2026,
+   "date": "2026-06-17",
+   "poster": "posters/pixar/1084244.jpg"
+  }
+ ]
+}
