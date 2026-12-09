@@ -57191,7 +57191,7 @@
   },
   "mercury": {
     "title": "Mercury, the Winged Messenger (Gustav Holst)",
-    "sidecar_sha256": "154dd879e77749b16a35fe2e17e66508b5412d61da7798a0cc37a8f9ce80fc2d",
+    "sidecar_sha256": "16c62e00dce5894275bf1df7d00dcb19db0b4dee10370062c06c773189a9f115",
     "mode": "4k:more",
     "notes": [
       {
@@ -67005,8 +67005,8 @@
         "isChordPartner": false
       },
       {
-        "time": 217.6639,
-        "endTime": 217.6639,
+        "time": 217.7114,
+        "endTime": 217.7114,
         "type": "tap",
         "lane": 1,
         "midi": 93,
@@ -67014,8 +67014,8 @@
         "isChordPartner": false
       },
       {
-        "time": 217.8032,
-        "endTime": 217.8032,
+        "time": 217.8563,
+        "endTime": 217.8563,
         "type": "tap",
         "lane": 0,
         "midi": 89,
@@ -67023,8 +67023,8 @@
         "isChordPartner": false
       },
       {
-        "time": 218.1515,
-        "endTime": 218.1515,
+        "time": 218.1071,
+        "endTime": 218.1071,
         "type": "tap",
         "lane": 0,
         "midi": 72,
@@ -67032,8 +67032,8 @@
         "isChordPartner": false
       },
       {
-        "time": 218.314,
-        "endTime": 218.314,
+        "time": 218.2773,
+        "endTime": 218.2773,
         "type": "tap",
         "lane": 0,
         "midi": 72,
@@ -67059,8 +67059,8 @@
         "isChordPartner": false
       },
       {
-        "time": 218.6623,
-        "endTime": 219.3915,
+        "time": 218.7053,
+        "endTime": 219.4345,
         "type": "hold",
         "lane": 1,
         "midi": 73,
@@ -67068,8 +67068,8 @@
         "isChordPartner": false
       },
       {
-        "time": 219.5215,
-        "endTime": 219.5215,
+        "time": 219.5645,
+        "endTime": 219.5645,
         "type": "tap",
         "lane": 2,
         "midi": 85,
@@ -67077,8 +67077,8 @@
         "isChordPartner": false
       },
       {
-        "time": 219.7856,
-        "endTime": 219.7856,
+        "time": 219.8219,
+        "endTime": 219.8219,
         "type": "tap",
         "lane": 2,
         "midi": 85,
@@ -67086,8 +67086,8 @@
         "isChordPartner": false
       },
       {
-        "time": 220.0425,
-        "endTime": 220.0425,
+        "time": 220.0831,
+        "endTime": 220.0831,
         "type": "tap",
         "lane": 3,
         "midi": 87,
@@ -67095,8 +67095,8 @@
         "isChordPartner": false
       },
       {
-        "time": 220.2993,
-        "endTime": 220.2993,
+        "time": 220.3573,
+        "endTime": 220.3573,
         "type": "tap",
         "lane": 2,
         "midi": 85,
@@ -67104,8 +67104,8 @@
         "isChordPartner": false
       },
       {
-        "time": 220.4386,
-        "endTime": 220.4386,
+        "time": 220.4942,
+        "endTime": 220.4942,
         "type": "tap",
         "lane": 1,
         "midi": 83,
@@ -67113,8 +67113,8 @@
         "isChordPartner": false
       },
       {
-        "time": 220.5547,
-        "endTime": 220.5547,
+        "time": 220.6141,
+        "endTime": 220.6141,
         "type": "tap",
         "lane": 0,
         "midi": 82,
@@ -67122,8 +67122,8 @@
         "isChordPartner": false
       },
       {
-        "time": 220.6824,
-        "endTime": 220.6824,
+        "time": 220.7431,
+        "endTime": 220.7431,
         "type": "tap",
         "lane": 2,
         "midi": 83,
@@ -67131,8 +67131,8 @@
         "isChordPartner": false
       },
       {
-        "time": 220.8218,
-        "endTime": 220.8218,
+        "time": 220.8706,
+        "endTime": 220.8706,
         "type": "tap",
         "lane": 3,
         "midi": 85,
@@ -67176,8 +67176,8 @@
         "isChordPartner": false
       },
       {
-        "time": 221.6925,
-        "endTime": 221.6925,
+        "time": 221.7182,
+        "endTime": 221.7182,
         "type": "tap",
         "lane": 1,
         "midi": 70,
@@ -67284,8 +67284,8 @@
         "isChordPartner": false
       },
       {
-        "time": 224.0493,
-        "endTime": 224.0493,
+        "time": 224.0145,
+        "endTime": 224.0145,
         "type": "tap",
         "lane": 0,
         "midi": 79,
@@ -67293,8 +67293,8 @@
         "isChordPartner": false
       },
       {
-        "time": 224.4552,
-        "endTime": 224.4552,
+        "time": 224.4157,
+        "endTime": 224.4157,
         "type": "tap",
         "lane": 2,
         "midi": 84,
@@ -67302,8 +67302,8 @@
         "isChordPartner": false
       },
       {
-        "time": 224.769,
-        "endTime": 224.769,
+        "time": 224.6948,
+        "endTime": 224.6948,
         "type": "tap",
         "lane": 2,
         "midi": 84,
@@ -67311,8 +67311,8 @@
         "isChordPartner": false
       },
       {
-        "time": 225.0522,
-        "endTime": 225.0522,
+        "time": 224.983,
+        "endTime": 224.983,
         "type": "tap",
         "lane": 3,
         "midi": 86,
@@ -67320,8 +67320,8 @@
         "isChordPartner": false
       },
       {
-        "time": 225.3354,
-        "endTime": 225.3354,
+        "time": 225.246,
+        "endTime": 225.246,
         "type": "tap",
         "lane": 2,
         "midi": 84,
@@ -67329,8 +67329,8 @@
         "isChordPartner": false
       },
       {
-        "time": 225.4771,
-        "endTime": 225.4771,
+        "time": 225.382,
+        "endTime": 225.382,
         "type": "tap",
         "lane": 1,
         "midi": 82,
@@ -67338,8 +67338,8 @@
         "isChordPartner": false
       },
       {
-        "time": 225.6187,
-        "endTime": 225.6187,
+        "time": 225.5095,
+        "endTime": 225.5095,
         "type": "tap",
         "lane": 0,
         "midi": 81,
@@ -67347,8 +67347,8 @@
         "isChordPartner": false
       },
       {
-        "time": 225.7603,
-        "endTime": 225.7603,
+        "time": 225.632,
+        "endTime": 225.632,
         "type": "tap",
         "lane": 2,
         "midi": 82,
@@ -67356,8 +67356,8 @@
         "isChordPartner": false
       },
       {
-        "time": 225.9019,
-        "endTime": 225.9019,
+        "time": 225.7734,
+        "endTime": 225.7734,
         "type": "tap",
         "lane": 3,
         "midi": 84,
@@ -67365,8 +67365,8 @@
         "isChordPartner": false
       },
       {
-        "time": 226.0315,
-        "endTime": 226.0315,
+        "time": 225.8896,
+        "endTime": 225.8896,
         "type": "tap",
         "lane": 2,
         "midi": 82,
@@ -67374,8 +67374,8 @@
         "isChordPartner": false
       },
       {
-        "time": 226.1673,
-        "endTime": 226.1673,
+        "time": 226.0385,
+        "endTime": 226.0385,
         "type": "tap",
         "lane": 1,
         "midi": 81,
@@ -67383,8 +67383,8 @@
         "isChordPartner": false
       },
       {
-        "time": 226.3749,
-        "endTime": 226.3749,
+        "time": 226.3115,
+        "endTime": 226.3115,
         "type": "tap",
         "lane": 0,
         "midi": 77,
@@ -67392,8 +67392,8 @@
         "isChordPartner": false
       },
       {
-        "time": 226.6456,
-        "endTime": 226.6456,
+        "time": 226.5904,
+        "endTime": 226.5904,
         "type": "tap",
         "lane": 1,
         "midi": 79,
@@ -67464,8 +67464,8 @@
         "isChordPartner": false
       },
       {
-        "time": 228.2289,
-        "endTime": 228.2289,
+        "time": 228.2583,
+        "endTime": 228.2583,
         "type": "tap",
         "lane": 3,
         "midi": 84,

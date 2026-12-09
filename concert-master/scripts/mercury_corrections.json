@@ -367,13 +367,6 @@
       "to": 228.2583,
       "keep_length": true,
       "why": "3:37.7-3:49.0: placed from the user's taps (three passes, the tapping lag of 17 ms taken off; only notes off by 25 ms+ the same way every pass). The chart ran 40-60 ms early at 3:39.5-3:40.8 and 40-130 ms late through the 3:44.5 statement (the alignment stretched it). User, Dec 9: 'Mercury at 3:42~ feels mis-timed' / 'I think we can just pin these notes'."
-    },
-    {
-      "score_start": 193.6475,
-      "midi": 67,
-      "to": 228.9576,
-      "keep_length": true,
-      "why": "3:37.7-3:49.0: placed from the user's taps (three passes, the tapping lag of 17 ms taken off; only notes off by 25 ms+ the same way every pass). The chart ran 40-60 ms early at 3:39.5-3:40.8 and 40-130 ms late through the 3:44.5 statement (the alignment stretched it). User, Dec 9: 'Mercury at 3:42~ feels mis-timed' / 'I think we can just pin these notes'."
     }
   ],
   "thin": [],
