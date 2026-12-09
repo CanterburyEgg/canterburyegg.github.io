@@ -19,6 +19,8 @@ def run(ns):
     # straight into a full-band chord hit, is the accompaniment's pickup, not the tune: the ear hears the hit (Arabesque
     # 2:35.6: the clarinets' and horns' 72 under the big chord at 2:35.96).
     hit_t = [h[0] for h in chord_hits if len(h) == 3]
+    warped = ns.get("warped")
+    aligned = isinstance(warped, list) and len(warped) == len(melody_out)
     for k_d in range(len(melody_out) - 2, 0, -1):
         a_d, b_d, c_d = melody_out[k_d - 1], melody_out[k_d], melody_out[k_d + 1]
         if (
@@ -29,6 +31,8 @@ def run(ns):
             and any(abs(t - float(c_d[0])) < 0.03 for t in hit_t)
         ):
             del melody_out[k_d]
+            if aligned:
+                del warped[k_d]  # (keep the score-side list index-aligned: the layout clock and the timemap read it)
     if chord_hits:
         print(f"    -> {len(chord_hits)} ensemble chord hits")
 

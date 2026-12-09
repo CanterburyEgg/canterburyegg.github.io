@@ -770,7 +770,81 @@ export function hydrateSidecarFeatures(sidecar, audioBuffer) {
     counterNotes: sidecar.counterNotes || [], // a second line for the other hand (two_hands corrections): [start, end, midi]
     // how strong each melody note's place in the bar is (0 downbeat, 1 beat, 2 half beat, 3 smaller, -1 unknown), for Easy
     beatLevels: Array.isArray(sidecar.beatLevels) && sidecar.beatLevels.length === (sidecar.melodyNotes || []).length ? sidecar.beatLevels : null,
+    // the time each melody note's keys are laid out at, where it differs from where it's played (see onLayoutClock)
+    layoutTimes: Array.isArray(sidecar.layoutTimes) && sidecar.layoutTimes.length === (sidecar.melodyNotes || []).length ? sidecar.layoutTimes : null,
+    layoutEnds: Array.isArray(sidecar.layoutEnds) && sidecar.layoutEnds.length === (sidecar.melodyNotes || []).length ? sidecar.layoutEnds : null,
   };
+}
+
+/**
+ * The layout clock: a note the build has moved only to even out its rhythm (statements_written_rhythm) is laid out at
+ * the time it had before, then played at its new time -- so tidying a statement's timing never re-keys it. The keys
+ * were tuned against the band's measured timing; laying them out on the written rhythm instead re-keyed hundreds of
+ * approved notes (user, Dec 9, Arabesque 1:23: "the previous variant of this melody felt WAY closer to what I was
+ * actually hearing"). layoutTimes: index-aligned with melodyNotes; absent when no note moved.
+ */
+function onLayoutClock(features, build) {
+  const lt = features.layoutTimes;
+  const mel = features.melodyNotes;
+  if (!lt || !mel.length) return build(features);
+  const pairs = mel.map((r, i) => [+r[0], +lt[i]]).filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b)).sort((x, y) => x[0] - y[0]);
+  const xs = [];
+  const ys = [];
+  for (const [a, b] of pairs) {
+    if (xs.length && (a <= xs[xs.length - 1] + 1e-6 || b <= ys[ys.length - 1] + 1e-6)) continue;
+    xs.push(a);
+    ys.push(b);
+  }
+  if (xs.length < 2) return build(features);
+  const interp = (from, to) => (t) => {
+    if (t <= from[0]) return t + (to[0] - from[0]);
+    const n = from.length;
+    if (t >= from[n - 1]) return t + (to[n - 1] - from[n - 1]);
+    let lo = 0;
+    let hi = n - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (from[mid] <= t) lo = mid;
+      else hi = mid;
+    }
+    return to[lo] + ((to[hi] - to[lo]) * (t - from[lo])) / (from[hi] - from[lo]);
+  };
+  const toW = interp(xs, ys); // played time -> layout time
+  const toB = interp(ys, xs); // layout time -> played time
+  const shift = (r, a, b) => {
+    const out = r.slice();
+    out[a] = toW(+r[a]);
+    if (b !== undefined && out.length > b) out[b] = Math.max(out[a] + 0.01, +r[b] + (out[a] - +r[a]));
+    return out;
+  };
+  const melW = mel.map((r, i) => {
+    const out = r.slice();
+    out[0] = +lt[i];
+    out[1] = Math.max(out[0] + 0.01, features.layoutEnds ? +features.layoutEnds[i] : +r[1] + (out[0] - +r[0]));
+    if (out.length > 10 && +out[10] > 0) out[10] = toW(+out[10]);
+    return out;
+  });
+  const fW = {
+    ...features,
+    melodyNotes: melW,
+    impacts: (features.impacts || []).map((r) => shift(r, 0)),
+    chordNotes: (features.chordNotes || []).map((r) => shift(r, 0, 1)),
+    chordHits: (features.chordHits || []).map((r) => shift(r, 0)),
+    counterNotes: (features.counterNotes || []).map((r) => shift(r, 0, 1)),
+    noGhostWindows: (features.noGhostWindows || []).map(([a, b]) => [toW(a), toW(b)]),
+  };
+  const chart = build(fW);
+  for (const n of chart.notes) {
+    const t0 = toB(n.time);
+    const t1 = n.endTime > n.time ? toB(n.endTime) : t0;
+    n.time = t0;
+    n.endTime = Math.max(t0, t1);
+    if (n.duration !== undefined) n.duration = n.endTime - n.time;
+    if (n.trill && Number.isFinite(n.trill.start)) n.trill.start = toB(n.trill.start);
+    if (Number.isFinite(n.trillStart)) n.trillStart = toB(n.trillStart);
+  }
+  chart.notes.sort((a, b) => a.time - b.time);
+  return chart;
 }
 
 /**
@@ -1498,7 +1572,7 @@ function runLayoutRules(notes, lanes, ctx) {
 
 export function buildChart(features, { keyMode = '4k', density = 'fewer' } = {}) {
   if (features.isNeuralSidecar) {
-    return buildChartFromSidecar(features, { keyMode, density });
+    return onLayoutClock(features, (f) => buildChartFromSidecar(f, { keyMode, density }));
   }
   const mode = KEY_MODES[keyMode] || KEY_MODES['4k'];
   const lanes = mode.lanes;
@@ -5258,6 +5332,7 @@ function applyQuickCellsInPitchOrder(notes, lanes) {
     i += 4 * r;
   }
 }
+
 
 /**
  * One key per note in a figure: inside a quick figure (4+ notes, each within 0.3s of the last), a note that comes

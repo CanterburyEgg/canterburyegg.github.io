@@ -135,9 +135,16 @@ function sameNote(a, b) {
   return a.lane === b.lane && a.type === b.type && Math.abs(a.time - b.time) <= MATCH_TOL && Math.abs(a.endTime - b.endTime) <= 0.02;
 }
 
-function markDiffs(oldN, newN) {
-  oldN.forEach((o) => (o.diff = newN.some((n) => sameNote(o, n)) ? null : 'removed'));
-  newN.forEach((n) => (n.diff = oldN.some((o) => sameNote(o, n)) ? null : 'added'));
+// keysOnly (a clip's "keysOnly": true): a note counts as changed only if its key or tap/hold changed -- the same note
+// a little earlier or later (same pitch, within 0.15s) is unchanged, for reviewing a key change without timing noise
+function sameKeys(a, b) {
+  return a.midi === b.midi && Math.abs(a.time - b.time) <= 0.15 && a.lane === b.lane && a.type === b.type && Boolean(a.isChordPartner) === Boolean(b.isChordPartner);
+}
+
+function markDiffs(oldN, newN, keysOnly = false) {
+  const same = keysOnly ? sameKeys : sameNote;
+  oldN.forEach((o) => (o.diff = newN.some((n) => same(o, n)) ? null : 'removed'));
+  newN.forEach((n) => (n.diff = oldN.some((o) => same(o, n)) ? null : 'added'));
 }
 
 // rv: optional rules version to force (clips.json "rulesVersion"), e.g. to preview a locked song on the unified rules
@@ -177,6 +184,7 @@ async function currentChart(songId, rv, tryRules, src) {
 
 // A clip with "part" plays that section's chart; "baseSidecar" (optional) is an earlier build of it for the left side
 function partSrc(clip) {
+  if (clip.sidecar) return clip.sidecar; // (a candidate build of the whole song, e.g. a rule under review)
   if (!clip.part) return undefined;
   return trackFor(clip.song).sidecarUrl.split('?')[0].replace(/\.cadenza\.json$/, `.${clip.part}.cadenza.json`);
 }
@@ -398,7 +406,7 @@ function renderClipList() {
       c.diffCount !== undefined
         ? `<span class="diffs${c.diffCount === 0 ? ' zero' : ''}">${c.diffCount === 0 ? 'no change' : `${c.diffCount} changed`}</span>`
         : ''
-    }<span class="l">${c.label}</span><span class="i">${c.issue || ''}</span>`;
+    }<span class="s">${trackFor(c.song)?.title || c.song}${c.part ? ` · ${c.part.replace(/-/g, ' ')}` : ''}</span><span class="l">${c.label}</span><span class="i">${c.issue || ''}</span>`;
     b.addEventListener('click', () => selectClip(i, true));
     els.clips.appendChild(b);
   });
@@ -452,7 +460,7 @@ async function selectClip(i, autoplay) {
   if (clip.baseSidecar || clip.part) els.oldLabel.textContent = clip.baseSidecar ? 'Earlier build of this part' : 'No earlier build';
   else renderRef();
   state.newNotes = clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, partSrc(clip)), clip);
-  markDiffs(state.oldNotes, state.newNotes);
+  markDiffs(state.oldNotes, state.newNotes, Boolean(clip.keysOnly));
   applyPins(state.newNotes, clip.song);
   state.tapClaimed = new Set();
   state.sel = state.pinMode ? primaryIdx(-1, 1) : -1;
@@ -823,7 +831,7 @@ async function countAllDiffs() {
     if (!c.part && !refSnapshot()[c.song]) continue;
     const o = await leftNotes(c);
     const n = clipNotes(await currentChart(c.song, c.rulesVersion, c.tryRules, partSrc(c)), c);
-    markDiffs(o, n);
+    markDiffs(o, n, Boolean(c.keysOnly));
     c.diffCount = o.filter((x) => x.diff).length + n.filter((x) => x.diff).length;
   }
   renderClipList();

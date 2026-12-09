@@ -83,6 +83,7 @@ kbd {
   color: var(--gold);
 }
 
+.clip .s { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
 .clip .l { display: block; font-size: 0.86rem; font-weight: 600; }
 .clip .i { display: block; font-size: 0.7rem; color: var(--muted); }
 .clip .diffs { float: right; font-size: 0.68rem; font-weight: 700; color: var(--added); }

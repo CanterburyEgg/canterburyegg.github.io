@@ -10,23 +10,11 @@ import json
 import os
 
 
-def run(ns):
-    if not os.environ.get("CM_SECTION"):
-        return
-    mo, audio_path = ns.get("melody_out"), ns.get("audio_path")
-    if not isinstance(mo, list) or audio_path is None:
-        return
-    full_path = audio_path.with_suffix(".cadenza.json")
-    if not full_path.exists():
-        return
-    # first, the full chart's clock (<recording>.timemap.json, written by the full build): each note goes where its
-    # score time falls on the full chart's own score-to-recording line
-    tm_path = audio_path.with_suffix(".timemap.json")
-    warped = ns.get("warped")
-    if tm_path.exists() and isinstance(warped, list) and len(warped) == len(mo):
-        pairs = json.loads(tm_path.read_text(encoding="utf-8"))
+def _place(mo, warped, tm_pairs, full):
+    """Puts the section's notes on the full chart's clock (tm_pairs: (score, audio)) and its note times (full)."""
+    if tm_pairs and isinstance(warped, list) and len(warped) == len(mo):
         xs, ys = [], []
-        for s_, a_ in pairs:
+        for s_, a_ in tm_pairs:
             if xs and s_ <= xs[-1] + 1e-4:
                 continue
             if ys and a_ < ys[-1]:
@@ -56,8 +44,8 @@ def run(ns):
         order = sorted(range(len(mo)), key=lambda k: float(mo[k][0]))
         mo[:] = [mo[k] for k in order]
         warped[:] = [warped[k] for k in order]
-        print(f"    -> section notes on the full chart's clock: {moved} moved")
-    full = json.loads(full_path.read_text(encoding="utf-8")).get("melodyNotes", [])
+    else:
+        moved = None
     ft = [float(r[0]) for r in full]
     same = beat = 0
     for k, r in enumerate(mo):
@@ -105,4 +93,47 @@ def run(ns):
             continue
         r[0] = round(to, 4)
         r[1] = round(max(to + 0.04, float(r[1]) + d), 4)
+    return moved, same, beat
+
+
+def run(ns):
+    if not os.environ.get("CM_SECTION"):
+        return
+    mo, audio_path = ns.get("melody_out"), ns.get("audio_path")
+    if not isinstance(mo, list) or audio_path is None:
+        return
+    full_path = audio_path.with_suffix(".cadenza.json")
+    if not full_path.exists():
+        return
+    warped = ns.get("warped")
+    tm_path = audio_path.with_suffix(".timemap.json")
+    tm = json.loads(tm_path.read_text(encoding="utf-8")) if tm_path.exists() else []
+    payload = json.loads(full_path.read_text(encoding="utf-8"))
+    full = payload.get("melodyNotes", [])
+    # (the same placement on the full chart's layout clock -- its times from before evening out repeated statements --
+    # gives each section note the time its keys are laid out at, so the full chart's timing clean-up never re-keys a
+    # section either; user, Dec 9, Upper Winds locked: "consider this locked")
+    lt, le = payload.get("layoutTimes"), payload.get("layoutEnds")
+    lay = None
+    if isinstance(warped, list) and len(warped) == len(mo) and lt and le and len(lt) == len(full) == len(le):
+        import copy
+        for k, w in enumerate(warped):
+            w["_sft"] = k
+        mo_l, w_l = copy.deepcopy(mo), copy.deepcopy(warped)
+        full_l = [[lt[i], le[i]] + list(r[2:]) for i, r in enumerate(full)]
+        _place(mo_l, w_l, [(p[0], p[2] if len(p) > 2 else p[1]) for p in tm], full_l)
+        lay = {w["_sft"]: (float(r[0]), float(r[1])) for r, w in zip(mo_l, w_l)}
+    moved, same, beat = _place(mo, warped, [(p[0], p[1]) for p in tm], full)
+    if moved is not None:
+        print(f"    -> section notes on the full chart's clock: {moved} moved")
+    if lay is not None:
+        for r, w in zip(mo, warped):
+            k = w.pop("_sft", None)
+            if k is None or k not in lay:
+                continue
+            lt0, le0 = lay[k]
+            if abs(lt0 - float(r[0])) > 1e-4:
+                w["pre_rhythm_t"], w["rhythm_to"] = lt0, float(r[0])
+            if abs(le0 - float(r[1])) > 1e-4:
+                w["pre_rhythm_e"], w["rhythm_end"] = le0, float(r[1])
     print(f"    -> section timing from the full chart: {same} shared notes, {beat} on its beats")

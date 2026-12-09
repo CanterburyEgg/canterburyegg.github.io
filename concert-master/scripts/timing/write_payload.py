@@ -8,6 +8,31 @@ from pathlib import Path
 from timing import MISSING
 
 
+def _layout_times(mo, warped):
+    """Where each melody note's keys are laid out (index-aligned with melodyNotes): (starts, ends) -- its played start
+    and end, except around a note that statements_written_rhythm moved, where the times from before it are used, so
+    evening out a repeated statement never re-keys it or turns a hold into a tap (audio-engine.js onLayoutClock). None
+    when no note differs."""
+    if not isinstance(warped, list) or len(warped) != len(mo):
+        return None
+    out = [round(float(r[0]), 4) for r in mo]
+    ends = [round(float(r[1]), 4) for r in mo]
+    moved = 0
+    for k, w in enumerate(warped):
+        if "rhythm_to" in w and "pre_rhythm_t" in w and abs(out[k] - float(w["rhythm_to"])) < 1e-3:
+            out[k] = round(float(w["pre_rhythm_t"]), 4)
+            moved += 1
+        if "rhythm_end" in w and abs(float(mo[k][1]) - float(w["rhythm_end"])) < 1e-3:
+            # (its end too, as it was: the rule trims an end where the next note moved in)
+            ends[k] = round(float(w["pre_rhythm_e"]) + (out[k] - float(w.get("pre_rhythm_t", out[k]))), 4)
+    if not moved:
+        return None
+    for k in range(1, len(out)):
+        if out[k] <= out[k - 1] + 0.001:
+            out[k] = round(out[k - 1] + 0.001, 4)
+    return out, ends
+
+
 def run(ns):
     audio_path = ns.get('audio_path', MISSING)
     chord_hits = ns.get('chord_hits', MISSING)
@@ -64,6 +89,11 @@ def run(ns):
         payload["beatLevels"] = ns["beat_levels"]  # (beat_levels: index-aligned with melodyNotes, for Easy)
     if ns.get("song_end") is not None:
         payload["songEnd"] = round(float(ns["song_end"]), 3)  # (corrections_song_end: the game stops here)
+    lt = _layout_times(melody_out, ns.get("warped"))
+    if lt is None and isinstance(ns.get("warped"), list) and len(ns["warped"]) != len(melody_out):
+        print(f"    !! layout clock: melody {len(melody_out)} vs score rows {len(ns['warped'])}, laid out as played")
+    if lt is not None:
+        payload["layoutTimes"], payload["layoutEnds"] = lt
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, separators=(",", ":"))
     # (the full chart's clock: where each of its notes' score times landed in the recording, for section charts to
@@ -71,7 +101,10 @@ def run(ns):
     # mis-timed", the section's own alignment crammed the last bars that the full chart's rules had placed)
     warped_ = ns.get("warped")
     if not os.environ.get("CM_SECTION") and isinstance(warped_, list) and len(warped_) == len(melody_out):
-        pairs = sorted({(round(float(w.get("score_start", 0.0)), 4), round(float(r[0]), 4)) for w, r in zip(warped_, melody_out)})
+        lay = lt[0] if lt is not None else [float(r[0]) for r in melody_out]
+        # (score time, played time, layout time: the section charts lay their keys out on the full chart's layout clock)
+        pairs = sorted({(round(float(w.get("score_start", 0.0)), 4), round(float(r[0]), 4), round(float(l_), 4))
+                        for w, r, l_ in zip(warped_, melody_out, lay)})
         tm_path = Path(str(out_path).replace(".cadenza.json", ".timemap.json"))
         with open(tm_path, "w", encoding="utf-8") as f:
             json.dump(pairs, f, separators=(",", ":"))
