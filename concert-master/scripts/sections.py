@@ -815,6 +815,93 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                 pick = min(runners, key=lambda p: ("piccolo" in p.lower(), -max(int(n["midi"]) for n in info[p][j][0])))
                 choice[x][j] = (pick, "counter")
 
+    # 6. woodwinds down in the brass's octave, doubling what another chart already plays, note for note in the same
+    # octave, can't be heard: Upper Winds takes a woodwind part with the line in another octave if there is one, else
+    # drops out -- user, Dec 9, Sevens 1:40: the clarinets and altos double the horns' lick at F4, "drop out if the
+    # woodwind part is doubled by another chart, already playing that part, IN THE SAME OCTAVE ... this is most
+    # important for high woodwinds when they drop to lower octaves, so I don't count high licks that are mirrored by
+    # high trumpet"
+    LOW_WW = 72  # (below the C above middle C)
+    fired_rest = set()
+    if "upper-winds" in secs:
+        x = "upper-winds"
+
+        def keyset(q, j, octave=True):
+            return {(round(float(n["start"]) * 20), int(n["midi"]) if octave else int(n["midi"]) % 12)
+                    for n in info[q][j][0] if not n.get("is_grace")}
+
+        def near(a, b):
+            return sum(1 for (t, m) in a if any((t + d, m) in b for d in (-1, 0, 1)))
+        fired = []
+        for j in range(M):
+            p, r = choice[x][j]
+            if not p:
+                continue
+            mids = sorted(int(n["midi"]) for n in info[p][j][0] if not n.get("is_grace"))
+            if len(mids) < 2 or mids[len(mids) // 2] >= LOW_WW:
+                continue
+            mine = keyset(p, j)
+            doubled = False
+            for y in secs:
+                py = choice[y][j][0]
+                if y != x and py and near(mine, keyset(py, j)) >= 0.7 * len(mine):
+                    doubled = True
+            if not doubled:
+                continue
+            mine_pc = keyset(p, j, False)
+            other = []
+            for st in parts[x]:
+                q = st["name"]
+                if q == p or info[q][j][1] == "rest":
+                    continue
+                qs = keyset(q, j)
+                if near(keyset(q, j, False), mine_pc) >= 0.7 * len(mine_pc) and near(qs, mine) < 0.3 * len(mine):
+                    other.append(q)
+            if other:
+                q = max(other, key=lambda q: sorted(int(n["midi"]) for n in info[q][j][0])[len(info[q][j][0]) // 2])
+                choice[x][j] = (q, info[q][j][1])
+                fired.append(f"m.{j+1}->{q}")
+            else:
+                choice[x][j] = (None, "rest")
+                fired.append(f"m.{j+1}->rest")
+                fired_rest.add(j)
+        if fired:
+            print("    -> low woodwinds doubling another chart in its octave: " + ", ".join(fired))
+
+    # (a pickup belongs with the bar it leads into: where a section takes a new part, that part's quick notes running
+    # straight into the bar come with it -- Sevens 1:40, the horns' F G A-flat into their G F E-flat F lick; and a
+    # section that drops out of a doubled lick drops its pickup too)
+    def pickup(x, j):
+        if j < 1:
+            return []
+        b, a = choice[x][j][0], choice[x][j - 1][0]
+        if not b or b == a or not info[b][j][0]:
+            return []
+        first = min(float(n["start"]) for n in info[b][j][0])
+        ns = sorted((n for n in info[b][j - 1][0]), key=lambda n: float(n["start"]))
+        run = []
+        nxt = first
+        for n in reversed(ns):
+            if nxt - float(n["end"]) > 0.15 or float(n["end"]) - float(n["start"]) > 0.5:
+                break
+            run.insert(0, n)
+            nxt = float(n["start"])
+        if not run or len(run) > 4:
+            return []
+        if a and any(float(m["start"]) > float(run[0]["start"]) - 0.2 for m in info[a][j - 1][0]):
+            return []
+        return run
+    pick_add = {j: pickup(section, j) for j in range(M)}
+    pick_drop = {}
+    if section == "upper-winds":
+        for j in fired_rest:
+            theirs = set()
+            for y in secs:
+                if y != section:
+                    theirs |= {(round(float(n["start"]) * 20), int(n["midi"])) for n in pickup(y, j)}
+            if theirs:
+                pick_drop[j - 1] = theirs
+
     lead = []
     # (a hand-over to a part doubling the line an octave away keeps the register being played, for the rest of that
     # part's stretch -- keys follow the intervals, so the octave jump would read as a leap; user, Dec 9, Sevens 1:38:
@@ -844,10 +931,19 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
         elif p and not prev_p:
             shift = 0
         if p:
-            lead += [dict(n, staff=p, midi=int(n["midi"]) + shift) for n in info[p][j][0]]
+            seg = info[p][j][0]
+            if j in pick_drop:
+                seg = [n for n in seg if not any((round(float(n["start"]) * 20) + d, int(n["midi"])) in pick_drop[j] for d in (-1, 0, 1))]
+            lead += [dict(n, staff=p, midi=int(n["midi"]) + shift) for n in seg]
             prev_p = p
         else:
             prev_p = None
+        if j + 1 < M and pick_add.get(j + 1):
+            # (the next bar's part comes in with its pickup, in the register that part will be played in; a note
+            # still sounding from this bar's part is cut where the pickup starts -- Sevens m.66, Trumpet 1's held F)
+            t0 = float(pick_add[j + 1][0]["start"])
+            lead = [dict(n, end=t0) if float(n["start"]) < t0 < float(n["end"]) else n for n in lead]
+            lead += [dict(n, staff=choice[section][j + 1][0]) for n in pick_add[j + 1]]
     lead.sort(key=lambda n: float(n["start"]))
     report = []
     run = None
