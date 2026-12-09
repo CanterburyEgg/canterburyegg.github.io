@@ -1,1 +1,4 @@
-[]
+[
+ {"song":"sevens","part":"upper-brass","baseSidecar":"sandbox/parts-base/sevens.upper-brass.5045e88.cadenza.json","label":"Upper Brass 1:42-1:51: call and answer (the trumpets' first G now a short hold)","start":102.0,"end":111.0,"issue":"left: your last playthrough · right: now"},
+ {"song":"sevens","part":"upper-brass","baseSidecar":"sandbox/parts-base/sevens.upper-brass.5045e88.cadenza.json","label":"Upper Brass 3:25-3:44: the closing figures on their written rhythm","start":205.5,"end":224.5,"issue":"left: your last playthrough · right: now"}
+]
