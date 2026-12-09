@@ -4,7 +4,7 @@ dex,pokemon,options,cheapest,cheapest_card
 3,Venusaur,8,4.94,Venusaur ex - 184/165 (SV2a: Pokemon Card 151)
 4,Charmander,2,21.85,Charmander - 168/165 (SV2a: Pokemon Card 151)
 5,Charmeleon,1,14.74,Charmeleon - 169/165 (SV2a: Pokemon Card 151)
-6,Charizard,21,4.31,Charizard VSTAR - 014/172 (S12a: VSTAR Universe)
+6,Charizard,25,4.31,Charizard VSTAR - 014/172 (S12a: VSTAR Universe)
 7,Squirtle,2,20.83,Squirtle - 170/165 (SV2a: Pokemon Card 151)
 8,Wartortle,1,12.40,Wartortle - 171/165 (SV2a: Pokemon Card 151)
 9,Blastoise,6,8.27,Blastoise ex - 186/165 (SV2a: Pokemon Card 151)
@@ -16,7 +16,7 @@ dex,pokemon,options,cheapest,cheapest_card
 15,Beedrill,3,3.06,Beedrill ex - 096/083 (M4: Ninja Spinner)
 16,Pidgey,1,4.75,Pidgey - 118/108 (SV3: Ruler of the Black Flame)
 17,Pidgeotto,1,3.45,Pidgeotto - 119/108 (SV3: Ruler of the Black Flame)
-18,Pidgeot,3,1.91,Pidgeot ex - 128/108 (SV3: Ruler of the Black Flame)
+18,Pidgeot,4,1.11,Pidgeot ex - 335/190 (SV4a: Shiny Treasure ex)
 19,Rattata,0,,
 20,Raticate,2,1.00,Raticate - 092/080 (M3: Nihil Zero)
 21,Spearow,1,1.72,Spearow - 074/063 (m1L: Mega Brave)
@@ -36,9 +36,9 @@ dex,pokemon,options,cheapest,cheapest_card
 35,Clefairy,4,6.66,Clefairy - 086/080 (M3: Nihil Zero)
 36,Clefable,2,2.94,Mega Clefable ex - 096/080 (M3: Nihil Zero)
 37,Vulpix,3,1.92,Alolan Vulpix VSTAR - 023/068 (S11a: Incandescent Arcana)
-38,Ninetales,6,4.95,Ninetales ex - 188/165 (SV2a: Pokemon Card 151)
+38,Ninetales,7,4.95,Ninetales ex - 188/165 (SV2a: Pokemon Card 151)
 39,Jigglypuff,2,45.99,Mega Lopunny & Jigglypuff GX - 103/095 (SM12: Alter Genesis)
-40,Wigglytuff,2,2.38,Wigglytuff ex - 189/165 (SV2a: Pokemon Card 151)
+40,Wigglytuff,3,1.28,Wigglytuff ex - 336/190 (SV4a: Shiny Treasure ex)
 41,Zubat,0,,
 42,Golbat,0,,
 43,Oddish,0,,
@@ -63,7 +63,7 @@ dex,pokemon,options,cheapest,cheapest_card
 62,Poliwrath,0,,
 63,Abra,0,,
 64,Kadabra,0,,
-65,Alakazam,4,2.72,Alakazam - 071/063 (m1S: Mega Symphonia)
+65,Alakazam,5,1.98,Alakazam ex - 326/190 (SV4a: Shiny Treasure ex)
 66,Machop,0,,
 67,Machoke,1,5.03,Machoke - 177/165 (SV2a: Pokemon Card 151)
 68,Machamp,7,0.96,Machamp VMAX (S12a: VSTAR Universe)
@@ -99,7 +99,7 @@ dex,pokemon,options,cheapest,cheapest_card
 98,Krabby,0,,
 99,Kingler,0,,
 100,Voltorb,1,1.76,Hisuian Voltorb - 173/172 (S12a: VSTAR Universe)
-101,Electrode,2,2.26,Hisuian Electrode V - 078/071 (S10a: Dark Phantasma)
+101,Electrode,3,2.26,Hisuian Electrode V - 078/071 (S10a: Dark Phantasma)
 102,Exeggcute,1,3.00,Exeggcute - 065/064 (SV7a: Paradise Dragona)
 103,Exeggutor,8,1.57,Exeggutor - 066/063 (m1L: Mega Brave)
 104,Cubone,0,,
@@ -129,8 +129,8 @@ dex,pokemon,options,cheapest,cheapest_card
 128,Tauros,3,1.75,Tauros - 094/083 (M4: Ninja Spinner)
 129,Magikarp,3,60.88,Magikarp & Wailord GX - 098/095 (SM9: Tag Bolt)
 130,Gyarados,4,4.14,Gyarados VMAX - 021/067 (S7R: Blue Sky Stream)
-131,Lapras,8,1.58,Lapras VMAX - 032/190 (S4a: Shiny Star V)
-132,Ditto,3,1.93,Ditto VMAX - 141/190 (S4a: Shiny Star V)
+131,Lapras,10,1.58,Lapras VMAX - 032/190 (S4a: Shiny Star V)
+132,Ditto,5,1.93,Ditto VMAX - 141/190 (S4a: Shiny Star V)
 133,Eevee,9,13.73,Eevee - 210/184 (S8b: VMAX Climax)
 134,Vaporeon,4,13.66,Vaporeon - 189/184 (S8b: VMAX Climax)
 135,Jolteon,4,12.10,Jolteon - 193/184 (S8b: VMAX Climax)
@@ -142,11 +142,11 @@ dex,pokemon,options,cheapest,cheapest_card
 141,Kabutops,0,,
 142,Aerodactyl,4,0.99,Aerodactyl VSTAR - 057/100 (S11: Lost Abyss)
 143,Snorlax,5,11.87,Snorlax - 181/165 (SV2a: Pokemon Card 151)
-144,Articuno,9,2.18,Articuno - 107/103 (M6a: MEGA Expansion 30th Celebration)
+144,Articuno,10,2.18,Articuno - 107/103 (M6a: MEGA Expansion 30th Celebration)
 145,Zapdos,9,1.96,Galarian Zapdos - 188/172 (S12a: VSTAR Universe)
 146,Moltres,9,2.98,Moltres - 105/103 (M6a: MEGA Expansion 30th Celebration)
 147,Dratini,0,,
 148,Dragonair,1,9.64,Dragonair - 182/165 (SV2a: Pokemon Card 151)
 149,Dragonite,8,1.73,Dragonite VSTAR - 050/071 (S10b: Pokemon GO)
-150,Mewtwo,13,2.23,Mewtwo VSTAR - 031/071 (S10b: Pokemon GO)
-151,Mew,11,6.52,Mew VMAX (S12a: VSTAR Universe)
+150,Mewtwo,14,2.23,Mewtwo VSTAR - 031/071 (S10b: Pokemon GO)
+151,Mew,12,6.52,Mew VMAX (S12a: VSTAR Universe)

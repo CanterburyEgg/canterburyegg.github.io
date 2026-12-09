@@ -12,7 +12,8 @@ Inputs (in ../data):
 Output:
   ../dex-data.js           - window.DEX = [{n, name, c:[colour1, colour2], cards:{jp:[{id, p, d?, k?}], en:[...]}}...]
                              p = market price or null; d = release date YYYYMMDD;
-                             k = 'sa' | 'fa' | 'tt' | 'ttfa' | 'vm', omitted for base cards
+                             k = 'sa' | 'fa' | 'te' | 'tt' | 'ttfa' | 'vm' | 'sh', omitted for base cards (te = Tera full art,
+                             listed in tera_full_arts.csv; sh = shiny full art)
 """
 import csv, json, os
 
@@ -42,6 +43,12 @@ SOURCES = {
 KEYS = {('sr', 'special'): 'sa', ('sr', 'plain'): 'fa', ('tt', 'special'): 'tt', ('tt', 'plain'): 'ttfa'}
 
 cards = {lang: {i: {} for i in range(1, 152)} for lang in SOURCES}
+
+# Tera full arts (crystal backgrounds) picked out by eye: their own toggle, so they can show without the plain full arts
+TERA = set()
+_tera = os.path.join(DATA, 'tera_full_arts.csv')
+if os.path.exists(_tera):
+    TERA = {(r['lang'], int(r['pid'])) for r in csv.DictReader(open(_tera, encoding='utf-8'))}
 for lang, files in SOURCES.items():
     for fn in files:
         path = os.path.join(DATA, fn)
@@ -51,7 +58,9 @@ for lang, files in SOURCES.items():
             price = round(float(r['price']), 2) if r.get('price') else None   # None = no market price yet
             kind, art = r.get('kind') or 'base', r.get('art') or ''
             # toggle key: sa = special-art Super Rare, fa = plain full art, tt / ttfa = Tag Team special / plain, vm = VMAX/VSTAR
-            k = KEYS.get((kind, art), 'vm' if kind == 'vm' else 'base')
+            k = KEYS.get((kind, art), kind if kind in ('vm', 'sh') else 'base')
+            if (lang, int(r['pid'])) in TERA:
+                k = 'te'
             d = int(r['date'].replace('-', '')) if r.get('date') else None   # release date as YYYYMMDD
             cards[lang][int(r['dex'])][int(r['pid'])] = (price, k, d)
 

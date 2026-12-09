@@ -23,10 +23,12 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 6,Charizard,Ultra Rare,tt,plain,Charizard & Braixen GX (Full Art),SM - Cosmic Eclipse,88.53,69.04,201332,2019-11-01
 6,Charizard,Special Illustration Rare,base,,Charizard ex - 223/197,SV03: Obsidian Flames,90.59,63.85,509980,2023-08-11
 6,Charizard,Ultra Rare,tt,plain,Reshiram & Charizard GX (Full Art),SM - Unbroken Bonds,98.9,84.01,189318,2019-05-03
+6,Charizard,Shiny Holo Rare,sh,,Charizard VMAX,Shining Fates: Shiny Vault,107.34,90.0,232496,2021-02-19
 6,Charizard,Special Illustration Rare,base,,Charizard ex - 234/091,SV: Paldean Fates,227.04,213.9,535090,2024-01-26
 6,Charizard,Ultra Rare,sr,special,Charizard V (Alternate Full Art),SWSH09: Brilliant Stars,258.69,233.0,263873,2022-02-25
 6,Charizard,Special Illustration Rare,base,,Charizard ex - 199/165,SV: Scarlet & Violet 151,299.58,219.53,517045,2023-09-22
 6,Charizard,Special Illustration Rare,base,,Mega Charizard X ex - 125/094,ME02: Phantasmal Flames,526.68,503.49,662184,2025-11-14
+6,Charizard,Shiny Holo Rare,sh,,Charizard GX,Hidden Fates: Shiny Vault,776.63,659.17,197780,2019-08-23
 7,Squirtle,Illustration Rare,base,,Squirtle - 170/165,SV: Scarlet & Violet 151,82.47,72.0,502549,2023-09-22
 7,Squirtle,Illustration Rare,base,,Squirtle,SV07: Stellar Crown,88.99,86.69,567429,2024-09-13
 8,Wartortle,Illustration Rare,base,,Wartortle - 171/165,SV: Scarlet & Violet 151,47.3,35.09,517038,2023-09-22
@@ -43,6 +45,7 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 16,Pidgey,Illustration Rare,base,,Pidgey - 207/197,SV03: Obsidian Flames,10.84,8.3,509955,2023-08-11
 17,Pidgeotto,Illustration Rare,base,,Pidgeotto - 208/197,SV03: Obsidian Flames,10.35,6.62,509956,2023-08-11
 18,Pidgeot,Ultra Rare,sr,plain,Pidgeot ex - 217/197,SV03: Obsidian Flames,1.67,0.8,509966,2023-08-11
+18,Pidgeot,Shiny Ultra Rare,sh,,Pidgeot ex,SV: Paldean Fates,1.98,1.0,535559,2024-01-26
 18,Pidgeot,Ultra Rare,sr,plain,Pidgeot V (Full Art),SWSH11: Lost Origin,2.68,1.99,284139,2022-09-09
 18,Pidgeot,Special Illustration Rare,base,,Pidgeot ex - 225/197,SV03: Obsidian Flames,16.05,12.12,509983,2023-08-11
 20,Raticate,Illustration Rare,base,,Raticate - 099/088,ME03: Perfect Order,1.8,1.0,684439,2026-03-27
@@ -89,8 +92,10 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 38,Ninetales,Illustration Rare,base,,Ninetales - 199/197,SV03: Obsidian Flames,32.82,25.07,509945,2023-08-11
 38,Ninetales,Ultra Rare,sr,plain,Ninetales V (Full Art),SWSH02: Rebel Clash,40.28,37.0,213102,2020-05-01
 38,Ninetales,Ultra Rare,sr,plain,Alolan Ninetales GX (Full Art),SM - Lost Thunder,47.96,46.99,178950,2018-11-02
+38,Ninetales,Shiny Holo Rare,sh,,Alolan Ninetales GX,Hidden Fates: Shiny Vault,53.47,39.75,197789,2019-08-23
 39,Jigglypuff,Ultra Rare,tt,plain,Mega Lopunny & Jigglypuff GX (Full Art),SM - Cosmic Eclipse,51.28,46.49,201285,2019-11-01
 39,Jigglypuff,Ultra Rare,tt,special,Mega Lopunny & Jigglypuff GX (Alternate Full Art),SM - Cosmic Eclipse,293.51,247.93,201286,2019-11-01
+40,Wigglytuff,Shiny Ultra Rare,sh,,Wigglytuff ex,SV: Paldean Fates,2.38,1.75,535562,2024-01-26
 40,Wigglytuff,Illustration Rare,base,,Wigglytuff - 105/094,ME02: Phantasmal Flames,4.78,3.33,662240,2025-11-14
 40,Wigglytuff,Ultra Rare,sr,plain,Wigglytuff ex - 187/165,SV: Scarlet & Violet 151,7.4,4.99,517039,2023-09-22
 44,Gloom,Illustration Rare,base,,Gloom - 198/197,SV03: Obsidian Flames,19.37,12.75,509944,2023-08-11
@@ -123,6 +128,7 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 59,Arcanine,Ultra Rare,sr,plain,Arcanine ex - 224/198,SV01: Scarlet & Violet Base Set,13.8,11.16,490082,2023-03-31
 61,Poliwhirl,Illustration Rare,base,,Poliwhirl - 176/165,SV: Scarlet & Violet 151,34.21,26.09,517034,2023-09-22
 65,Alakazam,Ultra Rare,sr,plain,Alakazam V (Full Art),SWSH04: Vivid Voltage,3.95,3.0,226606,2020-11-13
+65,Alakazam,Shiny Ultra Rare,sh,,Alakazam ex,SV: Paldean Fates,5.91,4.49,535524,2024-01-26
 65,Alakazam,Ultra Rare,sr,plain,Alakazam ex - 188/165,SV: Scarlet & Violet 151,8.13,5.0,517013,2023-09-22
 65,Alakazam,Special Illustration Rare,base,,Alakazam ex - 201/165,SV: Scarlet & Violet 151,50.95,43.21,517047,2023-09-22
 67,Machoke,Illustration Rare,base,,Machoke - 177/165,SV: Scarlet & Violet 151,17.78,14.49,517025,2023-09-22
@@ -159,6 +165,7 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 99,Kingler,Ultra Rare,vm,,Kingler VMAX,SWSH09: Brilliant Stars,1.57,1.2,263728,2022-02-25
 100,Voltorb,Ultra Rare,base,,Hisuian Voltorb,SWSH: Crown Zenith: Galarian Gallery,2.76,1.98,478017,2023-01-20
 101,Electrode,Ultra Rare,sr,plain,Hisuian Electrode V (Full Art),SWSH11: Lost Origin,2.42,1.5,284110,2022-09-09
+101,Electrode,Shiny Holo Rare,sh,,Electrode GX,Hidden Fates: Shiny Vault,13.69,11.43,197800,2019-08-23
 101,Electrode,Ultra Rare,sr,plain,Electrode GX (Full Art),SM - Celestial Storm,13.77,9.38,170866,2018-08-03
 102,Exeggcute,Illustration Rare,base,,Exeggcute - 192/191,SV08: Surging Sparks,5.43,4.09,589941,2024-11-08
 103,Exeggutor,Illustration Rare,base,,Alolan Exeggutor - 129/128,ME: 30th Celebration,1.02,0.7,716218,2026-09-16
@@ -200,14 +207,18 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 130,Gyarados,Ultra Rare,sr,plain,Gyarados V (Full Art),SWSH07: Evolving Skies,20.59,16.0,246732,2021-08-27
 130,Gyarados,Ultra Rare,sr,plain,Gyarados GX (Full Art),SM - Crimson Invasion,29.62,19.97,149126,2017-11-03
 131,Lapras,Illustration Rare,base,,Lapras - 131/128,ME: 30th Celebration,2.46,1.99,696683,2026-09-16
+131,Lapras,Shiny Holo Rare,sh,,Lapras V,Shining Fates: Shiny Vault,3.81,2.98,232501,2021-02-19
 131,Lapras,Ultra Rare,sr,plain,Lapras ex - 158/142,SV07: Stellar Crown,7.06,5.0,567448,2024-09-13
 131,Lapras,Ultra Rare,vm,,Lapras VMAX,SWSH01: Sword & Shield Base Set,7.21,4.35,206049,2020-02-07
+131,Lapras,Shiny Holo Rare,sh,,Lapras VMAX,Shining Fates: Shiny Vault,8.53,7.0,232502,2021-02-19
 131,Lapras,Ultra Rare,sr,plain,Lapras V (Full Art),SWSH01: Sword & Shield Base Set,9.07,4.99,208364,2020-02-07
 131,Lapras,Ultra Rare,sr,plain,Lapras GX (Full Art),SM Base Set,11.16,6.69,127011,2017-02-03
 131,Lapras,Illustration Rare,base,,Misty's Lapras - 194/182,SV10: Destined Rivals,19.82,17.1,632994,2025-05-30
 131,Lapras,Ultra Rare,base,,Lapras,SWSH: Crown Zenith: Galarian Gallery,19.87,15.0,477049,2023-01-20
 132,Ditto,Ultra Rare,vm,,Ditto VMAX,Shining Fates,5.82,3.68,232526,2021-02-19
+132,Ditto,Shiny Holo Rare,sh,,Ditto V,Shining Fates: Shiny Vault,9.15,6.75,232513,2021-02-19
 132,Ditto,Ultra Rare,base,,Ditto,SWSH: Crown Zenith: Galarian Gallery,15.82,12.5,475445,2023-01-20
+132,Ditto,Shiny Holo Rare,sh,,Ditto VMAX,Shining Fates: Shiny Vault,16.52,14.99,232514,2021-02-19
 133,Eevee,Ultra Rare,base,,Eevee,SWSH09: Brilliant Stars Trainer Gallery,19.97,16.0,264218,2022-02-25
 133,Eevee,Illustration Rare,base,,Eevee - 114/103,ME06: Delta Reign,20.78,19.49,726565,2026-11-06
 133,Eevee,Illustration Rare,base,,Eevee - 188/167,SV06: Twilight Masquerade,78.44,66.96,550232,2024-05-24
@@ -241,6 +252,7 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 144,Articuno,Illustration Rare,base,,Articuno - 161/159,SV09: Journey Together,14.37,10.0,623588,2025-03-28
 144,Articuno,Ultra Rare,tt,plain,Moltres & Zapdos & Articuno GX (Full Art),Hidden Fates,40.03,37.0,197726,2019-08-23
 144,Articuno,Ultra Rare,sr,plain,Articuno GX (Full Art),SM - Celestial Storm,40.53,29.0,170847,2018-08-03
+144,Articuno,Shiny Holo Rare,sh,,Articuno GX,Hidden Fates: Shiny Vault,42.44,34.95,197791,2019-08-23
 144,Articuno,Ultra Rare,sr,special,Galarian Articuno V (Alternate Full Art),SWSH06: Chilling Reign,66.26,59.0,241719,2021-06-18
 145,Zapdos,Illustration Rare,base,,Zapdos - 133/128,ME: 30th Celebration,2.39,1.44,716221,2026-09-16
 145,Zapdos,Ultra Rare,sr,plain,Galarian Zapdos V (Full Art),SWSH06: Chilling Reign,8.17,7.5,241746,2021-06-18
@@ -270,12 +282,15 @@ dex,mon,tag,kind,art,name,set,price,low,pid,date
 150,Mewtwo,Ultra Rare,sr,plain,Mewtwo GX (Full Art),Shining Legends,33.32,20.96,146696,2017-10-06
 150,Mewtwo,Special Illustration Rare,base,,Mewtwo ex - 151/128,ME: 30th Celebration,35.48,34.6,717603,2026-09-16
 150,Mewtwo,Ultra Rare,sr,special,Mewtwo V (Alternate Full Art),Pokemon GO,46.7,42.0,274470,2022-07-01
+150,Mewtwo,Shiny Holo Rare,sh,,Mewtwo GX,Hidden Fates: Shiny Vault,144.04,115.0,197806,2019-08-23
 150,Mewtwo,Special Illustration Rare,base,,Team Rocket's Mewtwo ex - 281/217,ME: Ascended Heroes,177.26,188.95,676093,2026-01-30
 150,Mewtwo,Ultra Rare,base,,Mewtwo VSTAR,SWSH: Crown Zenith: Galarian Gallery,219.61,209.0,477057,2023-01-20
 150,Mewtwo,Ultra Rare,tt,plain,Mewtwo & Mew GX (Full Art),SM - Unified Minds,235.31,199.97,194998,2019-08-02
 150,Mewtwo,Special Illustration Rare,base,,Team Rocket's Mewtwo ex - 231/182,SV10: Destined Rivals,313.72,302.49,633031,2025-05-30
+150,Mewtwo,Shiny Holo Rare,sh,,Mewtwo GX (Secret Shining),Shining Legends,793.42,613.0,146698,2017-10-06
 151,Mew,Ultra Rare,vm,,Mew VMAX,SWSH08: Fusion Strike,18.13,11.01,253275,2021-11-12
 151,Mew,Ultra Rare,sr,plain,Mew ex - 193/165,SV: Scarlet & Violet 151,31.81,22.99,517027,2023-09-22
+151,Mew,Shiny Ultra Rare,sh,,Mew ex - 216/091,SV: Paldean Fates,32.68,19.7,535527,2024-01-26
 151,Mew,Secret Rare,base,,Mew VMAX (Secret),SWSH11: Lost Origin Trainer Gallery,34.76,28.85,284303,2022-09-09
 151,Mew,Ultra Rare,sr,plain,Mew V (Full Art),SWSH08: Fusion Strike,46.28,30.99,253146,2021-11-12
 151,Mew,Ultra Rare,base,,Mew,SWSH: Crown Zenith: Galarian Gallery,70.22,56.25,478027,2023-01-20

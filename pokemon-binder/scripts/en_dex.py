@@ -32,6 +32,9 @@ def classify(p, rar, num, gname):
     newera = re.match(r'(SV|ME)', gname) is not None
     if rar in ('Illustration Rare', 'Special Illustration Rare', 'Mega Attack Rare'):
         return 'base', ''
+    # shiny full arts: Hidden Fates / Shining Fates Shiny Vault GX & V, Shining Legends, Paldean Fates shiny ex
+    if rar == 'Shiny Ultra Rare' or (rar == 'Shiny Holo Rare' and re.search(r'\b(GX|V|VMAX)\b', name)):
+        return 'sh', ''
     if gallery and rar in ('Ultra Rare', 'Holo Rare', 'Secret Rare', 'Rare'):
         return 'base', ''                                   # Trainer Gallery / Galarian Gallery
     if rar in ('Ultra Rare', 'Secret Rare'):

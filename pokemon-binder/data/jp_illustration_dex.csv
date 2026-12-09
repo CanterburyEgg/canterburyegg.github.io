@@ -17,6 +17,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 5,Charmeleon,AR,base,Charmeleon - 169/165,SV2a: Pokemon Card 151,14.74,566514,2023-06-16,
 6,Charizard,RRR,vm,Charizard VSTAR - 014/172,S12a: VSTAR Universe,4.31,571552,2022-12-02,
 6,Charizard,RRR,vm,Charizard VSTAR - 015/100,S9: Star Birth,4.66,569643,2022-01-14,
+6,Charizard,SSR,sh,Charizard ex - 331/190,SV4a: Shiny Treasure ex,13.06,567731,2023-12-01,
 6,Charizard,SR,sr,Charizard ex - 185/165,SV2a: Pokemon Card 151,18.17,566528,2023-06-16,plain
 6,Charizard,CHR,base,Charizard - 187/184,S8b: VMAX Climax,18.22,571439,2021-12-03,
 6,Charizard,SR,sr,Charizard ex - 125/108,SV3: Ruler of the Black Flame,18.79,567079,2023-07-28,plain
@@ -27,6 +28,8 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 6,Charizard,SR,tt,Charizard & Braixen GX - 067/064,SM11a: Remix Bout,48.12,574971,2019-07-05,plain
 6,Charizard,SAR,base,Charizard VSTAR - 212/172,S12a: VSTAR Universe,77.44,571750,2022-12-02,
 6,Charizard,SR,tt,Reshiram & Charizard GX - 096/095,SM10: Double Blaze,81.0,573694,2019-03-01,plain
+6,Charizard,SSR,sh,Charizard V,S4a: Shiny Star V,113.4,571230,2020-11-20,
+6,Charizard,SSR,sh,Charizard VMAX,S4a: Shiny Star V,136.14,571231,2020-11-20,
 6,Charizard,SAR,base,Charizard ex - 134/108,SV3: Ruler of the Black Flame,177.9,567088,2023-07-28,
 6,Charizard,SR,sr,Charizard V - 103/100,S9: Star Birth,193.23,569731,2022-01-14,special
 6,Charizard,SAR,base,Charizard ex - 349/190,SV4a: Shiny Treasure ex,209.28,567748,2023-12-01,
@@ -35,6 +38,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 6,Charizard,SAR,base,Mega Charizard X ex - 110/080,M2: Inferno X,627.8,655886,2025-09-26,
 6,Charizard,DECK,base,Mega Charizard Y ex -766/742,MC: Start Deck 100 Battle Collection,,670143,2025-12-19,
 6,Charizard,SR,tt,Charizard & Braixen GX - 068/064,SM11a: Remix Bout,,574973,2019-07-05,special
+6,Charizard,SSR,sh,Charizard GX,SM8b: GX Ultra Shiny,,574828,2018-11-02,
 6,Charizard,SR,sr,Charizard GX - 052/051,SM3H: To Have Seen the Battle Rainbow,,572448,2017-06-16,plain
 7,Squirtle,AR,base,Squirtle - 170/165,SV2a: Pokemon Card 151,20.83,566515,2023-06-16,
 7,Squirtle,DECK,base,Squirtle - 052/049,"SV: Venusaur, Charizard & Blastoise Special Deck Set",85.05,589059,2023-11-10,
@@ -53,6 +57,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 15,Beedrill,SR,sr,Beedrill V - 069/067,S10P: Space Juggler,52.04,569912,2022-04-08,special
 16,Pidgey,AR,base,Pidgey - 118/108,SV3: Ruler of the Black Flame,4.75,567072,2023-07-28,
 17,Pidgeotto,AR,base,Pidgeotto - 119/108,SV3: Ruler of the Black Flame,3.45,567073,2023-07-28,
+18,Pidgeot,SSR,sh,Pidgeot ex - 335/190,SV4a: Shiny Treasure ex,1.11,567735,2023-12-01,
 18,Pidgeot,SR,sr,Pidgeot ex - 128/108,SV3: Ruler of the Black Flame,1.91,567082,2023-07-28,plain
 18,Pidgeot,SR,sr,Pidgeot V - 112/100,S11: Lost Abyss,2.26,570043,2022-07-15,plain
 18,Pidgeot,SAR,base,Pidgeot ex - 136/108,SV3: Ruler of the Black Flame,27.09,567090,2023-07-28,
@@ -107,10 +112,12 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 38,Ninetales,AR,base,Ninetales - 080/078,M7: Aura Seeker,13.85,735469,2026-11-27,
 38,Ninetales,AR,base,Ninetales - 110/108,SV3: Ruler of the Black Flame,15.24,567064,2023-07-28,
 38,Ninetales,SR,sr,Alolan Ninetales GX - 053/050,SM7b: Fairy Rise,27.5,573904,2018-08-03,plain
+38,Ninetales,SSR,sh,Alolan Ninetales GX,SM8b: GX Ultra Shiny,45.6,574832,2018-11-02,
 38,Ninetales,SR,sr,Alolan Ninetales GX - 052/050,SM2K: Islands Await You,,574493,2017-03-17,plain
 38,Ninetales,SR,sr,Ninetales V - 098/096,S2: Rebellion Crash,,568686,2020-03-06,plain
 39,Jigglypuff,SR,tt,Mega Lopunny & Jigglypuff GX - 103/095,SM12: Alter Genesis,45.99,572240,2019-09-06,plain
 39,Jigglypuff,SR,tt,Mega Lopunny & Jigglypuff GX - 104/095,SM12: Alter Genesis,199.99,572241,2019-09-06,special
+40,Wigglytuff,SSR,sh,Wigglytuff ex - 336/190,SV4a: Shiny Treasure ex,1.28,567736,2023-12-01,
 40,Wigglytuff,SR,sr,Wigglytuff ex - 189/165,SV2a: Pokemon Card 151,2.38,566532,2023-06-16,plain
 40,Wigglytuff,AR,base,Wigglytuff - 091/080,M2: Inferno X,2.49,655870,2025-09-26,
 44,Gloom,AR,base,Gloom - 109/108,SV3: Ruler of the Black Flame,4.84,567063,2023-07-28,
@@ -142,6 +149,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 59,Arcanine,CHR,base,Hisuian Arcanine - 075/071,S10a: Dark Phantasma,4.89,570738,2022-05-13,
 59,Arcanine,SR,sr,Arcanine ex - 092/078,SV1V: Violet ex,14.44,568318,2023-01-20,plain
 61,Poliwhirl,AR,base,Poliwhirl - 176/165,SV2a: Pokemon Card 151,11.83,566521,2023-06-16,
+65,Alakazam,SSR,sh,Alakazam ex - 326/190,SV4a: Shiny Treasure ex,1.98,567726,2023-12-01,
 65,Alakazam,AR,base,Alakazam - 071/063,m1S: Mega Symphonia,2.72,647234,2025-08-01,
 65,Alakazam,SR,sr,Alakazam ex - 190/165,SV2a: Pokemon Card 151,2.91,566533,2023-06-16,plain
 65,Alakazam,SR,sr,Alakazam V - 105/100,S4: Amazing Volt Tackle,9.87,568931,2020-09-18,plain
@@ -183,6 +191,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 96,Drowzee,AR,base,Drowzee - 086/078,SV1V: Violet ex,14.79,568312,2023-01-20,
 100,Voltorb,AR,base,Hisuian Voltorb - 173/172,S12a: VSTAR Universe,1.76,571711,2022-12-02,
 101,Electrode,SR,sr,Hisuian Electrode V - 078/071,S10a: Dark Phantasma,2.26,570741,2022-05-13,plain
+101,Electrode,SSR,sh,Electrode GX,SM8b: GX Ultra Shiny,20.35,574836,2018-11-02,
 101,Electrode,SR,sr,Electrode GX - 068/066,SM6b: Champion Road,,573123,2018-05-30,plain
 102,Exeggcute,AR,base,Exeggcute - 065/064,SV7a: Paradise Dragona,3.0,579447,2024-09-13,
 103,Exeggutor,AR,base,Exeggutor - 066/063,m1L: Mega Brave,1.57,647175,2025-08-01,
@@ -228,13 +237,17 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 131,Lapras,AR,base,Lapras - 106/103,M6a: MEGA Expansion 30th Celebration,3.3,716908,2026-09-16,
 131,Lapras,RRR,vm,Lapras VMAX - 015/060,S1W: Sword,3.38,568528,2019-12-06,
 131,Lapras,SR,sr,Lapras ex - 117/102,SV7: Stellar Miracle,4.19,567972,2024-07-19,plain
+131,Lapras,SSR,sh,Lapras V - 311/190,S4a: Shiny Star V,5.57,571234,2020-11-20,
 131,Lapras,AR,base,Lapras - 177/172,S12a: VSTAR Universe,6.71,571715,2022-12-02,
 131,Lapras,SR,sr,Lapras GX - 061/060,SM1S: Collection Sun,6.99,573276,2016-12-09,plain
 131,Lapras,SR,sr,Lapras V - 062/060,S1W: Sword,7.5,568575,2019-12-06,plain
+131,Lapras,SSR,sh,Lapras VMAX - 312/190,S4a: Shiny Star V,9.2,571235,2020-11-20,
 131,Lapras,AR,base,Misty's Lapras - 072/063,SV9a: Heat Wave Arena,15.0,623320,2025-03-14,
 132,Ditto,RRR,vm,Ditto VMAX - 141/190,S4a: Shiny Star V,1.93,571056,2020-11-20,
 132,Ditto,AR,base,Ditto - 197/172,S12a: VSTAR Universe,5.66,571735,2022-12-02,
 132,Ditto,AR,base,Ditto - 121/103,M6a: MEGA Expansion 30th Celebration,5.93,719645,2026-09-16,
+132,Ditto,SSR,sh,Ditto V - 323/190,S4a: Shiny Star V,13.21,571246,2020-11-20,
+132,Ditto,SSR,sh,Ditto VMAX - 324/190,S4a: Shiny Star V,14.68,571247,2020-11-20,
 133,Eevee,CHR,base,Eevee - 210/184,S8b: VMAX Climax,13.73,571462,2021-12-03,
 133,Eevee,SAR,base,Eevee ex - 224/187,SV8a: Terastal Fest ex,17.72,602688,2024-12-06,
 133,Eevee,SAR,base,Eevee ex - 223/187,SV8a: Terastal Fest ex,28.57,602687,2024-12-06,
@@ -272,6 +285,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 144,Articuno,AR,base,Articuno - 102/100,SV9: Battle Partners,6.6,614978,2025-01-24,
 144,Articuno,CSR,base,Galarian Articuno V - 230/184,S8b: VMAX Climax,7.3,571482,2021-12-03,
 144,Articuno,SR,sr,Galarian Articuno V - 073/070,S5a: Peerless Fighters,8.33,570438,2021-03-19,plain
+144,Articuno,SSR,sh,Articuno GX,SM8b: GX Ultra Shiny,40.0,574833,2018-11-02,
 144,Articuno,SR,sr,Galarian Articuno V - 074/070,S5a: Peerless Fighters,45.77,570439,2021-03-19,special
 144,Articuno,SR,tt,Moltres & Zapdos & Articuno GX - 059/054,SM10b: Sky Legend,45.77,573565,2019-04-26,plain
 144,Articuno,SR,tt,Moltres & Zapdos & Articuno GX - 060/054,SM10b: Sky Legend,466.66,573566,2019-04-26,special
@@ -311,6 +325,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 150,Mewtwo,SAR,base,Mewtwo ex - 128/103,M6a: MEGA Expansion 30th Celebration,23.48,719552,2026-09-16,
 150,Mewtwo,SR,sr,Mewtwo V - 074/071,S10b: Pokemon GO,68.93,576708,2022-06-17,special
 150,Mewtwo,SAR,base,Team Rocket's Mewtwo ex - 237/193,M2a: High Class Pack: MEGA Dream ex,72.24,665908,2025-11-28,
+150,Mewtwo,SSR,sh,Mewtwo GX,SM8b: GX Ultra Shiny,74.99,574838,2018-11-02,
 150,Mewtwo,SAR,base,Mewtwo VSTAR - 221/172,S12a: VSTAR Universe,101.18,571759,2022-12-02,
 150,Mewtwo,SAR,base,Team Rocket's Mewtwo ex - 125/098,SV10: The Glory of Team Rocket,347.51,629066,2025-04-18,
 150,Mewtwo,SR,sr,Mewtwo GX - 075/072,SM3+: Shining Legends,,573989,2017-07-15,plain
@@ -319,6 +334,7 @@ dex,mon,tag,kind,name,set,price,pid,date,art
 151,Mew,RRR,vm,Mew VMAX,S12a: VSTAR Universe,6.52,571592,2022-12-02,
 151,Mew,RRR,vm,Mew VMAX - 040/100,S8: Fusion Arts,7.7,569541,2021-09-24,
 151,Mew,SR,sr,Mew ex - 195/165,SV2a: Pokemon Card 151,16.35,566538,2023-06-16,plain
+151,Mew,SSR,sh,Mew ex - 327/190,SV4a: Shiny Treasure ex,18.03,567727,2023-12-01,
 151,Mew,SR,sr,Mew V - 105/100,S8: Fusion Arts,32.65,569606,2021-09-24,plain
 151,Mew,AR,base,Mew - 183/172,S12a: VSTAR Universe,39.37,571721,2022-12-02,
 151,Mew,SAR,base,Mew ex - 129/103,M6a: MEGA Expansion 30th Celebration,55.2,719553,2026-09-16,

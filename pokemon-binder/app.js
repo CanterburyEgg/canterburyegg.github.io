@@ -22,7 +22,7 @@
 
   /* ───────── Settings state ───────── */
   const STORE = 'illustration-dex:settings';
-  const settings = Object.assign({ lang: 'jp', sort: 'price', prices: false, sa: false, fa: false, tt: false, vm: false, unpriced: true }, (() => {
+  const settings = Object.assign({ lang: 'jp', sort: 'price', prices: false, sa: false, fa: false, te: false, tt: false, vm: false, sh: false, unpriced: true }, (() => {
     try {
       const s = JSON.parse(localStorage.getItem(STORE)) || {};
       if ('sr' in s) { s.sa = s.fa = s.sr; delete s.sr; }   // old single "Super Rares" switch
@@ -39,7 +39,10 @@
   const byDate = (a, b) => (a.d || 0) - (b.d || 0) || byPrice(a, b);
   const visibleCards = mon => (mon.cards[settings.lang] || []).filter(c =>
     (c.p != null || settings.unpriced) &&
-    (!c.k || (c.k === 'ttfa' ? settings.tt && settings.fa : settings[c.k])))
+    (!c.k || (
+      c.k === 'ttfa' ? settings.tt && settings.fa :
+      c.k === 'te' ? settings.te || settings.fa :          // Tera full arts: own switch, or with all full arts
+      settings[c.k])))
     .sort(settings.sort === 'date' ? byDate : byPrice);
 
   let current = null;   // dex entry
@@ -321,7 +324,7 @@
   /* ───────── Settings panel ───────── */
   const settingsBtn = $('settings-btn');
   const settingsPanel = $('settings-panel');
-  const switches = { prices: $('opt-prices'), sa: $('opt-sa'), fa: $('opt-fa'), tt: $('opt-tt'), vm: $('opt-vm'), unpriced: $('opt-unpriced') };
+  const switches = { prices: $('opt-prices'), sa: $('opt-sa'), fa: $('opt-fa'), te: $('opt-te'), tt: $('opt-tt'), vm: $('opt-vm'), sh: $('opt-sh'), unpriced: $('opt-unpriced') };
   const segs = [...settingsPanel.querySelectorAll('.seg')];   // language + sort pills
   segs.forEach(seg => {
     const key = seg.dataset.setting;

@@ -10,7 +10,7 @@ exec(open(os.path.join(D, 'analyze.py')).read().split('KEEP_RAR')[0])
 GEN1[GEN1.index('Nidoran♀')] = 'Nidoran F'
 GEN1[GEN1.index('Nidoran♂')] = 'Nidoran M'
 dex = {g: i + 1 for i, g in enumerate(GEN1)}
-ELIG = {'Art Rare': 'AR', 'Special Art Rare': 'SAR', 'Mega Attack Rare': 'MA', 'Character Rare': 'CHR', 'Character Super Rare': 'CSR', 'Super Rare': 'SR', 'Triple Rare': 'RRR'}
+ELIG = {'Art Rare': 'AR', 'Special Art Rare': 'SAR', 'Mega Attack Rare': 'MA', 'Character Rare': 'CHR', 'Character Super Rare': 'CSR', 'Super Rare': 'SR', 'Triple Rare': 'RRR', 'Shiny Secret Rare': 'SSR'}
 # deck-product secrets that turned out to be gold cards when checked by eye (Start Deck 100 Galarian birds V)
 GOLD_DECK_SECRETS = {596040, 596041, 596042}
 groups = {str(g['groupId']): g['name'] for g in json.load(open(os.path.join(D, 'jp_groups.json')))['results']}
@@ -53,7 +53,7 @@ for pf in glob.glob(os.path.join(D, 'jp', 'p_*.json')):
         mons = [g for g, rx in pats if rx.search(base)]
         if not mons: continue
         if not is_tt: mons = mons[:1]
-        kind = 'tt' if is_tt else ('sr' if tag == 'SR' else 'vm' if tag == 'RRR' else 'base')
+        kind = 'tt' if is_tt else ('sr' if tag == 'SR' else 'vm' if tag == 'RRR' else 'sh' if tag == 'SSR' else 'base')
         price = min(pm[p['productId']].values()) if pm[p['productId']] else None
         for mon in mons:
             rows.append(dict(dex=dex[mon], mon=mon, tag=tag, kind=kind, name=p['name'], set=groups.get(gid, gid), price=price, pid=p['productId'], date=released.get(gid, '')))
