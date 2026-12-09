@@ -45,6 +45,26 @@
       settings[c.k])))
     .sort(settings.sort === 'date' ? byDate : byPrice);
 
+  /* ───────── Collection state ─────────
+     { [dex number]: { id: chosen card's product id, owned: bool } }, saved in localStorage */
+  const COL_STORE = 'illustration-dex:collection';
+  const collection = (() => {
+    try { return JSON.parse(localStorage.getItem(COL_STORE)) || {}; } catch { return {}; }
+  })();
+  const saveCollection = () => {
+    try { localStorage.setItem(COL_STORE, JSON.stringify(collection)); } catch { /* private mode */ }
+  };
+  const cardById = new Map();
+  DEX.forEach(mon => Object.values(mon.cards).forEach(list => list.forEach(c => cardById.set(c.id, c))));
+
+  // the slideshow for a Pokémon: what the settings allow, plus its chosen card even if filtered out
+  function slidesFor(mon) {
+    const list = visibleCards(mon);
+    const pick = collection[mon.n];
+    if (pick && cardById.has(pick.id) && !list.some(c => c.id === pick.id)) list.unshift(cardById.get(pick.id));
+    return list;
+  }
+
   let current = null;   // dex entry
   let slides = [];      // its visible cards
   let index = 0;        // slide index
@@ -86,9 +106,26 @@
         pips.className = 'pocket__pips';
         pips.setAttribute('aria-hidden', 'true');
 
-        btn.append(art, name, pips);
-        frag.appendChild(sheet).appendChild(btn);
-        pockets.push({ mon, btn, pips });
+        const chosen = document.createElement('img');      // the collected card, when one is chosen
+        chosen.className = 'pocket__card';
+        chosen.alt = '';
+        chosen.decoding = 'async';
+        chosen.draggable = false;
+
+        btn.append(art, name, pips, chosen);
+
+        // acquired toggle, a sibling of the pocket (buttons can't nest), shown on chosen cards
+        const check = document.createElement('button');
+        check.type = 'button';
+        check.className = 'slot__check';
+        check.dataset.n = mon.n;
+        check.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>';
+
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.append(btn, check);
+        frag.appendChild(sheet).appendChild(slot);
+        pockets.push({ mon, btn, pips, chosen, slot, check });
       });
     }
     binder.appendChild(frag);
@@ -96,18 +133,71 @@
   }
 
   function refreshPockets() {
-    pockets.forEach(({ mon, btn, pips }) => {
-      const count = visibleCards(mon).length;
-      const has = count > 0;
-      btn.classList.toggle('has-cards', has);
-      btn.setAttribute('aria-label', has ? `${mon.name}, ${count} card${count > 1 ? 's' : ''}` : mon.name);
-      if (has) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', 'true');
-      pips.textContent = '';
-      for (let k = 0; k < Math.min(count, 7); k++) pips.appendChild(document.createElement('i'));
+    pockets.forEach(p => refreshPocket(p));
+    updateTally();
+  }
+
+  function refreshPocket({ mon, btn, pips, chosen, slot, check }) {
+    const count = slidesFor(mon).length;
+    const has = count > 0;
+    const pick = collection[mon.n];
+    const picked = !!(pick && cardById.has(pick.id));
+    const owned = picked && !!pick.owned;
+    btn.classList.toggle('has-cards', has);
+    btn.classList.toggle('is-picked', picked);
+    btn.classList.toggle('is-owned', owned);
+    slot.classList.toggle('is-picked', picked);
+    slot.classList.toggle('is-owned', owned);
+    check.tabIndex = picked ? 0 : -1;
+    check.setAttribute('aria-pressed', String(owned));
+    check.setAttribute('aria-label', `${mon.name}: ${owned ? 'acquired' : 'mark as acquired'}`);
+    if (picked) {
+      const src = thumbUrl(pick.id);
+      if (chosen.getAttribute('src') !== src) chosen.src = src;
+    }
+    btn.setAttribute('aria-label',
+      picked ? `${mon.name}, collecting${pick.owned ? ', acquired' : ''}` :
+      has ? `${mon.name}, ${count} card${count > 1 ? 's' : ''}` : mon.name);
+    if (has) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', 'true');
+    pips.textContent = '';
+    for (let k = 0; k < Math.min(count, 7); k++) pips.appendChild(document.createElement('i'));
+  }
+
+  /* ───────── Tally: prices of chosen cards ───────── */
+  const tally = $('tally');
+  function fmtMoney(v) { return `<span class="cur">$</span>${money.format(v)}`; }
+  function updateTally() {
+    let total = 0, owned = 0, nOwned = 0, nAll = 0, unpriced = 0;
+    Object.values(collection).forEach(pick => {
+      const c = cardById.get(pick.id);
+      if (!c) return;
+      nAll++;
+      if (pick.owned) nOwned++;
+      if (c.p == null) { unpriced++; return; }
+      total += c.p;
+      if (pick.owned) owned += c.p;
     });
+    tally.hidden = nAll === 0;
+    if (!nAll) return;
+    $('tally-total').innerHTML = `${fmtMoney(total)}<small>${nAll} card${nAll > 1 ? 's' : ''}${unpriced ? ` · ${unpriced} unpriced` : ''}</small>`;
+    $('tally-owned').innerHTML = `${fmtMoney(owned)}<small>${nOwned}</small>`;
+    $('tally-togo').innerHTML = `${fmtMoney(total - owned)}<small>${nAll - nOwned}</small>`;
   }
 
   binder.addEventListener('click', e => {
+    const check = e.target.closest('.slot__check');
+    if (check) {                                              // toggle acquired right from the binder
+      const n = Number(check.dataset.n);
+      const pick = collection[n];
+      if (!pick) return;
+      pick.owned = !pick.owned;
+      saveCollection();
+      const p = pockets.find(p => p.mon.n === n);
+      if (p) refreshPocket(p);
+      updateTally();
+      if (!reduceMotion) { check.classList.remove('is-bump'); void check.offsetWidth; check.classList.add('is-bump'); }
+      return;
+    }
     const btn = e.target.closest('.pocket.has-cards');
     if (!btn) return;
     open(Number(btn.dataset.n), btn);
@@ -116,10 +206,11 @@
   /* ───────── Viewer ───────── */
   function open(n, from) {
     const mon = DEX[n - 1];
-    if (!mon || !visibleCards(mon).length) return;
+    if (!mon || !slidesFor(mon).length) return;
     current = mon;
-    slides = visibleCards(mon);
-    index = 0;
+    slides = slidesFor(mon);
+    const pick = collection[mon.n];
+    index = pick ? Math.max(0, slides.findIndex(c => c.id === pick.id)) : 0;   // reopen on the chosen card
     opener = from || document.activeElement;
 
     nameEl.textContent = mon.name;
@@ -131,7 +222,7 @@
     viewer.hidden = false;
     document.body.classList.add('is-locked');
     requestAnimationFrame(() => viewer.classList.add('is-open'));
-    show(0, 'pop');
+    show(index, 'pop');
     viewer.focus({ preventScroll: true });
     if (location.hash !== `#${n}`) history.replaceState(null, '', `#${n}`);
   }
@@ -182,6 +273,37 @@
     priceEl.innerHTML = c.p == null ? '—' : `<span class="cur">$</span>${money.format(c.p)}`;
   }
 
+  /* ───────── Collect action (bookmark on the card's corner) ───────── */
+  const collectBtn = $('btn-collect');
+
+  function updateActions() {
+    if (!current) return;
+    const c = slides[index];
+    const pick = collection[current.n];
+    const isChosen = !!(pick && c && pick.id === c.id);
+    collectBtn.setAttribute('aria-pressed', String(isChosen));
+    collectBtn.setAttribute('aria-label', isChosen ? 'Stop collecting this card' : 'Collect this card');
+    [...strip.children].forEach((t, k) => t.classList.toggle('is-chosen', !!pick && slides[k] && slides[k].id === pick.id));
+  }
+
+  function afterCollectionChange(btn) {
+    saveCollection();
+    const p = pockets.find(p => p.mon === current);
+    if (p) refreshPocket(p);
+    updateTally();
+    updateActions();
+    if (btn && !reduceMotion) { btn.classList.remove('is-bump'); void btn.offsetWidth; btn.classList.add('is-bump'); }
+  }
+
+  collectBtn.addEventListener('click', () => {
+    if (!current) return;
+    const c = slides[index];
+    const pick = collection[current.n];
+    if (pick && pick.id === c.id) delete collection[current.n];                 // un-choose
+    else collection[current.n] = { id: c.id, owned: false };                   // choose (or switch to) this art
+    afterCollectionChange(collectBtn);
+  });
+
   function show(i, mode) {
     const c = slides[i];
     index = i;
@@ -194,6 +316,7 @@
     prevBtn.disabled = !many;
     nextBtn.disabled = !many;
     [...strip.children].forEach((t, k) => t.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    updateActions();
     const active = strip.children[i];
     if (active) {
       // scroll only the strip; scrollIntoView would also nudge the viewer itself
@@ -203,21 +326,36 @@
 
     const swap = () => {
       if (my !== token) return;
-      card.classList.remove('is-loaded', 'slide-out-left', 'slide-out-right');
+      card.classList.remove('is-loaded', 'is-preview', 'slide-out-left', 'slide-out-right');
       cardImg.alt = `${current.name} card ${i + 1}`;
 
+      // show the small thumbnail right away (usually already cached), softly blurred,
+      // then sharpen to the full-size image when it arrives
       const src = fullUrl(c.id);
+      let full = false;
+      const thumb = new Image();
+      thumb.onload = () => {
+        if (my !== token || full) return;
+        cardImg.src = thumb.src;
+        card.classList.add('is-loaded', 'is-preview');
+      };
+      thumb.src = thumbUrl(c.id);
+
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
         if (my !== token) return;
+        full = true;
         cardImg.src = src;
         card.classList.add('is-loaded');
+        card.classList.remove('is-preview');
       };
       img.onerror = () => {
         if (my !== token) return;
+        full = true;
         cardImg.src = thumbUrl(c.id);  // fall back to the small image
         card.classList.add('is-loaded');
+        card.classList.remove('is-preview');
       };
       img.src = src;
 
@@ -242,9 +380,30 @@
     const n = slides.length;
     [i + 1, i - 1].forEach(k => {
       const c = slides[(k + n) % n];
-      if (c) { const im = new Image(); im.src = fullUrl(c.id); }
+      if (c) warm(c.id);
     });
   }
+
+  // fetch a full-size card image ahead of time (once)
+  const warmed = new Set();
+  function warm(id) {
+    if (warmed.has(id)) return;
+    warmed.add(id);
+    const im = new Image();
+    im.src = fullUrl(id);
+  }
+
+  // hovering a pocket starts downloading the card its slideshow will open on
+  binder.addEventListener('pointerover', e => {
+    const btn = e.target.closest('.pocket.has-cards');
+    if (!btn) return;
+    const mon = DEX[Number(btn.dataset.n) - 1];
+    const list = slidesFor(mon);
+    const pick = collection[mon.n];
+    const first = (pick && list.find(c => c.id === pick.id)) || list[0];
+    if (first) warm(first.id);
+    if (list[1]) warm(list[1].id);
+  });
 
   prevBtn.addEventListener('click', () => go(index - 1));
   nextBtn.addEventListener('click', () => go(index + 1));

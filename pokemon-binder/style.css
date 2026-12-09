@@ -5,6 +5,7 @@
   --ink-soft: hsl(26 9% 38%);
   --ink-faint: hsl(30 8% 62%);
   --accent: hsl(6 72% 54%);
+  --owned: hsl(148 32% 50%);
   --sheet: hsl(44 50% 97.5%);
   --pocket: hsl(40 36% 92%);
   --radius-sheet: 22px;
@@ -223,7 +224,8 @@ button { font: inherit; color: inherit; }
 .toggle input:focus-visible + .toggle__track { outline: 2px solid hsl(24 14% 13% / .7); outline-offset: 2px; }
 
 /* prices hidden unless the setting is on; the card stays the same size and re-centers */
-body:not(.show-prices) .viewer__price { display: none; }
+body:not(.show-prices) .viewer__price,
+body:not(.show-prices) .viewer__meta { display: none; }
 
 /* ───────────────────────── Binder ───────────────────────── */
 .binder {
@@ -371,6 +373,110 @@ body:not(.show-prices) .viewer__price { display: none; }
   outline-offset: 2px;
 }
 
+/* ── collection: a chosen card sits in the pocket like a sleeved card ── */
+.pocket__card {
+  position: absolute;
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  object-fit: cover;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px hsl(28 30% 20% / .25), 0 8px 18px -10px hsl(28 40% 20% / .45);
+  opacity: 0;
+  transition: opacity .5s var(--ease-out), filter .6s var(--ease-out), transform .6s var(--ease-spring);
+  z-index: 1;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pocket.is-picked .pocket__card {
+  opacity: 1;
+  /* keep chosen cards on their own GPU layer from the start, so the first grey → colour
+     transition doesn't stall while the browser sets that layer up mid-animation */
+  will-change: filter, opacity, transform;
+  transform: translateZ(0);
+}
+.pocket.is-picked .pocket__art,
+.pocket.is-picked .pocket__name,
+.pocket.is-picked .pocket__pips { visibility: hidden; }
+
+/* wanted (not yet acquired): ghosted */
+.pocket.is-picked:not(.is-owned) .pocket__card {
+  filter: grayscale(.85) contrast(.9) brightness(1.08);
+  opacity: .62;
+}
+
+.pocket.is-picked.has-cards:hover .pocket__card,
+.pocket.is-picked.has-cards:focus-visible .pocket__card { transform: translateZ(0) translateY(-2px) scale(1.015); }
+
+/* acquired toggle: overlaps the pocket's top-left corner, only on chosen cards */
+.slot { position: relative; }
+.slot > .pocket { width: 100%; }
+
+.slot__check {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: hsl(44 50% 98%);
+  box-shadow: 0 0 0 1px hsl(28 25% 40% / .14), 0 4px 10px -3px hsl(28 40% 20% / .35);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(.5);
+  pointer-events: none;
+  transition: opacity .3s var(--ease-out), transform .45s var(--ease-spring), background .25s var(--ease-out);
+}
+
+.slot__check svg { width: 15px; height: 15px; fill: none; stroke: var(--ink-faint); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s; }
+.slot.is-picked .slot__check { opacity: 1; transform: scale(1); pointer-events: auto; }
+.slot__check:hover { transform: scale(1.1); }
+.slot__check:hover svg { stroke: var(--ink); }
+.slot__check:active { transform: scale(.9); }
+.slot__check:focus-visible { outline: 2px solid hsl(24 14% 13% / .7); outline-offset: 2px; }
+.slot.is-owned .slot__check { background: var(--owned); box-shadow: 0 0 0 2px hsl(0 0% 100% / .9), 0 4px 10px -3px hsl(148 40% 22% / .4); }
+.slot.is-owned .slot__check svg { stroke: #fff; }
+.slot__check.is-bump { animation: bump .5s var(--ease-spring); }
+
+/* ── collection tally under the title ── */
+.tally {
+  display: flex;
+  gap: clamp(22px, 4vw, 44px);
+  margin: 6px 0 0;
+  animation: rise .7s var(--ease-out);
+}
+
+.tally[hidden] { display: none; }
+
+.tally__item { text-align: center; }
+
+.tally dt {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-variation-settings: "SOFT" 100, "opsz" 12;
+}
+
+.tally dd {
+  margin: 4px 0 0;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 380;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.tally dd .cur { font-size: .62em; vertical-align: .42em; margin-right: .06em; color: var(--ink-soft); }
+.tally dd small { display: block; margin-top: 2px; font-size: .62rem; letter-spacing: .08em; color: var(--ink-faint); }
+.tally__item--owned dd { color: var(--owned); }
+
 /* ───────────────────────── Viewer ───────────────────────── */
 .viewer {
   --c1: hsl(40 30% 80%);
@@ -487,6 +593,10 @@ body:not(.show-prices) .viewer__price { display: none; }
 
 .card.is-loaded .card__img { opacity: 1; }
 
+/* thumbnail stand-in while the full-size image loads */
+.card__img { transition: opacity .5s var(--ease-out), filter .45s var(--ease-out); }
+.card.is-preview .card__img { filter: blur(6px) saturate(1.05); }
+
 .card__glare,
 .card__foil {
   position: absolute;
@@ -526,17 +636,26 @@ body:not(.show-prices) .viewer__price { display: none; }
 @keyframes inR  { from { opacity: 0; transform: translateX(-48px) scale(.96); } }
 @keyframes popIn { from { opacity: 0; transform: translateY(24px) scale(.9); } }
 
-/* ── price ── */
-.viewer__price {
+/* ── price + collect / acquired actions ── */
+.viewer__meta {
   grid-row: 4;
-  margin: clamp(14px, 2.6vh, 26px) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 22px);
+  margin-top: clamp(14px, 2.6vh, 24px);
+}
+
+.viewer__price {
+  margin: 0;
   font-size: clamp(1.25rem, 2.4vw, 1.6rem);
   font-weight: 400;
   letter-spacing: -0.01em;
   font-variant-numeric: lining-nums tabular-nums;
   font-variation-settings: "SOFT" 50, "opsz" 48;
   color: var(--ink);
-  min-height: 1.3em;
+  min-width: 4.5ch;
+  text-align: center;
 }
 
 .viewer__price .cur {
@@ -544,6 +663,60 @@ body:not(.show-prices) .viewer__price { display: none; }
   vertical-align: .42em;
   margin-right: .08em;
   color: var(--ink-soft);
+}
+
+.pick-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: hsl(0 0% 100% / .55);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .9), 0 4px 14px -6px hsl(28 40% 20% / .3);
+  cursor: pointer;
+  transition: background .3s var(--ease-out), transform .45s var(--ease-spring), opacity .3s var(--ease-out);
+}
+
+.pick-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill .3s var(--ease-out), stroke .3s var(--ease-out);
+}
+
+.pick-btn:hover { background: hsl(0 0% 100% / .85); transform: scale(1.06); }
+.pick-btn:active { transform: scale(.92); }
+.pick-btn:focus-visible { outline: 2px solid hsl(24 14% 13% / .7); outline-offset: 3px; }
+.pick-btn[disabled] { opacity: .28; pointer-events: none; }
+
+/* chosen: a filled bookmark in ink */
+.pick-btn[aria-pressed="true"] { background: var(--ink); }
+.pick-btn[aria-pressed="true"] svg { fill: hsl(42 42% 93%); stroke: hsl(42 42% 93%); }
+
+/* acquired: the check fills Pokédex red */
+.pick-btn--owned[aria-pressed="true"] { background: var(--accent); }
+.pick-btn--owned[aria-pressed="true"] svg { fill: none; stroke: #fff; stroke-width: 2.2; transform: scale(1.4); }
+.pick-btn--owned[aria-pressed="true"] svg circle { stroke: transparent; }
+
+.pick-btn.is-bump { animation: bump .5s var(--ease-spring); }
+@keyframes bump { 40% { transform: scale(1.18); } }
+
+/* bookmark rides the card's top-left corner in the slideshow */
+.card__collect {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  background: hsl(44 50% 98% / .92);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100%), 0 6px 18px -6px hsl(28 40% 20% / .45);
 }
 
 /* ── thumbnail strip ── */
@@ -587,6 +760,18 @@ body:not(.show-prices) .viewer__price { display: none; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb:hover { opacity: .85; }
 .thumb[aria-current="true"] { opacity: 1; transform: translateY(-4px) scale(1); }
+/* the chosen card gets a small ink bookmark notch */
+.thumb { position: relative; }
+.thumb.is-chosen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 5px;
+  width: 7px;
+  height: 10px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
 .thumb:focus-visible { outline: 2px solid hsl(24 14% 13% / .7); outline-offset: 2px; }
 
 /* ── buttons ── */

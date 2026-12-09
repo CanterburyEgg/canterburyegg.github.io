@@ -17,6 +17,11 @@
   <header class="masthead">
     <h1 class="wordmark">Illustration Pokédex</h1>
     <span class="wordmark__dots" aria-hidden="true"><i></i><i></i></span>
+    <dl id="tally" class="tally" aria-live="polite" hidden>
+      <div class="tally__item"><dt>Total</dt><dd id="tally-total"></dd></div>
+      <div class="tally__item tally__item--owned"><dt>Owned</dt><dd id="tally-owned"></dd></div>
+      <div class="tally__item"><dt>To go</dt><dd id="tally-togo"></dd></div>
+    </dl>
   </header>
 
   <div class="settings">
@@ -98,6 +103,9 @@
           <span class="card__foil" aria-hidden="true"></span>
           <span class="card__glare" aria-hidden="true"></span>
         </div>
+        <button id="btn-collect" type="button" class="pick-btn card__collect" aria-pressed="false" aria-label="Collect this card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></svg>
+        </button>
       </figure>
 
       <button id="viewer-next" class="icon-btn viewer__nav viewer__nav--next" aria-label="Next card">
@@ -105,7 +113,9 @@
       </button>
     </div>
 
-    <p id="viewer-price" class="viewer__price" aria-live="polite"></p>
+    <div class="viewer__meta">
+      <p id="viewer-price" class="viewer__price" aria-live="polite"></p>
+    </div>
 
     <nav id="strip" class="strip" aria-label="Cards"></nav>
   </div>
