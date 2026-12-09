@@ -663,6 +663,31 @@ function drawHighway(canvas, notes, now, isActive) {
       const yBot = isActive && n.holding ? strikeY : yOf(n.time);
       ctx.fillStyle = `hsla(${hue}, ${sat}%, ${n.holding ? 72 : changed ? 52 : 46}%, ${faded ? 0.2 : 0.45})`;
       ctx.fillRect(x + nw * 0.28, yTop, nw * 0.44, Math.max(0, yBot - yTop));
+      if (n.trill) {
+        // trill: "tr" just after the note, then a band over the tapped lane with a faint bead per target tap
+        const tl = n.trill.lane;
+        const tx = laneX(tl) + laneWidth(tl) * 0.2;
+        const tw = laneWidth(tl) * 0.6;
+        const yS = yOf(n.trill.start);
+        ctx.fillStyle = 'hsla(44, 80%, 62%, 0.14)';
+        ctx.fillRect(tx, yTop, tw, Math.max(0, yS - yTop));
+        ctx.strokeStyle = 'hsla(44, 90%, 80%, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(tx + 0.5, yTop, tw - 1, Math.max(0, yS - yTop));
+        ctx.fillStyle = 'hsla(44, 82%, 74%, 0.42)';
+        for (let k = 0; k < n.trill.target; k++) {
+          const yb = yOf(n.trill.start + (k + 0.5) / n.trill.rate);
+          ctx.beginPath();
+          ctx.roundRect(laneX(tl) + laneWidth(tl) * 0.31, yb - 4, laneWidth(tl) * 0.38, 8, 4);
+          ctx.fill();
+        }
+        ctx.fillStyle = 'hsla(45, 100%, 92%, 0.95)';
+        ctx.font = 'italic 700 18px "Cormorant Garamond", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('tr', laneX(tl) + laneWidth(tl) / 2, yOf(Math.max((n.time + n.trill.start) / 2, n.trill.start - 0.075)));
+        ctx.textBaseline = 'alphabetic';
+      }
       if (isActive && n.hit) continue;
     }
     const y = yOf(n.time);

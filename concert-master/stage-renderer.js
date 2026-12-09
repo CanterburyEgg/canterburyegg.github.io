@@ -690,7 +690,8 @@ export class StageRenderer {
 
     // the tr sign, halfway between the first note and the band (user, Dec 8: "BARELY after the original note" and "the
     // distance from the hold to the tr should be the distance from the tr to the trill lane")
-    const zs = zOf(n.time + (start - n.time) * 0.5);
+    // (a trill that starts late, after a plain stretch of the hold, keeps the same spacing: the tr just before the band)
+    const zs = zOf(Math.max(n.time + (start - n.time) * 0.5, start - 0.075));
     if (zs > -0.04 && zs < 0.97) {
       const p = this._project(tb.center, zs, curveState);
       const size = Math.max(13, 46 * p.scale);

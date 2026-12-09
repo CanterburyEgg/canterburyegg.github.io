@@ -1060,6 +1060,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
       pinGhost,
       partEntry: rawMel[i].length > 7 && rawMel[i][7] === 1, // the lead moves to a new part here (score)
       wantTrill: isDense && rawMel[i].length > 9 && rawMel[i][9] === 1, // (10th field: a trill; Hard only, Easy holds it)
+      trillStart: rawMel[i].length > 10 && rawMel[i][10] > tStart ? rawMel[i][10] : null, // (11th: a later trill start)
       unpinnedLane,
       edgeReset,
       hit: false,
@@ -1841,7 +1842,7 @@ function setupTrills(notes, lanes) {
       if (chain.every((x) => x.lane >= 1)) chain.forEach((x) => { x.lane -= 1; });
       else n.lane -= 1;
     }
-    const start = n.time + TRILL_DELAY;
+    const start = Math.max(n.time + TRILL_DELAY, n.trillStart ?? 0);
     const target = Math.floor((n.endTime - start) * TRILL_RATE);
     if (target < 2) continue;
     n.trill = { lane: n.lane + 1, rate: TRILL_RATE, start, target };

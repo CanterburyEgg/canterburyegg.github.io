@@ -78,5 +78,58 @@
    "end": 282.0,
    "why": "4:37-4:42: the same band chord pattern (horns + trumpets) after the rip (user, by ear)."
   }
+ ],
+ "trills": [
+  {
+   "score_start": 14.4,
+   "time": 14.45,
+   "why": "0:14.5 flute C: score marks tr; user, Dec 8: \"it's a trill, but the trill part doesn't start until 0:16.5\".",
+   "trill_start": 16.5
+  },
+  {
+   "score_start": 23.1,
+   "time": 24.6,
+   "why": "0:24.6 flute high C: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 40.52,
+   "time": 37.59,
+   "why": "0:37.6 flute high C: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 44.12,
+   "time": 41.48,
+   "why": "0:41.5 flute low G: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 63.05,
+   "time": 56.56,
+   "why": "0:56.6 flute high C: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 132.81,
+   "time": 128.05,
+   "why": "2:08.1 clarinet C: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 146.99,
+   "time": 142.99,
+   "why": "2:23.0 clarinet high C: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 236.49,
+   "time": 239.14,
+   "why": "3:59.1 flute high D: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 262.63,
+   "time": 267.28,
+   "why": "4:27.3 oboe D: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  },
+  {
+   "score_start": 268.08,
+   "time": 273.07,
+   "why": "4:33.1 oboe high D: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
+  }
  ]
 }
