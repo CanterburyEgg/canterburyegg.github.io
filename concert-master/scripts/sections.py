@@ -754,6 +754,12 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                 theirs, their_n = set(), 0
                 for st in parts[y]:
                     o = pcs_onsets(info[st["name"]][j][0])
+                    # (woodwinds down in the brass's octave don't take a figure from the brass: they can't be heard
+                    # over it, see step 6 -- Sevens 1:40, the horns keep the lick the low clarinets and altos double)
+                    if y == "upper-winds" and o:
+                        ms = sorted(int(n["midi"]) for n in info[st["name"]][j][0])
+                        if ms[len(ms) // 2] < 72:
+                            continue
                     if o & mine:
                         their_n += 1
                     theirs |= o
