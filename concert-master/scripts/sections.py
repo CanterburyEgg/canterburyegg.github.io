@@ -518,7 +518,15 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                     mids = [int(n["midi"]) for n in info[p][j][0]]
                     return sorted(mids)[len(mids) // 2] if mids else 60
                 ref = last_mid if last_mid is not None else 74
-                pick = min(top, key=lambda p: (abs(reg(p) - ref) // 6, "piccolo" in p.lower(), -interest(info[p][j][0], x)))
+                # (but first the part playing the most of the tune: Sevens m.66, three clarinets and the altos all
+                # end the bar on the tune's F G A-flat, but only Clarinet 1 plays its G F first; user, Dec 9, 1:38:
+                # "can you check the D D Dh here to confirm the notes are actually repeated")
+                def cov(p):
+                    tn = tune_by_m[j][0]
+                    return sum(1 for (tk, pc) in tn if any(round(float(n["start"]) * 20) - tk in (-1, 0, 1) and int(n["midi"]) % 12 == pc
+                                                           for n in info[p][j][0]))
+                pick = min(top, key=lambda p: (-cov(p) if best == ROLE_RANK["melody"] else 0, abs(reg(p) - ref) // 6,
+                                               "piccolo" in p.lower(), -interest(info[p][j][0], x)))
             choice[x][j] = (pick, [r for r, p in cands if p == pick][0])
             prev = pick
             mids = [int(n["midi"]) for n in info[pick][j][0]]
@@ -694,10 +702,38 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                     break
 
     lead = []
+    # (a hand-over to a part doubling the line an octave away keeps the register being played, for the rest of that
+    # part's stretch -- keys follow the intervals, so the octave jump would read as a leap; user, Dec 9, Sevens 1:38:
+    # Flute 1 hands the G G F to Clarinet 1 an octave lower, and the repeated G jumped keys; "go with A")
+    def doubled_shift(q, p, js):
+        pairs = []
+        for jj in js:
+            if not (0 <= jj < M):
+                continue
+            qi = {(round(float(n["start"]) * 20), int(n["midi"]) % 12): int(n["midi"]) for n in info[q][jj][0] if not n.get("is_grace")}
+            for n in info[p][jj][0]:
+                kk = (round(float(n["start"]) * 20), int(n["midi"]) % 12)
+                if kk in qi:
+                    pairs.append(qi[kk] - int(n["midi"]))
+        if len(pairs) < 2:
+            return None
+        sh = sorted(pairs)[len(pairs) // 2]
+        return sh if sh % 12 == 0 else None
+    shift, prev_p = 0, None
     for j in range(M):
         p, r = choice[section][j]
+        if p and prev_p and p != prev_p:
+            d = doubled_shift(prev_p, p, (j - 1, j))
+            shift = shift + d if d is not None else 0
+            if abs(shift) > 24:
+                shift = 0
+        elif p and not prev_p:
+            shift = 0
         if p:
-            lead += [dict(n, staff=p) for n in info[p][j][0]]
+            lead += [dict(n, staff=p, midi=int(n["midi"]) + shift) for n in info[p][j][0]]
+            prev_p = p
+        else:
+            prev_p = None
     lead.sort(key=lambda n: float(n["start"]))
     report = []
     run = None

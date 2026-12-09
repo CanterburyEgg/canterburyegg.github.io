@@ -74,7 +74,17 @@ def run(ns):
             # (a note the full chart also plays takes its length too, so a tap stays a tap -- user, Dec 9: the last
             # note "shouldn't be a hold. It's not in the main chart")
             if not (k > 0 and to <= float(mo[k - 1][0])) and not (k + 1 < len(mo) and to >= float(mo[k + 1][0])):
+                # (unless the full chart only cuts it short because its own line moves on to another note: then the
+                # section keeps its length -- Sevens Upper Winds 1:53, the clarinets' two-bar F, cut to half a second
+                # where the full chart turns to the low brass; user, Dec 9: "to my ear lasts a LOT longer")
+                fi = full.index(f)
+                nxt = full[fi + 1] if fi + 1 < len(full) else None
+                own_end = float(r[1]) + (to - t)
+                cut = nxt is not None and float(nxt[0]) - float(f[1]) < 0.1 and float(nxt[0]) < own_end - 0.1
                 r[0] = round(to, 4)
+                if cut:
+                    r[1] = round(own_end, 4)
+                    continue
                 r[1] = round(float(f[1]), 4)
                 if len(r) > 8 and len(f) <= 8:
                     r[8] = 0
