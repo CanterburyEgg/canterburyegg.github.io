@@ -141,11 +141,12 @@ function markDiffs(oldN, newN) {
 }
 
 // rv: optional rules version to force (clips.json "rulesVersion"), e.g. to preview a locked song on the unified rules
-async function currentChart(songId, rv, tryRules) {
-  const cacheKey = `${rv ? `${songId}@v${rv}` : songId}|${(tryRules || []).join(',')}|${state.easy ? 'easy' : 'hard'}`;
+// src: optional sidecar path (a section part's chart, or a saved earlier build of one) instead of the song's own
+async function currentChart(songId, rv, tryRules, src) {
+  const cacheKey = `${rv ? `${songId}@v${rv}` : songId}|${(tryRules || []).join(',')}|${state.easy ? 'easy' : 'hard'}|${src || ''}`;
   if (state.charts.has(cacheKey)) return state.charts.get(cacheKey);
   const track = trackFor(songId);
-  const resp = await fetch(`${resolveUrl(track.sidecarUrl.split('?')[0])}?t=${Date.now()}`, { cache: 'no-store' });
+  const resp = await fetch(`${resolveUrl((src || track.sidecarUrl).split('?')[0])}?t=${Date.now()}`, { cache: 'no-store' });
   const raw = await resp.text();
   // (the build's version: pins remember it, so a rebuild leaves old pins off the chart -- see applyPins)
   let h = 5381;
@@ -168,6 +169,19 @@ async function currentChart(songId, rv, tryRules) {
   }));
   state.charts.set(cacheKey, notes);
   return notes;
+}
+
+// A clip with "part" plays that section's chart; "baseSidecar" (optional) is an earlier build of it for the left side
+function partSrc(clip) {
+  if (!clip.part) return undefined;
+  return trackFor(clip.song).sidecarUrl.split('?')[0].replace(/\.cadenza\.json$/, `.${clip.part}.cadenza.json`);
+}
+
+async function leftNotes(clip) {
+  if (clip.baseSidecar) return clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, clip.baseSidecar), clip);
+  if (clip.part) return [];
+  const base = refSnapshot()[clip.song];
+  return base ? clipNotes(base.notes, clip) : [];
 }
 
 function clipNotes(all, clip) {
@@ -425,14 +439,15 @@ async function selectClip(i, autoplay) {
   state.idx = i;
   const clip = state.clips[i];
   const track = trackFor(clip.song);
-  els.song.textContent = `${track.title} · ${track.composer}`;
+  els.song.textContent = `${track.title} · ${track.composer}${clip.part ? ` · ${clip.part.replace(/-/g, ' ')} part` : ''}`;
   els.title.textContent = `${fmt(clip.start)} – ${fmt(clip.end)} · ${clip.label}`;
   els.issue.textContent = clip.issue || '';
   els.issue.title = clip.issue || '';
 
-  const base = refSnapshot()[clip.song];
-  state.oldNotes = base ? clipNotes(base.notes, clip) : [];
-  state.newNotes = clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules), clip);
+  state.oldNotes = await leftNotes(clip);
+  if (clip.baseSidecar || clip.part) els.oldLabel.textContent = clip.baseSidecar ? 'Earlier build of this part' : 'No earlier build';
+  else renderRef();
+  state.newNotes = clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, partSrc(clip)), clip);
   markDiffs(state.oldNotes, state.newNotes);
   applyPins(state.newNotes, clip.song);
   state.tapClaimed = new Set();
@@ -786,10 +801,9 @@ async function setRef(ref) {
 
 async function countAllDiffs() {
   for (const c of state.clips) {
-    const base = refSnapshot()[c.song];
-    if (!base) continue;
-    const o = clipNotes(base.notes, c);
-    const n = clipNotes(await currentChart(c.song, c.rulesVersion, c.tryRules), c);
+    if (!c.part && !refSnapshot()[c.song]) continue;
+    const o = await leftNotes(c);
+    const n = clipNotes(await currentChart(c.song, c.rulesVersion, c.tryRules, partSrc(c)), c);
     markDiffs(o, n);
     c.diffCount = o.filter((x) => x.diff).length + n.filter((x) => x.diff).length;
   }

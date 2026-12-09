@@ -1,3 +1,4 @@
 [
-  {"song":"arabesque","label":"5:06.8-5:15.4 walkdown and the phrase after it, moved to your taps","start":305.4,"end":316.0,"issue":"was 60-160 ms late"}
+  {"song":"sevens","part":"upper-winds","baseSidecar":"sandbox/parts-base/sevens.upper-winds.708352e.cadenza.json","label":"Upper Winds 1:36-1:47: rests for the low clarinet and alto lick the horns carry","start":96.5,"end":107.0,"issue":"left: last build you played · right: now"},
+  {"song":"sevens","part":"upper-winds","baseSidecar":"sandbox/parts-base/sevens.upper-winds.708352e.cadenza.json","label":"Upper Winds 3:38-end: the written grace rip into the last chord","start":218.0,"end":227.0,"issue":"keep the rip or drop it?"}
 ]
