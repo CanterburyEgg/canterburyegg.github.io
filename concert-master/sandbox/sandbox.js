@@ -141,6 +141,10 @@ function markDiffs(oldN, newN) {
 }
 
 // rv: optional rules version to force (clips.json "rulesVersion"), e.g. to preview a locked song on the unified rules
+// The chart engine, loaded once per page (fresh on each reload, so a rebuilt engine is always the one used)
+let enginePromise = null;
+const engine = () => (enginePromise ||= import(`../audio-engine.js?t=${Date.now()}`));
+
 // src: optional sidecar path (a section part's chart, or a saved earlier build of one) instead of the song's own
 async function currentChart(songId, rv, tryRules, src) {
   const cacheKey = `${rv ? `${songId}@v${rv}` : songId}|${(tryRules || []).join(',')}|${state.easy ? 'easy' : 'hard'}|${src || ''}`;
@@ -155,7 +159,7 @@ async function currentChart(songId, rv, tryRules, src) {
   const sidecar = JSON.parse(raw);
   if (rv) sidecar.rulesVersion = rv;
   if (tryRules) sidecar.tryRules = tryRules; // (a clip can preview layout rules not yet on for its song)
-  const { hydrateSidecarFeatures, buildChart } = await import(`../audio-engine.js?t=${Date.now()}`);
+  const { hydrateSidecarFeatures, buildChart } = await engine();
   const chart = buildChart(hydrateSidecarFeatures(sidecar, null), { keyMode: '4k', density: state.easy ? 'fewer' : 'more' });
   const notes = chart.notes.map((n) => ({
     time: n.time,
@@ -453,7 +457,7 @@ async function selectClip(i, autoplay) {
   state.tapClaimed = new Set();
   state.sel = state.pinMode ? primaryIdx(-1, 1) : -1;
   renderPinBar();
-  els.oldCount.textContent = base ? `· ${state.oldNotes.length} notes` : '· (not locked)';
+  els.oldCount.textContent = clip.baseSidecar || (!clip.part && refSnapshot()[clip.song]) ? `· ${state.oldNotes.length} notes` : '· (not locked)';
   els.newCount.textContent = `· ${state.newNotes.length} notes`;
   renderList(els.listOld, state.oldNotes);
   renderList(els.listNew, state.newNotes);
@@ -462,20 +466,9 @@ async function selectClip(i, autoplay) {
 
   const url = resolveUrl(track.url);
   if (state.audio.dataset.src !== url) {
-    // Load the whole file as a blob first: a plain static server may not answer range requests, and then the browser
-    // can't seek into a long track (e.g. What We Do's .ogg restarted from 0:00 for clips at 3:31 / 4:28)
-    if (!audioBlobs[url]) {
-      els.status.textContent = 'Loading audio…';
-      // (Hal Leonard's S3 files do allow cross-site fetches, but only answer with the CORS header when asked -- a copy
-      // the browser cached from the game's menu preview, fetched without asking, would be refused here. So: no cache.
-      // And if a fetch still fails, the <audio> element can play the stream directly; S3 answers range requests.)
-      audioBlobs[url] = fetch(url, { cache: 'no-store' })
-        .then((r) => r.blob())
-        .then((b) => URL.createObjectURL(b))
-        .catch(() => url);
-    }
-    const blobUrl = await audioBlobs[url];
-    state.audio.src = blobUrl;
+    // Stream it like the game does (plays as soon as the start of the clip arrives, and uses the browser's cache);
+    // seekToStart falls back to downloading the whole file if the server can't jump into it
+    state.audio.src = audioBlobs[url] ? await audioBlobs[url] : url;
     state.audio.dataset.src = url;
   }
   state.userPaused = false;
@@ -488,9 +481,35 @@ async function selectClip(i, autoplay) {
 function seekToStart() {
   const clip = state.clips[state.idx];
   const t0 = Math.max(0, clip.start - PAD - LEAD_IN);
-  const doSeek = () => (state.audio.currentTime = t0);
+  const doSeek = () => {
+    state.audio.currentTime = t0;
+    // (a plain static server may not answer range requests, and then the browser can't jump into a long track -- What
+    // We Do's .ogg restarted from 0:00 for clips at 3:31 / 4:28; then load the whole file and seek again)
+    if (t0 > 2 && Math.abs(state.audio.currentTime - t0) > 1) loadWholeFile().then(doSeekAgain);
+  };
+  const doSeekAgain = () => {
+    if (state.audio.readyState >= 1) state.audio.currentTime = t0;
+    else state.audio.addEventListener('loadedmetadata', () => (state.audio.currentTime = t0), { once: true });
+  };
   if (state.audio.readyState >= 1) doSeek();
   else state.audio.addEventListener('loadedmetadata', doSeek, { once: true });
+}
+
+async function loadWholeFile() {
+  const url = state.audio.dataset.src;
+  if (!url || state.audio.src.startsWith('blob:')) return;
+  if (!audioBlobs[url]) {
+    els.status.textContent = 'This server cannot jump into the track: loading the whole file…';
+    // (Hal Leonard's S3 files do allow cross-site fetches, but only answer with the CORS header when asked -- a copy
+    // the browser cached from the game's menu preview, fetched without asking, would be refused here. So: no cache.)
+    audioBlobs[url] = fetch(url, { cache: 'no-store' })
+      .then((r) => r.blob())
+      .then((b) => URL.createObjectURL(b))
+      .catch(() => url);
+  }
+  const wasPlaying = !state.audio.paused;
+  state.audio.src = await audioBlobs[url];
+  if (wasPlaying) state.audio.play().catch(() => {});
 }
 
 function play() {
@@ -817,13 +836,17 @@ function setSide(side) {
 }
 
 async function init() {
-  const [clips, baseline, checkpoint] = await Promise.all([
-    fetch(`./clips.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()),
-    fetch(`../scripts/completed_songs_baseline.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()),
-    fetch(`../scripts/review_checkpoint.json?t=${Date.now()}`, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null),
-  ]);
+  const clips = await fetch(`./clips.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json());
+  // (the locked baseline and the checkpoint, 1.7 MB each, only when a clip compares against them)
+  const needSnapshots = clips.some((c) => !c.part && !c.baseSidecar);
+  const [baseline, checkpoint] = needSnapshots
+    ? await Promise.all([
+        fetch(`../scripts/completed_songs_baseline.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()),
+        fetch(`../scripts/review_checkpoint.json?t=${Date.now()}`, { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      ])
+    : [{}, null];
   state.clips = clips;
   state.baseline = baseline;
   state.checkpoint = checkpoint;
@@ -832,9 +855,10 @@ async function init() {
   renderClipList();
   renderSide();
   els.status.textContent = `Play with D F J K (+ ghost S/L) · Space = start over · P or Esc = pause / resume · scroll speed from your game settings · offset adjustable at the top ([ / ]) · Grey = unchanged · Red (baseline) / Green (current) = changed · White outline = chord partner · Dashed lines = audited window`;
-  await countAllDiffs();
+  // (the first clip first; the other clips' change counts fill in after)
   await selectClip(0, false);
   requestAnimationFrame(loop);
+  countAllDiffs();
 }
 
 els.play.addEventListener('click', play);
