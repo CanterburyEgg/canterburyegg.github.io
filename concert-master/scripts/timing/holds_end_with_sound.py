@@ -20,6 +20,18 @@ def run(ns):
     sm = np.convolve(rms, np.ones(9) / 9, mode="same")
     tt = np.arange(len(sm)) * HOP / SR
     run_n = int(0.3 * SR / HOP)
+    # the held note's pitch band (its semitone and the ones either side, plus the upper note of a trill), smoothed
+    C = np.abs(librosa.cqt(y, sr=SR, hop_length=HOP, fmin=librosa.midi_to_hz(24), n_bins=84))
+    n_fr = min(C.shape[1], len(sm))
+
+    def _band(r):
+        m = int(r[2]) - 24
+        hi = m + (3 if len(r) > 9 and r[9] == 1 else 2)
+        if m - 1 < 0 or hi > 84:
+            return None
+        b = C[m - 1:hi, :n_fr].max(0)
+        out = np.convolve(b, np.ones(9) / 9, mode="same")
+        return np.pad(out, (0, len(sm) - n_fr), constant_values=out[-1] if len(out) else 0)
     cut = 0
     starts = sorted(float(q[0]) for q in mo)
     import bisect
@@ -31,23 +43,35 @@ def run(ns):
         played_end = min(e, starts[k] - 0.13) if k < len(starts) else e
         if e - t < 1.0:
             continue
-        ref = sm[(tt >= t + 0.1) & (tt < t + 0.3)]
-        if not len(ref):
-            continue
-        db = 20 * np.log10(sm / (np.median(ref) + 1e-12) + 1e-12)
         j_end = int(np.searchsorted(tt, e))
-        for j in np.where((tt >= t + 0.3) & (tt < played_end))[0]:
-            seg = db[j:min(j + run_n, j_end)]
-            if len(seg) and (seg < -12).all():
-                w = float(tt[j])
-                # (a cutoff, not a fade: the mix was still near full level (within 4 dB) in the 0.4s before -- Mars
-                # 3:24.5's long chord thins out over ~3s, the band leaving and the rest ringing on, and keeps its hold;
-                # user, Dec 7: "There's still sound lingering, it's just not the full band")
-                if db[(tt >= w - 0.4) & (tt < w)].max() < -4:
+        cuts = []
+        # (two tests: the whole mix, and the held note's own pitch -- a solo note can stop while the band plays on:
+        # Arabesque 0:41.3, the flute's trilled G ends at 0:43.4 under the continuing band, the mix only 6 dB down;
+        # user, Dec 8: "the D trill ends at ~0:43.5. Should be a candidate for 'chop holds when the audio cuts out'")
+        for ci, curve in enumerate((sm, _band(r))):
+            if curve is None:
+                continue
+            ref = curve[(tt >= t + 0.1) & (tt < t + 0.3)]
+            if not len(ref):
+                continue
+            db = 20 * np.log10(curve / (np.median(ref) + 1e-12) + 1e-12)
+            for j in np.where((tt >= t + 0.3) & (tt < played_end))[0]:
+                seg = db[j:min(j + run_n, j_end)]
+                if len(seg) and (seg < -12).all():
+                    w = float(tt[j])
+                    # (a cutoff, not a fade: the level was still near full (within 4 dB) in the 0.4s before -- Mars
+                    # 3:24.5's long chord thins out over ~3s, the band leaving and the rest ringing on, and keeps its
+                    # hold; user, Dec 7: "There's still sound lingering, it's just not the full band")
+                    # (the note's own pitch must have sounded steadily up to the cut, never dipping 15 dB: a
+                    # multi-tongued note keeps dropping out between strokes, and those gaps aren't an ending --
+                    # Mercury 0:32.3, the piccolo's tongued high E, keeps its 9s; user, Dec 8: "It should be held the
+                    # original amount; it's a piccolo multi-tonguing")
+                    steady = ci == 0 or db[(tt >= t + 0.3) & (tt < w)].min() >= -15
+                    if steady and db[(tt >= w - 0.4) & (tt < w)].max() >= -4 and played_end - w >= 0.1:
+                        cuts.append(w)
                     break
-                if played_end - w >= 0.1:
-                    r[1] = round(w, 4)
-                    cut += 1
-                break
+        if cuts:
+            r[1] = round(min(cuts), 4)
+            cut += 1
     if cut:
         print(f"    -> holds end with the sound: {cut}")

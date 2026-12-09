@@ -164,6 +164,7 @@ async function currentChart(songId, rv, tryRules) {
     midi: n.midi || 0,
     isChordPartner: Boolean(n.isChordPartner),
     isPercussionSolo: Boolean(n.isPercussionSolo),
+    trill: n.trill || null,
   }));
   state.charts.set(cacheKey, notes);
   return notes;

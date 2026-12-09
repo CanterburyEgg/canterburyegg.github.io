@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm302';
-import { StageRenderer } from './stage-renderer.js?v=cm302';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm302';
+} from './audio-engine.js?v=cm305';
+import { StageRenderer } from './stage-renderer.js?v=cm305';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm305';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -130,7 +130,7 @@ class ConcertMasterApp {
       if (n.lane < 0) continue;
       base += NOTE_POINTS;
       if (n.type === 'hold') base += HOLD_POINTS_PER_SEC * Math.max(0, n.endTime - n.time);
-      if (n.trill) base += NOTE_POINTS * n.trill.target; // (a trill's target taps count as notes)
+      if (n.trill) base += NOTE_POINTS * n.trill.target; // (a trill's target taps, at x1)
     }
     return Math.max(1, base);
   }
@@ -190,12 +190,28 @@ class ConcertMasterApp {
       this._setWheelIndex(keep >= 0 ? keep : 0, false);
       this.elRehearsalToggle.blur();
     });
+    // Scrolling the wheel: the scroll distance adds up and the wheel moves one song per WHEEL_STEP pixels, so small
+    // trackpad movements still count and a fast flick doesn't skip a whole page (user, Dec 8: "isn't sensitive enough,
+    // but then when it does respond it's TOO sensitive"). A mouse notch (~100px) is one song. Steps are spaced at
+    // least 70ms apart and any surplus beyond one more step is dropped, so momentum can't bank a burst.
+    const WHEEL_STEP = 70;
+    let wheelAcc = 0;
+    let wheelLastEvt = 0;
+    let wheelLastStep = 0;
     document.getElementById('wheel-viewport').addEventListener(
       'wheel',
       (e) => {
         e.preventDefault();
-        if (Math.abs(e.deltaY) < 8) return;
-        this._setWheelIndex(this.wheelIndex + (e.deltaY > 0 ? 1 : -1));
+        const now = performance.now();
+        const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+        if (now - wheelLastEvt > 250 || Math.sign(dy) !== Math.sign(wheelAcc)) wheelAcc = 0; // (a fresh gesture)
+        wheelLastEvt = now;
+        wheelAcc += dy;
+        if (Math.abs(wheelAcc) < WHEEL_STEP || now - wheelLastStep < 70) return;
+        const dir = wheelAcc > 0 ? 1 : -1;
+        this._setWheelIndex(this.wheelIndex + dir);
+        wheelLastStep = now;
+        wheelAcc = dir * Math.min(Math.abs(wheelAcc) - WHEEL_STEP, WHEEL_STEP);
       },
       { passive: false }
     );
@@ -974,7 +990,7 @@ class ConcertMasterApp {
     });
 
     this.stats = this._freshStats();
-    this.stats.total = this.activeChart.notes.reduce((c, n) => c + (n.lane >= 0 ? 1 + (n.trill ? n.trill.target : 0) : 0), 0);
+    this.stats.total = this.activeChart.notes.filter((n) => n.lane >= 0).length;
     this.baseScore = this._baseScore(this.activeChart);
     this.lastHitAt = {};
     this._hudLevel = undefined;
@@ -1269,16 +1285,17 @@ class ConcertMasterApp {
     }
 
     if (!bestNote) {
-      // a trill's tapped key while its hold is down: each tap (once the trill opens, up to the target) is a hit of the
-      // hold; any other press on that key during the trill is forgiven (user, Dec 8: "taps would just register as
-      // another hit of the hold in which they're contained")
+      // a trill's tapped key while its hold is down: each tap (once the trill opens, up to the target) scores like a
+      // note, but only the hold's first press counts toward the streak or the notes hit (user, Dec 8: "trill hits
+      // should count for your SCORE, but not for your combo"); any other press on that key during the trill is forgiven
       for (let i = Math.max(0, this.scanCursor - 25); i < notes.length; i++) {
         const n = notes[i];
         if (n.time > judgedTime) break;
         if (!n.trill || n.trill.lane !== lane || judgedTime > n.endTime + 0.05) continue;
         if (n.holding && judgedTime >= n.trill.start - 0.03 && (n.trillTaps || 0) < n.trill.target) {
           n.trillTaps = (n.trillTaps || 0) + 1;
-          this._recordJudgment('hit', judgedTime);
+          this.stats.score += NOTE_POINTS * this._multiplier();
+          this._updateHudStats();
           this.stage.triggerHitEffect({ lane, totalLanes: this.activeChart.mode.lanes, judgment: 'perfect' });
         }
         return;

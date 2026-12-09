@@ -46,17 +46,157 @@
    "why": "4:29: the oboes' three 84s are written 16th-16th-8th but played evenly (user, by ear, Nov 13); the middle strike goes halfway between the first and last."
   },
   {
-   "score_start": 305.13,
-   "midi": 62,
-   "to": 311.18,
-   "keep_length": true,
-   "why": "5:11: the horns' walk-down 65 63 62 60 is written in even quarters; the 62 came out 0.12s late (the horns lean on the 63 in the recording), so it goes back on the line's pace, halfway between 63 and 60 (user, Dec 6: 'At 5:11, the F in the K J F D walkdown seems mis-timed')."
-  },
-  {
    "score_start": 21.9,
    "midi": 76,
    "to": 22.81,
    "why": "0:22.8: the flutes' held 76 at the end of 73 77 76 comes in on its own attack at 0:22.81, after the band's chord at ~0:22.65 that the alignment put it on (user, Dec 8, checking chart timing for the new hit window: 'Arabesque at 22.7 does seem a little late', the music's 76 after the chart note)."
+  },
+  {
+   "score_start": 143.44,
+   "midi": 82,
+   "to": 139.25,
+   "keep_length": true,
+   "why": "2:19.3: the clarinets' three B-flats repeat the shape of the figure before them: the chord at 2:18.1 then J J, eighths ~0.29s apart, then the K J pickup (user, Dec 8: 'It should be spaced like the space between the last chord and the next two notes (the DJ -> J -> J that starts this phrase)'); the alignment had them short-short-long."
+  },
+  {
+   "score_start": 143.58,
+   "midi": 82,
+   "to": 139.53,
+   "keep_length": true,
+   "why": "2:19.3: the clarinets' three B-flats repeat the shape of the figure before them: the chord at 2:18.1 then J J, eighths ~0.29s apart, then the K J pickup (user, Dec 8: 'It should be spaced like the space between the last chord and the next two notes (the DJ -> J -> J that starts this phrase)'); the alignment had them short-short-long."
+  },
+  {
+   "score_start": 143.85,
+   "midi": 82,
+   "to": 139.83,
+   "keep_length": true,
+   "why": "2:19.3: the clarinets' three B-flats repeat the shape of the figure before them: the chord at 2:18.1 then J J, eighths ~0.29s apart, then the K J pickup (user, Dec 8: 'It should be spaced like the space between the last chord and the next two notes (the DJ -> J -> J that starts this phrase)'); the alignment had them short-short-long."
+  },
+  {
+   "score_start": 89.17,
+   "midi": 79,
+   "to": 81.99,
+   "keep_length": true,
+   "why": "1:21.9: the flutes' held G lands 0.08s after where the alignment put it. User, Dec 8: 'the K hold at 1:22 hits early'; pinned by ear three times (14 notes, 80.6-84.3): this note came out 81-115 ms late every pass while the rest averaged 34 ms (the tapping lag), so it moves 0.08s later."
+  },
+  {
+   "score_start": 300.4448,
+   "midi": 74,
+   "to": 306.332,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 300.9135,
+   "midi": 74,
+   "to": 306.809,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 301.851,
+   "midi": 72,
+   "to": 307.705,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 302.3198,
+   "midi": 81,
+   "to": 308.177,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 302.7885,
+   "midi": 81,
+   "to": 308.637,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 303.0229,
+   "midi": 82,
+   "to": 308.872,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 304.1948,
+   "midi": 65,
+   "to": 310.117,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 304.6635,
+   "midi": 63,
+   "to": 310.609,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 305.1323,
+   "midi": 62,
+   "to": 311.073,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 305.601,
+   "midi": 60,
+   "to": 311.576,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 306.0698,
+   "midi": 65,
+   "to": 312.048,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 307.0073,
+   "midi": 82,
+   "to": 313.05,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 307.6083,
+   "midi": 81,
+   "to": 313.551,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 308.2092,
+   "midi": 79,
+   "to": 314.043,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 308.8102,
+   "midi": 77,
+   "to": 314.587,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 309.7116,
+   "midi": 79,
+   "to": 315.368,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
+  },
+  {
+   "score_start": 309.4111,
+   "midi": 78,
+   "to": 315.115,
+   "keep_length": true,
+   "why": "5:06.8-5:15.4: the line through the horns' walk-down K J F D and the phrase after it comes in late in the alignment (60-160 ms, growing); notes moved to where the user tapped them, averaged over three passes in pin mode (user, Dec 8: 'the K J F D walkdown at 5:10 seems mis-timed. I might need to pin that for you'). Notes within 25 ms of the tap stay."
   }
  ],
  "pitch": [
@@ -80,6 +220,12 @@
   }
  ],
  "trills": [
+  {
+   "score_start": 4.8,
+   "time": 4.46,
+   "trill_start": 8.5,
+   "why": "0:04.5 flute G, held, trilling from about 0:08.5 (user, Dec 8: 'the held J at the beginning becomes a trill at about 0:08.5')."
+  },
   {
    "score_start": 14.4,
    "time": 14.45,

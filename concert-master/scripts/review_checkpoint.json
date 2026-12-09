@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "label": "Trills: Arabesque 10 confirmed",
-    "saved_at": "2026-12-08T17:11:23"
+    "label": "Arabesque playthrough fixes; holds end on the note's own pitch",
+    "saved_at": "2026-12-08T18:20:09"
   },
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
-    "sidecar_sha256": "45d8e05a49db56ecfd8bbbe7e14e23814e7c650187ab54f28fb0e2f2d0a80139",
+    "sidecar_sha256": "88d7ba2aba09c49bb696073f2e9dc372d3e0a3b73888f3deababe50dbc36ad18",
     "mode": "4k:more",
     "notes": [
       {
@@ -595,7 +595,7 @@
       },
       {
         "time": 41.3199,
-        "endTime": 43.716,
+        "endTime": 43.4213,
         "type": "hold",
         "lane": 0,
         "midi": 67,
@@ -1305,7 +1305,7 @@
         "isChordPartner": false
       },
       {
-        "time": 81.9084,
+        "time": 81.99,
         "endTime": 82.6956,
         "type": "hold",
         "lane": 3,
@@ -3663,8 +3663,8 @@
         "isChordPartner": false
       },
       {
-        "time": 139.2849,
-        "endTime": 139.2849,
+        "time": 139.25,
+        "endTime": 139.25,
         "type": "tap",
         "lane": 1,
         "midi": 82,
@@ -3672,8 +3672,8 @@
         "isChordPartner": false
       },
       {
-        "time": 139.459,
-        "endTime": 139.459,
+        "time": 139.54,
+        "endTime": 139.54,
         "type": "tap",
         "lane": 1,
         "midi": 82,
@@ -3681,8 +3681,8 @@
         "isChordPartner": false
       },
       {
-        "time": 139.7261,
-        "endTime": 139.7261,
+        "time": 139.83,
+        "endTime": 139.83,
         "type": "tap",
         "lane": 1,
         "midi": 82,
@@ -9100,7 +9100,7 @@
       },
       {
         "time": 305.8416,
-        "endTime": 306.216,
+        "endTime": 306.242,
         "type": "hold",
         "lane": 1,
         "midi": 74,
@@ -9108,8 +9108,8 @@
         "isChordPartner": false
       },
       {
-        "time": 306.306,
-        "endTime": 306.7647,
+        "time": 306.332,
+        "endTime": 306.719,
         "type": "hold",
         "lane": 1,
         "midi": 74,
@@ -9117,8 +9117,8 @@
         "isChordPartner": false
       },
       {
-        "time": 306.8865,
-        "endTime": 306.8865,
+        "time": 306.809,
+        "endTime": 306.809,
         "type": "tap",
         "lane": 1,
         "midi": 74,
@@ -9136,7 +9136,7 @@
       },
       {
         "time": 307.2697,
-        "endTime": 307.6557,
+        "endTime": 307.615,
         "type": "hold",
         "lane": 1,
         "midi": 74,
@@ -9144,8 +9144,8 @@
         "isChordPartner": false
       },
       {
-        "time": 307.7457,
-        "endTime": 308.1549,
+        "time": 307.705,
+        "endTime": 308.087,
         "type": "hold",
         "lane": 0,
         "midi": 72,
@@ -9153,8 +9153,8 @@
         "isChordPartner": false
       },
       {
-        "time": 308.2449,
-        "endTime": 308.5845,
+        "time": 308.177,
+        "endTime": 308.547,
         "type": "hold",
         "lane": 1,
         "midi": 81,
@@ -9162,8 +9162,8 @@
         "isChordPartner": false
       },
       {
-        "time": 308.6745,
-        "endTime": 308.6745,
+        "time": 308.637,
+        "endTime": 308.637,
         "type": "tap",
         "lane": 1,
         "midi": 81,
@@ -9171,8 +9171,8 @@
         "isChordPartner": false
       },
       {
-        "time": 308.9647,
-        "endTime": 308.9647,
+        "time": 308.872,
+        "endTime": 308.872,
         "type": "tap",
         "lane": 2,
         "midi": 82,
@@ -9190,7 +9190,7 @@
       },
       {
         "time": 309.6497,
-        "endTime": 310.0938,
+        "endTime": 310.027,
         "type": "hold",
         "lane": 0,
         "midi": 79,
@@ -9198,8 +9198,8 @@
         "isChordPartner": false
       },
       {
-        "time": 310.1838,
-        "endTime": 310.6046,
+        "time": 310.117,
+        "endTime": 310.519,
         "type": "hold",
         "lane": 3,
         "midi": 65,
@@ -9207,8 +9207,8 @@
         "isChordPartner": false
       },
       {
-        "time": 310.6946,
-        "endTime": 311.09,
+        "time": 310.609,
+        "endTime": 310.983,
         "type": "hold",
         "lane": 2,
         "midi": 63,
@@ -9216,8 +9216,8 @@
         "isChordPartner": false
       },
       {
-        "time": 311.18,
-        "endTime": 311.5798,
+        "time": 311.073,
+        "endTime": 311.486,
         "type": "hold",
         "lane": 1,
         "midi": 62,
@@ -9225,8 +9225,8 @@
         "isChordPartner": false
       },
       {
-        "time": 311.6698,
-        "endTime": 312.0326,
+        "time": 311.576,
+        "endTime": 311.958,
         "type": "hold",
         "lane": 0,
         "midi": 60,
@@ -9234,8 +9234,8 @@
         "isChordPartner": false
       },
       {
-        "time": 312.1226,
-        "endTime": 313.0079,
+        "time": 312.048,
+        "endTime": 312.96,
         "type": "hold",
         "lane": 1,
         "midi": 65,
@@ -9243,8 +9243,8 @@
         "isChordPartner": false
       },
       {
-        "time": 313.0979,
-        "endTime": 313.5768,
+        "time": 313.05,
+        "endTime": 313.461,
         "type": "hold",
         "lane": 3,
         "midi": 82,
@@ -9252,8 +9252,8 @@
         "isChordPartner": false
       },
       {
-        "time": 313.6668,
-        "endTime": 314.1108,
+        "time": 313.551,
+        "endTime": 313.953,
         "type": "hold",
         "lane": 2,
         "midi": 81,
@@ -9261,8 +9261,8 @@
         "isChordPartner": false
       },
       {
-        "time": 314.2008,
-        "endTime": 314.5984,
+        "time": 314.043,
+        "endTime": 314.497,
         "type": "hold",
         "lane": 1,
         "midi": 79,
@@ -9270,8 +9270,8 @@
         "isChordPartner": false
       },
       {
-        "time": 314.6884,
-        "endTime": 315.0977,
+        "time": 314.587,
+        "endTime": 315.025,
         "type": "hold",
         "lane": 0,
         "midi": 77,
@@ -9279,8 +9279,8 @@
         "isChordPartner": false
       },
       {
-        "time": 315.1877,
-        "endTime": 315.1877,
+        "time": 315.115,
+        "endTime": 315.115,
         "type": "tap",
         "lane": 2,
         "midi": 78,
@@ -9288,8 +9288,8 @@
         "isChordPartner": false
       },
       {
-        "time": 315.4315,
-        "endTime": 315.4315,
+        "time": 315.368,
+        "endTime": 315.368,
         "type": "tap",
         "lane": 3,
         "midi": 79,
@@ -57177,7 +57177,7 @@
   },
   "mercury": {
     "title": "Mercury, the Winged Messenger (Gustav Holst)",
-    "sidecar_sha256": "66f3989507d9c3cc8a89a230a24aca17fd96c4b1cca3d604a79d775533c6a04a",
+    "sidecar_sha256": "e9a071a6738c4e0bd68d60a93864efd567b101e4fd099a6c07949b948c877551",
     "mode": "4k:more",
     "notes": [
       {
@@ -59207,7 +59207,7 @@
       },
       {
         "time": 44.8842,
-        "endTime": 46.4144,
+        "endTime": 46.2541,
         "type": "hold",
         "lane": 0,
         "midi": 62,
@@ -66740,7 +66740,7 @@
       },
       {
         "time": 211.1739,
-        "endTime": 212.2537,
+        "endTime": 211.975,
         "type": "hold",
         "lane": 1,
         "midi": 83,

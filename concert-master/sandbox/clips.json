@@ -1,3 +1,3 @@
 [
-  {"song":"arabesque","label":"0:14.5 flute C: hold J, plain until 0:16.5, then trill on K (10 taps)","start":13.25,"end":19.01,"issue":"trill now starts at 0:16.5"}
+  {"song":"arabesque","label":"5:06.8-5:15.4 walkdown and the phrase after it, moved to your taps","start":305.4,"end":316.0,"issue":"was 60-160 ms late"}
 ]
