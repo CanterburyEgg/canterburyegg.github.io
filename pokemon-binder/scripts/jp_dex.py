@@ -14,6 +14,7 @@ ELIG = {'Art Rare': 'AR', 'Special Art Rare': 'SAR', 'Mega Attack Rare': 'MA', '
 # deck-product secrets that turned out to be gold cards when checked by eye (Start Deck 100 Galarian birds V)
 GOLD_DECK_SECRETS = {596040, 596041, 596042}
 groups = {str(g['groupId']): g['name'] for g in json.load(open(os.path.join(D, 'jp_groups.json')))['results']}
+released = {str(g['groupId']): g['publishedOn'][:10] for g in json.load(open(os.path.join(D, 'jp_groups.json')))['results']}
 pats = []
 for g in sorted(GEN1, key=len, reverse=True):
     alts = [re.escape(g)]
@@ -55,7 +56,7 @@ for pf in glob.glob(os.path.join(D, 'jp', 'p_*.json')):
         kind = 'tt' if is_tt else ('sr' if tag == 'SR' else 'vm' if tag == 'RRR' else 'base')
         price = min(pm[p['productId']].values()) if pm[p['productId']] else None
         for mon in mons:
-            rows.append(dict(dex=dex[mon], mon=mon, tag=tag, kind=kind, name=p['name'], set=groups.get(gid, gid), price=price, pid=p['productId']))
+            rows.append(dict(dex=dex[mon], mon=mon, tag=tag, kind=kind, name=p['name'], set=groups.get(gid, gid), price=price, pid=p['productId'], date=released.get(gid, '')))
 rows.sort(key=lambda r: (r['dex'], r['price'] if r['price'] is not None else 1e9))
 
 # ── Split Super Rares (incl. Tag Team SRs) into plain full arts vs special arts ──

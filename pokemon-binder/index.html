@@ -24,6 +24,16 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
     <div id="settings-panel" class="settings__panel" role="group" aria-label="Settings" hidden>
+      <div class="seg" role="radiogroup" aria-label="Card language" data-setting="lang">
+        <button type="button" class="seg__opt" role="radio" data-value="en" id="lang-en">EN</button>
+        <button type="button" class="seg__opt" role="radio" data-value="jp" id="lang-jp">JP</button>
+        <span class="seg__thumb" aria-hidden="true"></span>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Sort cards by" data-setting="sort">
+        <button type="button" class="seg__opt" role="radio" data-value="price" id="sort-price">Price</button>
+        <button type="button" class="seg__opt" role="radio" data-value="date" id="sort-date">Date</button>
+        <span class="seg__thumb" aria-hidden="true"></span>
+      </div>
       <label class="toggle" for="opt-prices">
         <span>Show prices</span>
         <input type="checkbox" id="opt-prices" role="switch">

@@ -6,9 +6,13 @@ Inputs (in ../data):
                              Super Rares carry art=special|plain
   promos_verified.csv      - promos checked by eye as full-illustration cards
   curated_full_arts.csv    - hand-picked cards whose rarity label undersells them (shown under Full Arts)
+  en_illustration_dex.csv  - the English equivalents (IR / SIR / Mega Attack / Trainer & Galarian Gallery, plus the same
+                             sr / tt / vm buckets), built by en_dex.py
+  en_promos_verified.csv   - English promos checked by eye as full-illustration cards (e.g. Charmander SVP 044)
 Output:
-  ../dex-data.js           - window.DEX = [{n, name, c:[colour1, colour2], cards:[{id, p, k?}]}...] in Pokédex order
-                             p = market price or null; k = 'sa' | 'fa' | 'tt' | 'ttfa' | 'vm', omitted for base cards
+  ../dex-data.js           - window.DEX = [{n, name, c:[colour1, colour2], cards:{jp:[{id, p, d?, k?}], en:[...]}}...]
+                             p = market price or null; d = release date YYYYMMDD;
+                             k = 'sa' | 'fa' | 'tt' | 'ttfa' | 'vm', omitted for base cards
 """
 import csv, json, os
 
@@ -31,18 +35,25 @@ Mewtwo Mew""".split()
 NAMES = [n.replace('_', ' ') for n in NAMES]
 assert len(NAMES) == 151, len(NAMES)
 
-cards = {i: {} for i in range(1, 152)}
-for fn in ('jp_illustration_dex.csv', 'promos_verified.csv', 'curated_full_arts.csv'):
-    path = os.path.join(DATA, fn)
-    if not os.path.exists(path):
-        continue
-    for r in csv.DictReader(open(path, encoding='utf-8')):
-        price = round(float(r['price']), 2) if r.get('price') else None   # None = no market price yet
-        kind, art = r.get('kind') or 'base', r.get('art') or ''
-        # toggle key: sa = special-art Super Rare, fa = plain full art, tt / ttfa = Tag Team special / plain, vm = VMAX/VSTAR
-        k = {('sr', 'special'): 'sa', ('sr', 'plain'): 'fa', ('tt', 'special'): 'tt', ('tt', 'plain'): 'ttfa'}.get(
-            (kind, art), 'vm' if kind == 'vm' else 'base')
-        cards[int(r['dex'])][int(r['pid'])] = (price, k)
+SOURCES = {
+    'jp': ('jp_illustration_dex.csv', 'promos_verified.csv', 'curated_full_arts.csv'),
+    'en': ('en_illustration_dex.csv', 'en_promos_verified.csv'),
+}
+KEYS = {('sr', 'special'): 'sa', ('sr', 'plain'): 'fa', ('tt', 'special'): 'tt', ('tt', 'plain'): 'ttfa'}
+
+cards = {lang: {i: {} for i in range(1, 152)} for lang in SOURCES}
+for lang, files in SOURCES.items():
+    for fn in files:
+        path = os.path.join(DATA, fn)
+        if not os.path.exists(path):
+            continue
+        for r in csv.DictReader(open(path, encoding='utf-8')):
+            price = round(float(r['price']), 2) if r.get('price') else None   # None = no market price yet
+            kind, art = r.get('kind') or 'base', r.get('art') or ''
+            # toggle key: sa = special-art Super Rare, fa = plain full art, tt / ttfa = Tag Team special / plain, vm = VMAX/VSTAR
+            k = KEYS.get((kind, art), 'vm' if kind == 'vm' else 'base')
+            d = int(r['date'].replace('-', '')) if r.get('date') else None   # release date as YYYYMMDD
+            cards[lang][int(r['dex'])][int(r['pid'])] = (price, k, d)
 
 def palette(n):
     """Two dominant, reasonably saturated colours from the Pokémon's artwork (art/{n}.webp)."""
@@ -75,15 +86,20 @@ def palette(n):
     return ['#%02x%02x%02x' % main, '#%02x%02x%02x' % second]
 
 
-dex = []
-for i, name in enumerate(NAMES, 1):
+def card_list(lang, i):
     cs = []
-    for pid, (p, k) in cards[i].items():
+    for pid, (p, k, d) in cards[lang][i].items():
         c = {'id': pid, 'p': p}
+        if d: c['d'] = d
         if k != 'base': c['k'] = k
         cs.append(c)
     cs.sort(key=lambda c: (c['p'] is None, c['p'] or 0))   # cheapest first, unpriced last
-    entry = {'n': i, 'name': name, 'cards': cs}
+    return cs
+
+
+dex = []
+for i, name in enumerate(NAMES, 1):
+    entry = {'n': i, 'name': name, 'cards': {lang: card_list(lang, i) for lang in SOURCES}}
     pal = palette(i)
     if pal: entry['c'] = pal
     dex.append(entry)
@@ -91,4 +107,6 @@ for i, name in enumerate(NAMES, 1):
 out = os.path.join(ROOT, 'dex-data.js')
 with open(out, 'w', encoding='utf-8') as f:
     f.write('window.DEX=' + json.dumps(dex, ensure_ascii=False, separators=(',', ':')) + ';\n')
-print(f'wrote {out}: {sum(len(d["cards"]) for d in dex)} cards across {sum(1 for d in dex if d["cards"])} Pokémon')
+for lang in SOURCES:
+    print(f'{lang}: {sum(len(d["cards"][lang]) for d in dex)} cards across {sum(1 for d in dex if d["cards"][lang])} Pokémon')
+print(f'wrote {out}')

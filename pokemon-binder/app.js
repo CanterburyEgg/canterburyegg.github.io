@@ -22,7 +22,7 @@
 
   /* ───────── Settings state ───────── */
   const STORE = 'illustration-dex:settings';
-  const settings = Object.assign({ prices: false, sa: false, fa: false, tt: false, vm: false, unpriced: true }, (() => {
+  const settings = Object.assign({ lang: 'jp', sort: 'price', prices: false, sa: false, fa: false, tt: false, vm: false, unpriced: true }, (() => {
     try {
       const s = JSON.parse(localStorage.getItem(STORE)) || {};
       if ('sr' in s) { s.sa = s.fa = s.sr; delete s.sr; }   // old single "Super Rares" switch
@@ -34,9 +34,13 @@
   //   base: always · sa: special-art Super Rares · fa: plain full arts · vm: VMAX/VSTAR
   //   tt: Tag Team special arts · ttfa: Tag Team plain full arts (needs Tag Teams AND Full Arts)
   //   cards with no market price (p == null) only when "Cards without prices" is on
-  const visibleCards = mon => mon.cards.filter(c =>
+  // sorted by price (cheapest first, unpriced last) or release date (oldest first, then price)
+  const byPrice = (a, b) => (a.p == null) - (b.p == null) || (a.p || 0) - (b.p || 0);
+  const byDate = (a, b) => (a.d || 0) - (b.d || 0) || byPrice(a, b);
+  const visibleCards = mon => (mon.cards[settings.lang] || []).filter(c =>
     (c.p != null || settings.unpriced) &&
-    (!c.k || (c.k === 'ttfa' ? settings.tt && settings.fa : settings[c.k])));
+    (!c.k || (c.k === 'ttfa' ? settings.tt && settings.fa : settings[c.k])))
+    .sort(settings.sort === 'date' ? byDate : byPrice);
 
   let current = null;   // dex entry
   let slides = [];      // its visible cards
@@ -318,10 +322,34 @@
   const settingsBtn = $('settings-btn');
   const settingsPanel = $('settings-panel');
   const switches = { prices: $('opt-prices'), sa: $('opt-sa'), fa: $('opt-fa'), tt: $('opt-tt'), vm: $('opt-vm'), unpriced: $('opt-unpriced') };
+  const segs = [...settingsPanel.querySelectorAll('.seg')];   // language + sort pills
+  segs.forEach(seg => {
+    const key = seg.dataset.setting;
+    const opts = [...seg.querySelectorAll('.seg__opt')];
+    opts.forEach(b => b.addEventListener('click', () => {
+      if (settings[key] === b.dataset.value) return;
+      settings[key] = b.dataset.value;
+      applySettings();
+      saveSettings();
+      refreshPockets();
+    }));
+    seg.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const other = opts.find(b => b.dataset.value !== settings[key]);
+      other.click(); other.focus();
+    });
+  });
 
   function applySettings() {
     Object.entries(switches).forEach(([key, el]) => { el.checked = !!settings[key]; });
     document.body.classList.toggle('show-prices', !!settings.prices);
+    segs.forEach(seg => {
+      const opts = [...seg.querySelectorAll('.seg__opt')];
+      const val = settings[seg.dataset.setting];
+      seg.dataset.pos = String(Math.max(0, opts.findIndex(b => b.dataset.value === val)));
+      opts.forEach(b => b.setAttribute('aria-checked', String(b.dataset.value === val)));
+    });
   }
 
   function saveSettings() {
