@@ -559,6 +559,9 @@ export class StageRenderer {
         else ctx.lineTo(p.x, p.y);
       }
       ctx.stroke();
+
+      // Trill: a wavy line in the tapped key's lane alongside the hold (one wave per target tap)
+      if (n.trill) this._drawTrillLine(ctx, n, headTime, tailTime, songTime, approachTime, totalLanes, curveState);
     }
 
     // 2. Draw Cross-Hand Chord Tie Lines, Space Shockwave Bars & Note Heads (far to near)
@@ -625,6 +628,79 @@ export class StageRenderer {
       );
       ctx.fill();
     }
+  }
+
+  // Trill (n.trill = { lane, rate, start }): the key tapped while the hold is down, the target taps per second, and
+  // when tapping may begin (a moment after the hold's first note). Drawn as the "tr" sign in the tapped lane just
+  // after the first note, then a soft glowing band over that lane from the start to the hold's end, with a faint
+  // bead per target tap (translucent: guides, not notes to hit).
+  _drawTrillLine(ctx, n, headTime, tailTime, songTime, approachTime, totalLanes, curveState) {
+    const tb = this._laneBoundsU(n.trill.lane, totalLanes);
+    const rate = n.trill.rate || 6;
+    const start = n.trill.start ?? n.time + 0.15;
+    const hue = this._isLeftLane(n.trill.lane, totalLanes) ? 198 : 41;
+    const alpha = n.missed ? 0.3 : 1;
+    const zOf = (t) => (t - songTime) / approachTime;
+    const fade = (z) => Math.min(1, (1.03 - z) * 3.2);
+    ctx.save();
+
+    // the band
+    const z0 = Math.max(-0.08, zOf(Math.max(start, headTime)));
+    const z1 = Math.min(1, zOf(tailTime));
+    if (z1 > z0) {
+      const segs = Math.max(4, Math.ceil((z1 - z0) * 20));
+      const edge = (u) => {
+        const pts = [];
+        for (let k = 0; k <= segs; k++) pts.push(this._project(u, z0 + ((z1 - z0) * k) / segs, curveState));
+        return pts;
+      };
+      const L = edge(tb.left + tb.width * 0.2);
+      const R = edge(tb.right - tb.width * 0.2);
+      ctx.fillStyle = `hsla(${hue}, 80%, 62%, ${alpha * (n.holding ? 0.2 : 0.15)})`;
+      ctx.beginPath();
+      L.forEach((p, k) => (k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      for (let k = R.length - 1; k >= 0; k--) ctx.lineTo(R[k].x, R[k].y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = `hsla(${hue}, 90%, 80%, ${alpha * 0.55})`;
+      ctx.lineWidth = 1.4;
+      for (const side of [L, R]) {
+        ctx.beginPath();
+        side.forEach((p, k) => (k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.stroke();
+      }
+    }
+
+    // the beads, one per target tap
+    for (let k = 0; ; k++) {
+      const t = start + (k + 0.5) / rate;
+      if (t > n.endTime - 0.02) break;
+      if (t < headTime - 1e-6 || t > tailTime) continue;
+      const z = zOf(t);
+      if (z < -0.08 || z > 1) continue;
+      const pad = tb.width * 0.31;
+      const pL = this._project(tb.left + pad, z, curveState);
+      const pR = this._project(tb.right - pad, z, curveState);
+      const w = Math.max(3, pR.x - pL.x);
+      const h = Math.max(2.5, 9 * pL.scale);
+      ctx.fillStyle = `hsla(${hue}, 82%, 74%, ${0.42 * alpha * fade(z)})`;
+      this._roundRect(ctx, pL.x, pL.y - h * 0.5, w, h, Math.min(4, h * 0.5));
+      ctx.fill();
+    }
+
+    // the tr sign, halfway between the first note and the band (user, Dec 8: "BARELY after the original note" and "the
+    // distance from the hold to the tr should be the distance from the tr to the trill lane")
+    const zs = zOf(n.time + (start - n.time) * 0.5);
+    if (zs > -0.04 && zs < 0.97) {
+      const p = this._project(tb.center, zs, curveState);
+      const size = Math.max(13, 46 * p.scale);
+      ctx.font = `italic 700 ${size}px "Cormorant Garamond", Georgia, serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = `hsla(45, 100%, 92%, ${alpha * fade(zs)})`;
+      ctx.fillText('tr', p.x, p.y);
+    }
+    ctx.restore();
   }
 
   _drawStrikeKeybed(ctx, mode, pressedLanes, curveState) {

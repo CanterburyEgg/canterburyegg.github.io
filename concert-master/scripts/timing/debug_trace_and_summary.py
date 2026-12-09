@@ -28,14 +28,14 @@ def run(ns):
         trace = [
             {
                 "start": round(float(wn["start"]), 4),
-                "end": round(float(wn["end"]), 4),
-                "midi": int(wn["midi"]),
+                "end": round(float(wn.get("end", float(wn["start"]) + float(wn.get("score_dur", 0.0)))), 4),
+                "midi": int(wn.get("midi", melody_out[k][2])),
                 "staff": wn.get("staff"),
                 "score_start": round(float(wn.get("score_start", 0.0)), 4),
                 "score_dur": round(float(wn.get("score_dur", 0.0)), 4),
                 "flags": sorted(k for k, v in wn.items() if k.startswith("is_") and v),
             }
-            for wn in warped
+            for k, wn in enumerate(warped)
         ]
         with open(debug_path, "w", encoding="utf-8") as f:
             json.dump({"melody": trace, "impacts": impacts}, f, indent=1)

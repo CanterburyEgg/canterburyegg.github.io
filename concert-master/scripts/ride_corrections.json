@@ -23,5 +23,17 @@
    "staff": "Inserted (alto sax)",
    "why": "1:52.7: the alto saxes' lick has a note between the charted G (1:52.55, with the band's last note of the figure before) and its B-flat: the recording attacks at 1:52.53 / 1:52.69 / 1:52.85 / 1:53.02, four even strikes where the chart had three. The second alto's A (G A B-flat C) fills it, so the lick climbs G A B-flat (user, Dec 8: 'it sounds like there's an alto sax note between the F and J at 1:52~', 'it's ascending. My instinct is it would go DFJ as the first three notes')."
   }
+ ],
+ "trills": [
+  {
+   "score_start": 18.04,
+   "time": 18.55,
+   "why": "Oboe's trilled G at 0:18.6 (score marks tr). User, Dec 8: 'the J at 18.6 does feel like a trill.'"
+  },
+  {
+   "score_start": 64.64,
+   "time": 65.82,
+   "why": "Alto Sax 1's trilled B-flat at 1:05.8 (score marks tr). User, Dec 8: trills are 'a hold plus rapid taps of another key'; 'you got the right one'."
+  }
  ]
 }

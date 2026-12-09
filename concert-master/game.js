@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm292';
-import { StageRenderer } from './stage-renderer.js?v=cm292';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm292';
+} from './audio-engine.js?v=cm301';
+import { StageRenderer } from './stage-renderer.js?v=cm301';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm301';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -130,6 +130,7 @@ class ConcertMasterApp {
       if (n.lane < 0) continue;
       base += NOTE_POINTS;
       if (n.type === 'hold') base += HOLD_POINTS_PER_SEC * Math.max(0, n.endTime - n.time);
+      if (n.trill) base += NOTE_POINTS * n.trill.target; // (a trill's target taps count as notes)
     }
     return Math.max(1, base);
   }
@@ -973,7 +974,7 @@ class ConcertMasterApp {
     });
 
     this.stats = this._freshStats();
-    this.stats.total = this.activeChart.notes.filter((n) => n.lane >= 0).length;
+    this.stats.total = this.activeChart.notes.reduce((c, n) => c + (n.lane >= 0 ? 1 + (n.trill ? n.trill.target : 0) : 0), 0);
     this.baseScore = this._baseScore(this.activeChart);
     this.lastHitAt = {};
     this._hudLevel = undefined;
@@ -1268,6 +1269,20 @@ class ConcertMasterApp {
     }
 
     if (!bestNote) {
+      // a trill's tapped key while its hold is down: each tap (once the trill opens, up to the target) is a hit of the
+      // hold; any other press on that key during the trill is forgiven (user, Dec 8: "taps would just register as
+      // another hit of the hold in which they're contained")
+      for (let i = Math.max(0, this.scanCursor - 25); i < notes.length; i++) {
+        const n = notes[i];
+        if (n.time > judgedTime) break;
+        if (!n.trill || n.trill.lane !== lane || judgedTime > n.endTime + 0.05) continue;
+        if (n.holding && judgedTime >= n.trill.start - 0.03 && (n.trillTaps || 0) < n.trill.target) {
+          n.trillTaps = (n.trillTaps || 0) + 1;
+          this._recordJudgment('hit', judgedTime);
+          this.stage.triggerHitEffect({ lane, totalLanes: this.activeChart.mode.lanes, judgment: 'perfect' });
+        }
+        return;
+      }
       // a stray press (nothing on this key within the window) breaks the streak on Hard; Easy forgives it, and so
       // does a key bounce right after a hit on the same key
       const bounced = this.lastHitAt && judgedTime - (this.lastHitAt[lane] ?? -9) < KEY_BOUNCE;

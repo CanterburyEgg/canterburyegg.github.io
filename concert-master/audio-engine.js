@@ -1059,6 +1059,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
       localPin: rawMel[i].length > 6 && rawMel[i][6] >= 30, // usual-fingering pin: votes, never forces
       pinGhost,
       partEntry: rawMel[i].length > 7 && rawMel[i][7] === 1, // the lead moves to a new part here (score)
+      wantTrill: isDense && rawMel[i].length > 9 && rawMel[i][9] === 1, // (10th field: a trill; Hard only, Easy holds it)
       unpinnedLane,
       edgeReset,
       hit: false,
@@ -1160,6 +1161,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
     notes.splice(0, notes.length, ...merged);
   } else runLayoutRules(notes, lanes, layoutCtx);
   if (isDense) addCounterLine(notes, features.counterNotes || [], lanes);
+  setupTrills(notes, lanes);
 
   // Add Demucs drum/bass stem impacts -> Percussion-Solo Handoff (F/J)
   let lastPercSolo = -10;
@@ -1815,6 +1817,35 @@ export function buildChart(features, { keyMode = '4k', density = 'fewer' } = {})
     density,
     notes,
   };
+}
+
+// Trills (Hard): a held note marked as a trill gets rapid taps on the key above (user, Dec 8: "hold J plus tap K a
+// bunch"). Tapping opens TRILL_DELAY after the hold starts, and each tap up to TRILL_RATE per second of the open trill
+// counts as a hit. The top key has no key above, so a trill there moves down a key, taking the notes that lead into
+// it with it where they can all go (user, Dec 8: "we just shouldn't have trills on K if we can help it. the chart
+// should reconfigure so that note lands on a different key").
+export const TRILL_DELAY = 0.15; // (the tr sits halfway, 0.075s after the note and 0.075s before the band)
+export const TRILL_RATE = 6;
+
+function setupTrills(notes, lanes) {
+  const lead = notes.filter((n) => !n.isChordPartner && n.lane >= 0 && n.lane < lanes);
+  for (const n of lead) {
+    if (!n.wantTrill || n.type !== 'hold') continue;
+    if (n.lane === lanes - 1) {
+      // the run leading in (each note within 0.5s of the next, none on a ghost key) moves down with it, if none of
+      // it would fall off the bottom key; otherwise just the trill note moves
+      const i = lead.indexOf(n);
+      let j = i;
+      while (j > 0 && n.time - lead[j - 1].time < 4 && lead[j].time - lead[j - 1].endTime < 0.5 && lead[j - 1].type !== 'hold') j--;
+      const chain = lead.slice(j, i + 1);
+      if (chain.every((x) => x.lane >= 1)) chain.forEach((x) => { x.lane -= 1; });
+      else n.lane -= 1;
+    }
+    const start = n.time + TRILL_DELAY;
+    const target = Math.floor((n.endTime - start) * TRILL_RATE);
+    if (target < 2) continue;
+    n.trill = { lane: n.lane + 1, rate: TRILL_RATE, start, target };
+  }
 }
 
 function precomputeScalarRunLanes(rawMel, lanes) {

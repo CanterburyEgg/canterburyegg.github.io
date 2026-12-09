@@ -78,7 +78,7 @@ function pickMoment(chart, approach, { wantGhost = false, wantHold = false } = {
   return best.t;
 }
 
-async function showPlaying(id, density, { miss = false, combo = 214, pace = 2.6, pause = false, wantGhost = false, wantHold = false, earned = null } = {}) {
+async function showPlaying(id, density, { miss = false, combo = 214, pace = 2.6, pause = false, wantGhost = false, wantHold = false, earned = null, trill = false } = {}) {
   const { sc, title, composer } = await loadTrack(id);
   const features = hydrateSidecarFeatures(sc, null);
   const chart = buildChart(features, { keyMode: app.keyModeId, density });
@@ -92,6 +92,22 @@ async function showPlaying(id, density, { miss = false, combo = 214, pace = 2.6,
       if (n.endTime < T) n.completed = true;
       else if (n.time <= T) n.holding = true;
     }
+  }
+  // (mock trills: the hold being played and the next hold coming get the key above as their tapped key)
+  if (trill) {
+    const lanes = chart.mode.lanes;
+    const partner = (lane) => (lane >= lanes - 1 ? lane - 1 : lane + 1);
+    const holds = chart.notes.filter((n) => n.type === 'hold' && n.lane >= 0 && n.lane < lanes && !n.isChordPartner && n.endTime > T);
+    const held = holds.find((n) => n.holding);
+    // (the next one must start on screen, so its tr sign and band are visible: prefer a longer hold, else any)
+    const onScreen = holds.filter((n) => n.time > T + 0.25 && n.time < T + app.approachTime * 0.7 && n !== holds.find((h) => h.holding));
+    let next = onScreen.find((n) => n.endTime - n.time >= 0.6) || onScreen[0];
+    if (!next) {
+      // (no hold coming: turn the next tap on screen into one, just for the mock)
+      next = chart.notes.find((n) => n.type === 'tap' && n.lane >= 0 && n.lane < lanes && !n.isChordPartner && n.time > T + 0.4 && n.time < T + app.approachTime * 0.6);
+      if (next) { next.type = 'hold'; next.endTime = next.time + 1.2; }
+    }
+    [held, next].forEach((n) => { if (n) n.trill = { lane: partner(n.lane), rate: 6, start: n.time + 0.15 }; });
   }
   app.activeTrackData = { features, title, composer, buffer: null };
   app.activeChart = chart;
@@ -275,6 +291,7 @@ const SCREENS = [
       $('analysis-progress-fill').style.width = '62%';
     },
   },
+  { group: 'Playing', id: 'play-trill', changed: true, label: 'Trill (mock): hold plus taps on the key above', run: () => showPlaying('jupiter', 'more', { wantHold: true, combo: 214, pace: 2.6, trill: true }) },
   { group: 'Playing', id: 'play-starup', changed: true, label: 'Stars filling, fourth star lands', run: showStarUp },
   { group: 'Playing', id: 'play-multup', changed: true, label: 'Multiplier ring filling to x2', run: showMultUp },
   { group: 'Playing', id: 'play-multtop', changed: true, label: 'Multiplier reaching x3', run: showMultTop },
