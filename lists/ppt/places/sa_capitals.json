@@ -1,0 +1,76 @@
+{
+    "category_name": "South American Capitals",
+    "source": "https://en.wikipedia.org/wiki/List_of_national_capitals",
+    "master_list": [
+        "Buenos Aires",
+        "La Paz",
+        "Sucre",
+        "Brasília",
+        "Santiago",
+        "Bogotá",
+        "Quito",
+        "Georgetown",
+        "Asunción",
+        "Lima",
+        "Paramaribo",
+        "Montevideo",
+        "Caracas"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Pacific Coast Countries",
+            "items": [
+                "Santiago",
+                "Lima",
+                "Quito",
+                "Bogotá"
+            ]
+        },
+        {
+            "name": "Above 2,500 Meters",
+            "items": [
+                "La Paz",
+                "Sucre",
+                "Quito",
+                "Bogotá"
+            ]
+        },
+        {
+            "name": "Not Spanish-Speaking",
+            "items": [
+                "Brasília",
+                "Georgetown",
+                "Paramaribo"
+            ]
+        },
+        {
+            "name": "Starts with B",
+            "items": [
+                "Buenos Aires",
+                "Brasília",
+                "Bogotá"
+            ]
+        },
+        {
+            "name": "On the Atlantic or Río de la Plata",
+            "items": [
+                "Buenos Aires",
+                "Montevideo",
+                "Georgetown",
+                "Paramaribo"
+            ]
+        }
+    ],
+    "aliases": {
+        "Santiago": [
+            "Santiago de Chile"
+        ],
+        "Bogotá": [
+            "Santa Fe de Bogota"
+        ],
+        "Brasília": [
+            "Brasilia"
+        ]
+    }
+}

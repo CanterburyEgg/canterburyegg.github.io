@@ -1,165 +1,172 @@
 {
     "category_name": "EU Members",
+    "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
     "master_list": [
-        "austria",
-        "belgium",
-        "bulgaria",
-        "croatia",
-        "cyprus",
-        "czech republic",
-        "denmark",
-        "estonia",
-        "finland",
-        "france",
-        "germany",
-        "greece",
-        "hungary",
-        "ireland",
-        "italy",
-        "latvia",
-        "lithuania",
-        "luxembourg",
-        "malta",
-        "netherlands",
-        "poland",
-        "portugal",
-        "romania",
-        "slovakia",
-        "slovenia",
-        "spain",
-        "sweden"
+        "Austria",
+        "Belgium",
+        "Bulgaria",
+        "Croatia",
+        "Cyprus",
+        "Czechia",
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Ireland",
+        "Italy",
+        "Latvia",
+        "Lithuania",
+        "Luxembourg",
+        "Malta",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Slovakia",
+        "Slovenia",
+        "Spain",
+        "Sweden"
     ],
     "auto_subsets": [
         {
             "name": "Starts with C",
             "items": [
-                "croatia",
-                "cyprus",
-                "czech republic"
+                "Croatia",
+                "Cyprus",
+                "Czechia"
             ]
         },
         {
             "name": "Starts with L",
             "items": [
-                "latvia",
-                "lithuania",
-                "luxembourg"
+                "Latvia",
+                "Lithuania",
+                "Luxembourg"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "slovakia",
-                "slovenia",
-                "spain",
-                "sweden"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "austria",
-                "belgium",
-                "croatia",
-                "denmark",
-                "estonia",
-                "finland",
-                "germany",
-                "hungary",
-                "ireland",
-                "romania"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "bulgaria",
-                "portugal",
-                "slovakia",
-                "slovenia"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "cyprus",
-                "france",
-                "greece",
-                "latvia",
-                "poland",
-                "sweden"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "italy",
-                "malta",
-                "spain"
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Eurozone Members (2026)",
+            "name": "Eurozone (2026)",
             "items": [
-                "austria",
-                "belgium",
-                "bulgaria",
-                "croatia",
-                "cyprus",
-                "estonia",
-                "finland",
-                "france",
-                "germany",
-                "greece",
-                "ireland",
-                "italy",
-                "latvia",
-                "lithuania",
-                "luxembourg",
-                "malta",
-                "netherlands",
-                "portugal",
-                "slovakia",
-                "slovenia",
-                "spain"
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Portugal",
+                "Slovakia",
+                "Slovenia",
+                "Spain"
             ]
         },
         {
-            "name": "Landlocked EU Members",
+            "name": "Don't Use the Euro",
             "items": [
-                "austria",
-                "czech republic",
-                "hungary",
-                "luxembourg",
-                "slovakia"
+                "Czechia",
+                "Denmark",
+                "Hungary",
+                "Poland",
+                "Romania",
+                "Sweden"
             ]
         },
         {
-            "name": "Mediterranean EU Members",
+            "name": "Landlocked",
             "items": [
-                "croatia",
-                "cyprus",
-                "france",
-                "greece",
-                "italy",
-                "malta",
-                "portugal",
-                "slovenia",
-                "spain"
+                "Austria",
+                "Czechia",
+                "Hungary",
+                "Luxembourg",
+                "Slovakia"
             ]
         },
         {
-            "name": "Nordic & Baltic EU Members",
+            "name": "Mediterranean Coast",
             "items": [
-                "denmark",
-                "estonia",
-                "finland",
-                "latvia",
-                "lithuania",
-                "sweden"
+                "Croatia",
+                "Cyprus",
+                "France",
+                "Greece",
+                "Italy",
+                "Malta",
+                "Slovenia",
+                "Spain"
+            ]
+        },
+        {
+            "name": "Nordic and Baltic",
+            "items": [
+                "Denmark",
+                "Estonia",
+                "Finland",
+                "Latvia",
+                "Lithuania",
+                "Sweden"
+            ]
+        },
+        {
+            "name": "Founding Six (1957)",
+            "items": [
+                "Belgium",
+                "France",
+                "Germany",
+                "Italy",
+                "Luxembourg",
+                "Netherlands"
+            ]
+        },
+        {
+            "name": "Joined in 2004",
+            "items": [
+                "Cyprus",
+                "Czechia",
+                "Estonia",
+                "Hungary",
+                "Latvia",
+                "Lithuania",
+                "Malta",
+                "Poland",
+                "Slovakia",
+                "Slovenia"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Czechia": [
+            "Czech Republic"
+        ],
+        "Ireland": [
+            "Republic of Ireland",
+            "Eire"
+        ],
+        "Netherlands": [
+            "Holland",
+            "The Netherlands"
+        ]
+    }
 }

@@ -1,331 +1,264 @@
 {
     "category_name": "US States",
+    "source": "https://www.census.gov/geographies/reference-maps/2010/geo/2010-census-regions-and-divisions-of-the-united-states.html",
     "master_list": [
-        "alaska",
-        "alabama",
-        "arkansas",
-        "arizona",
-        "california",
-        "colorado",
-        "connecticut",
-        "delaware",
-        "florida",
-        "georgia",
-        "hawaii",
-        "iowa",
-        "idaho",
-        "illinois",
-        "indiana",
-        "kansas",
-        "kentucky",
-        "louisiana",
-        "massachusetts",
-        "maryland",
-        "maine",
-        "michigan",
-        "minnesota",
-        "missouri",
-        "mississippi",
-        "montana",
-        "north carolina",
-        "north dakota",
-        "nebraska",
-        "new hampshire",
-        "new jersey",
-        "new mexico",
-        "nevada",
-        "new york",
-        "ohio",
-        "oklahoma",
-        "oregon",
-        "pennsylvania",
-        "rhode island",
-        "south carolina",
-        "south dakota",
-        "tennessee",
-        "texas",
-        "utah",
-        "virginia",
-        "vermont",
-        "washington",
-        "wisconsin",
-        "west virginia",
-        "wyoming"
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "Florida",
+        "Georgia",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "alabama",
-                "alaska",
-                "arizona",
-                "arkansas"
+                "Alabama",
+                "Alaska",
+                "Arizona",
+                "Arkansas"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "california",
-                "colorado",
-                "connecticut"
+                "California",
+                "Colorado",
+                "Connecticut"
             ]
         },
         {
             "name": "Starts with I",
             "items": [
-                "idaho",
-                "illinois",
-                "indiana",
-                "iowa"
+                "Idaho",
+                "Illinois",
+                "Indiana",
+                "Iowa"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "maine",
-                "maryland",
-                "massachusetts",
-                "michigan",
-                "minnesota",
-                "mississippi",
-                "missouri",
-                "montana"
+                "Maine",
+                "Maryland",
+                "Massachusetts",
+                "Michigan",
+                "Minnesota",
+                "Mississippi",
+                "Missouri",
+                "Montana"
             ]
         },
         {
             "name": "Starts with N",
             "items": [
-                "nebraska",
-                "nevada",
-                "new hampshire",
-                "new jersey",
-                "new mexico",
-                "new york",
-                "north carolina",
-                "north dakota"
+                "Nebraska",
+                "Nevada",
+                "New Hampshire",
+                "New Jersey",
+                "New Mexico",
+                "New York",
+                "North Carolina",
+                "North Dakota"
             ]
         },
         {
             "name": "Starts with O",
             "items": [
-                "ohio",
-                "oklahoma",
-                "oregon"
+                "Ohio",
+                "Oklahoma",
+                "Oregon"
             ]
         },
         {
             "name": "Starts with W",
             "items": [
-                "washington",
-                "west virginia",
-                "wisconsin",
-                "wyoming"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "alaska",
-                "hawaii",
-                "kansas",
-                "nevada",
-                "oregon"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "alabama",
-                "arizona",
-                "florida",
-                "georgia",
-                "indiana",
-                "montana",
-                "new york",
-                "vermont",
-                "wyoming"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "arkansas",
-                "colorado",
-                "delaware",
-                "illinois",
-                "kentucky",
-                "maryland",
-                "michigan",
-                "missouri",
-                "nebraska",
-                "oklahoma",
-                "virginia"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "iowa",
-                "ohio",
-                "utah"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "idaho",
-                "maine",
-                "texas"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "louisiana",
-                "minnesota",
-                "new jersey",
-                "new mexico",
-                "tennessee",
-                "wisconsin"
+                "Washington",
+                "West Virginia",
+                "Wisconsin",
+                "Wyoming"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Northeast Region",
+            "name": "Northeast",
             "items": [
-                "connecticut",
-                "maine",
-                "massachusetts",
-                "new hampshire",
-                "rhode island",
-                "vermont",
-                "new jersey",
-                "new york",
-                "pennsylvania"
+                "Connecticut",
+                "Maine",
+                "Massachusetts",
+                "New Hampshire",
+                "Rhode Island",
+                "Vermont",
+                "New Jersey",
+                "New York",
+                "Pennsylvania"
             ]
         },
         {
-            "name": "Midwest Region",
+            "name": "Midwest",
             "items": [
-                "illinois",
-                "indiana",
-                "michigan",
-                "ohio",
-                "wisconsin",
-                "iowa",
-                "kansas",
-                "minnesota",
-                "missouri",
-                "nebraska",
-                "north dakota",
-                "south dakota"
+                "Illinois",
+                "Indiana",
+                "Michigan",
+                "Ohio",
+                "Wisconsin",
+                "Iowa",
+                "Kansas",
+                "Minnesota",
+                "Missouri",
+                "Nebraska",
+                "North Dakota",
+                "South Dakota"
             ]
         },
         {
-            "name": "Southern Region",
+            "name": "West",
             "items": [
-                "delaware",
-                "florida",
-                "georgia",
-                "maryland",
-                "north carolina",
-                "south carolina",
-                "virginia",
-                "west virginia",
-                "alabama",
-                "kentucky",
-                "mississippi",
-                "tennessee",
-                "arkansas",
-                "louisiana",
-                "oklahoma",
-                "texas"
+                "Arizona",
+                "Colorado",
+                "Idaho",
+                "Montana",
+                "Nevada",
+                "New Mexico",
+                "Utah",
+                "Wyoming",
+                "Alaska",
+                "California",
+                "Hawaii",
+                "Oregon",
+                "Washington"
             ]
         },
         {
-            "name": "Western Region",
+            "name": "Original Thirteen Colonies",
             "items": [
-                "arizona",
-                "colorado",
-                "idaho",
-                "montana",
-                "nevada",
-                "new mexico",
-                "utah",
-                "wyoming",
-                "alaska",
-                "california",
-                "hawaii",
-                "oregon",
-                "washington"
+                "Connecticut",
+                "Delaware",
+                "Georgia",
+                "Maryland",
+                "Massachusetts",
+                "New Hampshire",
+                "New Jersey",
+                "New York",
+                "North Carolina",
+                "Pennsylvania",
+                "Rhode Island",
+                "South Carolina",
+                "Virginia"
             ]
         },
         {
-            "name": "The Original Thirteen Colonies",
+            "name": "Four Corners",
             "items": [
-                "connecticut",
-                "delaware",
-                "georgia",
-                "maryland",
-                "massachusetts",
-                "new hampshire",
-                "new jersey",
-                "new york",
-                "north carolina",
-                "pennsylvania",
-                "rhode island",
-                "south carolina",
-                "virginia"
-            ]
-        },
-        {
-            "name": "States Ending in A",
-            "items": [
-                "alabama",
-                "alaska",
-                "arizona",
-                "california",
-                "florida",
-                "georgia",
-                "indiana",
-                "iowa",
-                "louisiana",
-                "minnesota",
-                "montana",
-                "nebraska",
-                "nevada",
-                "north carolina",
-                "north dakota",
-                "oklahoma",
-                "pennsylvania",
-                "south carolina",
-                "south dakota",
-                "virginia",
-                "west virginia"
-            ]
-        },
-        {
-            "name": "The Four Corners States",
-            "items": [
-                "arizona",
-                "colorado",
-                "new mexico",
-                "utah"
+                "Arizona",
+                "Colorado",
+                "New Mexico",
+                "Utah"
             ]
         },
         {
             "name": "Great Lakes States",
             "items": [
-                "illinois",
-                "indiana",
-                "michigan",
-                "minnesota",
-                "new york",
-                "ohio",
-                "pennsylvania",
-                "wisconsin"
+                "Illinois",
+                "Indiana",
+                "Michigan",
+                "Minnesota",
+                "New York",
+                "Ohio",
+                "Pennsylvania",
+                "Wisconsin"
+            ]
+        },
+        {
+            "name": "Two-Word Names",
+            "items": [
+                "New Hampshire",
+                "New Jersey",
+                "New Mexico",
+                "New York",
+                "North Carolina",
+                "North Dakota",
+                "Rhode Island",
+                "South Carolina",
+                "South Dakota",
+                "West Virginia"
+            ]
+        },
+        {
+            "name": "Borders Mexico",
+            "items": [
+                "California",
+                "Arizona",
+                "New Mexico",
+                "Texas"
+            ]
+        },
+        {
+            "name": "New England",
+            "items": [
+                "Connecticut",
+                "Maine",
+                "Massachusetts",
+                "New Hampshire",
+                "Rhode Island",
+                "Vermont"
+            ]
+        },
+        {
+            "name": "Pacific Coast",
+            "items": [
+                "Alaska",
+                "California",
+                "Hawaii",
+                "Oregon",
+                "Washington"
             ]
         }
-    ]
+    ],
+    "aliases": {}
 }

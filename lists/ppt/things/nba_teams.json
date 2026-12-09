@@ -1,250 +1,287 @@
 {
-    "category_name": "NBA Teams",
-    "master_list": [
-        "pistons",
-        "celtics",
-        "knicks",
-        "raptors",
+  "category_name": "NBA Teams",
+  "master_list": [
+    "Celtics",
+    "Nets",
+    "Knicks",
+    "76ers",
+    "Raptors",
+    "Bulls",
+    "Cavaliers",
+    "Pistons",
+    "Pacers",
+    "Bucks",
+    "Hawks",
+    "Hornets",
+    "Heat",
+    "Magic",
+    "Wizards",
+    "Nuggets",
+    "Timberwolves",
+    "Thunder",
+    "Trail Blazers",
+    "Jazz",
+    "Warriors",
+    "Clippers",
+    "Lakers",
+    "Suns",
+    "Kings",
+    "Mavericks",
+    "Rockets",
+    "Grizzlies",
+    "Pelicans",
+    "Spurs"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with C",
+      "items": [
+        "Cavaliers",
+        "Celtics",
+        "Clippers"
+      ]
+    },
+    {
+      "name": "Starts with H",
+      "items": [
+        "Hawks",
+        "Heat",
+        "Hornets"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Eastern Conference",
+      "items": [
+        "Celtics",
+        "Nets",
+        "Knicks",
         "76ers",
-        "heat",
-        "cavaliers",
-        "magic",
-        "hawks",
-        "bulls",
-        "bucks",
-        "hornets",
-        "nets",
-        "wizards",
-        "pacers",
-        "thunder",
-        "spurs",
-        "nuggets",
-        "timberwolves",
-        "lakers",
-        "rockets",
-        "suns",
-        "warriors",
-        "trail blazers",
-        "grizzlies",
-        "clippers",
-        "mavericks",
-        "jazz",
-        "pelicans",
-        "kings"
+        "Raptors",
+        "Bulls",
+        "Cavaliers",
+        "Pistons",
+        "Pacers",
+        "Bucks",
+        "Hawks",
+        "Hornets",
+        "Heat",
+        "Magic",
+        "Wizards"
+      ]
+    },
+    {
+      "name": "Western Conference",
+      "items": [
+        "Nuggets",
+        "Timberwolves",
+        "Thunder",
+        "Trail Blazers",
+        "Jazz",
+        "Warriors",
+        "Clippers",
+        "Lakers",
+        "Suns",
+        "Kings",
+        "Mavericks",
+        "Rockets",
+        "Grizzlies",
+        "Pelicans",
+        "Spurs"
+      ]
+    },
+    {
+      "name": "Atlantic Division",
+      "items": [
+        "Celtics",
+        "Nets",
+        "Knicks",
+        "76ers",
+        "Raptors"
+      ]
+    },
+    {
+      "name": "Central Division",
+      "items": [
+        "Bulls",
+        "Cavaliers",
+        "Pistons",
+        "Pacers",
+        "Bucks"
+      ]
+    },
+    {
+      "name": "Southeast Division",
+      "items": [
+        "Hawks",
+        "Hornets",
+        "Heat",
+        "Magic",
+        "Wizards"
+      ]
+    },
+    {
+      "name": "Northwest Division",
+      "items": [
+        "Nuggets",
+        "Timberwolves",
+        "Thunder",
+        "Trail Blazers",
+        "Jazz"
+      ]
+    },
+    {
+      "name": "Pacific Division",
+      "items": [
+        "Warriors",
+        "Clippers",
+        "Lakers",
+        "Suns",
+        "Kings"
+      ]
+    },
+    {
+      "name": "Southwest Division",
+      "items": [
+        "Mavericks",
+        "Rockets",
+        "Grizzlies",
+        "Pelicans",
+        "Spurs"
+      ]
+    },
+    {
+      "name": "Named After Animals",
+      "items": [
+        "Raptors",
+        "Bulls",
+        "Bucks",
+        "Hawks",
+        "Hornets",
+        "Timberwolves",
+        "Grizzlies",
+        "Pelicans"
+      ]
+    },
+    {
+      "name": "California Teams",
+      "items": [
+        "Warriors",
+        "Clippers",
+        "Lakers",
+        "Kings"
+      ]
+    },
+    {
+      "name": "Texas Teams",
+      "items": [
+        "Mavericks",
+        "Rockets",
+        "Spurs"
+      ]
+    }
+  ],
+  "aliases": {
+    "Celtics": [
+      "Boston Celtics"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with P",
-            "items": [
-                "pacers",
-                "pelicans",
-                "pistons"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "cavaliers",
-                "celtics",
-                "clippers"
-            ]
-        },
-        {
-            "name": "Starts with H",
-            "items": [
-                "hawks",
-                "heat",
-                "hornets"
-            ]
-        },
-        {
-            "name": "Starts with T",
-            "items": [
-                "thunder",
-                "timberwolves",
-                "trail blazers"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "celtics",
-                "hornets",
-                "nuggets",
-                "pistons",
-                "raptors",
-                "rockets",
-                "thunder",
-                "wizards"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "knicks",
-                "lakers",
-                "pacers"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "76ers",
-                "bucks",
-                "bulls",
-                "hawks",
-                "kings",
-                "magic",
-                "spurs"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "heat",
-                "jazz",
-                "nets",
-                "suns"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "cavaliers",
-                "grizzlies",
-                "mavericks"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "clippers",
-                "pelicans",
-                "warriors"
-            ]
-        }
+    "Nets": [
+      "Brooklyn Nets"
     ],
-    "manual_subsets": [
-        {
-            "name": "Eastern Conference",
-            "items": [
-                "pistons",
-                "celtics",
-                "knicks",
-                "raptors",
-                "76ers",
-                "heat",
-                "cavaliers",
-                "magic",
-                "hawks",
-                "bulls",
-                "bucks",
-                "hornets",
-                "nets",
-                "wizards",
-                "pacers"
-            ]
-        },
-        {
-            "name": "Western Conference",
-            "items": [
-                "thunder",
-                "spurs",
-                "nuggets",
-                "timberwolves",
-                "lakers",
-                "rockets",
-                "suns",
-                "warriors",
-                "trail blazers",
-                "grizzlies",
-                "clippers",
-                "mavericks",
-                "jazz",
-                "pelicans",
-                "kings"
-            ]
-        },
-        {
-            "name": "Atlantic Division",
-            "items": [
-                "celtics",
-                "knicks",
-                "raptors",
-                "76ers",
-                "nets"
-            ]
-        },
-        {
-            "name": "Central Division",
-            "items": [
-                "pistons",
-                "cavaliers",
-                "bulls",
-                "bucks",
-                "pacers"
-            ]
-        },
-        {
-            "name": "Southeast Division",
-            "items": [
-                "heat",
-                "magic",
-                "hawks",
-                "hornets",
-                "wizards"
-            ]
-        },
-        {
-            "name": "Northwest Division",
-            "items": [
-                "thunder",
-                "nuggets",
-                "timberwolves",
-                "trail blazers",
-                "jazz"
-            ]
-        },
-        {
-            "name": "Pacific Division",
-            "items": [
-                "lakers",
-                "suns",
-                "warriors",
-                "clippers",
-                "kings"
-            ]
-        },
-        {
-            "name": "Southwest Division",
-            "items": [
-                "spurs",
-                "rockets",
-                "grizzlies",
-                "mavericks",
-                "pelicans"
-            ]
-        },
-        {
-            "name": "Animal-Themed Names",
-            "items": [
-                "raptors",
-                "hawks",
-                "bulls",
-                "hornets",
-                "timberwolves",
-                "grizzlies",
-                "pelicans"
-            ]
-        },
-        {
-            "name": "California Teams",
-            "items": [
-                "lakers",
-                "warriors",
-                "clippers",
-                "kings"
-            ]
-        }
+    "Knicks": [
+      "New York Knicks"
+    ],
+    "76ers": [
+      "Philadelphia 76ers",
+      "Sixers",
+      "Seventy Sixers"
+    ],
+    "Raptors": [
+      "Toronto Raptors"
+    ],
+    "Bulls": [
+      "Chicago Bulls"
+    ],
+    "Cavaliers": [
+      "Cleveland Cavaliers",
+      "Cavs"
+    ],
+    "Pistons": [
+      "Detroit Pistons"
+    ],
+    "Pacers": [
+      "Indiana Pacers"
+    ],
+    "Bucks": [
+      "Milwaukee Bucks"
+    ],
+    "Hawks": [
+      "Atlanta Hawks"
+    ],
+    "Hornets": [
+      "Charlotte Hornets"
+    ],
+    "Heat": [
+      "Miami Heat"
+    ],
+    "Magic": [
+      "Orlando Magic"
+    ],
+    "Wizards": [
+      "Washington Wizards"
+    ],
+    "Nuggets": [
+      "Denver Nuggets"
+    ],
+    "Timberwolves": [
+      "Minnesota Timberwolves",
+      "Wolves",
+      "T-Wolves"
+    ],
+    "Thunder": [
+      "Oklahoma City Thunder"
+    ],
+    "Trail Blazers": [
+      "Portland Trail Blazers",
+      "Blazers"
+    ],
+    "Jazz": [
+      "Utah Jazz"
+    ],
+    "Warriors": [
+      "Golden State Warriors"
+    ],
+    "Clippers": [
+      "LA Clippers",
+      "Los Angeles Clippers",
+      "Clips"
+    ],
+    "Lakers": [
+      "Los Angeles Lakers"
+    ],
+    "Suns": [
+      "Phoenix Suns"
+    ],
+    "Kings": [
+      "Sacramento Kings"
+    ],
+    "Mavericks": [
+      "Dallas Mavericks",
+      "Mavs"
+    ],
+    "Rockets": [
+      "Houston Rockets"
+    ],
+    "Grizzlies": [
+      "Memphis Grizzlies"
+    ],
+    "Pelicans": [
+      "New Orleans Pelicans"
+    ],
+    "Spurs": [
+      "San Antonio Spurs"
     ]
+  },
+  "source": "https://www.nba.com/teams"
 }

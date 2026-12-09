@@ -1,0 +1,96 @@
+{
+    "category_name": "Countries Bordering China",
+    "source": "https://en.wikipedia.org/wiki/Borders_of_China",
+    "master_list": [
+        "Afghanistan",
+        "Bhutan",
+        "India",
+        "Kazakhstan",
+        "Kyrgyzstan",
+        "Laos",
+        "Mongolia",
+        "Myanmar",
+        "Nepal",
+        "North Korea",
+        "Pakistan",
+        "Russia",
+        "Tajikistan",
+        "Vietnam"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "The Stans",
+            "items": [
+                "Afghanistan",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Pakistan",
+                "Tajikistan"
+            ]
+        },
+        {
+            "name": "Southeast Asian",
+            "items": [
+                "Laos",
+                "Myanmar",
+                "Vietnam"
+            ]
+        },
+        {
+            "name": "Himalayan",
+            "items": [
+                "Bhutan",
+                "India",
+                "Nepal"
+            ]
+        },
+        {
+            "name": "Communist-Ruled",
+            "items": [
+                "Laos",
+                "North Korea",
+                "Vietnam"
+            ]
+        },
+        {
+            "name": "Landlocked",
+            "items": [
+                "Afghanistan",
+                "Bhutan",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Laos",
+                "Mongolia",
+                "Nepal",
+                "Tajikistan"
+            ]
+        },
+        {
+            "name": "Also Borders Russia",
+            "items": [
+                "Kazakhstan",
+                "Mongolia",
+                "North Korea"
+            ]
+        }
+    ],
+    "aliases": {
+        "Kyrgyzstan": [
+            "Kyrgyz Republic"
+        ],
+        "Laos": [
+            "Lao PDR"
+        ],
+        "Myanmar": [
+            "Burma"
+        ],
+        "North Korea": [
+            "DPRK",
+            "Korea"
+        ],
+        "Russia": [
+            "Russian Federation"
+        ]
+    }
+}

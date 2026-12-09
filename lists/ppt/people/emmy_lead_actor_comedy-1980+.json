@@ -1,139 +1,169 @@
 {
-    "category_name": "Lead Actor in Comedy Emmy Winners since 1980",
-    "master_list": [
+  "category_name": "Lead Actor in a Comedy Emmy Winners since 1980",
+  "source": "https://en.wikipedia.org/wiki/Primetime_Emmy_Award_for_Outstanding_Lead_Actor_in_a_Comedy_Series",
+  "master_list": [
+    "Richard Mulligan",
+    "Judd Hirsch",
+    "Alan Alda",
+    "John Ritter",
+    "Robert Guillaume",
+    "Michael J. Fox",
+    "Ted Danson",
+    "Burt Reynolds",
+    "Craig T. Nelson",
+    "Kelsey Grammer",
+    "John Lithgow",
+    "Eric McCormack",
+    "Ray Romano",
+    "Tony Shalhoub",
+    "Ricky Gervais",
+    "Alec Baldwin",
+    "Jim Parsons",
+    "Jon Cryer",
+    "Jeffrey Tambor",
+    "Donald Glover",
+    "Bill Hader",
+    "Eugene Levy",
+    "Jason Sudeikis",
+    "Jeremy Allen White",
+    "Seth Rogen",
+    "Matthew Rhys"
+  ],
+  "aliases": {
+    "Michael J. Fox": [
+      "Michael Fox"
+    ],
+    "Jeremy Allen White": [
+      "Jeremy White"
+    ],
+    "Craig T. Nelson": [
+      "Craig Nelson"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "First Name Starts with R",
+      "count": 4,
+      "items": [
+        "Ricky Gervais",
+        "Robert Guillaume",
+        "Richard Mulligan",
+        "Ray Romano"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 8,
+      "items": [
+        "Jon Cryer",
+        "Judd Hirsch",
+        "John Lithgow",
+        "Jim Parsons",
+        "John Ritter",
+        "Jason Sudeikis",
+        "Jeffrey Tambor",
+        "Jeremy Allen White"
+      ]
+    },
+    {
+      "name": "Last Name Starts with R",
+      "count": 5,
+      "items": [
+        "Burt Reynolds",
+        "Matthew Rhys",
+        "John Ritter",
+        "Seth Rogen",
+        "Ray Romano"
+      ]
+    },
+    {
+      "name": "Last Name Starts with G",
+      "count": 4,
+      "items": [
+        "Ricky Gervais",
+        "Donald Glover",
+        "Kelsey Grammer",
+        "Robert Guillaume"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "1980s Winners",
+      "count": 6,
+      "items": [
         "Richard Mulligan",
         "Judd Hirsch",
         "Alan Alda",
         "John Ritter",
         "Robert Guillaume",
-        "Michael J. Fox",
+        "Michael J. Fox"
+      ]
+    },
+    {
+      "name": "1990s Winners",
+      "count": 5,
+      "items": [
         "Ted Danson",
         "Burt Reynolds",
         "Craig T. Nelson",
         "Kelsey Grammer",
-        "John Lithgow",
+        "John Lithgow"
+      ]
+    },
+    {
+      "name": "2000s Winners",
+      "count": 7,
+      "items": [
+        "Michael J. Fox",
         "Eric McCormack",
         "Ray Romano",
         "Tony Shalhoub",
+        "Kelsey Grammer",
         "Ricky Gervais",
-        "Alec Baldwin",
+        "Alec Baldwin"
+      ]
+    },
+    {
+      "name": "2010s Winners",
+      "count": 5,
+      "items": [
         "Jim Parsons",
         "Jon Cryer",
         "Jeffrey Tambor",
         "Donald Glover",
-        "Bill Hader",
+        "Bill Hader"
+      ]
+    },
+    {
+      "name": "2020s Winners",
+      "count": 5,
+      "items": [
         "Eugene Levy",
         "Jason Sudeikis",
         "Jeremy Allen White",
-        "Seth Rogen"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with R",
-            "items": [
-                "Ricky Gervais",
-                "Robert Guillaume",
-                "Richard Mulligan",
-                "Ray Romano"
-            ]
-        },
-        {
-            "name": "First Name Starts with J",
-            "items": [
-                "Jon Cryer",
-                "Judd Hirsch",
-                "John Lithgow",
-                "Jim Parsons",
-                "John Ritter",
-                "Jason Sudeikis",
-                "Jeffrey Tambor",
-                "Jeremy Allen White"
-            ]
-        },
-        {
-            "name": "Last Name Starts with R",
-            "items": [
-                "Burt Reynolds",
-                "John Ritter",
-                "Seth Rogen",
-                "Ray Romano"
-            ]
-        },
-        {
-            "name": "Last Name Starts with G",
-            "items": [
-                "Ricky Gervais",
-                "Donald Glover",
-                "Kelsey Grammer",
-                "Robert Guillaume"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "1980s Winners",
-            "items": [
-                "Alan Alda",
-                "John Ritter",
-                "Judd Hirsch",
-                "Michael J. Fox",
-                "Richard Mulligan",
-                "Robert Guillaume"
-            ]
-        },
-        {
-            "name": "1990s Winners",
-            "items": [
-                "Burt Reynolds",
-                "Craig T. Nelson",
-                "John Lithgow",
-                "Kelsey Grammer",
-                "Ted Danson"
-            ]
-        },
-        {
-            "name": "2000s Winners",
-            "items": [
-                "Alec Baldwin",
-                "Eric McCormack",
-                "Ray Romano",
-                "Ricky Gervais",
-                "Tony Shalhoub"
-            ]
-        },
-        {
-            "name": "2010s Winners",
-            "items": [
-                "Bill Hader",
-                "Donald Glover",
-                "Jeffrey Tambor",
-                "Jim Parsons",
-                "Jon Cryer"
-            ]
-        },
-        {
-            "name": "2020s Winners",
-            "items": [
-                "Eugene Levy",
-                "Jason Sudeikis",
-                "Jeremy Allen White",
-                "Seth Rogen"
-            ]
-        },
-        {
-            "name": "Multiple Wins",
-            "items": [
-                "Alec Baldwin",
-                "Bill Hader",
-                "Jason Sudeikis",
-                "Jeremy Allen White",
-                "Jim Parsons",
-                "John Lithgow",
-                "Judd Hirsch",
-                "Kelsey Grammer",
-                "Michael J. Fox",
-                "Tony Shalhoub"
-            ]
-        }
-    ]
+        "Seth Rogen",
+        "Matthew Rhys"
+      ]
+    },
+    {
+      "name": "Won More Than Once",
+      "count": 13,
+      "items": [
+        "Richard Mulligan",
+        "Judd Hirsch",
+        "Michael J. Fox",
+        "Ted Danson",
+        "Kelsey Grammer",
+        "John Lithgow",
+        "Tony Shalhoub",
+        "Alec Baldwin",
+        "Jim Parsons",
+        "Jeffrey Tambor",
+        "Bill Hader",
+        "Jason Sudeikis",
+        "Jeremy Allen White"
+      ]
+    }
+  ]
 }

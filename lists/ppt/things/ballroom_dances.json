@@ -1,0 +1,72 @@
+{
+  "category_name": "Ballroom Competition Dances (Standard and Latin)",
+  "master_list": [
+    "Waltz",
+    "Tango",
+    "Viennese Waltz",
+    "Foxtrot",
+    "Quickstep",
+    "Cha-Cha",
+    "Samba",
+    "Rumba",
+    "Paso Doble",
+    "Jive"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Standard (Ballroom) Dances",
+      "items": [
+        "Waltz",
+        "Tango",
+        "Viennese Waltz",
+        "Foxtrot",
+        "Quickstep"
+      ]
+    },
+    {
+      "name": "Latin Dances",
+      "items": [
+        "Cha-Cha",
+        "Samba",
+        "Rumba",
+        "Paso Doble",
+        "Jive"
+      ]
+    },
+    {
+      "name": "From Cuba or Brazil",
+      "items": [
+        "Cha-Cha",
+        "Samba",
+        "Rumba"
+      ]
+    },
+    {
+      "name": "Danced in Closed Hold Around the Floor",
+      "items": [
+        "Waltz",
+        "Tango",
+        "Viennese Waltz",
+        "Foxtrot",
+        "Quickstep"
+      ]
+    }
+  ],
+  "aliases": {
+    "Cha-Cha": [
+      "Cha-Cha-Cha",
+      "Cha Cha"
+    ],
+    "Rumba": [
+      "Rhumba"
+    ],
+    "Foxtrot": [
+      "Slow Foxtrot"
+    ],
+    "Paso Doble": [
+      "Pasodoble"
+    ]
+  },
+  "source": "https://www.worlddancesport.org/Rule/Competition/General"
+}

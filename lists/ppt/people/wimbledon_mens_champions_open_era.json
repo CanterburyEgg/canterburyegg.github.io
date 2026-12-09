@@ -1,0 +1,114 @@
+{
+  "category_name": "Wimbledon Men's Singles Champions (Open Era)",
+  "source": "https://www.wimbledon.com/en_GB/draws_archive/champions.html",
+  "master_list": [
+    "Rod Laver",
+    "John Newcombe",
+    "Stan Smith",
+    "Jan Kodeš",
+    "Jimmy Connors",
+    "Arthur Ashe",
+    "Björn Borg",
+    "John McEnroe",
+    "Boris Becker",
+    "Pat Cash",
+    "Stefan Edberg",
+    "Michael Stich",
+    "Andre Agassi",
+    "Pete Sampras",
+    "Richard Krajicek",
+    "Goran Ivanišević",
+    "Lleyton Hewitt",
+    "Roger Federer",
+    "Rafael Nadal",
+    "Novak Djokovic",
+    "Andy Murray",
+    "Carlos Alcaraz",
+    "Jannik Sinner"
+  ],
+  "aliases": {
+    "Björn Borg": [
+      "Bjorn Borg"
+    ],
+    "Goran Ivanišević": [
+      "Goran Ivanisevic"
+    ],
+    "Jan Kodeš": [
+      "Jan Kodes"
+    ],
+    "Rafael Nadal": [
+      "Rafa Nadal",
+      "Rafa"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Won More Than Once",
+      "count": 14,
+      "items": [
+        "Rod Laver",
+        "John Newcombe",
+        "Jimmy Connors",
+        "Björn Borg",
+        "John McEnroe",
+        "Boris Becker",
+        "Stefan Edberg",
+        "Pete Sampras",
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Andy Murray",
+        "Carlos Alcaraz",
+        "Jannik Sinner"
+      ]
+    },
+    {
+      "name": "Americans",
+      "count": 6,
+      "items": [
+        "Stan Smith",
+        "Jimmy Connors",
+        "Arthur Ashe",
+        "John McEnroe",
+        "Andre Agassi",
+        "Pete Sampras"
+      ]
+    },
+    {
+      "name": "Australians",
+      "count": 4,
+      "items": [
+        "Rod Laver",
+        "John Newcombe",
+        "Pat Cash",
+        "Lleyton Hewitt"
+      ]
+    },
+    {
+      "name": "Big Four",
+      "count": 4,
+      "items": [
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Andy Murray"
+      ]
+    },
+    {
+      "name": "Won since 2000",
+      "count": 9,
+      "items": [
+        "Pete Sampras",
+        "Goran Ivanišević",
+        "Lleyton Hewitt",
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Andy Murray",
+        "Carlos Alcaraz",
+        "Jannik Sinner"
+      ]
+    }
+  ]
+}

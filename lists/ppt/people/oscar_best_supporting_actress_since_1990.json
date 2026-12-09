@@ -1,0 +1,154 @@
+{
+  "category_name": "Oscar Best Supporting Actress Winners since 1990",
+  "source": "https://www.oscars.org/oscars/ceremonies",
+  "master_list": [
+    "Brenda Fricker",
+    "Whoopi Goldberg",
+    "Mercedes Ruehl",
+    "Marisa Tomei",
+    "Anna Paquin",
+    "Dianne Wiest",
+    "Mira Sorvino",
+    "Juliette Binoche",
+    "Kim Basinger",
+    "Judi Dench",
+    "Angelina Jolie",
+    "Marcia Gay Harden",
+    "Jennifer Connelly",
+    "Catherine Zeta-Jones",
+    "Renée Zellweger",
+    "Cate Blanchett",
+    "Rachel Weisz",
+    "Jennifer Hudson",
+    "Tilda Swinton",
+    "Penélope Cruz",
+    "Mo'Nique",
+    "Melissa Leo",
+    "Octavia Spencer",
+    "Anne Hathaway",
+    "Lupita Nyong'o",
+    "Patricia Arquette",
+    "Alicia Vikander",
+    "Viola Davis",
+    "Allison Janney",
+    "Regina King",
+    "Laura Dern",
+    "Youn Yuh-jung",
+    "Ariana DeBose",
+    "Jamie Lee Curtis",
+    "Da'Vine Joy Randolph",
+    "Zoe Saldaña",
+    "Amy Madigan"
+  ],
+  "aliases": {
+    "Penélope Cruz": [
+      "Penelope Cruz"
+    ],
+    "Mo'Nique": [
+      "Monique"
+    ],
+    "Youn Yuh-jung": [
+      "Youn Yuh Jung",
+      "Yuh-jung Youn"
+    ],
+    "Zoe Saldaña": [
+      "Zoe Saldana",
+      "Zoë Saldaña"
+    ],
+    "Da'Vine Joy Randolph": [
+      "Davine Joy Randolph"
+    ],
+    "Lupita Nyong'o": [
+      "Lupita"
+    ],
+    "Renée Zellweger": [
+      "Renee Zellweger"
+    ],
+    "Whoopi Goldberg": [
+      "Whoopi"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "1990s Ceremonies",
+      "count": 10,
+      "items": [
+        "Brenda Fricker",
+        "Whoopi Goldberg",
+        "Mercedes Ruehl",
+        "Marisa Tomei",
+        "Anna Paquin",
+        "Dianne Wiest",
+        "Mira Sorvino",
+        "Juliette Binoche",
+        "Kim Basinger",
+        "Judi Dench"
+      ]
+    },
+    {
+      "name": "2000s Ceremonies",
+      "count": 10,
+      "items": [
+        "Angelina Jolie",
+        "Marcia Gay Harden",
+        "Jennifer Connelly",
+        "Catherine Zeta-Jones",
+        "Renée Zellweger",
+        "Cate Blanchett",
+        "Rachel Weisz",
+        "Jennifer Hudson",
+        "Tilda Swinton",
+        "Penélope Cruz"
+      ]
+    },
+    {
+      "name": "2010s Ceremonies",
+      "count": 10,
+      "items": [
+        "Mo'Nique",
+        "Melissa Leo",
+        "Octavia Spencer",
+        "Anne Hathaway",
+        "Lupita Nyong'o",
+        "Patricia Arquette",
+        "Alicia Vikander",
+        "Viola Davis",
+        "Allison Janney",
+        "Regina King"
+      ]
+    },
+    {
+      "name": "2020s Ceremonies",
+      "count": 7,
+      "items": [
+        "Laura Dern",
+        "Youn Yuh-jung",
+        "Ariana DeBose",
+        "Jamie Lee Curtis",
+        "Da'Vine Joy Randolph",
+        "Zoe Saldaña",
+        "Amy Madigan"
+      ]
+    },
+    {
+      "name": "Won for a Musical",
+      "count": 4,
+      "items": [
+        "Catherine Zeta-Jones",
+        "Jennifer Hudson",
+        "Anne Hathaway",
+        "Ariana DeBose"
+      ]
+    },
+    {
+      "name": "Also EGOT Winners",
+      "count": 3,
+      "items": [
+        "Whoopi Goldberg",
+        "Jennifer Hudson",
+        "Viola Davis"
+      ]
+    }
+  ]
+}

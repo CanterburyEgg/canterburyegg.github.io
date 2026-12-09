@@ -1,53 +1,99 @@
 {
-    "category_name": "500-Meter Buildings",
+    "category_name": "Buildings 500 Meters or Taller (2026)",
+    "source": "https://www.skyscrapercenter.com/buildings",
     "master_list": [
-        "burj khalifa",
-        "merdeka 118",
-        "shanghai tower",
-        "the clock towers",
-        "ping an international finance centre",
-        "lotte world tower",
-        "one world trade center",
-        "guangzhou ctf finance centre",
-        "tianjin ctf finance centre",
-        "china zun",
-        "taipei 101"
+        "Burj Khalifa",
+        "Merdeka 118",
+        "Shanghai Tower",
+        "Makkah Royal Clock Tower",
+        "Ping An Finance Center",
+        "Lotte World Tower",
+        "One World Trade Center",
+        "Guangzhou CTF Finance Centre",
+        "Tianjin CTF Finance Centre",
+        "CITIC Tower",
+        "Taipei 101"
     ],
     "auto_subsets": [],
     "manual_subsets": [
         {
-            "name": "Megatall Skyscrapers (600m+)",
+            "name": "600 Meters or Taller",
             "items": [
-                "burj khalifa",
-                "merdeka 118",
-                "shanghai tower",
-                "the clock towers"
+                "Burj Khalifa",
+                "Merdeka 118",
+                "Shanghai Tower",
+                "Makkah Royal Clock Tower"
+            ]
+        },
+        {
+            "name": "In Mainland China",
+            "items": [
+                "Shanghai Tower",
+                "Ping An Finance Center",
+                "Guangzhou CTF Finance Centre",
+                "Tianjin CTF Finance Centre",
+                "CITIC Tower"
             ]
         },
         {
             "name": "East Asian Giants",
             "items": [
-                "shanghai tower",
-                "ping an international finance centre",
-                "lotte world tower",
-                "guangzhou ctf finance centre",
-                "tianjin ctf finance centre",
-                "china zun",
-                "taipei 101"
+                "Shanghai Tower",
+                "Ping An Finance Center",
+                "Lotte World Tower",
+                "Guangzhou CTF Finance Centre",
+                "Tianjin CTF Finance Centre",
+                "CITIC Tower",
+                "Taipei 101"
             ]
         },
         {
-            "name": "Mixed-Use Towers",
+            "name": "Outside China and Taiwan",
             "items": [
-                "burj khalifa",
-                "merdeka 118",
-                "shanghai tower",
-                "the clock towers",
-                "lotte world tower",
-                "guangzhou ctf finance centre",
-                "tianjin ctf finance centre",
-                "taipei 101"
+                "Burj Khalifa",
+                "Merdeka 118",
+                "Makkah Royal Clock Tower",
+                "Lotte World Tower",
+                "One World Trade Center"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Burj Khalifa": [
+            "Burj Dubai"
+        ],
+        "Makkah Royal Clock Tower": [
+            "Abraj Al Bait",
+            "The Clock Towers",
+            "Mecca Clock Tower",
+            "Clock Tower"
+        ],
+        "Ping An Finance Center": [
+            "Ping An International Finance Centre",
+            "Ping An"
+        ],
+        "One World Trade Center": [
+            "One WTC",
+            "1 WTC",
+            "Freedom Tower",
+            "World Trade Center"
+        ],
+        "CITIC Tower": [
+            "China Zun"
+        ],
+        "Lotte World Tower": [
+            "Lotte Tower"
+        ],
+        "Merdeka 118": [
+            "Merdeka",
+            "Warisan Merdeka"
+        ],
+        "Guangzhou CTF Finance Centre": [
+            "Guangzhou CTF",
+            "Chow Tai Fook Centre"
+        ],
+        "Tianjin CTF Finance Centre": [
+            "Tianjin CTF"
+        ]
+    }
 }

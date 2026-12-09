@@ -1,99 +1,148 @@
 {
-    "category_name": "UK Prime Ministers Since 1950",
-    "master_list": [
+  "category_name": "UK Prime Ministers since 1950",
+  "source": "https://www.gov.uk/government/history/past-prime-ministers",
+  "master_list": [
+    "Clement Attlee",
+    "Winston Churchill",
+    "Anthony Eden",
+    "Harold Macmillan",
+    "Alec Douglas-Home",
+    "Harold Wilson",
+    "Edward Heath",
+    "James Callaghan",
+    "Margaret Thatcher",
+    "John Major",
+    "Tony Blair",
+    "Gordon Brown",
+    "David Cameron",
+    "Theresa May",
+    "Boris Johnson",
+    "Liz Truss",
+    "Rishi Sunak",
+    "Keir Starmer",
+    "Andy Burnham"
+  ],
+  "aliases": {
+    "Alec Douglas-Home": [
+      "Alec Douglas Home",
+      "Alec Home",
+      "Douglas-Home"
+    ],
+    "Margaret Thatcher": [
+      "Maggie Thatcher"
+    ],
+    "Edward Heath": [
+      "Ted Heath"
+    ],
+    "Boris Johnson": [
+      "Boris"
+    ],
+    "James Callaghan": [
+      "Jim Callaghan"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Last Name Starts with C",
+      "count": 3,
+      "items": [
+        "James Callaghan",
+        "David Cameron",
+        "Winston Churchill"
+      ]
+    },
+    {
+      "name": "First Name Starts with A",
+      "count": 3,
+      "items": [
+        "Andy Burnham",
+        "Alec Douglas-Home",
+        "Anthony Eden"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 3,
+      "items": [
+        "Harold Macmillan",
+        "John Major",
+        "Theresa May"
+      ]
+    },
+    {
+      "name": "Last Name Starts with B",
+      "count": 3,
+      "items": [
+        "Tony Blair",
+        "Gordon Brown",
+        "Andy Burnham"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Labour Prime Ministers",
+      "count": 7,
+      "items": [
         "Clement Attlee",
+        "Harold Wilson",
+        "James Callaghan",
+        "Tony Blair",
+        "Gordon Brown",
+        "Keir Starmer",
+        "Andy Burnham"
+      ]
+    },
+    {
+      "name": "Conservative Prime Ministers",
+      "count": 12,
+      "items": [
         "Winston Churchill",
         "Anthony Eden",
         "Harold Macmillan",
         "Alec Douglas-Home",
-        "Harold Wilson",
         "Edward Heath",
-        "James Callaghan",
         "Margaret Thatcher",
         "John Major",
-        "Tony Blair",
+        "David Cameron",
+        "Theresa May",
+        "Boris Johnson",
+        "Liz Truss",
+        "Rishi Sunak"
+      ]
+    },
+    {
+      "name": "Female Prime Ministers",
+      "count": 3,
+      "items": [
+        "Margaret Thatcher",
+        "Theresa May",
+        "Liz Truss"
+      ]
+    },
+    {
+      "name": "Served under King Charles III",
+      "count": 4,
+      "items": [
+        "Liz Truss",
+        "Rishi Sunak",
+        "Keir Starmer",
+        "Andy Burnham"
+      ]
+    },
+    {
+      "name": "First Became PM in the 21st Century",
+      "count": 8,
+      "items": [
         "Gordon Brown",
         "David Cameron",
         "Theresa May",
         "Boris Johnson",
         "Liz Truss",
         "Rishi Sunak",
-        "Keir Starmer"
-    ],
-    "auto_subsets": [
-        {
-            "name": "Last Name Starts with C",
-            "items": [
-                "James Callaghan",
-                "David Cameron",
-                "Winston Churchill"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "Harold Macmillan",
-                "John Major",
-                "Theresa May"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "Labour Prime Ministers",
-            "items": [
-                "Clement Attlee",
-                "Gordon Brown",
-                "Harold Wilson",
-                "James Callaghan",
-                "Keir Starmer",
-                "Tony Blair"
-            ]
-        },
-        {
-            "name": "Conservative Prime Ministers",
-            "items": [
-                "Alec Douglas-Home",
-                "Anthony Eden",
-                "Boris Johnson",
-                "David Cameron",
-                "Edward Heath",
-                "Harold Macmillan",
-                "John Major",
-                "Liz Truss",
-                "Margaret Thatcher",
-                "Rishi Sunak",
-                "Theresa May",
-                "Winston Churchill"
-            ]
-        },
-        {
-            "name": "Female Prime Ministers",
-            "items": [
-                "Liz Truss",
-                "Margaret Thatcher",
-                "Theresa May"
-            ]
-        },
-        {
-            "name": "Served Under King Charles III",
-            "items": [
-                "Keir Starmer",
-                "Liz Truss",
-                "Rishi Sunak"
-            ]
-        },
-        {
-            "name": "21st Century First-Timers",
-            "items": [
-                "Boris Johnson",
-                "David Cameron",
-                "Gordon Brown",
-                "Keir Starmer",
-                "Liz Truss",
-                "Rishi Sunak",
-                "Theresa May"
-            ]
-        }
-    ]
+        "Keir Starmer",
+        "Andy Burnham"
+      ]
+    }
+  ]
 }

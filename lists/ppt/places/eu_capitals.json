@@ -1,298 +1,303 @@
 {
     "category_name": "European Capitals",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Europe",
     "master_list": [
-        "amsterdam",
-        "andorra la vella",
-        "athens",
-        "belgrade",
-        "berlin",
-        "bern",
-        "bratislava",
-        "brussels",
-        "bucharest",
-        "budapest",
-        "chisinau",
-        "copenhagen",
-        "dublin",
-        "helsinki",
-        "kyiv",
-        "lisbon",
-        "ljubljana",
-        "london",
-        "luxembourg",
-        "madrid",
-        "minsk",
-        "monaco",
-        "moscow",
-        "nicosia",
-        "oslo",
-        "paris",
-        "podgorica",
-        "prague",
-        "reykjavik",
-        "riga",
-        "rome",
-        "san marino",
-        "sarajevo",
-        "skopje",
-        "sofia",
-        "stockholm",
-        "tallinn",
-        "tirana",
-        "vaduz",
-        "valletta",
-        "vatican city",
-        "vienna",
-        "vilnius",
-        "warsaw",
-        "zagreb",
-        "pristina",
-        "ankara"
+        "Amsterdam",
+        "Andorra la Vella",
+        "Ankara",
+        "Astana",
+        "Athens",
+        "Baku",
+        "Belgrade",
+        "Berlin",
+        "Bern",
+        "Bratislava",
+        "Brussels",
+        "Bucharest",
+        "Budapest",
+        "Chișinău",
+        "Copenhagen",
+        "Dublin",
+        "Helsinki",
+        "Kyiv",
+        "Lisbon",
+        "Ljubljana",
+        "London",
+        "Luxembourg",
+        "Madrid",
+        "Minsk",
+        "Monaco",
+        "Moscow",
+        "Nicosia",
+        "Oslo",
+        "Paris",
+        "Podgorica",
+        "Prague",
+        "Pristina",
+        "Reykjavík",
+        "Riga",
+        "Rome",
+        "San Marino",
+        "Sarajevo",
+        "Skopje",
+        "Sofia",
+        "Stockholm",
+        "Tallinn",
+        "Tbilisi",
+        "Tirana",
+        "Vaduz",
+        "Valletta",
+        "Vatican City",
+        "Vienna",
+        "Vilnius",
+        "Warsaw",
+        "Yerevan",
+        "Zagreb"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "amsterdam",
-                "andorra la vella",
-                "ankara",
-                "athens"
+                "Amsterdam",
+                "Andorra la Vella",
+                "Ankara",
+                "Astana",
+                "Athens"
             ]
         },
         {
             "name": "Starts with B",
             "items": [
-                "belgrade",
-                "berlin",
-                "bern",
-                "bratislava",
-                "brussels",
-                "bucharest",
-                "budapest"
+                "Baku",
+                "Belgrade",
+                "Berlin",
+                "Bern",
+                "Bratislava",
+                "Brussels",
+                "Bucharest",
+                "Budapest"
             ]
         },
         {
             "name": "Starts with L",
             "items": [
-                "lisbon",
-                "ljubljana",
-                "london",
-                "luxembourg"
+                "Lisbon",
+                "Ljubljana",
+                "London",
+                "Luxembourg"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "madrid",
-                "minsk",
-                "monaco",
-                "moscow"
+                "Madrid",
+                "Minsk",
+                "Monaco",
+                "Moscow"
             ]
         },
         {
             "name": "Starts with P",
             "items": [
-                "paris",
-                "podgorica",
-                "prague",
-                "pristina"
+                "Paris",
+                "Podgorica",
+                "Prague",
+                "Pristina"
             ]
         },
         {
             "name": "Starts with R",
             "items": [
-                "reykjavik",
-                "riga",
-                "rome"
+                "Reykjavík",
+                "Riga",
+                "Rome"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "san marino",
-                "sarajevo",
-                "skopje",
-                "sofia",
-                "stockholm"
+                "San Marino",
+                "Sarajevo",
+                "Skopje",
+                "Sofia",
+                "Stockholm"
+            ]
+        },
+        {
+            "name": "Starts with T",
+            "items": [
+                "Tallinn",
+                "Tbilisi",
+                "Tirana"
             ]
         },
         {
             "name": "Starts with V",
             "items": [
-                "vaduz",
-                "valletta",
-                "vatican city",
-                "vienna",
-                "vilnius"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "amsterdam",
-                "bucharest",
-                "ljubljana",
-                "podgorica",
-                "reykjavik",
-                "san marino",
-                "stockholm"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "ankara",
-                "athens",
-                "berlin",
-                "dublin",
-                "lisbon",
-                "london",
-                "madrid",
-                "monaco",
-                "moscow",
-                "prague",
-                "skopje",
-                "tirana",
-                "vienna",
-                "warsaw",
-                "zagreb"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "belgrade",
-                "brussels",
-                "budapest",
-                "chisinau",
-                "helsinki",
-                "pristina",
-                "sarajevo",
-                "valletta"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "bern",
-                "kyiv",
-                "oslo",
-                "riga",
-                "rome"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "bratislava",
-                "copenhagen",
-                "luxembourg"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "minsk",
-                "paris",
-                "sofia",
-                "vaduz"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "nicosia",
-                "tallinn",
-                "vilnius"
+                "Vaduz",
+                "Valletta",
+                "Vatican City",
+                "Vienna",
+                "Vilnius"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Coastal Capital Cities",
-            "items": [
-                "amsterdam",
-                "athens",
-                "copenhagen",
-                "dublin",
-                "helsinki",
-                "lisbon",
-                "monaco",
-                "nicosia",
-                "oslo",
-                "reykjavik",
-                "stockholm",
-                "tallinn",
-                "valletta"
-            ]
-        },
-        {
             "name": "EU Member Capitals",
             "items": [
-                "amsterdam",
-                "athens",
-                "berlin",
-                "bratislava",
-                "brussels",
-                "bucharest",
-                "budapest",
-                "copenhagen",
-                "dublin",
-                "helsinki",
-                "lisbon",
-                "ljubljana",
-                "luxembourg",
-                "madrid",
-                "nicosia",
-                "paris",
-                "prague",
-                "riga",
-                "rome",
-                "sofia",
-                "stockholm",
-                "tallinn",
-                "valletta",
-                "vienna",
-                "vilnius",
-                "warsaw",
-                "zagreb"
-            ]
-        },
-        {
-            "name": "Non-EU Capitals",
-            "items": [
-                "andorra la vella",
-                "belgrade",
-                "bern",
-                "chisinau",
-                "kyiv",
-                "london",
-                "minsk",
-                "monaco",
-                "moscow",
-                "oslo",
-                "podgorica",
-                "reykjavik",
-                "san marino",
-                "sarajevo",
-                "skopje",
-                "tirana",
-                "vaduz",
-                "vatican city",
-                "pristina",
-                "ankara"
+                "Amsterdam",
+                "Athens",
+                "Berlin",
+                "Bratislava",
+                "Brussels",
+                "Bucharest",
+                "Budapest",
+                "Copenhagen",
+                "Dublin",
+                "Helsinki",
+                "Lisbon",
+                "Ljubljana",
+                "Luxembourg",
+                "Madrid",
+                "Nicosia",
+                "Paris",
+                "Prague",
+                "Riga",
+                "Rome",
+                "Sofia",
+                "Stockholm",
+                "Tallinn",
+                "Valletta",
+                "Vienna",
+                "Vilnius",
+                "Warsaw",
+                "Zagreb"
             ]
         },
         {
             "name": "Microstate Capitals",
             "items": [
-                "andorra la vella",
-                "monaco",
-                "san marino",
-                "vaduz",
-                "valletta",
-                "vatican city"
+                "Andorra la Vella",
+                "Monaco",
+                "San Marino",
+                "Vaduz",
+                "Valletta",
+                "Vatican City"
+            ]
+        },
+        {
+            "name": "On the Danube",
+            "items": [
+                "Vienna",
+                "Bratislava",
+                "Budapest",
+                "Belgrade"
+            ]
+        },
+        {
+            "name": "Nordic Capitals",
+            "items": [
+                "Copenhagen",
+                "Helsinki",
+                "Oslo",
+                "Reykjavík",
+                "Stockholm"
+            ]
+        },
+        {
+            "name": "Same Name as Its Country",
+            "items": [
+                "Luxembourg",
+                "Monaco",
+                "San Marino",
+                "Vatican City"
+            ]
+        },
+        {
+            "name": "Former Soviet Capitals",
+            "items": [
+                "Astana",
+                "Baku",
+                "Chișinău",
+                "Kyiv",
+                "Minsk",
+                "Moscow",
+                "Riga",
+                "Tallinn",
+                "Tbilisi",
+                "Vilnius",
+                "Yerevan"
+            ]
+        },
+        {
+            "name": "Former Yugoslav Capitals",
+            "items": [
+                "Belgrade",
+                "Ljubljana",
+                "Podgorica",
+                "Pristina",
+                "Sarajevo",
+                "Skopje",
+                "Zagreb"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Kyiv": [
+            "Kiev"
+        ],
+        "Chișinău": [
+            "Chisinau",
+            "Kishinev"
+        ],
+        "Bern": [
+            "Berne"
+        ],
+        "Reykjavík": [
+            "Reykjavik"
+        ],
+        "Luxembourg": [
+            "Luxembourg City"
+        ],
+        "Vatican City": [
+            "Vatican"
+        ],
+        "Monaco": [
+            "Monte Carlo"
+        ],
+        "Pristina": [
+            "Prishtina"
+        ],
+        "Bucharest": [
+            "București"
+        ],
+        "Astana": [
+            "Nur-Sultan"
+        ],
+        "Rome": [
+            "Roma"
+        ],
+        "Lisbon": [
+            "Lisboa"
+        ],
+        "Prague": [
+            "Praha"
+        ],
+        "Warsaw": [
+            "Warszawa"
+        ],
+        "Vienna": [
+            "Wien"
+        ],
+        "Brussels": [
+            "Bruxelles"
+        ],
+        "Copenhagen": [
+            "København"
+        ],
+        "Athens": [
+            "Athina"
+        ]
+    }
 }

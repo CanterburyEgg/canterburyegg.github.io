@@ -1,0 +1,118 @@
+{
+  "category_name": "Star Wars Theatrical Films (Live Action)",
+  "master_list": [
+    "The Phantom Menace",
+    "Attack of the Clones",
+    "Revenge of the Sith",
+    "A New Hope",
+    "The Empire Strikes Back",
+    "Return of the Jedi",
+    "The Force Awakens",
+    "The Last Jedi",
+    "The Rise of Skywalker",
+    "Rogue One",
+    "Solo",
+    "The Mandalorian and Grogu"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Original Trilogy",
+      "items": [
+        "A New Hope",
+        "The Empire Strikes Back",
+        "Return of the Jedi"
+      ]
+    },
+    {
+      "name": "Prequel Trilogy",
+      "items": [
+        "The Phantom Menace",
+        "Attack of the Clones",
+        "Revenge of the Sith"
+      ]
+    },
+    {
+      "name": "Sequel Trilogy",
+      "items": [
+        "The Force Awakens",
+        "The Last Jedi",
+        "The Rise of Skywalker"
+      ]
+    },
+    {
+      "name": "Spinoff Films",
+      "items": [
+        "Rogue One",
+        "Solo",
+        "The Mandalorian and Grogu"
+      ]
+    },
+    {
+      "name": "Released Since 2015",
+      "items": [
+        "The Force Awakens",
+        "The Last Jedi",
+        "The Rise of Skywalker",
+        "Rogue One",
+        "Solo",
+        "The Mandalorian and Grogu"
+      ]
+    }
+  ],
+  "aliases": {
+    "A New Hope": [
+      "Star Wars",
+      "Episode IV",
+      "Episode 4",
+      "New Hope"
+    ],
+    "The Phantom Menace": [
+      "Episode I",
+      "Episode 1",
+      "Phantom Menace"
+    ],
+    "Attack of the Clones": [
+      "Episode II",
+      "Episode 2"
+    ],
+    "Revenge of the Sith": [
+      "Episode III",
+      "Episode 3"
+    ],
+    "The Empire Strikes Back": [
+      "Empire Strikes Back",
+      "Episode V",
+      "Episode 5"
+    ],
+    "Return of the Jedi": [
+      "Episode VI",
+      "Episode 6"
+    ],
+    "The Force Awakens": [
+      "Episode VII",
+      "Episode 7",
+      "Force Awakens"
+    ],
+    "The Last Jedi": [
+      "Episode VIII",
+      "Episode 8",
+      "Last Jedi"
+    ],
+    "The Rise of Skywalker": [
+      "Episode IX",
+      "Episode 9",
+      "Rise of Skywalker"
+    ],
+    "Rogue One": [
+      "Rogue One: A Star Wars Story"
+    ],
+    "Solo": [
+      "Solo: A Star Wars Story"
+    ],
+    "The Mandalorian and Grogu": [
+      "Mandalorian and Grogu"
+    ]
+  },
+  "source": "https://www.starwars.com/films"
+}

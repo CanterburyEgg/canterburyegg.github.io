@@ -1,136 +1,147 @@
 {
-    "category_name": "G20 Nations",
+    "category_name": "G20 Members",
+    "source": "https://g20.org/about-the-g20/",
     "master_list": [
-        "argentina",
-        "australia",
-        "brazil",
-        "canada",
-        "china",
-        "france",
-        "germany",
-        "india",
-        "indonesia",
-        "italy",
-        "japan",
-        "south korea",
-        "mexico",
-        "russia",
-        "saudi arabia",
-        "south africa",
-        "turkey",
-        "united kingdom",
-        "united states",
-        "european union",
-        "african union"
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Canada",
+        "China",
+        "France",
+        "Germany",
+        "India",
+        "Indonesia",
+        "Italy",
+        "Japan",
+        "South Korea",
+        "Mexico",
+        "Russia",
+        "Saudi Arabia",
+        "South Africa",
+        "Turkey",
+        "United Kingdom",
+        "United States",
+        "European Union",
+        "African Union"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "african union",
-                "argentina",
-                "australia"
+                "African Union",
+                "Argentina",
+                "Australia"
             ]
         },
         {
             "name": "Starts with I",
             "items": [
-                "india",
-                "indonesia",
-                "italy"
+                "India",
+                "Indonesia",
+                "Italy"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "saudi arabia",
-                "south africa",
-                "south korea"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "argentina",
-                "australia",
-                "indonesia"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "brazil",
-                "canada",
-                "france",
-                "mexico",
-                "russia",
-                "turkey"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "china",
-                "india",
-                "italy",
-                "japan"
+                "Saudi Arabia",
+                "South Africa",
+                "South Korea"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "The G7 (Group of Seven)",
+            "name": "The G7",
             "items": [
-                "canada",
-                "france",
-                "germany",
-                "italy",
-                "japan",
-                "united kingdom",
-                "united states"
+                "Canada",
+                "France",
+                "Germany",
+                "Italy",
+                "Japan",
+                "United Kingdom",
+                "United States"
             ]
         },
         {
-            "name": "BRICS+ Members",
+            "name": "Original BRICS",
             "items": [
-                "brazil",
-                "russia",
-                "india",
-                "china",
-                "south africa",
-                "saudi arabia"
+                "Brazil",
+                "Russia",
+                "India",
+                "China",
+                "South Africa"
             ]
         },
         {
-            "name": "MIKTA Nations",
+            "name": "UN Security Council Permanent Members",
             "items": [
-                "mexico",
-                "indonesia",
-                "south korea",
-                "turkey",
-                "australia"
+                "China",
+                "France",
+                "Russia",
+                "United Kingdom",
+                "United States"
             ]
         },
         {
-            "name": "Nations of the Americas",
+            "name": "The Americas",
             "items": [
-                "argentina",
-                "brazil",
-                "canada",
-                "mexico",
-                "united states"
+                "Argentina",
+                "Brazil",
+                "Canada",
+                "Mexico",
+                "United States"
             ]
         },
         {
-            "name": "Asia-Pacific Members",
+            "name": "Asia-Pacific",
             "items": [
-                "australia",
-                "china",
-                "india",
-                "indonesia",
-                "japan",
-                "south korea"
+                "Australia",
+                "China",
+                "India",
+                "Indonesia",
+                "Japan",
+                "South Korea"
+            ]
+        },
+        {
+            "name": "Southern Hemisphere",
+            "items": [
+                "Argentina",
+                "Australia",
+                "Brazil",
+                "South Africa"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "South Korea": [
+            "Republic of Korea",
+            "Korea"
+        ],
+        "Russia": [
+            "Russian Federation"
+        ],
+        "Turkey": [
+            "Türkiye"
+        ],
+        "United Kingdom": [
+            "UK",
+            "Britain",
+            "Great Britain"
+        ],
+        "United States": [
+            "USA",
+            "US",
+            "U.S.",
+            "America",
+            "United States of America"
+        ],
+        "European Union": [
+            "EU"
+        ],
+        "African Union": [
+            "AU"
+        ]
+    }
 }

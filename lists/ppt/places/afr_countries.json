@@ -1,267 +1,264 @@
 {
     "category_name": "African Countries",
+    "source": "https://en.wikipedia.org/wiki/List_of_African_countries",
     "master_list": [
-        "algeria",
-        "angola",
-        "benin",
-        "botswana",
-        "burkina faso",
-        "burundi",
-        "cabo verde",
-        "cameroon",
-        "central african republic",
-        "chad",
-        "comoros",
-        "democratic republic of the congo",
-        "republic of the congo",
-        "cote d'ivoire",
-        "djibouti",
-        "egypt",
-        "equatorial guinea",
-        "eritrea",
-        "eswatini",
-        "ethiopia",
-        "gabon",
-        "gambia",
-        "ghana",
-        "guinea",
-        "guinea-bissau",
-        "kenya",
-        "lesotho",
-        "liberia",
-        "libya",
-        "madagascar",
-        "malawi",
-        "mali",
-        "mauritania",
-        "mauritius",
-        "morocco",
-        "mozambique",
-        "namibia",
-        "niger",
-        "nigeria",
-        "rwanda",
-        "sao tome and principe",
-        "senegal",
-        "seychelles",
-        "sierra leone",
-        "somalia",
-        "south africa",
-        "south sudan",
-        "sudan",
-        "tanzania",
-        "togo",
-        "tunisia",
-        "uganda",
-        "zambia",
-        "zimbabwe"
+        "Algeria",
+        "Angola",
+        "Benin",
+        "Botswana",
+        "Burkina Faso",
+        "Burundi",
+        "Cabo Verde",
+        "Cameroon",
+        "Central African Republic",
+        "Chad",
+        "Comoros",
+        "Democratic Republic of the Congo",
+        "Republic of the Congo",
+        "Côte d'Ivoire",
+        "Djibouti",
+        "Egypt",
+        "Equatorial Guinea",
+        "Eritrea",
+        "Eswatini",
+        "Ethiopia",
+        "Gabon",
+        "Gambia",
+        "Ghana",
+        "Guinea",
+        "Guinea-Bissau",
+        "Kenya",
+        "Lesotho",
+        "Liberia",
+        "Libya",
+        "Madagascar",
+        "Malawi",
+        "Mali",
+        "Mauritania",
+        "Mauritius",
+        "Morocco",
+        "Mozambique",
+        "Namibia",
+        "Niger",
+        "Nigeria",
+        "Rwanda",
+        "São Tomé and Príncipe",
+        "Senegal",
+        "Seychelles",
+        "Sierra Leone",
+        "Somalia",
+        "South Africa",
+        "South Sudan",
+        "Sudan",
+        "Tanzania",
+        "Togo",
+        "Tunisia",
+        "Uganda",
+        "Zambia",
+        "Zimbabwe"
     ],
     "auto_subsets": [
         {
             "name": "Starts with B",
             "items": [
-                "benin",
-                "botswana",
-                "burkina faso",
-                "burundi"
+                "Benin",
+                "Botswana",
+                "Burkina Faso",
+                "Burundi"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "cabo verde",
-                "cameroon",
-                "central african republic",
-                "chad",
-                "comoros",
-                "cote d'ivoire"
+                "Cabo Verde",
+                "Cameroon",
+                "Central African Republic",
+                "Chad",
+                "Comoros",
+                "Côte d'Ivoire"
             ]
         },
         {
             "name": "Starts with E",
             "items": [
-                "egypt",
-                "equatorial guinea",
-                "eritrea",
-                "eswatini",
-                "ethiopia"
+                "Egypt",
+                "Equatorial Guinea",
+                "Eritrea",
+                "Eswatini",
+                "Ethiopia"
             ]
         },
         {
             "name": "Starts with G",
             "items": [
-                "gabon",
-                "gambia",
-                "ghana",
-                "guinea",
-                "guinea-bissau"
+                "Gabon",
+                "Gambia",
+                "Ghana",
+                "Guinea",
+                "Guinea-Bissau"
             ]
         },
         {
             "name": "Starts with L",
             "items": [
-                "lesotho",
-                "liberia",
-                "libya"
+                "Lesotho",
+                "Liberia",
+                "Libya"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "madagascar",
-                "malawi",
-                "mali",
-                "mauritania",
-                "mauritius",
-                "morocco",
-                "mozambique"
+                "Madagascar",
+                "Malawi",
+                "Mali",
+                "Mauritania",
+                "Mauritius",
+                "Morocco",
+                "Mozambique"
             ]
         },
         {
             "name": "Starts with N",
             "items": [
-                "namibia",
-                "niger",
-                "nigeria"
+                "Namibia",
+                "Niger",
+                "Nigeria"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "sao tome and principe",
-                "senegal",
-                "seychelles",
-                "sierra leone",
-                "somalia",
-                "south africa",
-                "south sudan",
-                "sudan"
+                "São Tomé and Príncipe",
+                "Senegal",
+                "Seychelles",
+                "Sierra Leone",
+                "Somalia",
+                "South Africa",
+                "South Sudan",
+                "Sudan"
             ]
         },
         {
             "name": "Starts with T",
             "items": [
-                "tanzania",
-                "togo",
-                "tunisia"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "algeria",
-                "burundi",
-                "comoros",
-                "eritrea",
-                "lesotho",
-                "liberia",
-                "morocco",
-                "namibia",
-                "nigeria",
-                "senegal",
-                "somalia",
-                "tunisia"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "angola",
-                "gambia",
-                "guinea",
-                "malawi",
-                "rwanda",
-                "uganda",
-                "zambia"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "benin",
-                "egypt",
-                "gabon",
-                "ghana",
-                "kenya",
-                "libya",
-                "niger",
-                "sudan"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "botswana",
-                "cameroon",
-                "djibouti",
-                "eswatini",
-                "ethiopia",
-                "tanzania",
-                "zimbabwe"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "madagascar",
-                "mauritania",
-                "mozambique",
-                "seychelles",
-                "south sudan"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "chad",
-                "mali",
-                "togo"
+                "Tanzania",
+                "Togo",
+                "Tunisia"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Northern Africa",
+            "name": "Mediterranean Coast",
             "items": [
-                "algeria",
-                "egypt",
-                "libya",
-                "mauritania",
-                "morocco",
-                "tunisia"
+                "Morocco",
+                "Algeria",
+                "Tunisia",
+                "Libya",
+                "Egypt"
             ]
         },
         {
             "name": "Island Nations",
             "items": [
-                "cabo verde",
-                "comoros",
-                "madagascar",
-                "mauritius",
-                "sao tome and principe",
-                "seychelles"
+                "Cabo Verde",
+                "Comoros",
+                "Madagascar",
+                "Mauritius",
+                "São Tomé and Príncipe",
+                "Seychelles"
             ]
         },
         {
-            "name": "Landlocked Nations",
+            "name": "Landlocked",
             "items": [
-                "botswana",
-                "burkina faso",
-                "burundi",
-                "central african republic",
-                "chad",
-                "ethiopia",
-                "eswatini",
-                "lesotho",
-                "malawi",
-                "mali",
-                "niger",
-                "rwanda",
-                "south sudan",
-                "uganda",
-                "zambia",
-                "zimbabwe"
+                "Botswana",
+                "Burkina Faso",
+                "Burundi",
+                "Central African Republic",
+                "Chad",
+                "Ethiopia",
+                "Eswatini",
+                "Lesotho",
+                "Malawi",
+                "Mali",
+                "Niger",
+                "Rwanda",
+                "South Sudan",
+                "Uganda",
+                "Zambia",
+                "Zimbabwe"
+            ]
+        },
+        {
+            "name": "Horn of Africa",
+            "items": [
+                "Somalia",
+                "Ethiopia",
+                "Eritrea",
+                "Djibouti"
+            ]
+        },
+        {
+            "name": "Borders South Africa",
+            "items": [
+                "Namibia",
+                "Botswana",
+                "Zimbabwe",
+                "Mozambique",
+                "Eswatini",
+                "Lesotho"
+            ]
+        },
+        {
+            "name": "Has 'Guinea' in Its Name",
+            "items": [
+                "Guinea",
+                "Guinea-Bissau",
+                "Equatorial Guinea"
+            ]
+        },
+        {
+            "name": "Portuguese-Speaking",
+            "items": [
+                "Angola",
+                "Mozambique",
+                "Cabo Verde",
+                "Guinea-Bissau",
+                "São Tomé and Príncipe"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Cabo Verde": [
+            "Cape Verde"
+        ],
+        "Central African Republic": [
+            "CAR"
+        ],
+        "Democratic Republic of the Congo": [
+            "DRC",
+            "DR Congo",
+            "Congo-Kinshasa",
+            "Congo Kinshasa"
+        ],
+        "Republic of the Congo": [
+            "Congo-Brazzaville",
+            "Congo Brazzaville"
+        ],
+        "Côte d'Ivoire": [
+            "Ivory Coast",
+            "Cote d'Ivoire"
+        ],
+        "Eswatini": [
+            "Swaziland"
+        ],
+        "Gambia": [
+            "The Gambia"
+        ],
+        "São Tomé and Príncipe": [
+            "Sao Tome"
+        ]
+    }
 }

@@ -1,116 +1,163 @@
 {
-    "category_name": "Pixar Films",
-    "master_list": [
-        "toy story",
-        "a bug's life",
-        "toy story 2",
-        "monsters, inc.",
-        "finding nemo",
-        "the incredibles",
-        "cars",
-        "ratatouille",
-        "wall-e",
-        "up",
-        "toy story 3",
-        "cars 2",
-        "brave",
-        "monsters university",
-        "inside out",
-        "the good dinosaur",
-        "finding dory",
-        "cars 3",
-        "coco",
-        "incredibles 2",
-        "toy story 4",
-        "onward",
-        "soul",
-        "luca",
-        "turning red",
-        "lightyear",
-        "elemental",
-        "inside out 2",
-        "elio"
+  "category_name": "Pixar Feature Films",
+  "master_list": [
+    "Toy Story",
+    "A Bug's Life",
+    "Toy Story 2",
+    "Monsters, Inc.",
+    "Finding Nemo",
+    "The Incredibles",
+    "Cars",
+    "Ratatouille",
+    "WALL-E",
+    "Up",
+    "Toy Story 3",
+    "Cars 2",
+    "Brave",
+    "Monsters University",
+    "Inside Out",
+    "The Good Dinosaur",
+    "Finding Dory",
+    "Cars 3",
+    "Coco",
+    "Incredibles 2",
+    "Toy Story 4",
+    "Onward",
+    "Soul",
+    "Luca",
+    "Turning Red",
+    "Lightyear",
+    "Elemental",
+    "Inside Out 2",
+    "Elio",
+    "Hoppers",
+    "Toy Story 5"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Sequels and Spinoffs",
+      "items": [
+        "Toy Story 2",
+        "Toy Story 3",
+        "Cars 2",
+        "Monsters University",
+        "Finding Dory",
+        "Cars 3",
+        "Incredibles 2",
+        "Toy Story 4",
+        "Lightyear",
+        "Inside Out 2",
+        "Toy Story 5"
+      ]
+    },
+    {
+      "name": "The First 10 Films",
+      "items": [
+        "Toy Story",
+        "A Bug's Life",
+        "Toy Story 2",
+        "Monsters, Inc.",
+        "Finding Nemo",
+        "The Incredibles",
+        "Cars",
+        "Ratatouille",
+        "WALL-E",
+        "Up"
+      ]
+    },
+    {
+      "name": "Animal Heroes",
+      "items": [
+        "A Bug's Life",
+        "Finding Nemo",
+        "Ratatouille",
+        "The Good Dinosaur",
+        "Finding Dory",
+        "Hoppers"
+      ]
+    },
+    {
+      "name": "Won Best Animated Feature Oscar",
+      "items": [
+        "Finding Nemo",
+        "The Incredibles",
+        "Ratatouille",
+        "WALL-E",
+        "Up",
+        "Toy Story 3",
+        "Brave",
+        "Inside Out",
+        "Coco",
+        "Toy Story 4",
+        "Soul"
+      ]
+    },
+    {
+      "name": "Original Films since 2015",
+      "items": [
+        "Inside Out",
+        "The Good Dinosaur",
+        "Coco",
+        "Onward",
+        "Soul",
+        "Luca",
+        "Turning Red",
+        "Elemental",
+        "Elio",
+        "Hoppers"
+      ]
+    },
+    {
+      "name": "Toy Story Films",
+      "items": [
+        "Toy Story",
+        "Toy Story 2",
+        "Toy Story 3",
+        "Toy Story 4",
+        "Toy Story 5"
+      ]
+    },
+    {
+      "name": "One-Word Titles",
+      "items": [
+        "Cars",
+        "Ratatouille",
+        "WALL-E",
+        "Up",
+        "Brave",
+        "Coco",
+        "Onward",
+        "Soul",
+        "Luca",
+        "Lightyear",
+        "Elemental",
+        "Elio",
+        "Hoppers"
+      ]
+    }
+  ],
+  "aliases": {
+    "Monsters, Inc.": [
+      "Monsters Inc",
+      "Monsters Incorporated"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with T",
-            "items": [
-                "toy story",
-                "toy story 2",
-                "toy story 3",
-                "toy story 4",
-                "turning red"
-            ]
-        },
-        {
-            "name": "Starts with I",
-            "items": [
-                "incredibles 2",
-                "inside out",
-                "inside out 2",
-                "the incredibles"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "cars",
-                "cars 2",
-                "cars 3",
-                "coco"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "cars",
-                "coco",
-                "elio",
-                "luca",
-                "soul"
-            ]
-        }
+    "WALL-E": [
+      "Wall E",
+      "Walle"
     ],
-    "manual_subsets": [
-        {
-            "name": "Sequels / Prequels",
-            "items": [
-                "toy story 2",
-                "toy story 3",
-                "cars 2",
-                "monsters university",
-                "finding dory",
-                "cars 3",
-                "incredibles 2",
-                "toy story 4",
-                "lightyear",
-                "inside out 2"
-            ]
-        },
-        {
-            "name": "Golden Era",
-            "items": [
-                "toy story",
-                "a bug's life",
-                "toy story 2",
-                "monsters, inc.",
-                "finding nemo",
-                "the incredibles",
-                "cars",
-                "ratatouille",
-                "wall-e",
-                "up"
-            ]
-        },
-        {
-            "name": "Animal Protagonists",
-            "items": [
-                "a bug's life",
-                "finding nemo",
-                "ratatouille",
-                "the good dinosaur",
-                "finding dory"
-            ]
-        }
+    "The Incredibles": [
+      "Incredibles"
+    ],
+    "Incredibles 2": [
+      "The Incredibles 2"
+    ],
+    "A Bug's Life": [
+      "Bug's Life"
+    ],
+    "The Good Dinosaur": [
+      "Good Dinosaur"
     ]
+  },
+  "source": "https://en.wikipedia.org/wiki/List_of_Pixar_films"
 }

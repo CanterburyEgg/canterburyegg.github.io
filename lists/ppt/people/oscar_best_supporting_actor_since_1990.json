@@ -1,0 +1,137 @@
+{
+  "category_name": "Oscar Best Supporting Actor Winners since 1990",
+  "source": "https://www.oscars.org/oscars/ceremonies",
+  "master_list": [
+    "Denzel Washington",
+    "Joe Pesci",
+    "Jack Palance",
+    "Gene Hackman",
+    "Tommy Lee Jones",
+    "Martin Landau",
+    "Kevin Spacey",
+    "Cuba Gooding Jr.",
+    "Robin Williams",
+    "James Coburn",
+    "Michael Caine",
+    "Benicio del Toro",
+    "Jim Broadbent",
+    "Chris Cooper",
+    "Tim Robbins",
+    "Morgan Freeman",
+    "George Clooney",
+    "Alan Arkin",
+    "Javier Bardem",
+    "Heath Ledger",
+    "Christoph Waltz",
+    "Christian Bale",
+    "Christopher Plummer",
+    "Jared Leto",
+    "J.K. Simmons",
+    "Mark Rylance",
+    "Mahershala Ali",
+    "Sam Rockwell",
+    "Brad Pitt",
+    "Daniel Kaluuya",
+    "Troy Kotsur",
+    "Ke Huy Quan",
+    "Robert Downey Jr.",
+    "Kieran Culkin",
+    "Sean Penn"
+  ],
+  "aliases": {
+    "Cuba Gooding Jr.": [
+      "Cuba Gooding",
+      "Cuba Gooding Junior"
+    ],
+    "Robert Downey Jr.": [
+      "Robert Downey",
+      "RDJ",
+      "Robert Downey Junior"
+    ],
+    "J.K. Simmons": [
+      "JK Simmons"
+    ],
+    "Benicio del Toro": [
+      "Benicio Del Toro",
+      "Benicio"
+    ],
+    "Mahershala Ali": [
+      "Mahershala"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "1990s Ceremonies",
+      "items": [
+        "Denzel Washington",
+        "Joe Pesci",
+        "Jack Palance",
+        "Gene Hackman",
+        "Tommy Lee Jones",
+        "Martin Landau",
+        "Kevin Spacey",
+        "Cuba Gooding Jr.",
+        "Robin Williams",
+        "James Coburn"
+      ]
+    },
+    {
+      "name": "2000s Ceremonies",
+      "items": [
+        "Michael Caine",
+        "Benicio del Toro",
+        "Jim Broadbent",
+        "Chris Cooper",
+        "Tim Robbins",
+        "Morgan Freeman",
+        "George Clooney",
+        "Alan Arkin",
+        "Javier Bardem",
+        "Heath Ledger"
+      ]
+    },
+    {
+      "name": "2010s Ceremonies",
+      "items": [
+        "Christoph Waltz",
+        "Christian Bale",
+        "Christopher Plummer",
+        "Jared Leto",
+        "J.K. Simmons",
+        "Mark Rylance",
+        "Mahershala Ali",
+        "Sam Rockwell"
+      ]
+    },
+    {
+      "name": "2020s Ceremonies",
+      "items": [
+        "Brad Pitt",
+        "Daniel Kaluuya",
+        "Troy Kotsur",
+        "Ke Huy Quan",
+        "Robert Downey Jr.",
+        "Kieran Culkin",
+        "Sean Penn"
+      ]
+    },
+    {
+      "name": "Also Won a Lead Acting Oscar",
+      "items": [
+        "Denzel Washington",
+        "Gene Hackman",
+        "Kevin Spacey",
+        "Sean Penn"
+      ]
+    },
+    {
+      "name": "Won Twice in This Category",
+      "items": [
+        "Christoph Waltz",
+        "Mahershala Ali",
+        "Michael Caine"
+      ]
+    }
+  ]
+}

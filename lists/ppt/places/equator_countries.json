@@ -1,0 +1,82 @@
+{
+    "category_name": "Countries the Equator Passes Through",
+    "source": "https://en.wikipedia.org/wiki/Equator#Geography",
+    "master_list": [
+        "Ecuador",
+        "Colombia",
+        "Brazil",
+        "São Tomé and Príncipe",
+        "Gabon",
+        "Republic of the Congo",
+        "Democratic Republic of the Congo",
+        "Uganda",
+        "Kenya",
+        "Somalia",
+        "Maldives",
+        "Indonesia",
+        "Kiribati"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "African",
+            "items": [
+                "São Tomé and Príncipe",
+                "Gabon",
+                "Republic of the Congo",
+                "Democratic Republic of the Congo",
+                "Uganda",
+                "Kenya",
+                "Somalia"
+            ]
+        },
+        {
+            "name": "South American",
+            "items": [
+                "Ecuador",
+                "Colombia",
+                "Brazil"
+            ]
+        },
+        {
+            "name": "Island Nations",
+            "items": [
+                "São Tomé and Príncipe",
+                "Maldives",
+                "Indonesia",
+                "Kiribati"
+            ]
+        },
+        {
+            "name": "East Africa",
+            "items": [
+                "Uganda",
+                "Kenya",
+                "Somalia"
+            ]
+        },
+        {
+            "name": "Asia and Oceania",
+            "items": [
+                "Maldives",
+                "Indonesia",
+                "Kiribati"
+            ]
+        }
+    ],
+    "aliases": {
+        "São Tomé and Príncipe": [
+            "Sao Tome"
+        ],
+        "Republic of the Congo": [
+            "Congo-Brazzaville",
+            "Congo Brazzaville"
+        ],
+        "Democratic Republic of the Congo": [
+            "DRC",
+            "DR Congo",
+            "Congo-Kinshasa",
+            "Congo Kinshasa"
+        ]
+    }
+}

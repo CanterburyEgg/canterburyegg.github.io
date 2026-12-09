@@ -1,108 +1,216 @@
 {
     "category_name": "Monopoly Properties",
+    "source": "https://en.wikipedia.org/wiki/Monopoly_(game)#Board",
     "master_list": [
-        "mediterranean avenue",
-        "baltic avenue",
-        "reading railroad",
-        "rhode island avenue",
-        "vermont avenue",
-        "connecticut avenue",
-        "st. charles place",
-        "electric company",
-        "states avenue",
-        "virginia avenue",
-        "pennsylvania railroad",
-        "st. james place",
-        "tennessee avenue",
-        "new york avenue",
-        "kentucky avenue",
-        "indiana avenue",
-        "illinois avenue",
-        "b&o railroad",
-        "atlantic avenue",
-        "ventnor avenue",
-        "water works",
-        "marvin gardens",
-        "pacific avenue",
-        "north carolina avenue",
-        "pennsylvania avenue",
-        "short line",
-        "park place",
-        "boardwalk"
+        "Mediterranean Avenue",
+        "Baltic Avenue",
+        "Reading Railroad",
+        "Oriental Avenue",
+        "Vermont Avenue",
+        "Connecticut Avenue",
+        "St. Charles Place",
+        "Electric Company",
+        "States Avenue",
+        "Virginia Avenue",
+        "Pennsylvania Railroad",
+        "St. James Place",
+        "Tennessee Avenue",
+        "New York Avenue",
+        "Kentucky Avenue",
+        "Indiana Avenue",
+        "Illinois Avenue",
+        "B&O Railroad",
+        "Atlantic Avenue",
+        "Ventnor Avenue",
+        "Water Works",
+        "Marvin Gardens",
+        "Pacific Avenue",
+        "North Carolina Avenue",
+        "Pennsylvania Avenue",
+        "Short Line",
+        "Park Place",
+        "Boardwalk"
     ],
     "auto_subsets": [
         {
-            "name": "Starts with S",
+            "name": "Starts with B",
             "items": [
-                "short line",
-                "st. charles place",
-                "st. james place",
-                "states avenue"
+                "Baltic Avenue",
+                "B&O Railroad",
+                "Boardwalk"
             ]
         },
         {
             "name": "Starts with P",
             "items": [
-                "pacific avenue",
-                "park place",
-                "pennsylvania avenue",
-                "pennsylvania railroad"
+                "Pacific Avenue",
+                "Park Place",
+                "Pennsylvania Avenue",
+                "Pennsylvania Railroad"
+            ]
+        },
+        {
+            "name": "Starts with S",
+            "items": [
+                "Short Line",
+                "St. Charles Place",
+                "St. James Place",
+                "States Avenue"
+            ]
+        },
+        {
+            "name": "Starts with V",
+            "items": [
+                "Ventnor Avenue",
+                "Vermont Avenue",
+                "Virginia Avenue"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Transportation & Utilities",
+            "name": "Railroads and Utilities",
             "items": [
-                "reading railroad",
-                "pennsylvania railroad",
-                "b&o railroad",
-                "short line",
-                "electric company",
-                "water works"
+                "Reading Railroad",
+                "Pennsylvania Railroad",
+                "B&O Railroad",
+                "Short Line",
+                "Electric Company",
+                "Water Works"
             ]
         },
         {
-            "name": "Named After U.S. States",
+            "name": "Avenues Named After States",
             "items": [
-                "rhode island avenue",
-                "vermont avenue",
-                "connecticut avenue",
-                "states avenue",
-                "virginia avenue",
-                "tennessee avenue",
-                "kentucky avenue",
-                "indiana avenue",
-                "illinois avenue",
-                "north carolina avenue",
-                "pennsylvania avenue"
+                "Vermont Avenue",
+                "Connecticut Avenue",
+                "Virginia Avenue",
+                "Tennessee Avenue",
+                "New York Avenue",
+                "Kentucky Avenue",
+                "Indiana Avenue",
+                "Illinois Avenue",
+                "North Carolina Avenue",
+                "Pennsylvania Avenue"
             ]
         },
         {
-            "name": "The Starting Side (Brown, Light Blue, Pink)",
+            "name": "Brown, Light Blue and Pink",
             "items": [
-                "mediterranean avenue",
-                "baltic avenue",
-                "rhode island avenue",
-                "vermont avenue",
-                "connecticut avenue",
-                "st. charles place",
-                "states avenue",
-                "virginia avenue"
+                "Mediterranean Avenue",
+                "Baltic Avenue",
+                "Oriental Avenue",
+                "Vermont Avenue",
+                "Connecticut Avenue",
+                "St. Charles Place",
+                "States Avenue",
+                "Virginia Avenue"
             ]
         },
         {
-            "name": "The Expensive Side (Yellow, Green, Dark Blue)",
+            "name": "Orange and Red",
             "items": [
-                "atlantic avenue",
-                "ventnor avenue",
-                "marvin gardens",
-                "pacific avenue",
-                "north carolina avenue",
-                "pennsylvania avenue",
-                "park place",
-                "boardwalk"
+                "St. James Place",
+                "Tennessee Avenue",
+                "New York Avenue",
+                "Kentucky Avenue",
+                "Indiana Avenue",
+                "Illinois Avenue"
+            ]
+        },
+        {
+            "name": "Yellow, Green and Dark Blue",
+            "items": [
+                "Atlantic Avenue",
+                "Ventnor Avenue",
+                "Marvin Gardens",
+                "Pacific Avenue",
+                "North Carolina Avenue",
+                "Pennsylvania Avenue",
+                "Park Place",
+                "Boardwalk"
+            ]
+        },
+        {
+            "name": "Railroads",
+            "items": [
+                "Reading Railroad",
+                "Pennsylvania Railroad",
+                "B&O Railroad",
+                "Short Line"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Mediterranean Avenue": [
+            "Mediterranean"
+        ],
+        "Baltic Avenue": [
+            "Baltic"
+        ],
+        "Oriental Avenue": [
+            "Oriental"
+        ],
+        "Vermont Avenue": [
+            "Vermont"
+        ],
+        "Connecticut Avenue": [
+            "Connecticut"
+        ],
+        "States Avenue": [
+            "States"
+        ],
+        "Virginia Avenue": [
+            "Virginia"
+        ],
+        "Tennessee Avenue": [
+            "Tennessee"
+        ],
+        "New York Avenue": [
+            "New York"
+        ],
+        "Kentucky Avenue": [
+            "Kentucky"
+        ],
+        "Indiana Avenue": [
+            "Indiana"
+        ],
+        "Illinois Avenue": [
+            "Illinois"
+        ],
+        "Atlantic Avenue": [
+            "Atlantic"
+        ],
+        "Ventnor Avenue": [
+            "Ventnor"
+        ],
+        "Pacific Avenue": [
+            "Pacific"
+        ],
+        "North Carolina Avenue": [
+            "North Carolina"
+        ],
+        "St. Charles Place": [
+            "Saint Charles Place",
+            "St. Charles"
+        ],
+        "St. James Place": [
+            "Saint James Place",
+            "St. James"
+        ],
+        "B&O Railroad": [
+            "B and O Railroad",
+            "Baltimore and Ohio Railroad",
+            "B&O"
+        ],
+        "Short Line": [
+            "Short Line Railroad"
+        ],
+        "Reading Railroad": [
+            "Reading"
+        ],
+        "Water Works": [
+            "Waterworks"
+        ]
+    }
 }

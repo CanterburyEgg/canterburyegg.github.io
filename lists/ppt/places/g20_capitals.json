@@ -1,0 +1,117 @@
+{
+    "category_name": "Capitals of G20 Countries",
+    "source": "https://g20.org/about-the-g20/",
+    "master_list": [
+        "Buenos Aires",
+        "Canberra",
+        "Brasília",
+        "Ottawa",
+        "Beijing",
+        "Paris",
+        "Berlin",
+        "New Delhi",
+        "Jakarta",
+        "Rome",
+        "Tokyo",
+        "Seoul",
+        "Mexico City",
+        "Moscow",
+        "Riyadh",
+        "Pretoria",
+        "Ankara",
+        "London",
+        "Washington, D.C."
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "G7 Capitals",
+            "items": [
+                "Ottawa",
+                "Paris",
+                "Berlin",
+                "Rome",
+                "Tokyo",
+                "London",
+                "Washington, D.C."
+            ]
+        },
+        {
+            "name": "Hosted the Summer Olympics",
+            "items": [
+                "Paris",
+                "Berlin",
+                "Rome",
+                "Tokyo",
+                "Seoul",
+                "Mexico City",
+                "Moscow",
+                "Beijing",
+                "London"
+            ]
+        },
+        {
+            "name": "Asian Capitals",
+            "items": [
+                "Beijing",
+                "New Delhi",
+                "Jakarta",
+                "Tokyo",
+                "Seoul",
+                "Riyadh",
+                "Ankara"
+            ]
+        },
+        {
+            "name": "Southern Hemisphere",
+            "items": [
+                "Buenos Aires",
+                "Canberra",
+                "Brasília",
+                "Jakarta",
+                "Pretoria"
+            ]
+        },
+        {
+            "name": "Purpose-Built Capitals",
+            "items": [
+                "Canberra",
+                "Brasília",
+                "New Delhi",
+                "Washington, D.C."
+            ]
+        },
+        {
+            "name": "Starts with B",
+            "items": [
+                "Beijing",
+                "Berlin",
+                "Brasília",
+                "Buenos Aires"
+            ]
+        }
+    ],
+    "aliases": {
+        "Washington, D.C.": [
+            "Washington",
+            "DC",
+            "D.C."
+        ],
+        "New Delhi": [
+            "Delhi"
+        ],
+        "Beijing": [
+            "Peking"
+        ],
+        "Mexico City": [
+            "Ciudad de Mexico",
+            "CDMX"
+        ],
+        "Brasília": [
+            "Brasilia"
+        ],
+        "Pretoria": [
+            "Tshwane"
+        ]
+    }
+}

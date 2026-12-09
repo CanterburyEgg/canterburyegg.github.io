@@ -1,94 +1,115 @@
 {
     "category_name": "Canadian Provinces & Territories",
+    "source": "https://en.wikipedia.org/wiki/Provinces_and_territories_of_Canada",
     "master_list": [
-        "nunavut",
-        "yukon",
-        "northern territories",
-        "british columbia",
-        "saskatchewan",
-        "ontario",
-        "manitoba",
-        "alberta",
-        "quebec",
-        "newfoundland",
-        "new brunswick",
-        "prince edward island",
-        "nova scotia"
+        "British Columbia",
+        "Alberta",
+        "Saskatchewan",
+        "Manitoba",
+        "Ontario",
+        "Quebec",
+        "New Brunswick",
+        "Nova Scotia",
+        "Prince Edward Island",
+        "Newfoundland and Labrador",
+        "Yukon",
+        "Northwest Territories",
+        "Nunavut"
     ],
     "auto_subsets": [
         {
             "name": "Starts with N",
             "items": [
-                "new brunswick",
-                "newfoundland",
-                "northern territories",
-                "nova scotia",
-                "nunavut"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "alberta",
-                "nunavut",
-                "ontario"
+                "New Brunswick",
+                "Newfoundland and Labrador",
+                "Northwest Territories",
+                "Nova Scotia",
+                "Nunavut"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Provinces",
-            "items": [
-                "british columbia",
-                "alberta",
-                "saskatchewan",
-                "manitoba",
-                "ontario",
-                "quebec",
-                "new brunswick",
-                "prince edward island",
-                "nova scotia",
-                "newfoundland"
-            ]
-        },
-        {
             "name": "Territories",
             "items": [
-                "nunavut",
-                "yukon",
-                "northern territories"
+                "Yukon",
+                "Northwest Territories",
+                "Nunavut"
             ]
         },
         {
-            "name": "Borders U.S.",
+            "name": "Borders the US",
             "items": [
-                "yukon",
-                "british columbia",
-                "alberta",
-                "saskatchewan",
-                "manitoba",
-                "ontario",
-                "quebec",
-                "new brunswick"
+                "Yukon",
+                "British Columbia",
+                "Alberta",
+                "Saskatchewan",
+                "Manitoba",
+                "Ontario",
+                "Quebec",
+                "New Brunswick"
             ]
         },
         {
-            "name": "Doesn't Border U.S.",
+            "name": "Doesn't Border the US",
             "items": [
-                "nunavut",
-                "northern territories",
-                "newfoundland",
-                "nova scotia",
-                "prince edward island"
+                "Nunavut",
+                "Northwest Territories",
+                "Newfoundland and Labrador",
+                "Nova Scotia",
+                "Prince Edward Island"
             ]
         },
         {
-            "name": "Maritimes",
+            "name": "Atlantic Provinces",
             "items": [
-                "new brunswick",
-                "nova scotia",
-                "prince edward island"
+                "New Brunswick",
+                "Nova Scotia",
+                "Prince Edward Island",
+                "Newfoundland and Labrador"
+            ]
+        },
+        {
+            "name": "Prairie Provinces",
+            "items": [
+                "Alberta",
+                "Saskatchewan",
+                "Manitoba"
+            ]
+        },
+        {
+            "name": "Has an NHL Team",
+            "items": [
+                "Alberta",
+                "British Columbia",
+                "Manitoba",
+                "Ontario",
+                "Quebec"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "British Columbia": [
+            "BC",
+            "B.C."
+        ],
+        "Prince Edward Island": [
+            "PEI",
+            "P.E.I."
+        ],
+        "Newfoundland and Labrador": [
+            "Newfoundland",
+            "Labrador"
+        ],
+        "Northwest Territories": [
+            "NWT",
+            "Northern Territories"
+        ],
+        "Quebec": [
+            "Québec"
+        ],
+        "Yukon": [
+            "Yukon Territory"
+        ]
+    }
 }

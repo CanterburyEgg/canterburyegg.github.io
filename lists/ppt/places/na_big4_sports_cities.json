@@ -1,64 +1,116 @@
 {
-    "category_name": "Cities with All Four Big 4 Sports Teams",
+    "category_name": "Metro Areas with All Big 4 Leagues (2026)",
+    "source": "https://en.wikipedia.org/wiki/List_of_American_and_Canadian_cities_by_number_of_major_professional_sports_franchises",
     "master_list": [
-        "boston",
-        "chicago",
-        "dallas",
-        "denver",
-        "detroit",
-        "los angeles",
-        "miami",
-        "minneapolis",
-        "new york city",
-        "philadelphia",
-        "san francisco",
-        "washington d.c."
+        "Boston",
+        "Chicago",
+        "Dallas",
+        "Denver",
+        "Detroit",
+        "Los Angeles",
+        "Miami",
+        "Minneapolis",
+        "New York City",
+        "Philadelphia",
+        "San Francisco",
+        "Washington, D.C."
     ],
     "auto_subsets": [
         {
             "name": "Starts with D",
             "items": [
-                "dallas",
-                "denver",
-                "detroit"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "boston",
-                "dallas",
-                "denver"
+                "Dallas",
+                "Denver",
+                "Detroit"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Multi-Team Markets",
+            "name": "Two or More MLB Teams",
             "items": [
-                "chicago",
-                "los angeles",
-                "new york city"
+                "Chicago",
+                "Los Angeles",
+                "New York City"
             ]
         },
         {
-            "name": "All-Inner-City Teams",
+            "name": "East Coast",
             "items": [
-                "chicago",
-                "denver",
-                "detroit",
-                "philadelphia"
+                "Boston",
+                "Miami",
+                "New York City",
+                "Philadelphia",
+                "Washington, D.C."
             ]
         },
         {
-            "name": "Atlantic Corridor Big 4",
+            "name": "Midwest",
             "items": [
-                "boston",
-                "miami",
-                "new york city",
-                "philadelphia",
-                "washington d.c."
+                "Chicago",
+                "Detroit",
+                "Minneapolis"
+            ]
+        },
+        {
+            "name": "Central Time Zone",
+            "items": [
+                "Chicago",
+                "Dallas",
+                "Minneapolis"
+            ]
+        },
+        {
+            "name": "Mountain and Pacific Time",
+            "items": [
+                "Denver",
+                "Los Angeles",
+                "San Francisco"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "New York City": [
+            "New York",
+            "NYC",
+            "NY"
+        ],
+        "Los Angeles": [
+            "LA",
+            "L.A."
+        ],
+        "Washington, D.C.": [
+            "Washington",
+            "DC",
+            "D.C.",
+            "Washington DC"
+        ],
+        "San Francisco": [
+            "Bay Area",
+            "San Francisco Bay Area",
+            "SF",
+            "San Jose",
+            "Oakland"
+        ],
+        "Minneapolis": [
+            "Twin Cities",
+            "Minneapolis-Saint Paul",
+            "Minneapolis-St. Paul",
+            "Saint Paul",
+            "St. Paul",
+            "Minnesota"
+        ],
+        "Dallas": [
+            "Dallas-Fort Worth",
+            "DFW",
+            "Fort Worth"
+        ],
+        "Miami": [
+            "South Florida",
+            "Miami-Fort Lauderdale"
+        ],
+        "Philadelphia": [
+            "Philly"
+        ]
+    }
 }

@@ -1,0 +1,137 @@
+{
+  "category_name": "Top 25 US Fast Food Chains by Sales (QSR 50, 2025)",
+  "master_list": [
+    "McDonald's",
+    "Starbucks",
+    "Chick-fil-A",
+    "Taco Bell",
+    "Dunkin'",
+    "Wendy's",
+    "Chipotle",
+    "Burger King",
+    "Domino's",
+    "Subway",
+    "Panda Express",
+    "Panera Bread",
+    "Popeyes",
+    "Raising Cane's",
+    "Wingstop",
+    "Sonic",
+    "Pizza Hut",
+    "Dairy Queen",
+    "KFC",
+    "Whataburger",
+    "Arby's",
+    "Jersey Mike's",
+    "Jack in the Box",
+    "Culver's",
+    "Papa Johns"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Burger Chains",
+      "items": [
+        "McDonald's",
+        "Wendy's",
+        "Burger King",
+        "Sonic",
+        "Dairy Queen",
+        "Whataburger",
+        "Jack in the Box",
+        "Culver's"
+      ]
+    },
+    {
+      "name": "Chicken Chains",
+      "items": [
+        "Chick-fil-A",
+        "Popeyes",
+        "Raising Cane's",
+        "Wingstop",
+        "KFC"
+      ]
+    },
+    {
+      "name": "Pizza Chains",
+      "items": [
+        "Domino's",
+        "Pizza Hut",
+        "Papa Johns"
+      ]
+    },
+    {
+      "name": "Sandwich and Sub Chains",
+      "items": [
+        "Subway",
+        "Panera Bread",
+        "Arby's",
+        "Jersey Mike's"
+      ]
+    },
+    {
+      "name": "The Top 10",
+      "items": [
+        "McDonald's",
+        "Starbucks",
+        "Chick-fil-A",
+        "Taco Bell",
+        "Dunkin'",
+        "Wendy's",
+        "Chipotle",
+        "Burger King",
+        "Domino's",
+        "Subway"
+      ]
+    },
+    {
+      "name": "Mexican or Asian Food",
+      "items": [
+        "Taco Bell",
+        "Chipotle",
+        "Panda Express"
+      ]
+    }
+  ],
+  "aliases": {
+    "McDonald's": [
+      "McDonalds"
+    ],
+    "Chick-fil-A": [
+      "Chick fil A",
+      "Chickfila"
+    ],
+    "Dunkin'": [
+      "Dunkin Donuts",
+      "Dunkin' Donuts"
+    ],
+    "Chipotle": [
+      "Chipotle Mexican Grill"
+    ],
+    "Popeyes": [
+      "Popeyes Louisiana Kitchen"
+    ],
+    "Raising Cane's": [
+      "Canes"
+    ],
+    "Sonic": [
+      "Sonic Drive-In"
+    ],
+    "KFC": [
+      "Kentucky Fried Chicken"
+    ],
+    "Papa Johns": [
+      "Papa John's"
+    ],
+    "Jersey Mike's": [
+      "Jersey Mike's Subs"
+    ],
+    "Panera Bread": [
+      "Panera"
+    ],
+    "Domino's": [
+      "Domino's Pizza"
+    ]
+  },
+  "source": "https://www.qsrmagazine.com/story/the-2025-qsr-50/"
+}

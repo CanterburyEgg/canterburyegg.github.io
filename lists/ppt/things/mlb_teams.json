@@ -1,242 +1,291 @@
 {
-    "category_name": "MLB Teams",
-    "master_list": [
-        "mariners",
-        "athletics",
-        "astros",
-        "angels",
-        "rangers",
-        "royals",
-        "white sox",
-        "twins",
-        "tigers",
-        "guardians",
-        "blue jays",
-        "yankees",
-        "red sox",
-        "orioles",
-        "rays",
-        "dodgers",
-        "diamondbacks",
-        "padres",
-        "giants",
-        "rockies",
-        "cubs",
-        "brewers",
-        "reds",
-        "cardinals",
-        "pirates",
-        "braves",
-        "mets",
-        "phillies",
-        "marlins",
-        "nationals"
+  "category_name": "MLB Teams",
+  "master_list": [
+    "Mariners",
+    "Athletics",
+    "Astros",
+    "Angels",
+    "Rangers",
+    "Royals",
+    "White Sox",
+    "Twins",
+    "Tigers",
+    "Guardians",
+    "Blue Jays",
+    "Yankees",
+    "Red Sox",
+    "Orioles",
+    "Rays",
+    "Dodgers",
+    "Diamondbacks",
+    "Padres",
+    "Giants",
+    "Rockies",
+    "Cubs",
+    "Brewers",
+    "Reds",
+    "Cardinals",
+    "Pirates",
+    "Braves",
+    "Mets",
+    "Phillies",
+    "Marlins",
+    "Nationals"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with R",
+      "items": [
+        "Rangers",
+        "Rays",
+        "Red Sox",
+        "Reds",
+        "Rockies",
+        "Royals"
+      ]
+    },
+    {
+      "name": "Starts with A",
+      "items": [
+        "Angels",
+        "Astros",
+        "Athletics"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "American League",
+      "items": [
+        "Mariners",
+        "Athletics",
+        "Astros",
+        "Angels",
+        "Rangers",
+        "Royals",
+        "White Sox",
+        "Twins",
+        "Tigers",
+        "Guardians",
+        "Blue Jays",
+        "Yankees",
+        "Red Sox",
+        "Orioles",
+        "Rays"
+      ]
+    },
+    {
+      "name": "National League",
+      "items": [
+        "Dodgers",
+        "Diamondbacks",
+        "Padres",
+        "Giants",
+        "Rockies",
+        "Cubs",
+        "Brewers",
+        "Reds",
+        "Cardinals",
+        "Pirates",
+        "Braves",
+        "Mets",
+        "Phillies",
+        "Marlins",
+        "Nationals"
+      ]
+    },
+    {
+      "name": "AL West",
+      "items": [
+        "Mariners",
+        "Athletics",
+        "Astros",
+        "Angels",
+        "Rangers"
+      ]
+    },
+    {
+      "name": "AL Central",
+      "items": [
+        "Royals",
+        "White Sox",
+        "Twins",
+        "Tigers",
+        "Guardians"
+      ]
+    },
+    {
+      "name": "AL East",
+      "items": [
+        "Blue Jays",
+        "Yankees",
+        "Red Sox",
+        "Orioles",
+        "Rays"
+      ]
+    },
+    {
+      "name": "NL West",
+      "items": [
+        "Dodgers",
+        "Diamondbacks",
+        "Padres",
+        "Giants",
+        "Rockies"
+      ]
+    },
+    {
+      "name": "NL Central",
+      "items": [
+        "Cubs",
+        "Brewers",
+        "Reds",
+        "Cardinals",
+        "Pirates"
+      ]
+    },
+    {
+      "name": "NL East",
+      "items": [
+        "Braves",
+        "Mets",
+        "Phillies",
+        "Marlins",
+        "Nationals"
+      ]
+    },
+    {
+      "name": "Named After Animals",
+      "items": [
+        "Diamondbacks",
+        "Marlins",
+        "Rays",
+        "Tigers",
+        "Cubs",
+        "Cardinals",
+        "Blue Jays",
+        "Orioles"
+      ]
+    },
+    {
+      "name": "Named After Birds",
+      "items": [
+        "Blue Jays",
+        "Orioles",
+        "Cardinals"
+      ]
+    },
+    {
+      "name": "California Teams",
+      "items": [
+        "Dodgers",
+        "Giants",
+        "Padres",
+        "Angels",
+        "Athletics"
+      ]
+    }
+  ],
+  "aliases": {
+    "Mariners": [
+      "Seattle Mariners"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with M",
-            "items": [
-                "mariners",
-                "marlins",
-                "mets"
-            ]
-        },
-        {
-            "name": "Starts with A",
-            "items": [
-                "angels",
-                "astros",
-                "athletics"
-            ]
-        },
-        {
-            "name": "Starts with R",
-            "items": [
-                "rangers",
-                "rays",
-                "red sox",
-                "reds",
-                "rockies",
-                "royals"
-            ]
-        },
-        {
-            "name": "Starts with B",
-            "items": [
-                "blue jays",
-                "braves",
-                "brewers"
-            ]
-        },
-        {
-            "name": "Starts with P",
-            "items": [
-                "padres",
-                "phillies",
-                "pirates"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "athletics",
-                "blue jays",
-                "cardinals",
-                "guardians",
-                "nationals",
-                "white sox"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "angels",
-                "astros",
-                "braves",
-                "giants",
-                "padres",
-                "red sox",
-                "royals",
-                "tigers"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "brewers",
-                "dodgers",
-                "marlins",
-                "orioles",
-                "pirates",
-                "rangers",
-                "red sox",
-                "rockies",
-                "yankees"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "cubs",
-                "mets",
-                "rays",
-                "reds"
-            ]
-        }
+    "Athletics": [
+      "Sacramento Athletics",
+      "A's",
+      "Oakland Athletics"
     ],
-    "manual_subsets": [
-        {
-            "name": "American League",
-            "items": [
-                "mariners",
-                "athletics",
-                "astros",
-                "angels",
-                "rangers",
-                "royals",
-                "white sox",
-                "twins",
-                "tigers",
-                "guardians",
-                "blue jays",
-                "yankees",
-                "red sox",
-                "orioles",
-                "rays"
-            ]
-        },
-        {
-            "name": "National League",
-            "items": [
-                "dodgers",
-                "diamondbacks",
-                "padres",
-                "giants",
-                "rockies",
-                "cubs",
-                "brewers",
-                "reds",
-                "cardinals",
-                "pirates",
-                "braves",
-                "mets",
-                "phillies",
-                "marlins",
-                "nationals"
-            ]
-        },
-        {
-            "name": "AL West",
-            "items": [
-                "mariners",
-                "athletics",
-                "astros",
-                "angels",
-                "rangers"
-            ]
-        },
-        {
-            "name": "AL Central",
-            "items": [
-                "royals",
-                "white sox",
-                "twins",
-                "tigers",
-                "guardians"
-            ]
-        },
-        {
-            "name": "AL East",
-            "items": [
-                "blue jays",
-                "yankees",
-                "red sox",
-                "orioles",
-                "rays"
-            ]
-        },
-        {
-            "name": "NL West",
-            "items": [
-                "dodgers",
-                "diamondbacks",
-                "padres",
-                "giants",
-                "rockies"
-            ]
-        },
-        {
-            "name": "NL Central",
-            "items": [
-                "cubs",
-                "brewers",
-                "reds",
-                "cardinals",
-                "pirates"
-            ]
-        },
-        {
-            "name": "NL East",
-            "items": [
-                "braves",
-                "mets",
-                "phillies",
-                "marlins",
-                "nationals"
-            ]
-        },
-        {
-            "name": "Animal-Themed Names",
-            "items": [
-                "diamondbacks",
-                "marlins",
-                "rays",
-                "tigers",
-                "cubs",
-                "cardinals",
-                "blue jays",
-                "orioles"
-            ]
-        }
+    "Astros": [
+      "Houston Astros"
+    ],
+    "Angels": [
+      "Los Angeles Angels",
+      "Anaheim Angels"
+    ],
+    "Rangers": [
+      "Texas Rangers"
+    ],
+    "Royals": [
+      "Kansas City Royals"
+    ],
+    "White Sox": [
+      "Chicago White Sox"
+    ],
+    "Twins": [
+      "Minnesota Twins"
+    ],
+    "Tigers": [
+      "Detroit Tigers"
+    ],
+    "Guardians": [
+      "Cleveland Guardians",
+      "Cleveland Guardians"
+    ],
+    "Blue Jays": [
+      "Toronto Blue Jays"
+    ],
+    "Yankees": [
+      "New York Yankees"
+    ],
+    "Red Sox": [
+      "Boston Red Sox"
+    ],
+    "Orioles": [
+      "Baltimore Orioles"
+    ],
+    "Rays": [
+      "Tampa Bay Rays",
+      "Devil Rays"
+    ],
+    "Dodgers": [
+      "Los Angeles Dodgers"
+    ],
+    "Diamondbacks": [
+      "Arizona Diamondbacks",
+      "D-backs",
+      "Dbacks"
+    ],
+    "Padres": [
+      "San Diego Padres"
+    ],
+    "Giants": [
+      "San Francisco Giants"
+    ],
+    "Rockies": [
+      "Colorado Rockies"
+    ],
+    "Cubs": [
+      "Chicago Cubs"
+    ],
+    "Brewers": [
+      "Milwaukee Brewers"
+    ],
+    "Reds": [
+      "Cincinnati Reds"
+    ],
+    "Cardinals": [
+      "St. Louis Cardinals"
+    ],
+    "Pirates": [
+      "Pittsburgh Pirates"
+    ],
+    "Braves": [
+      "Atlanta Braves"
+    ],
+    "Mets": [
+      "New York Mets"
+    ],
+    "Phillies": [
+      "Philadelphia Phillies",
+      "Phils"
+    ],
+    "Marlins": [
+      "Miami Marlins"
+    ],
+    "Nationals": [
+      "Washington Nationals",
+      "Nats"
     ]
+  },
+  "source": "https://www.mlb.com/team"
 }

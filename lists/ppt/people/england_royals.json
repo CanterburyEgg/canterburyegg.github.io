@@ -1,26 +1,133 @@
 {
-    "category_name": "England Royal First Names",
-    "master_list": [
-        "Egbert",
-        "Aethelwulf",
-        "Aethelbald",
-        "Aethelbert",
-        "Aethelred",
-        "Alfred",
-        "Edward",
-        "Athelstan",
-        "Edmund",
+  "category_name": "First Names of English and British Monarchs",
+  "source": "https://www.royal.uk/kings-and-queens-of-england-and-the-uk",
+  "master_list": [
+    "Egbert",
+    "Aethelwulf",
+    "Aethelbald",
+    "Aethelbert",
+    "Aethelred",
+    "Alfred",
+    "Edward",
+    "Athelstan",
+    "Edmund",
+    "Eadred",
+    "Eadwig",
+    "Edgar",
+    "Sweyn",
+    "Canute",
+    "Harold",
+    "Harthacanute",
+    "William",
+    "Henry",
+    "Stephen",
+    "Richard",
+    "John",
+    "Jane",
+    "Mary",
+    "Elizabeth",
+    "James",
+    "Charles",
+    "Anne",
+    "George",
+    "Victoria"
+  ],
+  "aliases": {
+    "Canute": [
+      "Cnut",
+      "Knut"
+    ],
+    "Aethelred": [
+      "Æthelred",
+      "Ethelred"
+    ],
+    "Aethelbert": [
+      "Æthelberht",
+      "Ethelbert",
+      "Aethelberht"
+    ],
+    "Aethelwulf": [
+      "Æthelwulf",
+      "Ethelwulf"
+    ],
+    "Aethelbald": [
+      "Æthelbald",
+      "Ethelbald"
+    ],
+    "Athelstan": [
+      "Æthelstan",
+      "Aethelstan"
+    ],
+    "Harthacanute": [
+      "Harthacnut",
+      "Hardicanute"
+    ],
+    "Sweyn": [
+      "Sven",
+      "Svein"
+    ],
+    "Eadwig": [
+      "Edwy"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Starts with E",
+      "count": 7,
+      "items": [
         "Eadred",
         "Eadwig",
         "Edgar",
-        "Canute",
+        "Edmund",
+        "Edward",
+        "Egbert",
+        "Elizabeth"
+      ]
+    },
+    {
+      "name": "Starts with A",
+      "count": 7,
+      "items": [
+        "Aethelbald",
+        "Aethelbert",
+        "Aethelred",
+        "Aethelwulf",
+        "Alfred",
+        "Anne",
+        "Athelstan"
+      ]
+    },
+    {
+      "name": "Starts with H",
+      "count": 3,
+      "items": [
         "Harold",
         "Harthacanute",
+        "Henry"
+      ]
+    },
+    {
+      "name": "Starts with J",
+      "count": 3,
+      "items": [
+        "James",
+        "Jane",
+        "John"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Used since 1066",
+      "count": 14,
+      "items": [
         "William",
         "Henry",
         "Stephen",
         "Richard",
         "John",
+        "Edward",
+        "Jane",
         "Mary",
         "Elizabeth",
         "James",
@@ -28,147 +135,51 @@
         "Anne",
         "George",
         "Victoria"
-    ],
-    "auto_subsets": [
-        {
-            "name": "Starts with E",
-            "items": [
-                "Eadred",
-                "Eadwig",
-                "Edgar",
-                "Edmund",
-                "Edward",
-                "Egbert",
-                "Elizabeth"
-            ]
-        },
-        {
-            "name": "Starts with A",
-            "items": [
-                "Aethelbald",
-                "Aethelbert",
-                "Aethelred",
-                "Aethelwulf",
-                "Alfred",
-                "Anne",
-                "Athelstan"
-            ]
-        },
-        {
-            "name": "Starts with H",
-            "items": [
-                "Harold",
-                "Harthacanute",
-                "Henry"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "Alfred",
-                "Canute",
-                "Eadred",
-                "Eadwig",
-                "Edmund",
-                "Edward",
-                "Egbert",
-                "George",
-                "Harold"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "Aethelbald",
-                "Aethelbert",
-                "Aethelwulf"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "Aethelred",
-                "Athelstan",
-                "Elizabeth"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "Edgar",
-                "Henry",
-                "James"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "Charles",
-                "Richard",
-                "Stephen",
-                "William"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "Anne",
-                "John",
-                "Mary"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "Wessex",
-            "items": [
-                "Aethelbald",
-                "Aethelbert",
-                "Aethelred",
-                "Aethelwulf",
-                "Alfred",
-                "Athelstan",
-                "Eadred",
-                "Eadwig",
-                "Edgar",
-                "Edmund",
-                "Edward",
-                "Egbert"
-            ]
-        },
-        {
-            "name": "Normandy",
-            "items": [
-                "Henry",
-                "Stephen",
-                "William"
-            ]
-        },
-        {
-            "name": "Stuart",
-            "items": [
-                "Anne",
-                "Charles",
-                "James",
-                "Mary"
-            ]
-        },
-        {
-            "name": "Female",
-            "items": [
-                "Anne",
-                "Elizabeth",
-                "Mary",
-                "Victoria"
-            ]
-        },
-        {
-            "name": "Danish",
-            "items": [
-                "Canute",
-                "Harold",
-                "Harthacanute"
-            ]
-        }
-    ]
+      ]
+    },
+    {
+      "name": "Danish Kings",
+      "count": 4,
+      "items": [
+        "Sweyn",
+        "Canute",
+        "Harold",
+        "Harthacanute"
+      ]
+    },
+    {
+      "name": "Queens Regnant",
+      "count": 5,
+      "items": [
+        "Jane",
+        "Mary",
+        "Elizabeth",
+        "Anne",
+        "Victoria"
+      ]
+    },
+    {
+      "name": "Used by 3+ Monarchs",
+      "count": 6,
+      "items": [
+        "Edward",
+        "Henry",
+        "George",
+        "William",
+        "Richard",
+        "Charles"
+      ]
+    },
+    {
+      "name": "Used Only Once since 1066",
+      "count": 5,
+      "items": [
+        "Stephen",
+        "John",
+        "Jane",
+        "Anne",
+        "Victoria"
+      ]
+    }
+  ]
 }

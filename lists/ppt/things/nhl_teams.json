@@ -1,257 +1,304 @@
 {
-    "category_name": "NHL Teams",
-    "master_list": [
-        "canadiens",
-        "red wings",
-        "lightning",
-        "sabres",
-        "maple leafs",
-        "bruins",
-        "panthers",
-        "senators",
-        "hurricanes",
-        "islanders",
-        "flyers",
-        "capitals",
-        "penguins",
-        "devils",
-        "rangers",
-        "blue jackets",
-        "avalanche",
-        "stars",
-        "wild",
-        "mammoth",
-        "predators",
-        "blackhawks",
-        "blues",
-        "jets",
-        "golden knights",
-        "oilers",
-        "kraken",
-        "sharks",
-        "kings",
-        "ducks",
-        "flames",
-        "canucks"
+  "category_name": "NHL Teams",
+  "master_list": [
+    "Bruins",
+    "Sabres",
+    "Red Wings",
+    "Panthers",
+    "Canadiens",
+    "Senators",
+    "Lightning",
+    "Maple Leafs",
+    "Hurricanes",
+    "Blue Jackets",
+    "Devils",
+    "Islanders",
+    "Rangers",
+    "Flyers",
+    "Penguins",
+    "Capitals",
+    "Blackhawks",
+    "Avalanche",
+    "Stars",
+    "Wild",
+    "Predators",
+    "Blues",
+    "Mammoth",
+    "Jets",
+    "Ducks",
+    "Flames",
+    "Oilers",
+    "Kings",
+    "Sharks",
+    "Kraken",
+    "Canucks",
+    "Golden Knights"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with B",
+      "items": [
+        "Blackhawks",
+        "Blue Jackets",
+        "Blues",
+        "Bruins"
+      ]
+    },
+    {
+      "name": "Starts with S",
+      "items": [
+        "Sabres",
+        "Senators",
+        "Sharks",
+        "Stars"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Eastern Conference",
+      "items": [
+        "Bruins",
+        "Sabres",
+        "Red Wings",
+        "Panthers",
+        "Canadiens",
+        "Senators",
+        "Lightning",
+        "Maple Leafs",
+        "Hurricanes",
+        "Blue Jackets",
+        "Devils",
+        "Islanders",
+        "Rangers",
+        "Flyers",
+        "Penguins",
+        "Capitals"
+      ]
+    },
+    {
+      "name": "Western Conference",
+      "items": [
+        "Blackhawks",
+        "Avalanche",
+        "Stars",
+        "Wild",
+        "Predators",
+        "Blues",
+        "Mammoth",
+        "Jets",
+        "Ducks",
+        "Flames",
+        "Oilers",
+        "Kings",
+        "Sharks",
+        "Kraken",
+        "Canucks",
+        "Golden Knights"
+      ]
+    },
+    {
+      "name": "Atlantic Division",
+      "items": [
+        "Bruins",
+        "Sabres",
+        "Red Wings",
+        "Panthers",
+        "Canadiens",
+        "Senators",
+        "Lightning",
+        "Maple Leafs"
+      ]
+    },
+    {
+      "name": "Metropolitan Division",
+      "items": [
+        "Hurricanes",
+        "Blue Jackets",
+        "Devils",
+        "Islanders",
+        "Rangers",
+        "Flyers",
+        "Penguins",
+        "Capitals"
+      ]
+    },
+    {
+      "name": "Central Division",
+      "items": [
+        "Blackhawks",
+        "Avalanche",
+        "Stars",
+        "Wild",
+        "Predators",
+        "Blues",
+        "Mammoth",
+        "Jets"
+      ]
+    },
+    {
+      "name": "Pacific Division",
+      "items": [
+        "Ducks",
+        "Flames",
+        "Oilers",
+        "Kings",
+        "Sharks",
+        "Kraken",
+        "Canucks",
+        "Golden Knights"
+      ]
+    },
+    {
+      "name": "The Original Six",
+      "items": [
+        "Bruins",
+        "Red Wings",
+        "Canadiens",
+        "Maple Leafs",
+        "Rangers",
+        "Blackhawks"
+      ]
+    },
+    {
+      "name": "Canadian Teams",
+      "items": [
+        "Canadiens",
+        "Senators",
+        "Maple Leafs",
+        "Jets",
+        "Flames",
+        "Oilers",
+        "Canucks"
+      ]
+    },
+    {
+      "name": "Named After Animals",
+      "items": [
+        "Bruins",
+        "Panthers",
+        "Penguins",
+        "Predators",
+        "Mammoth",
+        "Ducks",
+        "Sharks",
+        "Kraken"
+      ]
+    }
+  ],
+  "aliases": {
+    "Bruins": [
+      "Boston Bruins"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with C",
-            "items": [
-                "canadiens",
-                "canucks",
-                "capitals"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "sabres",
-                "senators",
-                "sharks",
-                "stars"
-            ]
-        },
-        {
-            "name": "Starts with B",
-            "items": [
-                "blackhawks",
-                "blue jackets",
-                "blues",
-                "bruins"
-            ]
-        },
-        {
-            "name": "Starts with P",
-            "items": [
-                "panthers",
-                "penguins",
-                "predators"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "avalanche",
-                "canadiens",
-                "islanders",
-                "lightning",
-                "predators"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "bruins",
-                "devils",
-                "flames",
-                "flyers",
-                "kraken",
-                "oilers",
-                "sabres",
-                "sharks"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "capitals",
-                "panthers",
-                "penguins",
-                "red wings",
-                "senators"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "canucks",
-                "mammoth",
-                "rangers"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "blues",
-                "ducks",
-                "kings",
-                "stars"
-            ]
-        }
+    "Sabres": [
+      "Buffalo Sabres"
     ],
-    "manual_subsets": [
-        {
-            "name": "Eastern Conference",
-            "items": [
-                "canadiens",
-                "red wings",
-                "lightning",
-                "sabres",
-                "maple leafs",
-                "bruins",
-                "panthers",
-                "senators",
-                "hurricanes",
-                "islanders",
-                "flyers",
-                "capitals",
-                "penguins",
-                "devils",
-                "rangers",
-                "blue jackets"
-            ]
-        },
-        {
-            "name": "Western Conference",
-            "items": [
-                "avalanche",
-                "stars",
-                "wild",
-                "mammoth",
-                "predators",
-                "blackhawks",
-                "blues",
-                "jets",
-                "golden knights",
-                "oilers",
-                "kraken",
-                "sharks",
-                "kings",
-                "ducks",
-                "flames",
-                "canucks"
-            ]
-        },
-        {
-            "name": "Atlantic Division",
-            "items": [
-                "canadiens",
-                "red wings",
-                "lightning",
-                "sabres",
-                "maple leafs",
-                "bruins",
-                "panthers",
-                "senators"
-            ]
-        },
-        {
-            "name": "Metropolitan Division",
-            "items": [
-                "hurricanes",
-                "islanders",
-                "flyers",
-                "capitals",
-                "penguins",
-                "devils",
-                "rangers",
-                "blue jackets"
-            ]
-        },
-        {
-            "name": "Central Division",
-            "items": [
-                "avalanche",
-                "stars",
-                "wild",
-                "mammoth",
-                "predators",
-                "blackhawks",
-                "blues",
-                "jets"
-            ]
-        },
-        {
-            "name": "Pacific Division",
-            "items": [
-                "golden knights",
-                "oilers",
-                "kraken",
-                "sharks",
-                "kings",
-                "ducks",
-                "flames",
-                "canucks"
-            ]
-        },
-        {
-            "name": "The Original Six",
-            "items": [
-                "canadiens",
-                "red wings",
-                "maple leafs",
-                "bruins",
-                "blackhawks",
-                "rangers"
-            ]
-        },
-        {
-            "name": "Canadian Teams",
-            "items": [
-                "canadiens",
-                "maple leafs",
-                "senators",
-                "jets",
-                "oilers",
-                "flames",
-                "canucks"
-            ]
-        },
-        {
-            "name": "Animal or Mythical Creature Themes",
-            "items": [
-                "sabres",
-                "bruins",
-                "panthers",
-                "penguins",
-                "wild",
-                "mammoth",
-                "predators",
-                "sharks",
-                "ducks",
-                "kraken"
-            ]
-        }
+    "Red Wings": [
+      "Detroit Red Wings",
+      "Wings"
+    ],
+    "Panthers": [
+      "Florida Panthers"
+    ],
+    "Canadiens": [
+      "Montreal Canadiens",
+      "Habs",
+      "Montreal Canadiens"
+    ],
+    "Senators": [
+      "Ottawa Senators"
+    ],
+    "Lightning": [
+      "Tampa Bay Lightning",
+      "Bolts"
+    ],
+    "Maple Leafs": [
+      "Toronto Maple Leafs",
+      "Leafs"
+    ],
+    "Hurricanes": [
+      "Carolina Hurricanes",
+      "Canes"
+    ],
+    "Blue Jackets": [
+      "Columbus Blue Jackets",
+      "Jackets"
+    ],
+    "Devils": [
+      "New Jersey Devils"
+    ],
+    "Islanders": [
+      "New York Islanders"
+    ],
+    "Rangers": [
+      "New York Rangers"
+    ],
+    "Flyers": [
+      "Philadelphia Flyers"
+    ],
+    "Penguins": [
+      "Pittsburgh Penguins",
+      "Pens"
+    ],
+    "Capitals": [
+      "Washington Capitals",
+      "Caps"
+    ],
+    "Blackhawks": [
+      "Chicago Blackhawks",
+      "Hawks"
+    ],
+    "Avalanche": [
+      "Colorado Avalanche",
+      "Avs"
+    ],
+    "Stars": [
+      "Dallas Stars"
+    ],
+    "Wild": [
+      "Minnesota Wild"
+    ],
+    "Predators": [
+      "Nashville Predators",
+      "Preds"
+    ],
+    "Blues": [
+      "St. Louis Blues"
+    ],
+    "Mammoth": [
+      "Utah Mammoth",
+      "Utah Hockey Club"
+    ],
+    "Jets": [
+      "Winnipeg Jets"
+    ],
+    "Ducks": [
+      "Anaheim Ducks",
+      "Mighty Ducks"
+    ],
+    "Flames": [
+      "Calgary Flames"
+    ],
+    "Oilers": [
+      "Edmonton Oilers"
+    ],
+    "Kings": [
+      "Los Angeles Kings"
+    ],
+    "Sharks": [
+      "San Jose Sharks"
+    ],
+    "Kraken": [
+      "Seattle Kraken"
+    ],
+    "Canucks": [
+      "Vancouver Canucks"
+    ],
+    "Golden Knights": [
+      "Vegas Golden Knights",
+      "Vegas Golden Knights",
+      "Knights"
     ]
+  },
+  "source": "https://www.nhl.com/info/teams"
 }

@@ -1,88 +1,123 @@
 {
-    "category_name": "Exclusively Spanish-Speaking Countries",
+    "category_name": "Spanish-Speaking Countries (official language)",
+    "source": "https://www.asale.org/academias",
     "master_list": [
-        "chile",
-        "colombia",
-        "costa rica",
-        "cuba",
-        "dominican republic",
-        "ecuador",
-        "el salvador",
-        "guatemala",
-        "honduras",
-        "nicaragua",
-        "panama",
-        "spain",
-        "venezuela",
-        "peru",
-        "mexico",
-        "argentina"
+        "Argentina",
+        "Bolivia",
+        "Chile",
+        "Colombia",
+        "Costa Rica",
+        "Cuba",
+        "Dominican Republic",
+        "Ecuador",
+        "El Salvador",
+        "Equatorial Guinea",
+        "Guatemala",
+        "Honduras",
+        "Mexico",
+        "Nicaragua",
+        "Panama",
+        "Paraguay",
+        "Peru",
+        "Spain",
+        "Uruguay",
+        "Venezuela"
     ],
     "auto_subsets": [
         {
             "name": "Starts with C",
             "items": [
-                "chile",
-                "colombia",
-                "costa rica",
-                "cuba"
+                "Chile",
+                "Colombia",
+                "Costa Rica",
+                "Cuba"
             ]
         },
         {
-            "name": "9 Letters Long",
+            "name": "Starts with E",
             "items": [
-                "argentina",
-                "costa rica",
-                "guatemala",
-                "nicaragua",
-                "venezuela"
+                "Ecuador",
+                "El Salvador",
+                "Equatorial Guinea"
+            ]
+        },
+        {
+            "name": "Starts with P",
+            "items": [
+                "Panama",
+                "Paraguay",
+                "Peru"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Central American Isthmus",
+            "name": "Central America",
             "items": [
-                "costa rica",
-                "el salvador",
-                "guatemala",
-                "honduras",
-                "nicaragua",
-                "panama"
+                "Costa Rica",
+                "El Salvador",
+                "Guatemala",
+                "Honduras",
+                "Nicaragua",
+                "Panama"
             ]
         },
         {
-            "name": "G20 Members & Permanent Guests",
+            "name": "South America",
             "items": [
-                "argentina",
-                "mexico",
-                "spain"
+                "Argentina",
+                "Bolivia",
+                "Chile",
+                "Colombia",
+                "Ecuador",
+                "Paraguay",
+                "Peru",
+                "Uruguay",
+                "Venezuela"
             ]
         },
         {
-            "name": "OECD Members",
+            "name": "Pacific Coastline",
             "items": [
-                "chile",
-                "colombia",
-                "costa rica",
-                "mexico",
-                "spain"
+                "Chile",
+                "Colombia",
+                "Costa Rica",
+                "Ecuador",
+                "El Salvador",
+                "Guatemala",
+                "Mexico",
+                "Nicaragua",
+                "Panama",
+                "Peru"
             ]
         },
         {
-            "name": "Pacific Coastline (LatAm)",
+            "name": "Won the Men's World Cup",
             "items": [
-                "chile",
-                "colombia",
-                "costa rica",
-                "ecuador",
-                "el salvador",
-                "guatemala",
-                "mexico",
-                "nicaragua",
-                "panama",
-                "peru"
+                "Argentina",
+                "Spain",
+                "Uruguay"
+            ]
+        },
+        {
+            "name": "Hosted the Men's World Cup",
+            "items": [
+                "Argentina",
+                "Chile",
+                "Mexico",
+                "Spain",
+                "Uruguay"
+            ]
+        },
+        {
+            "name": "Borders Colombia",
+            "items": [
+                "Ecuador",
+                "Panama",
+                "Peru",
+                "Venezuela"
             ]
         }
-    ]
+    ],
+    "aliases": {}
 }

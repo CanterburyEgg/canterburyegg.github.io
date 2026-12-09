@@ -1,110 +1,146 @@
 {
-    "category_name": "Major Arcana Tarot Cards",
-    "master_list": [
-        "fool",
-        "magician",
-        "high priestess",
-        "empress",
-        "emperor",
-        "hierophant",
-        "lovers",
-        "chariot",
-        "strength",
-        "hermit",
-        "wheel of fortune",
-        "justice",
-        "hanged man",
-        "death",
-        "temperance",
-        "devil",
-        "tower",
-        "star",
-        "moon",
-        "sun",
-        "judgement",
-        "world"
+  "category_name": "Major Arcana Tarot Cards",
+  "master_list": [
+    "The Fool",
+    "The Magician",
+    "The High Priestess",
+    "The Empress",
+    "The Emperor",
+    "The Hierophant",
+    "The Lovers",
+    "The Chariot",
+    "Strength",
+    "The Hermit",
+    "Wheel of Fortune",
+    "Justice",
+    "The Hanged Man",
+    "Death",
+    "Temperance",
+    "The Devil",
+    "The Tower",
+    "The Star",
+    "The Moon",
+    "The Sun",
+    "Judgement",
+    "The World"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "The Virtues",
+      "items": [
+        "Strength",
+        "Justice",
+        "Temperance"
+      ]
+    },
+    {
+      "name": "Sun, Moon and Stars",
+      "items": [
+        "The Star",
+        "The Moon",
+        "The Sun"
+      ]
+    },
+    {
+      "name": "Royalty and Clergy",
+      "items": [
+        "The High Priestess",
+        "The Empress",
+        "The Emperor",
+        "The Hierophant"
+      ]
+    },
+    {
+      "name": "Cards Showing a Person",
+      "items": [
+        "The Fool",
+        "The Magician",
+        "The High Priestess",
+        "The Empress",
+        "The Emperor",
+        "The Hierophant",
+        "The Hermit",
+        "The Hanged Man"
+      ]
+    },
+    {
+      "name": "The Last Five Cards",
+      "items": [
+        "The Star",
+        "The Moon",
+        "The Sun",
+        "Judgement",
+        "The World"
+      ]
+    },
+    {
+      "name": "Ominous Cards",
+      "items": [
+        "Death",
+        "The Devil",
+        "The Tower",
+        "The Hanged Man"
+      ]
+    }
+  ],
+  "aliases": {
+    "Judgement": [
+      "Judgment"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with H",
-            "items": [
-                "hanged man",
-                "hermit",
-                "hierophant",
-                "high priestess"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "star",
-                "strength",
-                "sun"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "fool",
-                "moon",
-                "star"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "chariot",
-                "emperor",
-                "empress",
-                "justice"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "death",
-                "devil",
-                "tower",
-                "world"
-            ]
-        }
+    "The Hierophant": [
+      "The Pope",
+      "Hierophant"
     ],
-    "manual_subsets": [
-        {
-            "name": "Archetypal Pairs",
-            "items": [
-                "high priestess",
-                "empress",
-                "emperor",
-                "hierophant"
-            ]
-        },
-        {
-            "name": "The Cardinal Virtues",
-            "items": [
-                "strength",
-                "justice",
-                "temperance",
-                "judgement"
-            ]
-        },
-        {
-            "name": "Celestial Entities",
-            "items": [
-                "star",
-                "moon",
-                "sun",
-                "world"
-            ]
-        },
-        {
-            "name": "External Forces of Change",
-            "items": [
-                "wheel of fortune",
-                "death",
-                "devil",
-                "tower"
-            ]
-        }
+    "The High Priestess": [
+      "The Popess",
+      "High Priestess"
+    ],
+    "Wheel of Fortune": [
+      "The Wheel"
+    ],
+    "The Fool": [
+      "Fool"
+    ],
+    "The Magician": [
+      "Magician"
+    ],
+    "The Empress": [
+      "Empress"
+    ],
+    "The Emperor": [
+      "Emperor"
+    ],
+    "The Lovers": [
+      "Lovers"
+    ],
+    "The Chariot": [
+      "Chariot"
+    ],
+    "The Hermit": [
+      "Hermit"
+    ],
+    "The Hanged Man": [
+      "Hanged Man"
+    ],
+    "The Devil": [
+      "Devil"
+    ],
+    "The Tower": [
+      "Tower"
+    ],
+    "The Star": [
+      "Star"
+    ],
+    "The Moon": [
+      "Moon"
+    ],
+    "The Sun": [
+      "Sun"
+    ],
+    "The World": [
+      "World"
     ]
+  },
+  "source": "https://en.wikipedia.org/wiki/Major_Arcana"
 }

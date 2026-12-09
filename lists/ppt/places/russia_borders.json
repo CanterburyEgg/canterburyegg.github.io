@@ -1,0 +1,78 @@
+{
+    "category_name": "Countries Bordering Russia",
+    "source": "https://en.wikipedia.org/wiki/Borders_of_Russia",
+    "master_list": [
+        "Norway",
+        "Finland",
+        "Estonia",
+        "Latvia",
+        "Lithuania",
+        "Poland",
+        "Belarus",
+        "Ukraine",
+        "Georgia",
+        "Azerbaijan",
+        "Kazakhstan",
+        "China",
+        "Mongolia",
+        "North Korea"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "NATO Members",
+            "items": [
+                "Norway",
+                "Finland",
+                "Estonia",
+                "Latvia",
+                "Lithuania",
+                "Poland"
+            ]
+        },
+        {
+            "name": "Former Soviet Republics",
+            "items": [
+                "Estonia",
+                "Latvia",
+                "Lithuania",
+                "Belarus",
+                "Ukraine",
+                "Georgia",
+                "Azerbaijan",
+                "Kazakhstan"
+            ]
+        },
+        {
+            "name": "Asian",
+            "items": [
+                "Kazakhstan",
+                "China",
+                "Mongolia",
+                "North Korea"
+            ]
+        },
+        {
+            "name": "Baltic States",
+            "items": [
+                "Estonia",
+                "Latvia",
+                "Lithuania"
+            ]
+        },
+        {
+            "name": "Also Borders China",
+            "items": [
+                "Kazakhstan",
+                "Mongolia",
+                "North Korea"
+            ]
+        }
+    ],
+    "aliases": {
+        "North Korea": [
+            "DPRK",
+            "Korea"
+        ]
+    }
+}

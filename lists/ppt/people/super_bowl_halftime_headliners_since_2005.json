@@ -1,0 +1,128 @@
+{
+  "category_name": "Super Bowl Halftime Show Headliners since 2005",
+  "source": "https://www.nfl.com/super-bowl/history/",
+  "master_list": [
+    "Paul McCartney",
+    "The Rolling Stones",
+    "Prince",
+    "Tom Petty and the Heartbreakers",
+    "Bruce Springsteen",
+    "The Who",
+    "Black Eyed Peas",
+    "Madonna",
+    "Beyoncé",
+    "Bruno Mars",
+    "Katy Perry",
+    "Coldplay",
+    "Lady Gaga",
+    "Justin Timberlake",
+    "Maroon 5",
+    "Shakira",
+    "Jennifer Lopez",
+    "The Weeknd",
+    "Dr. Dre",
+    "Snoop Dogg",
+    "Eminem",
+    "Mary J. Blige",
+    "Kendrick Lamar",
+    "50 Cent",
+    "Rihanna",
+    "Usher",
+    "Bad Bunny"
+  ],
+  "aliases": {
+    "The Rolling Stones": [
+      "Rolling Stones",
+      "Stones"
+    ],
+    "Tom Petty and the Heartbreakers": [
+      "Tom Petty"
+    ],
+    "Bruce Springsteen": [
+      "The Boss"
+    ],
+    "Jennifer Lopez": [
+      "J.Lo",
+      "JLo"
+    ],
+    "Snoop Dogg": [
+      "Snoop"
+    ],
+    "Dr. Dre": [
+      "Dr Dre",
+      "Dre"
+    ],
+    "Beyoncé": [
+      "Beyonce"
+    ],
+    "Black Eyed Peas": [
+      "The Black Eyed Peas"
+    ],
+    "The Weeknd": [
+      "Weeknd"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Bands",
+      "count": 6,
+      "items": [
+        "The Rolling Stones",
+        "Tom Petty and the Heartbreakers",
+        "The Who",
+        "Black Eyed Peas",
+        "Coldplay",
+        "Maroon 5"
+      ]
+    },
+    {
+      "name": "Women",
+      "count": 8,
+      "items": [
+        "Madonna",
+        "Beyoncé",
+        "Katy Perry",
+        "Lady Gaga",
+        "Shakira",
+        "Jennifer Lopez",
+        "Mary J. Blige",
+        "Rihanna"
+      ]
+    },
+    {
+      "name": "2022 Hip-Hop Show",
+      "count": 6,
+      "items": [
+        "Dr. Dre",
+        "Snoop Dogg",
+        "Eminem",
+        "Mary J. Blige",
+        "Kendrick Lamar",
+        "50 Cent"
+      ]
+    },
+    {
+      "name": "Classic Rock Run (2005-2010)",
+      "count": 6,
+      "items": [
+        "Paul McCartney",
+        "The Rolling Stones",
+        "Prince",
+        "Tom Petty and the Heartbreakers",
+        "Bruce Springsteen",
+        "The Who"
+      ]
+    },
+    {
+      "name": "British Acts",
+      "count": 4,
+      "items": [
+        "Paul McCartney",
+        "The Rolling Stones",
+        "The Who",
+        "Coldplay"
+      ]
+    }
+  ]
+}

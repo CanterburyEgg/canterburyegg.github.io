@@ -1,166 +1,189 @@
 {
-    "category_name": "Summer Olympics Host Cities",
+    "category_name": "Summer Olympics Host Cities (through 2024)",
+    "source": "https://www.olympics.com/en/olympic-games",
     "master_list": [
-        "athens",
-        "paris",
-        "st. louis",
-        "london",
-        "stockholm",
-        "berlin",
-        "antwerp",
-        "amsterdam",
-        "los angeles",
-        "tokyo",
-        "helsinki",
-        "melbourne",
-        "rome",
-        "mexico city",
-        "munich",
-        "montreal",
-        "moscow",
-        "seoul",
-        "barcelona",
-        "atlanta",
-        "sydney",
-        "beijing",
-        "rio de janeiro"
+        "Athens",
+        "Paris",
+        "St. Louis",
+        "London",
+        "Stockholm",
+        "Antwerp",
+        "Amsterdam",
+        "Los Angeles",
+        "Berlin",
+        "Helsinki",
+        "Melbourne",
+        "Rome",
+        "Tokyo",
+        "Mexico City",
+        "Munich",
+        "Montreal",
+        "Moscow",
+        "Seoul",
+        "Barcelona",
+        "Atlanta",
+        "Sydney",
+        "Beijing",
+        "Rio de Janeiro"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "amsterdam",
-                "antwerp",
-                "athens",
-                "atlanta"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "seoul",
-                "st. louis",
-                "stockholm",
-                "sydney"
+                "Amsterdam",
+                "Antwerp",
+                "Athens",
+                "Atlanta"
             ]
         },
         {
             "name": "Starts with B",
             "items": [
-                "barcelona",
-                "beijing",
-                "berlin"
+                "Barcelona",
+                "Beijing",
+                "Berlin"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "melbourne",
-                "mexico city",
-                "montreal",
-                "moscow",
-                "munich"
+                "Melbourne",
+                "Mexico City",
+                "Montreal",
+                "Moscow",
+                "Munich"
             ]
         },
         {
-            "name": "6 Letters Long",
+            "name": "Starts with S",
             "items": [
-                "athens",
-                "berlin",
-                "london",
-                "moscow",
-                "munich",
-                "sydney"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "paris",
-                "seoul",
-                "tokyo"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "amsterdam",
-                "barcelona",
-                "melbourne",
-                "stockholm"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "antwerp",
-                "atlanta",
-                "beijing",
-                "st. louis"
+                "Seoul",
+                "St. Louis",
+                "Stockholm",
+                "Sydney"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "European Summer Hosts",
+            "name": "European Hosts",
             "items": [
-                "amsterdam",
-                "antwerp",
-                "athens",
-                "barcelona",
-                "berlin",
-                "helsinki",
-                "london",
-                "moscow",
-                "munich",
-                "paris",
-                "rome",
-                "stockholm"
+                "Amsterdam",
+                "Antwerp",
+                "Athens",
+                "Barcelona",
+                "Berlin",
+                "Helsinki",
+                "London",
+                "Moscow",
+                "Munich",
+                "Paris",
+                "Rome",
+                "Stockholm"
             ]
         },
         {
-            "name": "North American Summer Hosts",
+            "name": "North American Hosts",
             "items": [
-                "atlanta",
-                "los angeles",
-                "mexico city",
-                "montreal",
-                "st. louis"
+                "Atlanta",
+                "Los Angeles",
+                "Mexico City",
+                "Montreal",
+                "St. Louis"
             ]
         },
         {
-            "name": "Asian Summer Hosts",
+            "name": "Asian Hosts",
             "items": [
-                "beijing",
-                "seoul",
-                "tokyo"
+                "Beijing",
+                "Seoul",
+                "Tokyo"
             ]
         },
         {
-            "name": "Oceanian & South American Hosts",
+            "name": "Southern Hemisphere Hosts",
             "items": [
-                "melbourne",
-                "rio de janeiro",
-                "sydney"
+                "Melbourne",
+                "Rio de Janeiro",
+                "Sydney"
             ]
         },
         {
-            "name": "Repeat Summer Hosts",
+            "name": "Hosted More Than Once",
             "items": [
-                "athens",
-                "london",
-                "los angeles",
-                "paris",
-                "tokyo"
+                "Athens",
+                "London",
+                "Los Angeles",
+                "Paris",
+                "Tokyo"
             ]
         },
         {
-            "name": "Southern Hemisphere Games",
+            "name": "Hosted Since 2000",
             "items": [
-                "melbourne",
-                "rio de janeiro",
-                "sydney"
+                "Sydney",
+                "Athens",
+                "Beijing",
+                "London",
+                "Rio de Janeiro",
+                "Tokyo",
+                "Paris"
+            ]
+        },
+        {
+            "name": "National Capitals",
+            "items": [
+                "Amsterdam",
+                "Athens",
+                "Beijing",
+                "Berlin",
+                "Helsinki",
+                "London",
+                "Mexico City",
+                "Moscow",
+                "Paris",
+                "Rome",
+                "Seoul",
+                "Stockholm",
+                "Tokyo"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "St. Louis": [
+            "Saint Louis"
+        ],
+        "Los Angeles": [
+            "LA",
+            "L.A."
+        ],
+        "Rio de Janeiro": [
+            "Rio"
+        ],
+        "Montreal": [
+            "Montréal"
+        ],
+        "Munich": [
+            "München"
+        ],
+        "Rome": [
+            "Roma"
+        ],
+        "Mexico City": [
+            "Ciudad de Mexico",
+            "CDMX"
+        ],
+        "Antwerp": [
+            "Antwerpen"
+        ],
+        "Athens": [
+            "Athina"
+        ],
+        "Moscow": [
+            "Moskva"
+        ],
+        "Beijing": [
+            "Peking"
+        ]
+    }
 }

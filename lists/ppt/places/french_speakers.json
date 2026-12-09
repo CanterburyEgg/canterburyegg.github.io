@@ -1,45 +1,144 @@
 {
-    "category_name": "Exclusively French-Speaking Countries",
+    "category_name": "Countries with French as an Official Language (2026)",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_French_is_an_official_language",
     "master_list": [
-        "benin",
-        "democratic republic of the congo",
-        "republic of the congo",
-        "france",
-        "gabon",
-        "guinea",
-        "ivory coast",
-        "monaco",
-        "senegal",
-        "togo"
+        "Belgium",
+        "Benin",
+        "Burundi",
+        "Cameroon",
+        "Canada",
+        "Central African Republic",
+        "Chad",
+        "Comoros",
+        "Democratic Republic of the Congo",
+        "Djibouti",
+        "Equatorial Guinea",
+        "France",
+        "Gabon",
+        "Guinea",
+        "Haiti",
+        "Côte d'Ivoire",
+        "Luxembourg",
+        "Madagascar",
+        "Monaco",
+        "Republic of the Congo",
+        "Rwanda",
+        "Senegal",
+        "Seychelles",
+        "Switzerland",
+        "Togo",
+        "Vanuatu"
     ],
     "auto_subsets": [
         {
-            "name": "6 Letters Long",
+            "name": "Starts with B",
             "items": [
-                "france",
-                "guinea",
-                "monaco"
+                "Belgium",
+                "Benin",
+                "Burundi"
+            ]
+        },
+        {
+            "name": "Starts with C",
+            "items": [
+                "Cameroon",
+                "Canada",
+                "Central African Republic",
+                "Chad",
+                "Comoros",
+                "Côte d'Ivoire"
+            ]
+        },
+        {
+            "name": "Starts with S",
+            "items": [
+                "Senegal",
+                "Seychelles",
+                "Switzerland"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "West African Francophone Nations",
+            "name": "European",
             "items": [
-                "benin",
-                "guinea",
-                "ivory coast",
-                "senegal",
-                "togo"
+                "Belgium",
+                "France",
+                "Luxembourg",
+                "Monaco",
+                "Switzerland"
             ]
         },
         {
-            "name": "Central African Francophone Nations",
+            "name": "Outside Africa and Europe",
             "items": [
-                "democratic republic of the congo",
-                "republic of the congo",
-                "gabon"
+                "Canada",
+                "Haiti",
+                "Vanuatu"
+            ]
+        },
+        {
+            "name": "French Is the Only Official Language",
+            "items": [
+                "Benin",
+                "Democratic Republic of the Congo",
+                "France",
+                "Gabon",
+                "Guinea",
+                "Côte d'Ivoire",
+                "Monaco",
+                "Republic of the Congo",
+                "Senegal",
+                "Togo"
+            ]
+        },
+        {
+            "name": "West Africa",
+            "items": [
+                "Benin",
+                "Guinea",
+                "Côte d'Ivoire",
+                "Senegal",
+                "Togo"
+            ]
+        },
+        {
+            "name": "Island Nations",
+            "items": [
+                "Comoros",
+                "Haiti",
+                "Madagascar",
+                "Seychelles",
+                "Vanuatu"
+            ]
+        },
+        {
+            "name": "Borders France",
+            "items": [
+                "Belgium",
+                "Luxembourg",
+                "Monaco",
+                "Switzerland"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Central African Republic": [
+            "CAR"
+        ],
+        "Democratic Republic of the Congo": [
+            "DRC",
+            "DR Congo",
+            "Congo-Kinshasa",
+            "Congo Kinshasa"
+        ],
+        "Côte d'Ivoire": [
+            "Ivory Coast",
+            "Cote d'Ivoire"
+        ],
+        "Republic of the Congo": [
+            "Congo-Brazzaville",
+            "Congo Brazzaville"
+        ]
+    }
 }

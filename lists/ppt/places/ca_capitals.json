@@ -1,0 +1,77 @@
+{
+    "category_name": "Canadian Provincial & Territorial Capitals",
+    "source": "https://en.wikipedia.org/wiki/List_of_Canadian_provincial_and_territorial_capital_cities",
+    "master_list": [
+        "Victoria",
+        "Edmonton",
+        "Regina",
+        "Winnipeg",
+        "Toronto",
+        "Quebec City",
+        "Fredericton",
+        "Halifax",
+        "Charlottetown",
+        "St. John's",
+        "Whitehorse",
+        "Yellowknife",
+        "Iqaluit"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Territorial Capitals",
+            "items": [
+                "Whitehorse",
+                "Yellowknife",
+                "Iqaluit"
+            ]
+        },
+        {
+            "name": "Atlantic Capitals",
+            "items": [
+                "Fredericton",
+                "Halifax",
+                "Charlottetown",
+                "St. John's"
+            ]
+        },
+        {
+            "name": "Prairie Capitals",
+            "items": [
+                "Edmonton",
+                "Regina",
+                "Winnipeg"
+            ]
+        },
+        {
+            "name": "Has an NHL Team",
+            "items": [
+                "Edmonton",
+                "Winnipeg",
+                "Toronto"
+            ]
+        },
+        {
+            "name": "West of Ontario",
+            "items": [
+                "Victoria",
+                "Edmonton",
+                "Regina",
+                "Winnipeg",
+                "Whitehorse",
+                "Yellowknife"
+            ]
+        }
+    ],
+    "aliases": {
+        "Quebec City": [
+            "Quebec",
+            "Québec",
+            "Ville de Québec"
+        ],
+        "St. John's": [
+            "Saint John's",
+            "St Johns"
+        ]
+    }
+}

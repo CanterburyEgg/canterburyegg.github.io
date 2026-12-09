@@ -1,0 +1,141 @@
+{
+  "category_name": "James Bond Films (Eon Productions)",
+  "master_list": [
+    "Dr. No",
+    "From Russia with Love",
+    "Goldfinger",
+    "Thunderball",
+    "You Only Live Twice",
+    "On Her Majesty's Secret Service",
+    "Diamonds Are Forever",
+    "Live and Let Die",
+    "The Man with the Golden Gun",
+    "The Spy Who Loved Me",
+    "Moonraker",
+    "For Your Eyes Only",
+    "Octopussy",
+    "A View to a Kill",
+    "The Living Daylights",
+    "Licence to Kill",
+    "GoldenEye",
+    "Tomorrow Never Dies",
+    "The World Is Not Enough",
+    "Die Another Day",
+    "Casino Royale",
+    "Quantum of Solace",
+    "Skyfall",
+    "Spectre",
+    "No Time to Die"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Starring Sean Connery",
+      "items": [
+        "Dr. No",
+        "From Russia with Love",
+        "Goldfinger",
+        "Thunderball",
+        "You Only Live Twice",
+        "Diamonds Are Forever"
+      ]
+    },
+    {
+      "name": "Starring Roger Moore",
+      "items": [
+        "Live and Let Die",
+        "The Man with the Golden Gun",
+        "The Spy Who Loved Me",
+        "Moonraker",
+        "For Your Eyes Only",
+        "Octopussy",
+        "A View to a Kill"
+      ]
+    },
+    {
+      "name": "Starring Pierce Brosnan",
+      "items": [
+        "GoldenEye",
+        "Tomorrow Never Dies",
+        "The World Is Not Enough",
+        "Die Another Day"
+      ]
+    },
+    {
+      "name": "Starring Daniel Craig",
+      "items": [
+        "Casino Royale",
+        "Quantum of Solace",
+        "Skyfall",
+        "Spectre",
+        "No Time to Die"
+      ]
+    },
+    {
+      "name": "One-Word Titles",
+      "items": [
+        "Goldfinger",
+        "Thunderball",
+        "Moonraker",
+        "Octopussy",
+        "GoldenEye",
+        "Skyfall",
+        "Spectre"
+      ]
+    },
+    {
+      "name": "Gold in the Title",
+      "items": [
+        "Goldfinger",
+        "The Man with the Golden Gun",
+        "GoldenEye"
+      ]
+    },
+    {
+      "name": "Die in the Title",
+      "items": [
+        "Live and Let Die",
+        "Die Another Day",
+        "No Time to Die"
+      ]
+    },
+    {
+      "name": "Starts with D",
+      "items": [
+        "Diamonds Are Forever",
+        "Die Another Day",
+        "Dr. No"
+      ]
+    }
+  ],
+  "aliases": {
+    "Dr. No": [
+      "Doctor No"
+    ],
+    "Licence to Kill": [
+      "License to Kill"
+    ],
+    "On Her Majesty's Secret Service": [
+      "OHMSS"
+    ],
+    "GoldenEye": [
+      "Golden Eye"
+    ],
+    "The Man with the Golden Gun": [
+      "Man with the Golden Gun"
+    ],
+    "The Spy Who Loved Me": [
+      "Spy Who Loved Me"
+    ],
+    "A View to a Kill": [
+      "View to a Kill"
+    ],
+    "The Living Daylights": [
+      "Living Daylights"
+    ],
+    "The World Is Not Enough": [
+      "World Is Not Enough"
+    ]
+  },
+  "source": "https://www.007.com/the-films/"
+}

@@ -1,195 +1,180 @@
 {
     "category_name": "NATO Members",
+    "source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
     "master_list": [
-        "albania",
-        "belgium",
-        "bulgaria",
-        "canada",
-        "croatia",
-        "czech republic",
-        "denmark",
-        "estonia",
-        "finland",
-        "france",
-        "germany",
-        "greece",
-        "hungary",
-        "iceland",
-        "italy",
-        "latvia",
-        "lithuania",
-        "luxembourg",
-        "montenegro",
-        "netherlands",
-        "north macedonia",
-        "norway",
-        "poland",
-        "portugal",
-        "romania",
-        "slovakia",
-        "slovenia",
-        "spain",
-        "sweden",
-        "turkey",
-        "united kingdom",
-        "united states"
+        "Albania",
+        "Belgium",
+        "Bulgaria",
+        "Canada",
+        "Croatia",
+        "Czechia",
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Iceland",
+        "Italy",
+        "Latvia",
+        "Lithuania",
+        "Luxembourg",
+        "Montenegro",
+        "Netherlands",
+        "North Macedonia",
+        "Norway",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Slovakia",
+        "Slovenia",
+        "Spain",
+        "Sweden",
+        "Turkey",
+        "United Kingdom",
+        "United States"
     ],
     "auto_subsets": [
         {
             "name": "Starts with C",
             "items": [
-                "canada",
-                "croatia",
-                "czech republic"
+                "Canada",
+                "Croatia",
+                "Czechia"
             ]
         },
         {
             "name": "Starts with L",
             "items": [
-                "latvia",
-                "lithuania",
-                "luxembourg"
+                "Latvia",
+                "Lithuania",
+                "Luxembourg"
             ]
         },
         {
             "name": "Starts with N",
             "items": [
-                "netherlands",
-                "north macedonia",
-                "norway"
+                "Netherlands",
+                "North Macedonia",
+                "Norway"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "slovakia",
-                "slovenia",
-                "spain",
-                "sweden"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "albania",
-                "belgium",
-                "croatia",
-                "denmark",
-                "estonia",
-                "finland",
-                "germany",
-                "hungary",
-                "iceland",
-                "romania"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "bulgaria",
-                "portugal",
-                "slovakia",
-                "slovenia"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "canada",
-                "france",
-                "greece",
-                "latvia",
-                "norway",
-                "poland",
-                "sweden",
-                "turkey"
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "NATO Founding Members (1949)",
+            "name": "Founding Members (1949)",
             "items": [
-                "belgium",
-                "canada",
-                "denmark",
-                "france",
-                "iceland",
-                "italy",
-                "luxembourg",
-                "netherlands",
-                "norway",
-                "portugal",
-                "united kingdom",
-                "united states"
+                "Belgium",
+                "Canada",
+                "Denmark",
+                "France",
+                "Iceland",
+                "Italy",
+                "Luxembourg",
+                "Netherlands",
+                "Norway",
+                "Portugal",
+                "United Kingdom",
+                "United States"
             ]
         },
         {
-            "name": "Non-Founding NATO Members",
+            "name": "Joined Since 2000",
             "items": [
-                "albania",
-                "bulgaria",
-                "croatia",
-                "czech republic",
-                "estonia",
-                "finland",
-                "germany",
-                "greece",
-                "hungary",
-                "latvia",
-                "lithuania",
-                "montenegro",
-                "north macedonia",
-                "poland",
-                "romania",
-                "slovakia",
-                "slovenia",
-                "spain",
-                "sweden",
-                "turkey"
+                "Albania",
+                "Bulgaria",
+                "Croatia",
+                "Estonia",
+                "Finland",
+                "Latvia",
+                "Lithuania",
+                "Montenegro",
+                "North Macedonia",
+                "Romania",
+                "Slovakia",
+                "Slovenia",
+                "Sweden"
             ]
         },
         {
-            "name": "NATO Members in the European Union",
+            "name": "Not in the EU",
             "items": [
-                "belgium",
-                "bulgaria",
-                "croatia",
-                "czech republic",
-                "denmark",
-                "estonia",
-                "finland",
-                "france",
-                "germany",
-                "greece",
-                "hungary",
-                "italy",
-                "latvia",
-                "lithuania",
-                "luxembourg",
-                "netherlands",
-                "poland",
-                "portugal",
-                "romania",
-                "slovakia",
-                "slovenia",
-                "spain",
-                "sweden"
+                "Albania",
+                "Canada",
+                "Iceland",
+                "Montenegro",
+                "North Macedonia",
+                "Norway",
+                "Turkey",
+                "United Kingdom",
+                "United States"
             ]
         },
         {
-            "name": "NATO Members Not in the European Union",
+            "name": "Baltic States",
             "items": [
-                "albania",
-                "canada",
-                "iceland",
-                "montenegro",
-                "north macedonia",
-                "norway",
-                "turkey",
-                "united kingdom",
-                "united states"
+                "Estonia",
+                "Latvia",
+                "Lithuania"
+            ]
+        },
+        {
+            "name": "Nordic Countries",
+            "items": [
+                "Denmark",
+                "Finland",
+                "Iceland",
+                "Norway",
+                "Sweden"
+            ]
+        },
+        {
+            "name": "Borders Russia",
+            "items": [
+                "Estonia",
+                "Finland",
+                "Latvia",
+                "Lithuania",
+                "Norway",
+                "Poland"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Czechia": [
+            "Czech Republic"
+        ],
+        "Netherlands": [
+            "Holland",
+            "The Netherlands"
+        ],
+        "North Macedonia": [
+            "Macedonia"
+        ],
+        "Turkey": [
+            "Türkiye"
+        ],
+        "United Kingdom": [
+            "UK",
+            "Britain",
+            "Great Britain"
+        ],
+        "United States": [
+            "USA",
+            "US",
+            "U.S.",
+            "America",
+            "United States of America"
+        ]
+    }
 }

@@ -1,0 +1,131 @@
+{
+  "category_name": "Studio Ghibli Feature Films",
+  "master_list": [
+    "Nausicaä of the Valley of the Wind",
+    "Castle in the Sky",
+    "My Neighbor Totoro",
+    "Grave of the Fireflies",
+    "Kiki's Delivery Service",
+    "Only Yesterday",
+    "Porco Rosso",
+    "Ocean Waves",
+    "Pom Poko",
+    "Whisper of the Heart",
+    "Princess Mononoke",
+    "My Neighbors the Yamadas",
+    "Spirited Away",
+    "The Cat Returns",
+    "Howl's Moving Castle",
+    "Tales from Earthsea",
+    "Ponyo",
+    "Arrietty",
+    "From Up on Poppy Hill",
+    "The Wind Rises",
+    "The Tale of the Princess Kaguya",
+    "When Marnie Was There",
+    "The Red Turtle",
+    "Earwig and the Witch",
+    "The Boy and the Heron"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Directed by Hayao Miyazaki",
+      "items": [
+        "Nausicaä of the Valley of the Wind",
+        "Castle in the Sky",
+        "My Neighbor Totoro",
+        "Kiki's Delivery Service",
+        "Porco Rosso",
+        "Princess Mononoke",
+        "Spirited Away",
+        "Howl's Moving Castle",
+        "Ponyo",
+        "The Wind Rises",
+        "The Boy and the Heron"
+      ]
+    },
+    {
+      "name": "Directed by Isao Takahata",
+      "items": [
+        "Grave of the Fireflies",
+        "Only Yesterday",
+        "Pom Poko",
+        "My Neighbors the Yamadas",
+        "The Tale of the Princess Kaguya"
+      ]
+    },
+    {
+      "name": "Directed by Goro Miyazaki",
+      "items": [
+        "Tales from Earthsea",
+        "From Up on Poppy Hill",
+        "Earwig and the Witch"
+      ]
+    },
+    {
+      "name": "Released Since 2001",
+      "items": [
+        "Spirited Away",
+        "The Cat Returns",
+        "Howl's Moving Castle",
+        "Tales from Earthsea",
+        "Ponyo",
+        "Arrietty",
+        "From Up on Poppy Hill",
+        "The Wind Rises",
+        "The Tale of the Princess Kaguya",
+        "When Marnie Was There",
+        "The Red Turtle",
+        "Earwig and the Witch",
+        "The Boy and the Heron"
+      ]
+    },
+    {
+      "name": "Starring a Witch or Wizard",
+      "items": [
+        "Kiki's Delivery Service",
+        "Howl's Moving Castle",
+        "Tales from Earthsea",
+        "Earwig and the Witch"
+      ]
+    }
+  ],
+  "aliases": {
+    "Nausicaä of the Valley of the Wind": [
+      "Nausicaa"
+    ],
+    "Castle in the Sky": [
+      "Laputa",
+      "Laputa: Castle in the Sky"
+    ],
+    "My Neighbor Totoro": [
+      "Totoro"
+    ],
+    "Ponyo": [
+      "Ponyo on the Cliff by the Sea"
+    ],
+    "Arrietty": [
+      "The Secret World of Arrietty"
+    ],
+    "Spirited Away": [
+      "Sen to Chihiro"
+    ],
+    "The Cat Returns": [
+      "Cat Returns"
+    ],
+    "The Wind Rises": [
+      "Wind Rises"
+    ],
+    "The Tale of the Princess Kaguya": [
+      "Tale of the Princess Kaguya"
+    ],
+    "The Red Turtle": [
+      "Red Turtle"
+    ],
+    "The Boy and the Heron": [
+      "Boy and the Heron"
+    ]
+  },
+  "source": "https://www.ghibli.jp/works/"
+}

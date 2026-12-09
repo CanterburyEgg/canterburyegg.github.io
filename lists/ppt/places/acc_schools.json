@@ -1,0 +1,135 @@
+{
+    "category_name": "ACC Schools (2026)",
+    "source": "https://en.wikipedia.org/wiki/Atlantic_Coast_Conference",
+    "master_list": [
+        "Boston College",
+        "California",
+        "Clemson",
+        "Duke",
+        "Florida State",
+        "Georgia Tech",
+        "Louisville",
+        "Miami",
+        "North Carolina",
+        "NC State",
+        "Notre Dame",
+        "Pittsburgh",
+        "SMU",
+        "Stanford",
+        "Syracuse",
+        "Virginia",
+        "Virginia Tech",
+        "Wake Forest"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "In North Carolina",
+            "items": [
+                "Duke",
+                "North Carolina",
+                "NC State",
+                "Wake Forest"
+            ]
+        },
+        {
+            "name": "Joined in 2024",
+            "items": [
+                "California",
+                "SMU",
+                "Stanford"
+            ]
+        },
+        {
+            "name": "Former Big East Members",
+            "items": [
+                "Boston College",
+                "Louisville",
+                "Miami",
+                "Notre Dame",
+                "Pittsburgh",
+                "Syracuse",
+                "Virginia Tech"
+            ]
+        },
+        {
+            "name": "Private Schools",
+            "items": [
+                "Boston College",
+                "Duke",
+                "Miami",
+                "Notre Dame",
+                "SMU",
+                "Stanford",
+                "Syracuse",
+                "Wake Forest"
+            ]
+        },
+        {
+            "name": "Has 'Tech' or 'State' in Its Name",
+            "items": [
+                "Florida State",
+                "Georgia Tech",
+                "NC State",
+                "Virginia Tech"
+            ]
+        },
+        {
+            "name": "Starts with N",
+            "items": [
+                "NC State",
+                "North Carolina",
+                "Notre Dame"
+            ]
+        },
+        {
+            "name": "Starts with S",
+            "items": [
+                "SMU",
+                "Stanford",
+                "Syracuse"
+            ]
+        }
+    ],
+    "aliases": {
+        "California": [
+            "Cal",
+            "Berkeley",
+            "UC Berkeley"
+        ],
+        "North Carolina": [
+            "UNC",
+            "Carolina"
+        ],
+        "NC State": [
+            "North Carolina State",
+            "N.C. State"
+        ],
+        "Pittsburgh": [
+            "Pitt"
+        ],
+        "SMU": [
+            "Southern Methodist"
+        ],
+        "Miami": [
+            "Miami (FL)",
+            "The U"
+        ],
+        "Florida State": [
+            "FSU",
+            "Florida St."
+        ],
+        "Boston College": [
+            "BC"
+        ],
+        "Virginia Tech": [
+            "VT"
+        ],
+        "Georgia Tech": [
+            "GT"
+        ],
+        "Virginia": [
+            "UVA"
+        ]
+    }
+}

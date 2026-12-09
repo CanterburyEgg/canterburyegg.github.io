@@ -1,235 +1,361 @@
 {
-    "category_name": "US Presidents",
-    "master_list": [
+  "category_name": "US Presidents",
+  "source": "https://www.whitehouse.gov/about-the-white-house/presidents/",
+  "master_list": [
+    "George Washington",
+    "John Adams",
+    "Thomas Jefferson",
+    "James Madison",
+    "James Monroe",
+    "John Quincy Adams",
+    "Andrew Jackson",
+    "Martin Van Buren",
+    "William Henry Harrison",
+    "John Tyler",
+    "James K. Polk",
+    "Zachary Taylor",
+    "Millard Fillmore",
+    "Franklin Pierce",
+    "James Buchanan",
+    "Abraham Lincoln",
+    "Andrew Johnson",
+    "Ulysses S. Grant",
+    "Rutherford B. Hayes",
+    "James A. Garfield",
+    "Chester A. Arthur",
+    "Grover Cleveland",
+    "Benjamin Harrison",
+    "William McKinley",
+    "Theodore Roosevelt",
+    "William Howard Taft",
+    "Woodrow Wilson",
+    "Warren G. Harding",
+    "Calvin Coolidge",
+    "Herbert Hoover",
+    "Franklin D. Roosevelt",
+    "Harry S. Truman",
+    "Dwight D. Eisenhower",
+    "John F. Kennedy",
+    "Lyndon B. Johnson",
+    "Richard Nixon",
+    "Gerald Ford",
+    "Jimmy Carter",
+    "Ronald Reagan",
+    "George H.W. Bush",
+    "Bill Clinton",
+    "George W. Bush",
+    "Barack Obama",
+    "Donald Trump",
+    "Joe Biden"
+  ],
+  "aliases": {
+    "Abraham Lincoln": [
+      "Abe Lincoln",
+      "Honest Abe"
+    ],
+    "John F. Kennedy": [
+      "JFK"
+    ],
+    "Franklin D. Roosevelt": [
+      "FDR",
+      "Franklin Roosevelt"
+    ],
+    "Theodore Roosevelt": [
+      "Teddy Roosevelt",
+      "TR"
+    ],
+    "Lyndon B. Johnson": [
+      "LBJ",
+      "Lyndon Johnson"
+    ],
+    "Dwight D. Eisenhower": [
+      "Ike",
+      "Dwight Eisenhower"
+    ],
+    "Ulysses S. Grant": [
+      "Ulysses Grant"
+    ],
+    "Harry S. Truman": [
+      "Harry Truman"
+    ],
+    "George H.W. Bush": [
+      "George HW Bush",
+      "Bush Sr.",
+      "Bush 41"
+    ],
+    "George W. Bush": [
+      "Dubya",
+      "Bush Jr.",
+      "Bush 43"
+    ],
+    "John Quincy Adams": [
+      "JQA"
+    ],
+    "Rutherford B. Hayes": [
+      "Rutherford Hayes"
+    ],
+    "James K. Polk": [
+      "James Polk"
+    ],
+    "Warren G. Harding": [
+      "Warren Harding"
+    ],
+    "Chester A. Arthur": [
+      "Chester Arthur"
+    ],
+    "William Howard Taft": [
+      "William Taft"
+    ],
+    "James A. Garfield": [
+      "James Garfield"
+    ],
+    "Jimmy Carter": [
+      "James Carter"
+    ],
+    "Gerald Ford": [
+      "Jerry Ford"
+    ],
+    "Bill Clinton": [
+      "William Clinton"
+    ],
+    "Joe Biden": [
+      "Joseph Biden"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "First Name Starts with G",
+      "count": 5,
+      "items": [
+        "George H.W. Bush",
+        "George W. Bush",
+        "Grover Cleveland",
+        "Gerald Ford",
+        "George Washington"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 11,
+      "items": [
+        "John Adams",
+        "John Quincy Adams",
+        "Joe Biden",
+        "James Buchanan",
+        "Jimmy Carter",
+        "James A. Garfield",
+        "John F. Kennedy",
+        "James Madison",
+        "James Monroe",
+        "James K. Polk",
+        "John Tyler"
+      ]
+    },
+    {
+      "name": "Last Name Starts with A",
+      "count": 3,
+      "items": [
+        "John Adams",
+        "John Quincy Adams",
+        "Chester A. Arthur"
+      ]
+    },
+    {
+      "name": "Last Name Starts with J",
+      "count": 4,
+      "items": [
+        "Andrew Jackson",
+        "Thomas Jefferson",
+        "Andrew Johnson",
+        "Lyndon B. Johnson"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 3,
+      "items": [
+        "James Madison",
+        "William McKinley",
+        "James Monroe"
+      ]
+    },
+    {
+      "name": "First Name Starts with A",
+      "count": 3,
+      "items": [
+        "Andrew Jackson",
+        "Andrew Johnson",
+        "Abraham Lincoln"
+      ]
+    },
+    {
+      "name": "Last Name Starts with B",
+      "count": 5,
+      "items": [
+        "Joe Biden",
+        "James Buchanan",
+        "Martin Van Buren",
+        "George H.W. Bush",
+        "George W. Bush"
+      ]
+    },
+    {
+      "name": "First Name Starts with W",
+      "count": 5,
+      "items": [
+        "Warren G. Harding",
+        "William Henry Harrison",
+        "William McKinley",
+        "William Howard Taft",
+        "Woodrow Wilson"
+      ]
+    },
+    {
+      "name": "Last Name Starts with H",
+      "count": 5,
+      "items": [
+        "Warren G. Harding",
+        "William Henry Harrison",
+        "Benjamin Harrison",
+        "Rutherford B. Hayes",
+        "Herbert Hoover"
+      ]
+    },
+    {
+      "name": "Last Name Starts with T",
+      "count": 5,
+      "items": [
+        "William Howard Taft",
+        "Zachary Taylor",
+        "Harry S. Truman",
+        "Donald Trump",
+        "John Tyler"
+      ]
+    },
+    {
+      "name": "First Name Starts with R",
+      "count": 3,
+      "items": [
+        "Rutherford B. Hayes",
+        "Richard Nixon",
+        "Ronald Reagan"
+      ]
+    },
+    {
+      "name": "Last Name Starts with C",
+      "count": 4,
+      "items": [
+        "Jimmy Carter",
+        "Grover Cleveland",
+        "Bill Clinton",
+        "Calvin Coolidge"
+      ]
+    },
+    {
+      "name": "First Name Starts with B",
+      "count": 3,
+      "items": [
+        "Bill Clinton",
+        "Benjamin Harrison",
+        "Barack Obama"
+      ]
+    },
+    {
+      "name": "Last Name Starts with R",
+      "count": 3,
+      "items": [
+        "Ronald Reagan",
+        "Theodore Roosevelt",
+        "Franklin D. Roosevelt"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Founding Fathers",
+      "count": 5,
+      "items": [
         "George Washington",
         "John Adams",
         "Thomas Jefferson",
         "James Madison",
-        "James Monroe",
-        "John Quincy Adams",
-        "Andrew Jackson",
-        "Martin Van Buren",
-        "William Henry Harrison",
-        "John Tyler",
-        "James K. Polk",
-        "Zachary Taylor",
-        "Millard Fillmore",
-        "Franklin Pierce",
-        "James Buchanan",
-        "Abraham Lincoln",
-        "Andrew Johnson",
-        "Ulysses S. Grant",
-        "Rutherford B. Hayes",
-        "James Garfield",
-        "Chester Arthur",
-        "Grover Cleveland",
-        "Benjamin Harrison",
-        "Grover Cleveland",
-        "William McKinley",
+        "James Monroe"
+      ]
+    },
+    {
+      "name": "Mount Rushmore",
+      "count": 4,
+      "items": [
+        "George Washington",
+        "Thomas Jefferson",
         "Theodore Roosevelt",
-        "William Taft",
-        "Woodrow Wilson",
+        "Abraham Lincoln"
+      ]
+    },
+    {
+      "name": "Assassinated in Office",
+      "count": 4,
+      "items": [
+        "Abraham Lincoln",
+        "James A. Garfield",
+        "William McKinley",
+        "John F. Kennedy"
+      ]
+    },
+    {
+      "name": "Died in Office (Natural Causes)",
+      "count": 4,
+      "items": [
+        "William Henry Harrison",
+        "Zachary Taylor",
         "Warren G. Harding",
-        "Calvin Coolidge",
-        "Herbert Hoover",
-        "Franklin D. Roosevelt",
+        "Franklin D. Roosevelt"
+      ]
+    },
+    {
+      "name": "Nobel Peace Prize Winners",
+      "count": 4,
+      "items": [
+        "Theodore Roosevelt",
+        "Woodrow Wilson",
+        "Jimmy Carter",
+        "Barack Obama"
+      ]
+    },
+    {
+      "name": "Impeached",
+      "count": 3,
+      "items": [
+        "Andrew Johnson",
+        "Bill Clinton",
+        "Donald Trump"
+      ]
+    },
+    {
+      "name": "Democrats since 1945",
+      "count": 7,
+      "items": [
         "Harry S. Truman",
-        "Dwight Eisenhower",
         "John F. Kennedy",
-        "Lyndon Johnson",
+        "Lyndon B. Johnson",
+        "Jimmy Carter",
+        "Bill Clinton",
+        "Barack Obama",
+        "Joe Biden"
+      ]
+    },
+    {
+      "name": "Republicans since 1945",
+      "count": 7,
+      "items": [
+        "Dwight D. Eisenhower",
         "Richard Nixon",
         "Gerald Ford",
-        "Jimmy Carter",
         "Ronald Reagan",
         "George H.W. Bush",
-        "Bill Clinton",
         "George W. Bush",
-        "Barack Obama",
-        "Donald Trump",
-        "Joe Biden"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with G",
-            "items": [
-                "George H.W. Bush",
-                "George W. Bush",
-                "Grover Cleveland",
-                "Grover Cleveland",
-                "Gerald Ford",
-                "George Washington"
-            ]
-        },
-        {
-            "name": "First Name Starts with J",
-            "items": [
-                "John Adams",
-                "John Quincy Adams",
-                "Joe Biden",
-                "James Buchanan",
-                "Jimmy Carter",
-                "James Garfield",
-                "John F. Kennedy",
-                "James Madison",
-                "James Monroe",
-                "James K. Polk",
-                "John Tyler"
-            ]
-        },
-        {
-            "name": "First Name Starts with A",
-            "items": [
-                "Andrew Jackson",
-                "Andrew Johnson",
-                "Abraham Lincoln"
-            ]
-        },
-        {
-            "name": "First Name Starts with W",
-            "items": [
-                "Warren G. Harding",
-                "William Henry Harrison",
-                "William McKinley",
-                "William Taft",
-                "Woodrow Wilson"
-            ]
-        },
-        {
-            "name": "First Name Starts with R",
-            "items": [
-                "Rutherford B. Hayes",
-                "Richard Nixon",
-                "Ronald Reagan"
-            ]
-        },
-        {
-            "name": "First Name Starts with B",
-            "items": [
-                "Bill Clinton",
-                "Benjamin Harrison",
-                "Barack Obama"
-            ]
-        },
-        {
-            "name": "Last Name Starts with A",
-            "items": [
-                "John Adams",
-                "John Quincy Adams",
-                "Chester Arthur"
-            ]
-        },
-        {
-            "name": "Last Name Starts with J",
-            "items": [
-                "Andrew Jackson",
-                "Thomas Jefferson",
-                "Andrew Johnson",
-                "Lyndon Johnson"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "James Madison",
-                "William McKinley",
-                "James Monroe"
-            ]
-        },
-        {
-            "name": "Last Name Starts with B",
-            "items": [
-                "Joe Biden",
-                "James Buchanan",
-                "Martin Van Buren",
-                "George H.W. Bush",
-                "George W. Bush"
-            ]
-        },
-        {
-            "name": "Last Name Starts with H",
-            "items": [
-                "Warren G. Harding",
-                "William Henry Harrison",
-                "Benjamin Harrison",
-                "Rutherford B. Hayes",
-                "Herbert Hoover"
-            ]
-        },
-        {
-            "name": "Last Name Starts with T",
-            "items": [
-                "William Taft",
-                "Zachary Taylor",
-                "Harry S. Truman",
-                "Donald Trump",
-                "John Tyler"
-            ]
-        },
-        {
-            "name": "Last Name Starts with C",
-            "items": [
-                "Jimmy Carter",
-                "Grover Cleveland",
-                "Grover Cleveland",
-                "Bill Clinton",
-                "Calvin Coolidge"
-            ]
-        },
-        {
-            "name": "Last Name Starts with R",
-            "items": [
-                "Ronald Reagan",
-                "Theodore Roosevelt",
-                "Franklin D. Roosevelt"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "Founding Fathers",
-            "items": [
-                "George Washington",
-                "James Madison",
-                "James Monroe",
-                "John Adams",
-                "Thomas Jefferson"
-            ]
-        },
-        {
-            "name": "Mount Rushmore Presidents",
-            "items": [
-                "Abraham Lincoln",
-                "George Washington",
-                "Theodore Roosevelt",
-                "Thomas Jefferson"
-            ]
-        },
-        {
-            "name": "Assassinated in Office",
-            "items": [
-                "Abraham Lincoln",
-                "James Garfield",
-                "John F. Kennedy",
-                "William McKinley"
-            ]
-        },
-        {
-            "name": "Died in Office (Natural Causes)",
-            "items": [
-                "Franklin D. Roosevelt",
-                "Warren G. Harding",
-                "William Henry Harrison",
-                "Zachary Taylor"
-            ]
-        },
-        {
-            "name": "Nobel Peace Prize Winners",
-            "items": [
-                "Barack Obama",
-                "Jimmy Carter",
-                "Theodore Roosevelt",
-                "Woodrow Wilson"
-            ]
-        }
-    ]
+        "Donald Trump"
+      ]
+    }
+  ]
 }

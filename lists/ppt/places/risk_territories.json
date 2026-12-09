@@ -1,0 +1,181 @@
+{
+    "category_name": "Risk Board Game Territories (classic)",
+    "source": "https://en.wikipedia.org/wiki/Risk_(game)#Territories",
+    "master_list": [
+        "Alaska",
+        "Northwest Territory",
+        "Greenland",
+        "Alberta",
+        "Ontario",
+        "Quebec",
+        "Western United States",
+        "Eastern United States",
+        "Central America",
+        "Venezuela",
+        "Peru",
+        "Brazil",
+        "Argentina",
+        "Iceland",
+        "Scandinavia",
+        "Great Britain",
+        "Northern Europe",
+        "Western Europe",
+        "Southern Europe",
+        "Ukraine",
+        "North Africa",
+        "Egypt",
+        "East Africa",
+        "Congo",
+        "South Africa",
+        "Madagascar",
+        "Ural",
+        "Siberia",
+        "Yakutsk",
+        "Kamchatka",
+        "Irkutsk",
+        "Mongolia",
+        "Japan",
+        "Afghanistan",
+        "China",
+        "Middle East",
+        "India",
+        "Siam",
+        "Indonesia",
+        "New Guinea",
+        "Western Australia",
+        "Eastern Australia"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "South America",
+            "items": [
+                "Venezuela",
+                "Peru",
+                "Brazil",
+                "Argentina"
+            ]
+        },
+        {
+            "name": "Australia",
+            "items": [
+                "Indonesia",
+                "New Guinea",
+                "Western Australia",
+                "Eastern Australia"
+            ]
+        },
+        {
+            "name": "Africa",
+            "items": [
+                "North Africa",
+                "Egypt",
+                "East Africa",
+                "Congo",
+                "South Africa",
+                "Madagascar"
+            ]
+        },
+        {
+            "name": "Europe",
+            "items": [
+                "Iceland",
+                "Scandinavia",
+                "Great Britain",
+                "Northern Europe",
+                "Western Europe",
+                "Southern Europe",
+                "Ukraine"
+            ]
+        },
+        {
+            "name": "North America",
+            "items": [
+                "Alaska",
+                "Northwest Territory",
+                "Greenland",
+                "Alberta",
+                "Ontario",
+                "Quebec",
+                "Western United States",
+                "Eastern United States",
+                "Central America"
+            ]
+        },
+        {
+            "name": "Asia",
+            "items": [
+                "Ural",
+                "Siberia",
+                "Yakutsk",
+                "Kamchatka",
+                "Irkutsk",
+                "Mongolia",
+                "Japan",
+                "Afghanistan",
+                "China",
+                "Middle East",
+                "India",
+                "Siam"
+            ]
+        },
+        {
+            "name": "Russian Far East and Siberia",
+            "items": [
+                "Siberia",
+                "Yakutsk",
+                "Kamchatka",
+                "Irkutsk",
+                "Ural"
+            ]
+        },
+        {
+            "name": "Starts with A",
+            "items": [
+                "Afghanistan",
+                "Alaska",
+                "Alberta",
+                "Argentina"
+            ]
+        },
+        {
+            "name": "Starts with S",
+            "items": [
+                "Scandinavia",
+                "Siam",
+                "Siberia",
+                "South Africa",
+                "Southern Europe"
+            ]
+        }
+    ],
+    "aliases": {
+        "Western United States": [
+            "Western US",
+            "West US"
+        ],
+        "Eastern United States": [
+            "Eastern US",
+            "East US"
+        ],
+        "Ukraine": [
+            "Russia"
+        ],
+        "Great Britain": [
+            "Britain",
+            "Great Britain and Ireland"
+        ],
+        "Siam": [
+            "Southeast Asia"
+        ],
+        "Northwest Territory": [
+            "Northwest Territories"
+        ],
+        "Ural": [
+            "Urals"
+        ],
+        "Kamchatka": [
+            "Kamchatka Peninsula"
+        ]
+    }
+}

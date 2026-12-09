@@ -1,0 +1,110 @@
+{
+    "category_name": "Big Ten Schools (2026)",
+    "source": "https://en.wikipedia.org/wiki/Big_Ten_Conference",
+    "master_list": [
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Maryland",
+        "Michigan",
+        "Michigan State",
+        "Minnesota",
+        "Nebraska",
+        "Northwestern",
+        "Ohio State",
+        "Oregon",
+        "Penn State",
+        "Purdue",
+        "Rutgers",
+        "UCLA",
+        "USC",
+        "Washington",
+        "Wisconsin"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "West Coast (joined 2024)",
+            "items": [
+                "Oregon",
+                "UCLA",
+                "USC",
+                "Washington"
+            ]
+        },
+        {
+            "name": "Has 'State' in Its Name",
+            "items": [
+                "Michigan State",
+                "Ohio State",
+                "Penn State"
+            ]
+        },
+        {
+            "name": "Joined Since 2011",
+            "items": [
+                "Nebraska",
+                "Maryland",
+                "Rutgers",
+                "Oregon",
+                "UCLA",
+                "USC",
+                "Washington"
+            ]
+        },
+        {
+            "name": "Starts with M",
+            "items": [
+                "Maryland",
+                "Michigan",
+                "Michigan State",
+                "Minnesota"
+            ]
+        },
+        {
+            "name": "Starts with I",
+            "items": [
+                "Illinois",
+                "Indiana",
+                "Iowa"
+            ]
+        },
+        {
+            "name": "Eastern Schools",
+            "items": [
+                "Maryland",
+                "Penn State",
+                "Rutgers"
+            ]
+        }
+    ],
+    "aliases": {
+        "Ohio State": [
+            "Ohio St.",
+            "OSU",
+            "Ohio"
+        ],
+        "Penn State": [
+            "Penn St.",
+            "PSU"
+        ],
+        "Michigan State": [
+            "Michigan St.",
+            "MSU"
+        ],
+        "USC": [
+            "Southern California",
+            "Southern Cal"
+        ],
+        "UCLA": [
+            "California-Los Angeles"
+        ],
+        "Washington": [
+            "UW",
+            "Huskies"
+        ],
+        "Northwestern": [
+            "NU"
+        ]
+    }
+}

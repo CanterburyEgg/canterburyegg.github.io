@@ -1,0 +1,96 @@
+{
+  "category_name": "Film Actors Who Played James Bond, Batman or Superman",
+  "source": "https://en.wikipedia.org/wiki/James_Bond_in_film",
+  "master_list": [
+    "Sean Connery",
+    "George Lazenby",
+    "Roger Moore",
+    "Timothy Dalton",
+    "Pierce Brosnan",
+    "Daniel Craig",
+    "Lewis Wilson",
+    "Robert Lowery",
+    "Adam West",
+    "Michael Keaton",
+    "Val Kilmer",
+    "George Clooney",
+    "Christian Bale",
+    "Ben Affleck",
+    "Robert Pattinson",
+    "Kirk Alyn",
+    "George Reeves",
+    "Christopher Reeve",
+    "Brandon Routh",
+    "Henry Cavill",
+    "David Corenswet"
+  ],
+  "aliases": {
+    "Christopher Reeve": [
+      "Chris Reeve"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "James Bond (Eon films)",
+      "count": 6,
+      "items": [
+        "Sean Connery",
+        "George Lazenby",
+        "Roger Moore",
+        "Timothy Dalton",
+        "Pierce Brosnan",
+        "Daniel Craig"
+      ]
+    },
+    {
+      "name": "Batman (live-action films)",
+      "count": 9,
+      "items": [
+        "Lewis Wilson",
+        "Robert Lowery",
+        "Adam West",
+        "Michael Keaton",
+        "Val Kilmer",
+        "George Clooney",
+        "Christian Bale",
+        "Ben Affleck",
+        "Robert Pattinson"
+      ]
+    },
+    {
+      "name": "Superman (live-action films)",
+      "count": 6,
+      "items": [
+        "Kirk Alyn",
+        "George Reeves",
+        "Christopher Reeve",
+        "Brandon Routh",
+        "Henry Cavill",
+        "David Corenswet"
+      ]
+    },
+    {
+      "name": "Named George",
+      "count": 3,
+      "items": [
+        "George Lazenby",
+        "George Clooney",
+        "George Reeves"
+      ]
+    },
+    {
+      "name": "First Played the Role in 2000 or Later",
+      "count": 7,
+      "items": [
+        "Daniel Craig",
+        "Christian Bale",
+        "Ben Affleck",
+        "Robert Pattinson",
+        "Brandon Routh",
+        "Henry Cavill",
+        "David Corenswet"
+      ]
+    }
+  ]
+}

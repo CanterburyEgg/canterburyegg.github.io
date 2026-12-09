@@ -1,156 +1,162 @@
 {
     "category_name": "North American Countries",
+    "source": "https://en.wikipedia.org/wiki/List_of_North_American_countries_by_population",
     "master_list": [
-        "canada",
-        "united states",
-        "mexico",
-        "nicaragua",
-        "honduras",
-        "cuba",
-        "guatemala",
-        "panama",
-        "costa rica",
-        "dominican republic",
-        "haiti",
-        "belize",
-        "el salvador",
-        "bahamas",
-        "jamaica",
-        "trinidad and tobago",
-        "dominica",
-        "saint lucia",
-        "antigua and barbuda",
-        "barbados",
-        "saint vincent and the grenadines",
-        "grenada",
-        "saint kitts and nevis"
+        "Canada",
+        "United States",
+        "Mexico",
+        "Guatemala",
+        "Belize",
+        "Honduras",
+        "El Salvador",
+        "Nicaragua",
+        "Costa Rica",
+        "Panama",
+        "Cuba",
+        "Jamaica",
+        "Haiti",
+        "Dominican Republic",
+        "Bahamas",
+        "Trinidad and Tobago",
+        "Barbados",
+        "Saint Lucia",
+        "Grenada",
+        "Saint Vincent and the Grenadines",
+        "Antigua and Barbuda",
+        "Dominica",
+        "Saint Kitts and Nevis"
     ],
     "auto_subsets": [
         {
-            "name": "Starts with C",
+            "name": "Starts with B",
             "items": [
-                "canada",
-                "costa rica",
-                "cuba"
+                "Bahamas",
+                "Barbados",
+                "Belize"
             ]
         },
         {
-            "name": "Starts with B",
+            "name": "Starts with C",
             "items": [
-                "bahamas",
-                "barbados",
-                "belize"
+                "Canada",
+                "Costa Rica",
+                "Cuba"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "belize",
-                "canada",
-                "mexico",
-                "panama"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "barbados",
-                "dominica",
-                "honduras"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "bahamas",
-                "grenada",
-                "jamaica"
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Central American Mainland",
+            "name": "Central America",
             "items": [
-                "belize",
-                "costa rica",
-                "el salvador",
-                "guatemala",
-                "honduras",
-                "nicaragua",
-                "panama"
+                "Belize",
+                "Costa Rica",
+                "El Salvador",
+                "Guatemala",
+                "Honduras",
+                "Nicaragua",
+                "Panama"
             ]
         },
         {
-            "name": "Caribbean Island Nations",
+            "name": "Caribbean Islands",
             "items": [
-                "antigua and barbuda",
-                "bahamas",
-                "barbados",
-                "cuba",
-                "dominica",
-                "dominican republic",
-                "grenada",
-                "haiti",
-                "jamaica",
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines",
-                "trinidad and tobago"
+                "Antigua and Barbuda",
+                "Bahamas",
+                "Barbados",
+                "Cuba",
+                "Dominica",
+                "Dominican Republic",
+                "Grenada",
+                "Haiti",
+                "Jamaica",
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines",
+                "Trinidad and Tobago"
             ]
         },
         {
-            "name": "Spanish-Speaking North America",
+            "name": "Spanish-Speaking",
             "items": [
-                "costa rica",
-                "cuba",
-                "dominican republic",
-                "el salvador",
-                "guatemala",
-                "honduras",
-                "mexico",
-                "nicaragua",
-                "panama"
+                "Costa Rica",
+                "Cuba",
+                "Dominican Republic",
+                "El Salvador",
+                "Guatemala",
+                "Honduras",
+                "Mexico",
+                "Nicaragua",
+                "Panama"
             ]
         },
         {
-            "name": "English as Official or Primary Language",
+            "name": "King Charles Is Head of State",
             "items": [
-                "antigua and barbuda",
-                "bahamas",
-                "barbados",
-                "belize",
-                "canada",
-                "dominica",
-                "grenada",
-                "jamaica",
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines",
-                "united states"
+                "Antigua and Barbuda",
+                "Bahamas",
+                "Belize",
+                "Canada",
+                "Grenada",
+                "Jamaica",
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines"
             ]
         },
         {
-            "name": "Commonwealth Realm Nations",
+            "name": "Borders Mexico",
             "items": [
-                "antigua and barbuda",
-                "bahamas",
-                "belize",
-                "canada",
-                "grenada",
-                "jamaica",
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines"
+                "United States",
+                "Guatemala",
+                "Belize"
+            ]
+        },
+        {
+            "name": "2026 World Cup Hosts",
+            "items": [
+                "Canada",
+                "United States",
+                "Mexico"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "United States": [
+            "USA",
+            "US",
+            "U.S.",
+            "America",
+            "United States of America"
+        ],
+        "Bahamas": [
+            "The Bahamas"
+        ],
+        "Trinidad and Tobago": [
+            "Trinidad"
+        ],
+        "Saint Lucia": [
+            "St. Lucia"
+        ],
+        "Saint Vincent and the Grenadines": [
+            "St. Vincent and the Grenadines",
+            "Saint Vincent",
+            "St. Vincent"
+        ],
+        "Antigua and Barbuda": [
+            "Antigua"
+        ],
+        "Saint Kitts and Nevis": [
+            "St. Kitts and Nevis",
+            "St Kitts",
+            "Saint Kitts"
+        ]
+    }
 }

@@ -1,283 +1,321 @@
 {
-    "category_name": "US National Parks",
+    "category_name": "US National Parks (2026)",
+    "source": "https://www.nps.gov/aboutus/national-park-system.htm",
     "master_list": [
-        "acadia",
-        "american samoa",
-        "arches",
-        "badlands",
-        "big bend",
-        "biscayne",
-        "black canyon of the gunnison",
-        "bryce canyon",
-        "canyonlands",
-        "capitol reef",
-        "carlsbad caverns",
-        "channel islands",
-        "congaree",
-        "crater lake",
-        "cuyahoga valley",
-        "death valley",
-        "denali",
-        "dry tortugas",
-        "everglades",
-        "gates of the arctic",
-        "gateway arch",
-        "glacier",
-        "glacier bay",
-        "grand canyon",
-        "grand teton",
-        "great basin",
-        "great sand dunes",
-        "great smoky mountains",
-        "guadalupe mountains",
-        "haleakala\u00df",
-        "hawaii volcanoes",
-        "hot springs",
-        "indiana dunes",
-        "isle royale",
-        "joshua tree",
-        "katmai",
-        "kenai fjords",
-        "kings canyon",
-        "kobuk valley",
-        "lake clark",
-        "lassen volcanic",
-        "mammoth cave",
-        "mesa verde",
-        "mount rainier",
-        "new river gorge",
-        "north cascades",
-        "olympic",
-        "petrified forest",
-        "pinnacles",
-        "redwood",
-        "rocky mountain",
-        "saguaro",
-        "sequoia",
-        "shenandoah",
-        "theodore roosevelt",
-        "virgin islands",
-        "voyageurs",
-        "white sands",
-        "wind cave",
-        "wrangell\u2013st. elias",
-        "yellowstone",
-        "yosemite",
-        "zion"
+        "Acadia",
+        "American Samoa",
+        "Arches",
+        "Badlands",
+        "Big Bend",
+        "Biscayne",
+        "Black Canyon of the Gunnison",
+        "Bryce Canyon",
+        "Canyonlands",
+        "Capitol Reef",
+        "Carlsbad Caverns",
+        "Channel Islands",
+        "Chiricahua",
+        "Congaree",
+        "Crater Lake",
+        "Cuyahoga Valley",
+        "Death Valley",
+        "Denali",
+        "Dry Tortugas",
+        "Everglades",
+        "Gates of the Arctic",
+        "Gateway Arch",
+        "Glacier",
+        "Glacier Bay",
+        "Grand Canyon",
+        "Grand Teton",
+        "Great Basin",
+        "Great Sand Dunes",
+        "Great Smoky Mountains",
+        "Guadalupe Mountains",
+        "Haleakalā",
+        "Hawaiʻi Volcanoes",
+        "Hot Springs",
+        "Indiana Dunes",
+        "Isle Royale",
+        "Joshua Tree",
+        "Katmai",
+        "Kenai Fjords",
+        "Kings Canyon",
+        "Kobuk Valley",
+        "Lake Clark",
+        "Lassen Volcanic",
+        "Mammoth Cave",
+        "Mesa Verde",
+        "Mount Rainier",
+        "New River Gorge",
+        "North Cascades",
+        "Olympic",
+        "Petrified Forest",
+        "Pinnacles",
+        "Redwood",
+        "Rocky Mountain",
+        "Saguaro",
+        "Sequoia",
+        "Shenandoah",
+        "Theodore Roosevelt",
+        "Virgin Islands",
+        "Voyageurs",
+        "White Sands",
+        "Wind Cave",
+        "Wrangell-St. Elias",
+        "Yellowstone",
+        "Yosemite",
+        "Zion"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "acadia",
-                "american samoa",
-                "arches"
+                "Acadia",
+                "American Samoa",
+                "Arches"
             ]
         },
         {
             "name": "Starts with B",
             "items": [
-                "badlands",
-                "big bend",
-                "biscayne",
-                "black canyon of the gunnison",
-                "bryce canyon"
+                "Badlands",
+                "Big Bend",
+                "Biscayne",
+                "Black Canyon of the Gunnison",
+                "Bryce Canyon"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "canyonlands",
-                "capitol reef",
-                "carlsbad caverns",
-                "channel islands",
-                "congaree",
-                "crater lake",
-                "cuyahoga valley"
+                "Canyonlands",
+                "Capitol Reef",
+                "Carlsbad Caverns",
+                "Channel Islands",
+                "Chiricahua",
+                "Congaree",
+                "Crater Lake",
+                "Cuyahoga Valley"
             ]
         },
         {
             "name": "Starts with D",
             "items": [
-                "death valley",
-                "denali",
-                "dry tortugas"
+                "Death Valley",
+                "Denali",
+                "Dry Tortugas"
             ]
         },
         {
             "name": "Starts with G",
             "items": [
-                "gates of the arctic",
-                "gateway arch",
-                "glacier",
-                "glacier bay",
-                "grand canyon",
-                "grand teton",
-                "great basin",
-                "great sand dunes",
-                "great smoky mountains",
-                "guadalupe mountains"
+                "Gates of the Arctic",
+                "Gateway Arch",
+                "Glacier",
+                "Glacier Bay",
+                "Grand Canyon",
+                "Grand Teton",
+                "Great Basin",
+                "Great Sand Dunes",
+                "Great Smoky Mountains",
+                "Guadalupe Mountains"
             ]
         },
         {
             "name": "Starts with H",
             "items": [
-                "haleakala\u00df",
-                "hawaii volcanoes",
-                "hot springs"
+                "Haleakalā",
+                "Hawaiʻi Volcanoes",
+                "Hot Springs"
             ]
         },
         {
             "name": "Starts with K",
             "items": [
-                "katmai",
-                "kenai fjords",
-                "kings canyon",
-                "kobuk valley"
+                "Katmai",
+                "Kenai Fjords",
+                "Kings Canyon",
+                "Kobuk Valley"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "mammoth cave",
-                "mesa verde",
-                "mount rainier"
+                "Mammoth Cave",
+                "Mesa Verde",
+                "Mount Rainier"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "saguaro",
-                "sequoia",
-                "shenandoah"
+                "Saguaro",
+                "Sequoia",
+                "Shenandoah"
             ]
         },
         {
             "name": "Starts with W",
             "items": [
-                "white sands",
-                "wind cave",
-                "wrangell\u2013st. elias"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "acadia",
-                "arches",
-                "denali",
-                "katmai"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "badlands",
-                "biscayne",
-                "congaree",
-                "wind cave",
-                "yosemite"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "crater lake",
-                "everglades",
-                "glacier bay",
-                "grand teton",
-                "great basin",
-                "haleakala\u00df",
-                "hot springs",
-                "isle royale",
-                "joshua tree",
-                "shenandoah",
-                "white sands"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "big bend",
-                "glacier",
-                "olympic",
-                "redwood",
-                "saguaro",
-                "sequoia"
+                "White Sands",
+                "Wind Cave",
+                "Wrangell-St. Elias"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Alaska National Parks",
+            "name": "Alaska",
             "items": [
-                "denali",
-                "gates of the arctic",
-                "glacier bay",
-                "katmai",
-                "kenai fjords",
-                "kobuk valley",
-                "lake clark",
-                "wrangell\u2013st. elias"
+                "Denali",
+                "Gates of the Arctic",
+                "Glacier Bay",
+                "Katmai",
+                "Kenai Fjords",
+                "Kobuk Valley",
+                "Lake Clark",
+                "Wrangell-St. Elias"
             ]
         },
         {
-            "name": "Utah National Parks",
+            "name": "Utah's Mighty Five",
             "items": [
-                "arches",
-                "bryce canyon",
-                "canyonlands",
-                "capitol reef",
-                "zion"
+                "Arches",
+                "Bryce Canyon",
+                "Canyonlands",
+                "Capitol Reef",
+                "Zion"
             ]
         },
         {
-            "name": "Volcanic National Parks",
+            "name": "California",
             "items": [
-                "crater lake",
-                "haleakal\u0101",
-                "hawaii volcanoes",
-                "katmai",
-                "lassen volcanic",
-                "mount rainier",
-                "yellowstone"
+                "Channel Islands",
+                "Death Valley",
+                "Joshua Tree",
+                "Kings Canyon",
+                "Lassen Volcanic",
+                "Pinnacles",
+                "Redwood",
+                "Sequoia",
+                "Yosemite"
             ]
         },
         {
-            "name": "Underground & Cave Parks",
+            "name": "Volcanic",
             "items": [
-                "carlsbad caverns",
-                "mammoth cave",
-                "wind cave"
+                "Crater Lake",
+                "Haleakalā",
+                "Hawaiʻi Volcanoes",
+                "Katmai",
+                "Lassen Volcanic",
+                "Mount Rainier",
+                "Yellowstone"
             ]
         },
         {
-            "name": "Coastal & Island Parks",
+            "name": "Caves",
             "items": [
-                "american samoa",
-                "biscayne",
-                "channel islands",
-                "dry tortugas",
-                "isle royale",
-                "olympic",
-                "redwood",
-                "virgin islands",
-                "voyageurs"
+                "Carlsbad Caverns",
+                "Mammoth Cave",
+                "Wind Cave"
             ]
         },
         {
-            "name": "California National Parks",
+            "name": "Has 'Canyon' in Its Name",
             "items": [
-                "channel islands",
-                "death valley",
-                "joshua tree",
-                "kings canyon",
-                "lassen volcanic",
-                "pinnacles",
-                "redwood",
-                "sequoia",
-                "yosemite"
+                "Black Canyon of the Gunnison",
+                "Bryce Canyon",
+                "Grand Canyon",
+                "Kings Canyon"
+            ]
+        },
+        {
+            "name": "Arizona",
+            "items": [
+                "Chiricahua",
+                "Grand Canyon",
+                "Petrified Forest",
+                "Saguaro"
+            ]
+        },
+        {
+            "name": "Colorado",
+            "items": [
+                "Black Canyon of the Gunnison",
+                "Great Sand Dunes",
+                "Mesa Verde",
+                "Rocky Mountain"
+            ]
+        },
+        {
+            "name": "Florida",
+            "items": [
+                "Biscayne",
+                "Dry Tortugas",
+                "Everglades"
+            ]
+        },
+        {
+            "name": "Has 'Mountain' in Its Name",
+            "items": [
+                "Great Smoky Mountains",
+                "Guadalupe Mountains",
+                "Rocky Mountain"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Haleakalā": [
+            "Haleakala"
+        ],
+        "Hawaiʻi Volcanoes": [
+            "Hawaii Volcanoes",
+            "Hawaii Volcanoes National Park"
+        ],
+        "Wrangell-St. Elias": [
+            "Wrangell-Saint Elias",
+            "Wrangell St Elias",
+            "Wrangell"
+        ],
+        "Great Smoky Mountains": [
+            "Great Smokies",
+            "Smoky Mountains",
+            "Smokies"
+        ],
+        "Rocky Mountain": [
+            "Rocky Mountains",
+            "Rockies"
+        ],
+        "Mount Rainier": [
+            "Rainier",
+            "Mt. Rainier"
+        ],
+        "Gateway Arch": [
+            "St. Louis Arch",
+            "Jefferson National Expansion Memorial"
+        ],
+        "Black Canyon of the Gunnison": [
+            "Black Canyon"
+        ],
+        "Gates of the Arctic": [
+            "Gates of Arctic"
+        ],
+        "Redwood": [
+            "Redwoods"
+        ],
+        "Glacier": [
+            "Glacier National Park"
+        ],
+        "Kings Canyon": [
+            "King's Canyon"
+        ],
+        "Virgin Islands": [
+            "US Virgin Islands"
+        ],
+        "American Samoa": [
+            "National Park of American Samoa"
+        ]
+    }
 }

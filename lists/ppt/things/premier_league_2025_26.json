@@ -1,0 +1,133 @@
+{
+  "category_name": "Premier League Clubs (2025-26 Season)",
+  "master_list": [
+    "Arsenal",
+    "Aston Villa",
+    "Bournemouth",
+    "Brentford",
+    "Brighton & Hove Albion",
+    "Burnley",
+    "Chelsea",
+    "Crystal Palace",
+    "Everton",
+    "Fulham",
+    "Leeds United",
+    "Liverpool",
+    "Manchester City",
+    "Manchester United",
+    "Newcastle United",
+    "Nottingham Forest",
+    "Sunderland",
+    "Tottenham Hotspur",
+    "West Ham United",
+    "Wolverhampton Wanderers"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "London Clubs",
+      "items": [
+        "Arsenal",
+        "Brentford",
+        "Chelsea",
+        "Crystal Palace",
+        "Fulham",
+        "Tottenham Hotspur",
+        "West Ham United"
+      ]
+    },
+    {
+      "name": "The Big Six",
+      "items": [
+        "Arsenal",
+        "Chelsea",
+        "Liverpool",
+        "Manchester City",
+        "Manchester United",
+        "Tottenham Hotspur"
+      ]
+    },
+    {
+      "name": "Have Won the Premier League",
+      "items": [
+        "Arsenal",
+        "Chelsea",
+        "Liverpool",
+        "Manchester City",
+        "Manchester United"
+      ]
+    },
+    {
+      "name": "Promoted for 2025-26",
+      "items": [
+        "Burnley",
+        "Leeds United",
+        "Sunderland"
+      ]
+    },
+    {
+      "name": "United in the Name",
+      "items": [
+        "Leeds United",
+        "Manchester United",
+        "Newcastle United",
+        "West Ham United"
+      ]
+    },
+    {
+      "name": "Clubs from the North West",
+      "items": [
+        "Burnley",
+        "Everton",
+        "Liverpool",
+        "Manchester City",
+        "Manchester United"
+      ]
+    }
+  ],
+  "aliases": {
+    "Aston Villa": [
+      "Villa"
+    ],
+    "Bournemouth": [
+      "AFC Bournemouth"
+    ],
+    "Brighton & Hove Albion": [
+      "Brighton",
+      "Brighton and Hove Albion"
+    ],
+    "Crystal Palace": [
+      "Palace"
+    ],
+    "Leeds United": [
+      "Leeds"
+    ],
+    "Manchester City": [
+      "Man City"
+    ],
+    "Manchester United": [
+      "Man United",
+      "Man Utd",
+      "Man U"
+    ],
+    "Newcastle United": [
+      "Newcastle"
+    ],
+    "Nottingham Forest": [
+      "Forest",
+      "Nott'm Forest"
+    ],
+    "Tottenham Hotspur": [
+      "Tottenham",
+      "Spurs"
+    ],
+    "West Ham United": [
+      "West Ham"
+    ],
+    "Wolverhampton Wanderers": [
+      "Wolves",
+      "Wolverhampton"
+    ]
+  },
+  "source": "https://www.premierleague.com/clubs"
+}

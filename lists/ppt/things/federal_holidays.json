@@ -1,0 +1,101 @@
+{
+  "category_name": "US Federal Holidays",
+  "master_list": [
+    "New Year's Day",
+    "Martin Luther King Jr. Day",
+    "Washington's Birthday",
+    "Memorial Day",
+    "Juneteenth",
+    "Independence Day",
+    "Labor Day",
+    "Columbus Day",
+    "Veterans Day",
+    "Thanksgiving",
+    "Christmas Day"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Always on a Monday",
+      "items": [
+        "Martin Luther King Jr. Day",
+        "Washington's Birthday",
+        "Memorial Day",
+        "Labor Day",
+        "Columbus Day"
+      ]
+    },
+    {
+      "name": "Same Date Every Year",
+      "items": [
+        "New Year's Day",
+        "Juneteenth",
+        "Independence Day",
+        "Veterans Day",
+        "Christmas Day"
+      ]
+    },
+    {
+      "name": "Honor a Specific Person",
+      "items": [
+        "Martin Luther King Jr. Day",
+        "Washington's Birthday",
+        "Columbus Day"
+      ]
+    },
+    {
+      "name": "Honor the Military",
+      "items": [
+        "Memorial Day",
+        "Veterans Day",
+        "Independence Day"
+      ]
+    },
+    {
+      "name": "Second Half of the Year",
+      "items": [
+        "Independence Day",
+        "Labor Day",
+        "Columbus Day",
+        "Veterans Day",
+        "Thanksgiving",
+        "Christmas Day"
+      ]
+    }
+  ],
+  "aliases": {
+    "New Year's Day": [
+      "New Year's",
+      "New Years"
+    ],
+    "Martin Luther King Jr. Day": [
+      "MLK Day",
+      "Martin Luther King Day"
+    ],
+    "Washington's Birthday": [
+      "Presidents Day",
+      "Presidents' Day"
+    ],
+    "Independence Day": [
+      "Fourth of July",
+      "July 4th",
+      "4th of July"
+    ],
+    "Columbus Day": [
+      "Indigenous Peoples' Day"
+    ],
+    "Thanksgiving": [
+      "Thanksgiving Day"
+    ],
+    "Christmas Day": [
+      "Christmas"
+    ],
+    "Juneteenth": [
+      "Juneteenth National Independence Day"
+    ],
+    "Veterans Day": [
+      "Armistice Day"
+    ]
+  },
+  "source": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+}

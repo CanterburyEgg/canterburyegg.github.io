@@ -1,0 +1,137 @@
+{
+  "category_name": "AKC's 20 Most Popular Dog Breeds (2025)",
+  "master_list": [
+    "French Bulldog",
+    "Labrador Retriever",
+    "Golden Retriever",
+    "German Shepherd",
+    "Dachshund",
+    "Poodle",
+    "Beagle",
+    "Rottweiler",
+    "German Shorthaired Pointer",
+    "Bulldog",
+    "Cane Corso",
+    "Cavalier King Charles Spaniel",
+    "Yorkshire Terrier",
+    "Australian Shepherd",
+    "Doberman Pinscher",
+    "Pembroke Welsh Corgi",
+    "Miniature Schnauzer",
+    "Boxer",
+    "Pomeranian",
+    "Bernese Mountain Dog"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "The Top 5",
+      "items": [
+        "French Bulldog",
+        "Labrador Retriever",
+        "Golden Retriever",
+        "German Shepherd",
+        "Dachshund"
+      ]
+    },
+    {
+      "name": "Working Group",
+      "items": [
+        "Rottweiler",
+        "Cane Corso",
+        "Doberman Pinscher",
+        "Boxer",
+        "Bernese Mountain Dog"
+      ]
+    },
+    {
+      "name": "Herding Group",
+      "items": [
+        "German Shepherd",
+        "Australian Shepherd",
+        "Pembroke Welsh Corgi"
+      ]
+    },
+    {
+      "name": "Toy Group",
+      "items": [
+        "Cavalier King Charles Spaniel",
+        "Yorkshire Terrier",
+        "Pomeranian"
+      ]
+    },
+    {
+      "name": "Sporting Group",
+      "items": [
+        "Labrador Retriever",
+        "Golden Retriever",
+        "German Shorthaired Pointer"
+      ]
+    },
+    {
+      "name": "Bred in Germany",
+      "items": [
+        "German Shepherd",
+        "Dachshund",
+        "Rottweiler",
+        "German Shorthaired Pointer",
+        "Doberman Pinscher",
+        "Miniature Schnauzer",
+        "Boxer"
+      ]
+    }
+  ],
+  "aliases": {
+    "Labrador Retriever": [
+      "Labrador",
+      "Lab"
+    ],
+    "Golden Retriever": [
+      "Golden"
+    ],
+    "German Shepherd": [
+      "German Shepherd Dog",
+      "Alsatian"
+    ],
+    "French Bulldog": [
+      "Frenchie"
+    ],
+    "Yorkshire Terrier": [
+      "Yorkie"
+    ],
+    "Doberman Pinscher": [
+      "Doberman"
+    ],
+    "Pembroke Welsh Corgi": [
+      "Corgi",
+      "Welsh Corgi"
+    ],
+    "Cavalier King Charles Spaniel": [
+      "Cavalier",
+      "King Charles Spaniel"
+    ],
+    "Pomeranian": [
+      "Pom"
+    ],
+    "Bernese Mountain Dog": [
+      "Bernese"
+    ],
+    "German Shorthaired Pointer": [
+      "Shorthaired Pointer",
+      "GSP"
+    ],
+    "Miniature Schnauzer": [
+      "Schnauzer"
+    ],
+    "Bulldog": [
+      "English Bulldog"
+    ],
+    "Australian Shepherd": [
+      "Aussie"
+    ],
+    "Dachshund": [
+      "Wiener Dog"
+    ]
+  },
+  "source": "https://www.akc.org/most-popular-breeds/"
+}

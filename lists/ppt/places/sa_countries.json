@@ -1,71 +1,73 @@
 {
     "category_name": "South American Countries",
+    "source": "https://en.wikipedia.org/wiki/South_America",
     "master_list": [
-        "argentina",
-        "bolivia",
-        "brazil",
-        "chile",
-        "colombia",
-        "ecuador",
-        "guyana",
-        "paraguay",
-        "peru",
-        "suriname",
-        "uruguay",
-        "venezuela"
+        "Argentina",
+        "Bolivia",
+        "Brazil",
+        "Chile",
+        "Colombia",
+        "Ecuador",
+        "Guyana",
+        "Paraguay",
+        "Peru",
+        "Suriname",
+        "Uruguay",
+        "Venezuela"
     ],
-    "auto_subsets": [
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "bolivia",
-                "ecuador",
-                "uruguay"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "colombia",
-                "paraguay",
-                "suriname"
-            ]
-        }
-    ],
+    "auto_subsets": [],
     "manual_subsets": [
         {
-            "name": "Andean Community Members",
+            "name": "Andean Community",
             "items": [
-                "bolivia",
-                "colombia",
-                "ecuador",
-                "peru"
+                "Bolivia",
+                "Colombia",
+                "Ecuador",
+                "Peru"
             ]
         },
         {
-            "name": "The Southern Cone",
+            "name": "Southern Cone",
             "items": [
-                "argentina",
-                "chile",
-                "paraguay",
-                "uruguay"
+                "Argentina",
+                "Chile",
+                "Paraguay",
+                "Uruguay"
             ]
         },
         {
-            "name": "Non-Spanish Speaking Nations",
+            "name": "Not Spanish-Speaking",
             "items": [
-                "brazil",
-                "guyana",
-                "suriname"
+                "Brazil",
+                "Guyana",
+                "Suriname"
             ]
         },
         {
-            "name": "The Guianas Region",
+            "name": "Pacific Coast",
             "items": [
-                "guyana",
-                "suriname",
-                "venezuela"
+                "Chile",
+                "Colombia",
+                "Ecuador",
+                "Peru"
+            ]
+        },
+        {
+            "name": "Won the Men's World Cup",
+            "items": [
+                "Argentina",
+                "Brazil",
+                "Uruguay"
+            ]
+        },
+        {
+            "name": "Crossed by the Equator",
+            "items": [
+                "Brazil",
+                "Colombia",
+                "Ecuador"
             ]
         }
-    ]
+    ],
+    "aliases": {}
 }

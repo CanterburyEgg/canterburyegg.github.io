@@ -1,295 +1,303 @@
 {
     "category_name": "European Countries",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Europe",
     "master_list": [
-        "albania",
-        "andorra",
-        "austria",
-        "belarus",
-        "belgium",
-        "bosnia and herzegovina",
-        "bulgaria",
-        "croatia",
-        "cyprus",
-        "czechia",
-        "denmark",
-        "estonia",
-        "finland",
-        "france",
-        "germany",
-        "greece",
-        "hungary",
-        "iceland",
-        "ireland",
-        "italy",
-        "kosovo",
-        "latvia",
-        "liechtenstein",
-        "lithuania",
-        "luxembourg",
-        "malta",
-        "moldova",
-        "monaco",
-        "montenegro",
-        "netherlands",
-        "north macedonia",
-        "norway",
-        "poland",
-        "portugal",
-        "romania",
-        "russia",
-        "san marino",
-        "serbia",
-        "slovakia",
-        "slovenia",
-        "spain",
-        "sweden",
-        "switzerland",
-        "turkey",
-        "ukraine",
-        "united kingdom",
-        "vatican city"
+        "Albania",
+        "Andorra",
+        "Armenia",
+        "Austria",
+        "Azerbaijan",
+        "Belarus",
+        "Belgium",
+        "Bosnia and Herzegovina",
+        "Bulgaria",
+        "Croatia",
+        "Cyprus",
+        "Czechia",
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Georgia",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Iceland",
+        "Ireland",
+        "Italy",
+        "Kazakhstan",
+        "Kosovo",
+        "Latvia",
+        "Liechtenstein",
+        "Lithuania",
+        "Luxembourg",
+        "Malta",
+        "Moldova",
+        "Monaco",
+        "Montenegro",
+        "Netherlands",
+        "North Macedonia",
+        "Norway",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Russia",
+        "San Marino",
+        "Serbia",
+        "Slovakia",
+        "Slovenia",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "Turkey",
+        "Ukraine",
+        "United Kingdom",
+        "Vatican City"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "albania",
-                "andorra",
-                "austria"
+                "Albania",
+                "Andorra",
+                "Armenia",
+                "Austria",
+                "Azerbaijan"
             ]
         },
         {
             "name": "Starts with B",
             "items": [
-                "belarus",
-                "belgium",
-                "bosnia and herzegovina",
-                "bulgaria"
+                "Belarus",
+                "Belgium",
+                "Bosnia and Herzegovina",
+                "Bulgaria"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "croatia",
-                "cyprus",
-                "czechia"
+                "Croatia",
+                "Cyprus",
+                "Czechia"
+            ]
+        },
+        {
+            "name": "Starts with G",
+            "items": [
+                "Georgia",
+                "Germany",
+                "Greece"
             ]
         },
         {
             "name": "Starts with I",
             "items": [
-                "iceland",
-                "ireland",
-                "italy"
+                "Iceland",
+                "Ireland",
+                "Italy"
             ]
         },
         {
             "name": "Starts with L",
             "items": [
-                "latvia",
-                "liechtenstein",
-                "lithuania",
-                "luxembourg"
+                "Latvia",
+                "Liechtenstein",
+                "Lithuania",
+                "Luxembourg"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "malta",
-                "moldova",
-                "monaco",
-                "montenegro"
+                "Malta",
+                "Moldova",
+                "Monaco",
+                "Montenegro"
             ]
         },
         {
             "name": "Starts with N",
             "items": [
-                "netherlands",
-                "north macedonia",
-                "norway"
+                "Netherlands",
+                "North Macedonia",
+                "Norway"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "san marino",
-                "serbia",
-                "slovakia",
-                "slovenia",
-                "spain",
-                "sweden",
-                "switzerland"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "albania",
-                "andorra",
-                "austria",
-                "belarus",
-                "belgium",
-                "croatia",
-                "czechia",
-                "denmark",
-                "estonia",
-                "finland",
-                "germany",
-                "hungary",
-                "iceland",
-                "ireland",
-                "moldova",
-                "romania",
-                "ukraine"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "bulgaria",
-                "portugal",
-                "slovakia",
-                "slovenia"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "cyprus",
-                "france",
-                "greece",
-                "kosovo",
-                "latvia",
-                "monaco",
-                "norway",
-                "poland",
-                "russia",
-                "serbia",
-                "sweden",
-                "turkey"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "italy",
-                "malta",
-                "spain"
+                "San Marino",
+                "Serbia",
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden",
+                "Switzerland"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Non-EU European Nations",
+            "name": "EU Members",
             "items": [
-                "albania",
-                "andorra",
-                "belarus",
-                "bosnia and herzegovina",
-                "iceland",
-                "kosovo",
-                "liechtenstein",
-                "moldova",
-                "monaco",
-                "montenegro",
-                "north macedonia",
-                "norway",
-                "russia",
-                "san marino",
-                "serbia",
-                "switzerland",
-                "turkey",
-                "ukraine",
-                "united kingdom",
-                "vatican city"
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Czechia",
+                "Denmark",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Hungary",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Poland",
+                "Portugal",
+                "Romania",
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden"
             ]
         },
         {
-            "name": "EU Member States",
+            "name": "Microstates",
             "items": [
-                "austria",
-                "belgium",
-                "bulgaria",
-                "croatia",
-                "cyprus",
-                "czechia",
-                "denmark",
-                "estonia",
-                "finland",
-                "france",
-                "germany",
-                "greece",
-                "hungary",
-                "ireland",
-                "italy",
-                "latvia",
-                "lithuania",
-                "luxembourg",
-                "malta",
-                "netherlands",
-                "poland",
-                "portugal",
-                "romania",
-                "slovakia",
-                "slovenia",
-                "spain",
-                "sweden"
+                "Andorra",
+                "Liechtenstein",
+                "Malta",
+                "Monaco",
+                "San Marino",
+                "Vatican City"
             ]
         },
         {
-            "name": "Official English Status",
+            "name": "Landlocked",
             "items": [
-                "ireland",
-                "malta",
-                "united kingdom"
+                "Andorra",
+                "Austria",
+                "Belarus",
+                "Czechia",
+                "Hungary",
+                "Kosovo",
+                "Liechtenstein",
+                "Luxembourg",
+                "Moldova",
+                "North Macedonia",
+                "San Marino",
+                "Serbia",
+                "Slovakia",
+                "Switzerland",
+                "Vatican City"
             ]
         },
         {
-            "name": "European Microstates",
+            "name": "The Balkans",
             "items": [
-                "andorra",
-                "liechtenstein",
-                "monaco",
-                "san marino",
-                "vatican city",
-                "malta"
+                "Albania",
+                "Bosnia and Herzegovina",
+                "Bulgaria",
+                "Croatia",
+                "Greece",
+                "Kosovo",
+                "Montenegro",
+                "North Macedonia",
+                "Serbia"
             ]
         },
         {
-            "name": "Landlocked European Nations",
+            "name": "Nordic Countries",
             "items": [
-                "andorra",
-                "austria",
-                "belarus",
-                "czechia",
-                "hungary",
-                "kosovo",
-                "liechtenstein",
-                "luxembourg",
-                "moldova",
-                "north macedonia",
-                "san marino",
-                "serbia",
-                "slovakia",
-                "switzerland",
-                "vatican city"
+                "Denmark",
+                "Finland",
+                "Iceland",
+                "Norway",
+                "Sweden"
             ]
         },
         {
-            "name": "The Balkan Peninsula",
+            "name": "Former Soviet Republics",
             "items": [
-                "albania",
-                "bosnia and herzegovina",
-                "bulgaria",
-                "croatia",
-                "greece",
-                "kosovo",
-                "montenegro",
-                "north macedonia",
-                "romania",
-                "serbia",
-                "slovenia"
+                "Armenia",
+                "Azerbaijan",
+                "Belarus",
+                "Estonia",
+                "Georgia",
+                "Kazakhstan",
+                "Latvia",
+                "Lithuania",
+                "Moldova",
+                "Russia",
+                "Ukraine"
+            ]
+        },
+        {
+            "name": "Former Yugoslavia",
+            "items": [
+                "Bosnia and Herzegovina",
+                "Croatia",
+                "Kosovo",
+                "Montenegro",
+                "North Macedonia",
+                "Serbia",
+                "Slovenia"
+            ]
+        },
+        {
+            "name": "Often Counted in Both Europe and Asia",
+            "items": [
+                "Armenia",
+                "Azerbaijan",
+                "Cyprus",
+                "Georgia",
+                "Kazakhstan",
+                "Russia",
+                "Turkey"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Bosnia and Herzegovina": [
+            "Bosnia"
+        ],
+        "Czechia": [
+            "Czech Republic"
+        ],
+        "Ireland": [
+            "Republic of Ireland",
+            "Eire"
+        ],
+        "Netherlands": [
+            "Holland",
+            "The Netherlands"
+        ],
+        "North Macedonia": [
+            "Macedonia"
+        ],
+        "Russia": [
+            "Russian Federation"
+        ],
+        "Turkey": [
+            "Türkiye"
+        ],
+        "United Kingdom": [
+            "UK",
+            "Britain",
+            "Great Britain"
+        ],
+        "Vatican City": [
+            "Vatican",
+            "Holy See"
+        ]
+    }
 }

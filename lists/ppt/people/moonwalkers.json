@@ -1,60 +1,105 @@
 {
-    "category_name": "Moonwalkers",
-    "master_list": [
+  "category_name": "Moonwalkers (Apollo Astronauts Who Walked on the Moon)",
+  "source": "https://www.nasa.gov/history/apollo-moonwalkers/",
+  "master_list": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Pete Conrad",
+    "Alan Bean",
+    "Alan Shepard",
+    "Ed Mitchell",
+    "David Scott",
+    "James Irwin",
+    "Charles Duke",
+    "Eugene Cernan",
+    "John Young",
+    "Harrison Schmitt"
+  ],
+  "aliases": {
+    "Pete Conrad": [
+      "Charles Conrad"
+    ],
+    "Ed Mitchell": [
+      "Edgar Mitchell"
+    ],
+    "Charles Duke": [
+      "Charlie Duke"
+    ],
+    "Eugene Cernan": [
+      "Gene Cernan"
+    ],
+    "James Irwin": [
+      "Jim Irwin"
+    ],
+    "Harrison Schmitt": [
+      "Jack Schmitt"
+    ],
+    "Buzz Aldrin": [
+      "Edwin Aldrin"
+    ],
+    "David Scott": [
+      "Dave Scott"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Last Name Starts with S",
+      "count": 3,
+      "items": [
+        "Harrison Schmitt",
+        "David Scott",
+        "Alan Shepard"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Mission Commanders",
+      "count": 6,
+      "items": [
+        "Neil Armstrong",
+        "Pete Conrad",
+        "Alan Shepard",
+        "David Scott",
+        "John Young",
+        "Eugene Cernan"
+      ]
+    },
+    {
+      "name": "Lunar Module Pilots",
+      "count": 6,
+      "items": [
+        "Buzz Aldrin",
+        "Alan Bean",
+        "Ed Mitchell",
+        "James Irwin",
+        "Charles Duke",
+        "Harrison Schmitt"
+      ]
+    },
+    {
+      "name": "Apollo 11-14 Landings",
+      "count": 6,
+      "items": [
         "Neil Armstrong",
         "Buzz Aldrin",
         "Pete Conrad",
         "Alan Bean",
         "Alan Shepard",
-        "Ed Mitchell",
+        "Ed Mitchell"
+      ]
+    },
+    {
+      "name": "Apollo 15-17 Landings",
+      "count": 6,
+      "items": [
         "David Scott",
         "James Irwin",
+        "John Young",
         "Charles Duke",
         "Eugene Cernan",
-        "John Young",
         "Harrison Schmitt"
-    ],
-    "auto_subsets": [
-        {
-            "name": "Last Name Starts with S",
-            "items": [
-                "Harrison Schmitt",
-                "David Scott",
-                "Alan Shepard"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "Apollo 11-14 Landings",
-            "items": [
-                "Alan Bean",
-                "Alan Shepard",
-                "Buzz Aldrin",
-                "Ed Mitchell",
-                "Neil Armstrong",
-                "Pete Conrad"
-            ]
-        },
-        {
-            "name": "Apollo 15-17 Landings",
-            "items": [
-                "Charles Duke",
-                "David Scott",
-                "Eugene Cernan",
-                "Harrison Schmitt",
-                "James Irwin",
-                "John Young"
-            ]
-        },
-        {
-            "name": "Still Living (as of 2026)",
-            "items": [
-                "Buzz Aldrin",
-                "Charles Duke",
-                "David Scott",
-                "Harrison Schmitt"
-            ]
-        }
-    ]
+      ]
+    }
+  ]
 }

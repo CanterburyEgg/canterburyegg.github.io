@@ -1,0 +1,142 @@
+{
+  "category_name": "NBA Finals MVPs",
+  "source": "https://www.nba.com/history/finals/mvp",
+  "master_list": [
+    "Jerry West",
+    "Willis Reed",
+    "Kareem Abdul-Jabbar",
+    "Wilt Chamberlain",
+    "John Havlicek",
+    "Rick Barry",
+    "Jo Jo White",
+    "Bill Walton",
+    "Wes Unseld",
+    "Dennis Johnson",
+    "Magic Johnson",
+    "Cedric Maxwell",
+    "Moses Malone",
+    "Larry Bird",
+    "James Worthy",
+    "Joe Dumars",
+    "Isiah Thomas",
+    "Michael Jordan",
+    "Hakeem Olajuwon",
+    "Tim Duncan",
+    "Shaquille O'Neal",
+    "Chauncey Billups",
+    "Dwyane Wade",
+    "Tony Parker",
+    "Paul Pierce",
+    "Kobe Bryant",
+    "Dirk Nowitzki",
+    "LeBron James",
+    "Kawhi Leonard",
+    "Andre Iguodala",
+    "Kevin Durant",
+    "Giannis Antetokounmpo",
+    "Stephen Curry",
+    "Nikola Jokić",
+    "Jaylen Brown",
+    "Shai Gilgeous-Alexander",
+    "Jalen Brunson"
+  ],
+  "aliases": {
+    "Kareem Abdul-Jabbar": [
+      "Lew Alcindor",
+      "Kareem"
+    ],
+    "Magic Johnson": [
+      "Magic",
+      "Earvin Johnson"
+    ],
+    "Shaquille O'Neal": [
+      "Shaq"
+    ],
+    "Jo Jo White": [
+      "JoJo White"
+    ],
+    "Dwyane Wade": [
+      "Dwayne Wade"
+    ],
+    "Nikola Jokić": [
+      "Nikola Jokic"
+    ],
+    "Shai Gilgeous-Alexander": [
+      "SGA"
+    ],
+    "Giannis Antetokounmpo": [
+      "Giannis"
+    ],
+    "Stephen Curry": [
+      "Steph Curry"
+    ],
+    "Isiah Thomas": [
+      "Isaiah Thomas"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Won More Than Once",
+      "count": 12,
+      "items": [
+        "Willis Reed",
+        "Kareem Abdul-Jabbar",
+        "Magic Johnson",
+        "Larry Bird",
+        "Michael Jordan",
+        "Hakeem Olajuwon",
+        "Tim Duncan",
+        "Shaquille O'Neal",
+        "Kobe Bryant",
+        "LeBron James",
+        "Kawhi Leonard",
+        "Kevin Durant"
+      ]
+    },
+    {
+      "name": "Celtics",
+      "count": 6,
+      "items": [
+        "John Havlicek",
+        "Jo Jo White",
+        "Cedric Maxwell",
+        "Larry Bird",
+        "Paul Pierce",
+        "Jaylen Brown"
+      ]
+    },
+    {
+      "name": "Lakers",
+      "count": 8,
+      "items": [
+        "Jerry West",
+        "Wilt Chamberlain",
+        "Magic Johnson",
+        "Kareem Abdul-Jabbar",
+        "James Worthy",
+        "Shaquille O'Neal",
+        "Kobe Bryant",
+        "LeBron James"
+      ]
+    },
+    {
+      "name": "Pistons",
+      "count": 3,
+      "items": [
+        "Joe Dumars",
+        "Isiah Thomas",
+        "Chauncey Billups"
+      ]
+    },
+    {
+      "name": "Spurs",
+      "count": 3,
+      "items": [
+        "Tim Duncan",
+        "Tony Parker",
+        "Kawhi Leonard"
+      ]
+    }
+  ]
+}

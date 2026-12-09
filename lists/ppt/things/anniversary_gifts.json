@@ -1,185 +1,139 @@
 {
-    "category_name": "Traditional Anniversary Gifts",
-    "master_list": [
-        "paper",
-        "cotton",
-        "leather",
-        "fruit",
-        "flowers",
-        "wood",
-        "iron",
-        "wool",
-        "copper",
-        "bronze",
-        "pottery",
-        "tin",
-        "aluminum",
-        "steel",
-        "silk",
-        "lace",
-        "ivory",
-        "crystal",
-        "porcelain",
-        "silver",
-        "pearl",
-        "coral",
-        "ruby",
-        "sapphire",
-        "gold",
-        "emerald",
-        "diamond"
+  "category_name": "Traditional Anniversary Gifts",
+  "master_list": [
+    "Paper",
+    "Cotton",
+    "Leather",
+    "Fruit",
+    "Flowers",
+    "Linen",
+    "Wood",
+    "Iron",
+    "Wool",
+    "Copper",
+    "Bronze",
+    "Pottery",
+    "Tin",
+    "Aluminum",
+    "Steel",
+    "Silk",
+    "Lace",
+    "Ivory",
+    "Crystal",
+    "China",
+    "Silver",
+    "Pearl",
+    "Coral",
+    "Ruby",
+    "Sapphire",
+    "Gold",
+    "Emerald",
+    "Diamond"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with C",
+      "items": [
+        "China",
+        "Copper",
+        "Coral",
+        "Cotton",
+        "Crystal"
+      ]
+    },
+    {
+      "name": "Starts with S",
+      "items": [
+        "Sapphire",
+        "Silk",
+        "Silver",
+        "Steel"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Metals",
+      "items": [
+        "Iron",
+        "Copper",
+        "Bronze",
+        "Tin",
+        "Aluminum",
+        "Steel",
+        "Silver",
+        "Gold"
+      ]
+    },
+    {
+      "name": "Gemstones",
+      "items": [
+        "Ruby",
+        "Sapphire",
+        "Emerald",
+        "Diamond"
+      ]
+    },
+    {
+      "name": "Fabrics and Textiles",
+      "items": [
+        "Cotton",
+        "Linen",
+        "Wool",
+        "Silk",
+        "Lace"
+      ]
+    },
+    {
+      "name": "Animal Products",
+      "items": [
+        "Leather",
+        "Wool",
+        "Silk",
+        "Ivory",
+        "Pearl",
+        "Coral"
+      ]
+    },
+    {
+      "name": "First Five Years",
+      "items": [
+        "Paper",
+        "Cotton",
+        "Leather",
+        "Fruit",
+        "Flowers",
+        "Linen",
+        "Wood"
+      ]
+    },
+    {
+      "name": "Milestones (25th and Up)",
+      "items": [
+        "Silver",
+        "Pearl",
+        "Coral",
+        "Ruby",
+        "Sapphire",
+        "Gold",
+        "Emerald",
+        "Diamond"
+      ]
+    }
+  ],
+  "aliases": {
+    "China": [
+      "Porcelain"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with P",
-            "items": [
-                "paper",
-                "pearl",
-                "porcelain",
-                "pottery"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "copper",
-                "coral",
-                "cotton",
-                "crystal"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "sapphire",
-                "silk",
-                "silver",
-                "steel"
-            ]
-        },
-        {
-            "name": "Ends with r",
-            "items": [
-                "copper",
-                "leather",
-                "paper",
-                "silver"
-            ]
-        },
-        {
-            "name": "Ends with n",
-            "items": [
-                "cotton",
-                "iron",
-                "porcelain",
-                "tin"
-            ]
-        },
-        {
-            "name": "Ends with d",
-            "items": [
-                "diamond",
-                "emerald",
-                "gold",
-                "wood"
-            ]
-        },
-        {
-            "name": "Ends with l",
-            "items": [
-                "coral",
-                "crystal",
-                "pearl",
-                "steel",
-                "wool"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "coral",
-                "fruit",
-                "ivory",
-                "paper",
-                "pearl",
-                "steel"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "bronze",
-                "copper",
-                "cotton",
-                "silver"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "crystal",
-                "diamond",
-                "emerald",
-                "flowers",
-                "leather",
-                "pottery"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "gold",
-                "iron",
-                "lace",
-                "ruby",
-                "silk",
-                "wood",
-                "wool"
-            ]
-        }
+    "Aluminum": [
+      "Aluminium"
     ],
-    "manual_subsets": [
-        {
-            "name": "Metals",
-            "items": [
-                "iron",
-                "copper",
-                "bronze",
-                "tin",
-                "aluminum",
-                "steel",
-                "silver",
-                "gold"
-            ]
-        },
-        {
-            "name": "Gemstones",
-            "items": [
-                "ruby",
-                "sapphire",
-                "emerald",
-                "diamond"
-            ]
-        },
-        {
-            "name": "Fabrics and Textiles",
-            "items": [
-                "cotton",
-                "wool",
-                "silk",
-                "lace"
-            ]
-        },
-        {
-            "name": "Animal Products",
-            "items": [
-                "leather",
-                "wool",
-                "silk",
-                "ivory",
-                "pearl",
-                "coral"
-            ]
-        }
+    "Pottery": [
+      "Willow"
+    ],
+    "Fruit": [
+      "Fruits"
     ]
+  },
+  "source": "https://www.emilypost.com/advice/traditional-and-modern-anniversary-gift-list"
 }

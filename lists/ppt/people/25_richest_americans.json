@@ -1,175 +1,198 @@
 {
-    "category_name": "25 Richest Americans",
-    "master_list": [
-        "Elon Musk",
-        "Larry Ellison",
-        "Mark Zuckerberg",
-        "Jeff Bezos",
-        "Larry Page",
-        "Sergey Brin",
-        "Steve Ballmer",
-        "Jensen Huang",
-        "Warren Buffett",
-        "Michael Dell",
-        "Rob Walton",
-        "Jim Walton",
-        "Michael Bloomberg",
-        "Bil Gates",
-        "Alice Walton",
-        "Julia Koch",
-        "Charles Koch",
-        "Thomas Peterffy",
-        "Jeff Yass",
-        "Stephen A. Schwarzman",
-        "Ken Griffin",
+  "category_name": "Forbes 400: Top 25 Richest Americans (2026)",
+  "source": "https://www.forbes.com/forbes-400/",
+  "master_list": [
+    "Elon Musk",
+    "Jeff Bezos",
+    "Larry Page",
+    "Michael Dell",
+    "Sergey Brin",
+    "Mark Zuckerberg",
+    "Larry Ellison",
+    "Jensen Huang",
+    "Steve Ballmer",
+    "Warren Buffett",
+    "Rob Walton",
+    "Jim Walton",
+    "Alice Walton",
+    "Bill Gates",
+    "Thomas Peterffy",
+    "Michael Bloomberg",
+    "Julia Koch",
+    "Jeff Yass",
+    "Charles Koch",
+    "Ken Griffin",
+    "Jacqueline Mars",
+    "John Mars",
+    "Stephen Schwarzman",
+    "Lukas Walton",
+    "Abigail Johnson"
+  ],
+  "aliases": {
+    "Stephen Schwarzman": [
+      "Steve Schwarzman",
+      "Stephen A. Schwarzman"
+    ],
+    "Michael Bloomberg": [
+      "Mike Bloomberg"
+    ],
+    "Abigail Johnson": [
+      "Abby Johnson"
+    ],
+    "Jacqueline Mars": [
+      "Jackie Mars"
+    ],
+    "Ken Griffin": [
+      "Kenneth Griffin"
+    ],
+    "Rob Walton": [
+      "S. Robson Walton",
+      "Robson Walton"
+    ],
+    "Jim Walton": [
+      "James Walton"
+    ],
+    "Elon Musk": [
+      "Musk"
+    ],
+    "Jeff Bezos": [
+      "Bezos"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Last Name Starts with M",
+      "count": 3,
+      "items": [
         "Jacqueline Mars",
         "John Mars",
+        "Elon Musk"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 7,
+      "items": [
+        "Jeff Bezos",
+        "Jensen Huang",
+        "Julia Koch",
+        "Jacqueline Mars",
+        "John Mars",
+        "Jim Walton",
+        "Jeff Yass"
+      ]
+    },
+    {
+      "name": "Last Name Starts with B",
+      "count": 5,
+      "items": [
+        "Steve Ballmer",
+        "Jeff Bezos",
+        "Michael Bloomberg",
+        "Sergey Brin",
+        "Warren Buffett"
+      ]
+    },
+    {
+      "name": "First Name Starts with L",
+      "count": 3,
+      "items": [
+        "Larry Ellison",
+        "Larry Page",
+        "Lukas Walton"
+      ]
+    },
+    {
+      "name": "First Name Starts with M",
+      "count": 3,
+      "items": [
+        "Michael Bloomberg",
+        "Michael Dell",
+        "Mark Zuckerberg"
+      ]
+    },
+    {
+      "name": "First Name Starts with S",
+      "count": 3,
+      "items": [
+        "Steve Ballmer",
+        "Sergey Brin",
+        "Stephen Schwarzman"
+      ]
+    },
+    {
+      "name": "Last Name Starts with W",
+      "count": 4,
+      "items": [
+        "Rob Walton",
+        "Jim Walton",
+        "Alice Walton",
+        "Lukas Walton"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Tech Founders",
+      "count": 9,
+      "items": [
+        "Elon Musk",
+        "Jeff Bezos",
+        "Larry Page",
+        "Michael Dell",
+        "Sergey Brin",
+        "Mark Zuckerberg",
+        "Larry Ellison",
+        "Jensen Huang",
+        "Bill Gates"
+      ]
+    },
+    {
+      "name": "Finance & Investing",
+      "count": 6,
+      "items": [
+        "Warren Buffett",
+        "Thomas Peterffy",
+        "Jeff Yass",
+        "Ken Griffin",
+        "Stephen Schwarzman",
+        "Abigail Johnson"
+      ]
+    },
+    {
+      "name": "The Walton Family",
+      "count": 4,
+      "items": [
+        "Rob Walton",
+        "Jim Walton",
+        "Alice Walton",
+        "Lukas Walton"
+      ]
+    },
+    {
+      "name": "Women on the List",
+      "count": 4,
+      "items": [
+        "Alice Walton",
+        "Julia Koch",
+        "Jacqueline Mars",
+        "Abigail Johnson"
+      ]
+    },
+    {
+      "name": "Family Fortunes (Walmart, Koch, Mars, Fidelity)",
+      "count": 9,
+      "items": [
+        "Rob Walton",
+        "Jim Walton",
+        "Alice Walton",
         "Lukas Walton",
-        "Miriam Adelson"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with L",
-            "items": [
-                "Larry Ellison",
-                "Larry Page",
-                "Lukas Walton"
-            ]
-        },
-        {
-            "name": "First Name Starts with M",
-            "items": [
-                "Miriam Adelson",
-                "Michael Bloomberg",
-                "Michael Dell",
-                "Mark Zuckerberg"
-            ]
-        },
-        {
-            "name": "First Name Starts with J",
-            "items": [
-                "Jeff Bezos",
-                "Jensen Huang",
-                "Julia Koch",
-                "Jacqueline Mars",
-                "John Mars",
-                "Jim Walton",
-                "Jeff Yass"
-            ]
-        },
-        {
-            "name": "First Name Starts with S",
-            "items": [
-                "Steve Ballmer",
-                "Sergey Brin",
-                "Stephen A. Schwarzman"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "Jacqueline Mars",
-                "John Mars",
-                "Elon Musk"
-            ]
-        },
-        {
-            "name": "Last Name Starts with B",
-            "items": [
-                "Steve Ballmer",
-                "Jeff Bezos",
-                "Michael Bloomberg",
-                "Sergey Brin",
-                "Warren Buffett"
-            ]
-        },
-        {
-            "name": "Last Name Starts with W",
-            "items": [
-                "Rob Walton",
-                "Jim Walton",
-                "Alice Walton",
-                "Lukas Walton"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "Technology Founders",
-            "items": [
-                "Bill Gates",
-                "Elon Musk",
-                "Jeff Bezos",
-                "Jensen Huang",
-                "Larry Ellison",
-                "Larry Page",
-                "Mark Zuckerberg",
-                "Michael Dell",
-                "Sergey Brin"
-            ]
-        },
-        {
-            "name": "Finance & Investments",
-            "items": [
-                "Ken Griffin",
-                "Stephen A. Schwarzman",
-                "Thomas Peterffy",
-                "Warren Buffett",
-                "Jeff Yass"
-            ]
-        },
-        {
-            "name": "The Walton Family",
-            "items": [
-                "Alice Walton",
-                "Jim Walton",
-                "Lukas Walton",
-                "Rob Walton"
-            ]
-        },
-        {
-            "name": "Women on the List",
-            "items": [
-                "Alice Walton",
-                "Jacqueline Mars",
-                "Julia Koch",
-                "Miriam Adelson"
-            ]
-        },
-        {
-            "name": "Self-Made",
-            "items": [
-                "Bill Gates",
-                "Elon Musk",
-                "Jeff Bezos",
-                "Jeff Yass",
-                "Jensen Huang",
-                "Ken Griffin",
-                "Larry Ellison",
-                "Larry Page",
-                "Mark Zuckerberg",
-                "Michael Bloomberg",
-                "Michael Dell",
-                "Sergey Brin",
-                "Steve Ballmer",
-                "Stephen A. Schwarzman",
-                "Thomas Peterffy",
-                "Warren Buffett"
-            ]
-        },
-        {
-            "name": "Inherited Wealth",
-            "items": [
-                "Alice Walton",
-                "Charles Koch",
-                "Jacqueline Mars",
-                "Jim Walton",
-                "John Mars",
-                "Julia Koch",
-                "Lukas Walton",
-                "Miriam Adelson",
-                "Rob Walton"
-            ]
-        }
-    ]
+        "Julia Koch",
+        "Charles Koch",
+        "Jacqueline Mars",
+        "John Mars",
+        "Abigail Johnson"
+      ]
+    }
+  ]
 }

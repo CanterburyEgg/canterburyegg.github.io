@@ -1,0 +1,109 @@
+{
+  "category_name": "Modern Birthstones",
+  "master_list": [
+    "Garnet",
+    "Amethyst",
+    "Aquamarine",
+    "Bloodstone",
+    "Diamond",
+    "Emerald",
+    "Pearl",
+    "Moonstone",
+    "Alexandrite",
+    "Ruby",
+    "Peridot",
+    "Spinel",
+    "Sardonyx",
+    "Sapphire",
+    "Opal",
+    "Tourmaline",
+    "Topaz",
+    "Citrine",
+    "Turquoise",
+    "Tanzanite",
+    "Zircon"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "The Main Birthstone for Each Month",
+      "items": [
+        "Garnet",
+        "Amethyst",
+        "Aquamarine",
+        "Diamond",
+        "Emerald",
+        "Pearl",
+        "Ruby",
+        "Peridot",
+        "Sapphire",
+        "Opal",
+        "Topaz",
+        "Turquoise"
+      ]
+    },
+    {
+      "name": "Summer Birthstones (June to August)",
+      "items": [
+        "Pearl",
+        "Moonstone",
+        "Alexandrite",
+        "Ruby",
+        "Peridot",
+        "Spinel",
+        "Sardonyx"
+      ]
+    },
+    {
+      "name": "Winter Birthstones (December to February)",
+      "items": [
+        "Turquoise",
+        "Tanzanite",
+        "Zircon",
+        "Garnet",
+        "Amethyst"
+      ]
+    },
+    {
+      "name": "Fall Birthstones (September to November)",
+      "items": [
+        "Sapphire",
+        "Opal",
+        "Tourmaline",
+        "Topaz",
+        "Citrine"
+      ]
+    },
+    {
+      "name": "Spring Birthstones (March to May)",
+      "items": [
+        "Aquamarine",
+        "Bloodstone",
+        "Diamond",
+        "Emerald"
+      ]
+    },
+    {
+      "name": "Months with More Than One Stone",
+      "items": [
+        "Aquamarine",
+        "Bloodstone",
+        "Pearl",
+        "Moonstone",
+        "Alexandrite",
+        "Peridot",
+        "Spinel",
+        "Sardonyx",
+        "Opal",
+        "Tourmaline",
+        "Topaz",
+        "Citrine",
+        "Turquoise",
+        "Tanzanite",
+        "Zircon"
+      ]
+    }
+  ],
+  "aliases": {},
+  "source": "https://www.americangemsociety.org/birthstones/"
+}

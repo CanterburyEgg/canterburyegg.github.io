@@ -1,137 +1,176 @@
 {
-    "category_name": "All World Wonders",
-    "master_list": [
-        "great pyramid of giza",
-        "hanging gardens of babylon",
-        "statue of zeus",
-        "temple of artemis",
-        "mausoleum",
-        "colossus of rhodes",
-        "lighthouse of alexandria",
-        "great wall of china",
-        "petra",
-        "colosseum",
-        "chichen itza",
-        "machu picchu",
-        "taj mahal",
-        "christ the redeemer",
-        "mount everest",
-        "great barrier reef",
-        "grand canyon",
-        "victoria falls",
-        "paricutin volcano",
-        "aurora borealis",
-        "harbor of rio de janeiro"
+  "category_name": "Ancient, New and Natural Wonders of the World",
+  "master_list": [
+    "Great Pyramid of Giza",
+    "Hanging Gardens of Babylon",
+    "Statue of Zeus at Olympia",
+    "Temple of Artemis",
+    "Mausoleum at Halicarnassus",
+    "Colossus of Rhodes",
+    "Lighthouse of Alexandria",
+    "Great Wall of China",
+    "Petra",
+    "Colosseum",
+    "Chichen Itza",
+    "Machu Picchu",
+    "Taj Mahal",
+    "Christ the Redeemer",
+    "Mount Everest",
+    "Great Barrier Reef",
+    "Grand Canyon",
+    "Victoria Falls",
+    "Parícutin",
+    "Aurora Borealis",
+    "Harbor of Rio de Janeiro"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with C",
+      "items": [
+        "Chichen Itza",
+        "Christ the Redeemer",
+        "Colosseum",
+        "Colossus of Rhodes"
+      ]
+    },
+    {
+      "name": "Starts with G",
+      "items": [
+        "Grand Canyon",
+        "Great Barrier Reef",
+        "Great Pyramid of Giza",
+        "Great Wall of China"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Seven Wonders of the Ancient World",
+      "items": [
+        "Great Pyramid of Giza",
+        "Hanging Gardens of Babylon",
+        "Statue of Zeus at Olympia",
+        "Temple of Artemis",
+        "Mausoleum at Halicarnassus",
+        "Colossus of Rhodes",
+        "Lighthouse of Alexandria"
+      ]
+    },
+    {
+      "name": "New 7 Wonders of the World",
+      "items": [
+        "Great Wall of China",
+        "Petra",
+        "Colosseum",
+        "Chichen Itza",
+        "Machu Picchu",
+        "Taj Mahal",
+        "Christ the Redeemer"
+      ]
+    },
+    {
+      "name": "Seven Natural Wonders of the World",
+      "items": [
+        "Mount Everest",
+        "Great Barrier Reef",
+        "Grand Canyon",
+        "Victoria Falls",
+        "Parícutin",
+        "Aurora Borealis",
+        "Harbor of Rio de Janeiro"
+      ]
+    },
+    {
+      "name": "In the Americas",
+      "items": [
+        "Chichen Itza",
+        "Machu Picchu",
+        "Christ the Redeemer",
+        "Grand Canyon",
+        "Parícutin",
+        "Harbor of Rio de Janeiro"
+      ]
+    },
+    {
+      "name": "In Asia",
+      "items": [
+        "Hanging Gardens of Babylon",
+        "Temple of Artemis",
+        "Mausoleum at Halicarnassus",
+        "Great Wall of China",
+        "Petra",
+        "Taj Mahal",
+        "Mount Everest"
+      ]
+    },
+    {
+      "name": "In Africa",
+      "items": [
+        "Great Pyramid of Giza",
+        "Lighthouse of Alexandria",
+        "Victoria Falls"
+      ]
+    },
+    {
+      "name": "In Europe",
+      "items": [
+        "Statue of Zeus at Olympia",
+        "Colossus of Rhodes",
+        "Colosseum"
+      ]
+    }
+  ],
+  "aliases": {
+    "Great Pyramid of Giza": [
+      "Great Pyramid",
+      "Pyramids of Giza",
+      "Pyramids"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with G",
-            "items": [
-                "grand canyon",
-                "great barrier reef",
-                "great pyramid of giza",
-                "great wall of china"
-            ]
-        },
-        {
-            "name": "Starts with M",
-            "items": [
-                "machu picchu",
-                "mausoleum",
-                "mount everest"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "chichen itza",
-                "christ the redeemer",
-                "colosseum",
-                "colossus of rhodes"
-            ]
-        }
+    "Hanging Gardens of Babylon": [
+      "Hanging Gardens"
     ],
-    "manual_subsets": [
-        {
-            "name": "African Wonders",
-            "items": [
-                "great pyramid of giza",
-                "lighthouse of alexandria",
-                "victoria falls"
-            ]
-        },
-        {
-            "name": "Asian Wonders",
-            "items": [
-                "hanging gardens of babylon",
-                "temple of artemis",
-                "mausoleum",
-                "taj mahal",
-                "petra",
-                "great wall of china",
-                "mount everest"
-            ]
-        },
-        {
-            "name": "European Wonders",
-            "items": [
-                "statue of zeus",
-                "colossus of rhodes",
-                "colosseum"
-            ]
-        },
-        {
-            "name": "North American Wonders",
-            "items": [
-                "chichen itza",
-                "grand canyon",
-                "paricutin volcano",
-                "aurora borealis"
-            ]
-        },
-        {
-            "name": "South American Wonders",
-            "items": [
-                "machu picchu",
-                "christ the redeemer",
-                "harbor of rio de janeiro"
-            ]
-        },
-        {
-            "name": "Seven Wonders of the Ancient World",
-            "items": [
-                "great pyramid of giza",
-                "hanging gardens of babylon",
-                "statue of zeus",
-                "temple of artemis",
-                "mausoleum",
-                "colossus of rhodes",
-                "lighthouse of alexandria"
-            ]
-        },
-        {
-            "name": "New 7 Wonders of the World",
-            "items": [
-                "great wall of china",
-                "petra",
-                "colosseum",
-                "chichen itza",
-                "machu picchu",
-                "taj mahal",
-                "christ the redeemer"
-            ]
-        },
-        {
-            "name": "Seven Natural Wonders of the World",
-            "items": [
-                "mount everest",
-                "great barrier reef",
-                "grand canyon",
-                "victoria falls",
-                "paricutin volcano",
-                "aurora borealis",
-                "harbor of rio de janeiro"
-            ]
-        }
+    "Statue of Zeus at Olympia": [
+      "Statue of Zeus"
+    ],
+    "Temple of Artemis": [
+      "Temple of Artemis at Ephesus"
+    ],
+    "Mausoleum at Halicarnassus": [
+      "Mausoleum of Halicarnassus",
+      "Mausoleum"
+    ],
+    "Colossus of Rhodes": [
+      "Colossus"
+    ],
+    "Lighthouse of Alexandria": [
+      "Pharos of Alexandria",
+      "Pharos"
+    ],
+    "Great Wall of China": [
+      "Great Wall"
+    ],
+    "Colosseum": [
+      "Coliseum",
+      "Roman Colosseum"
+    ],
+    "Christ the Redeemer": [
+      "Cristo Redentor"
+    ],
+    "Mount Everest": [
+      "Everest"
+    ],
+    "Aurora Borealis": [
+      "Northern Lights",
+      "Aurora"
+    ],
+    "Harbor of Rio de Janeiro": [
+      "Rio Harbor",
+      "Guanabara Bay",
+      "Harbour of Rio de Janeiro"
+    ],
+    "Parícutin": [
+      "Paricutin Volcano"
     ]
+  },
+  "source": "https://en.wikipedia.org/wiki/Wonders_of_the_World"
 }

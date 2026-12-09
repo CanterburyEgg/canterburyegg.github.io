@@ -1,88 +1,102 @@
 {
     "category_name": "Oceania Countries",
+    "source": "https://en.wikipedia.org/wiki/List_of_Oceanian_countries_by_population",
     "master_list": [
-        "australia",
-        "papua new guinea",
-        "new zealand",
-        "fiji",
-        "solomon islands",
-        "vanuatu",
-        "samoa",
-        "kiribati",
-        "micronesia",
-        "tonga",
-        "marshall islands",
-        "palau",
-        "nauru",
-        "tuvalu"
+        "Australia",
+        "Papua New Guinea",
+        "New Zealand",
+        "Fiji",
+        "Solomon Islands",
+        "Vanuatu",
+        "Samoa",
+        "Kiribati",
+        "Micronesia",
+        "Tonga",
+        "Marshall Islands",
+        "Palau",
+        "Nauru",
+        "Tuvalu"
     ],
-    "auto_subsets": [
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "nauru",
-                "palau",
-                "samoa",
-                "tonga"
-            ]
-        }
-    ],
+    "auto_subsets": [],
     "manual_subsets": [
         {
-            "name": "The Melanesian Group",
+            "name": "Melanesia",
             "items": [
-                "fiji",
-                "papua new guinea",
-                "solomon islands",
-                "vanuatu"
+                "Fiji",
+                "Papua New Guinea",
+                "Solomon Islands",
+                "Vanuatu"
             ]
         },
         {
-            "name": "The Micronesian Group",
+            "name": "Micronesia (region)",
             "items": [
-                "kiribati",
-                "marshall islands",
-                "micronesia",
-                "nauru",
-                "palau"
+                "Kiribati",
+                "Marshall Islands",
+                "Micronesia",
+                "Nauru",
+                "Palau"
             ]
         },
         {
-            "name": "The Polynesian Group",
+            "name": "Polynesia",
             "items": [
-                "new zealand",
-                "samoa",
-                "tonga",
-                "tuvalu"
+                "New Zealand",
+                "Samoa",
+                "Tonga",
+                "Tuvalu"
             ]
         },
         {
-            "name": "Commonwealth Realms in Oceania",
+            "name": "King Charles Is Head of State",
             "items": [
-                "australia",
-                "new zealand",
-                "papua new guinea",
-                "solomon islands",
-                "tuvalu"
+                "Australia",
+                "New Zealand",
+                "Papua New Guinea",
+                "Solomon Islands",
+                "Tuvalu"
             ]
         },
         {
-            "name": "Nations Ending in A",
+            "name": "Ends in A",
             "items": [
-                "australia",
-                "micronesia",
-                "samoa",
-                "tonga",
-                "papua new guinea"
+                "Australia",
+                "Micronesia",
+                "Samoa",
+                "Tonga",
+                "Papua New Guinea"
             ]
         },
         {
-            "name": "Nations Ending in U",
+            "name": "Ends in U",
             "items": [
-                "nauru",
-                "tuvalu",
-                "vanuatu"
+                "Nauru",
+                "Tuvalu",
+                "Vanuatu"
+            ]
+        },
+        {
+            "name": "Freely Associated with the US",
+            "items": [
+                "Marshall Islands",
+                "Micronesia",
+                "Palau"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Papua New Guinea": [
+            "PNG"
+        ],
+        "Solomon Islands": [
+            "Solomons"
+        ],
+        "Micronesia": [
+            "Federated States of Micronesia",
+            "FSM"
+        ],
+        "Marshall Islands": [
+            "Marshalls"
+        ]
+    }
 }

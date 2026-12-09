@@ -1,0 +1,283 @@
+{
+  "category_name": "NL MVPs since 1980",
+  "source": "https://www.baseball-reference.com/awards/mvp.shtml",
+  "master_list": [
+    "Mike Schmidt",
+    "Dale Murphy",
+    "Ryne Sandberg",
+    "Willie McGee",
+    "Andre Dawson",
+    "Kirk Gibson",
+    "Kevin Mitchell",
+    "Barry Bonds",
+    "Terry Pendleton",
+    "Jeff Bagwell",
+    "Barry Larkin",
+    "Ken Caminiti",
+    "Larry Walker",
+    "Sammy Sosa",
+    "Chipper Jones",
+    "Jeff Kent",
+    "Albert Pujols",
+    "Ryan Howard",
+    "Jimmy Rollins",
+    "Joey Votto",
+    "Ryan Braun",
+    "Buster Posey",
+    "Andrew McCutchen",
+    "Clayton Kershaw",
+    "Bryce Harper",
+    "Kris Bryant",
+    "Giancarlo Stanton",
+    "Christian Yelich",
+    "Cody Bellinger",
+    "Freddie Freeman",
+    "Paul Goldschmidt",
+    "Ronald Acuna Jr.",
+    "Shohei Ohtani",
+    "Pete Crow-Armstrong"
+  ],
+  "aliases": {
+    "Ronald Acuna Jr.": [
+      "Ronald Acuña Jr.",
+      "Ronald Acuna",
+      "Ronald Acuña"
+    ],
+    "Shohei Ohtani": [
+      "Shohei"
+    ],
+    "Pete Crow-Armstrong": [
+      "PCA",
+      "Pete Crow Armstrong"
+    ],
+    "Chipper Jones": [
+      "Larry Jones"
+    ],
+    "Ryne Sandberg": [
+      "Ryno"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Last Name Starts with S",
+      "count": 4,
+      "items": [
+        "Ryne Sandberg",
+        "Mike Schmidt",
+        "Sammy Sosa",
+        "Giancarlo Stanton"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 4,
+      "items": [
+        "Andrew McCutchen",
+        "Willie McGee",
+        "Kevin Mitchell",
+        "Dale Murphy"
+      ]
+    },
+    {
+      "name": "First Name Starts with R",
+      "count": 4,
+      "items": [
+        "Ronald Acuna Jr.",
+        "Ryan Braun",
+        "Ryan Howard",
+        "Ryne Sandberg"
+      ]
+    },
+    {
+      "name": "First Name Starts with A",
+      "count": 3,
+      "items": [
+        "Andre Dawson",
+        "Andrew McCutchen",
+        "Albert Pujols"
+      ]
+    },
+    {
+      "name": "First Name Starts with K",
+      "count": 4,
+      "items": [
+        "Kris Bryant",
+        "Ken Caminiti",
+        "Kirk Gibson",
+        "Kevin Mitchell"
+      ]
+    },
+    {
+      "name": "First Name Starts with B",
+      "count": 4,
+      "items": [
+        "Barry Bonds",
+        "Bryce Harper",
+        "Barry Larkin",
+        "Buster Posey"
+      ]
+    },
+    {
+      "name": "Last Name Starts with B",
+      "count": 5,
+      "items": [
+        "Jeff Bagwell",
+        "Cody Bellinger",
+        "Barry Bonds",
+        "Ryan Braun",
+        "Kris Bryant"
+      ]
+    },
+    {
+      "name": "Last Name Starts with P",
+      "count": 3,
+      "items": [
+        "Terry Pendleton",
+        "Buster Posey",
+        "Albert Pujols"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 4,
+      "items": [
+        "Jeff Bagwell",
+        "Jeff Kent",
+        "Jimmy Rollins",
+        "Joey Votto"
+      ]
+    },
+    {
+      "name": "First Name Starts with C",
+      "count": 4,
+      "items": [
+        "Cody Bellinger",
+        "Chipper Jones",
+        "Clayton Kershaw",
+        "Christian Yelich"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "1980s Winners",
+      "count": 7,
+      "items": [
+        "Mike Schmidt",
+        "Dale Murphy",
+        "Ryne Sandberg",
+        "Willie McGee",
+        "Andre Dawson",
+        "Kirk Gibson",
+        "Kevin Mitchell"
+      ]
+    },
+    {
+      "name": "1990s Winners",
+      "count": 8,
+      "items": [
+        "Barry Bonds",
+        "Terry Pendleton",
+        "Jeff Bagwell",
+        "Barry Larkin",
+        "Ken Caminiti",
+        "Larry Walker",
+        "Sammy Sosa",
+        "Chipper Jones"
+      ]
+    },
+    {
+      "name": "2000s Winners",
+      "count": 5,
+      "items": [
+        "Jeff Kent",
+        "Barry Bonds",
+        "Albert Pujols",
+        "Ryan Howard",
+        "Jimmy Rollins"
+      ]
+    },
+    {
+      "name": "2010s Winners",
+      "count": 10,
+      "items": [
+        "Joey Votto",
+        "Ryan Braun",
+        "Buster Posey",
+        "Andrew McCutchen",
+        "Clayton Kershaw",
+        "Bryce Harper",
+        "Kris Bryant",
+        "Giancarlo Stanton",
+        "Christian Yelich",
+        "Cody Bellinger"
+      ]
+    },
+    {
+      "name": "2020s Winners",
+      "count": 6,
+      "items": [
+        "Freddie Freeman",
+        "Bryce Harper",
+        "Paul Goldschmidt",
+        "Ronald Acuna Jr.",
+        "Shohei Ohtani",
+        "Pete Crow-Armstrong"
+      ]
+    },
+    {
+      "name": "Won More Than Once",
+      "count": 6,
+      "items": [
+        "Mike Schmidt",
+        "Dale Murphy",
+        "Barry Bonds",
+        "Albert Pujols",
+        "Bryce Harper",
+        "Shohei Ohtani"
+      ]
+    },
+    {
+      "name": "Won with the Cubs",
+      "count": 5,
+      "items": [
+        "Ryne Sandberg",
+        "Andre Dawson",
+        "Sammy Sosa",
+        "Kris Bryant",
+        "Pete Crow-Armstrong"
+      ]
+    },
+    {
+      "name": "Won with the Braves",
+      "count": 5,
+      "items": [
+        "Dale Murphy",
+        "Terry Pendleton",
+        "Chipper Jones",
+        "Freddie Freeman",
+        "Ronald Acuna Jr."
+      ]
+    },
+    {
+      "name": "Won with the Dodgers",
+      "count": 4,
+      "items": [
+        "Kirk Gibson",
+        "Clayton Kershaw",
+        "Cody Bellinger",
+        "Shohei Ohtani"
+      ]
+    },
+    {
+      "name": "Won with the Giants",
+      "count": 4,
+      "items": [
+        "Kevin Mitchell",
+        "Barry Bonds",
+        "Jeff Kent",
+        "Buster Posey"
+      ]
+    }
+  ]
+}

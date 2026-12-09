@@ -1,0 +1,86 @@
+{
+  "category_name": "Christopher Nolan Feature Films",
+  "master_list": [
+    "Following",
+    "Memento",
+    "Insomnia",
+    "Batman Begins",
+    "The Prestige",
+    "The Dark Knight",
+    "Inception",
+    "The Dark Knight Rises",
+    "Interstellar",
+    "Dunkirk",
+    "Tenet",
+    "Oppenheimer",
+    "The Odyssey"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "The Dark Knight Trilogy",
+      "items": [
+        "Batman Begins",
+        "The Dark Knight",
+        "The Dark Knight Rises"
+      ]
+    },
+    {
+      "name": "Starring Christian Bale",
+      "items": [
+        "Batman Begins",
+        "The Prestige",
+        "The Dark Knight",
+        "The Dark Knight Rises"
+      ]
+    },
+    {
+      "name": "One-Word Titles",
+      "items": [
+        "Following",
+        "Memento",
+        "Insomnia",
+        "Inception",
+        "Interstellar",
+        "Dunkirk",
+        "Tenet",
+        "Oppenheimer"
+      ]
+    },
+    {
+      "name": "Released 2010 to 2019",
+      "items": [
+        "Inception",
+        "The Dark Knight Rises",
+        "Interstellar",
+        "Dunkirk"
+      ]
+    },
+    {
+      "name": "Released 1998 to 2008",
+      "items": [
+        "Following",
+        "Memento",
+        "Insomnia",
+        "Batman Begins",
+        "The Prestige",
+        "The Dark Knight"
+      ]
+    }
+  ],
+  "aliases": {
+    "The Prestige": [
+      "Prestige"
+    ],
+    "The Dark Knight": [
+      "Dark Knight"
+    ],
+    "The Dark Knight Rises": [
+      "Dark Knight Rises"
+    ],
+    "The Odyssey": [
+      "Odyssey"
+    ]
+  },
+  "source": "https://en.wikipedia.org/wiki/Christopher_Nolan_filmography"
+}

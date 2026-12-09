@@ -1,0 +1,113 @@
+{
+  "category_name": "U.S. States with an Ocean Coastline (Gulf counts)",
+  "source": "https://coast.noaa.gov/states/fast-facts/",
+  "master_list": [
+    "Maine",
+    "New Hampshire",
+    "Massachusetts",
+    "Rhode Island",
+    "Connecticut",
+    "New York",
+    "New Jersey",
+    "Delaware",
+    "Maryland",
+    "Virginia",
+    "North Carolina",
+    "South Carolina",
+    "Georgia",
+    "Florida",
+    "Alabama",
+    "Mississippi",
+    "Louisiana",
+    "Texas",
+    "California",
+    "Oregon",
+    "Washington",
+    "Alaska",
+    "Hawaii"
+  ],
+  "aliases": {},
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Atlantic Coast",
+      "items": [
+        "Maine",
+        "New Hampshire",
+        "Massachusetts",
+        "Rhode Island",
+        "Connecticut",
+        "New York",
+        "New Jersey",
+        "Delaware",
+        "Maryland",
+        "Virginia",
+        "North Carolina",
+        "South Carolina",
+        "Georgia",
+        "Florida"
+      ]
+    },
+    {
+      "name": "Gulf Coast",
+      "items": [
+        "Florida",
+        "Alabama",
+        "Mississippi",
+        "Louisiana",
+        "Texas"
+      ]
+    },
+    {
+      "name": "Pacific Coast",
+      "items": [
+        "California",
+        "Oregon",
+        "Washington",
+        "Alaska",
+        "Hawaii"
+      ]
+    },
+    {
+      "name": "New England",
+      "items": [
+        "Maine",
+        "New Hampshire",
+        "Massachusetts",
+        "Rhode Island",
+        "Connecticut"
+      ]
+    },
+    {
+      "name": "Original Thirteen Colonies",
+      "items": [
+        "New Hampshire",
+        "Massachusetts",
+        "Rhode Island",
+        "Connecticut",
+        "New York",
+        "New Jersey",
+        "Delaware",
+        "Maryland",
+        "Virginia",
+        "North Carolina",
+        "South Carolina",
+        "Georgia"
+      ]
+    },
+    {
+      "name": "Confederate States",
+      "items": [
+        "Virginia",
+        "North Carolina",
+        "South Carolina",
+        "Georgia",
+        "Florida",
+        "Alabama",
+        "Mississippi",
+        "Louisiana",
+        "Texas"
+      ]
+    }
+  ]
+}

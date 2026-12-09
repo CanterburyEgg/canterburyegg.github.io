@@ -1,6 +1,152 @@
 {
-    "category_name": "People's Most Beautiful People",
-    "master_list": [
+  "category_name": "People's World's Most Beautiful Cover Stars",
+  "source": "https://people.com/tag/worlds-most-beautiful/",
+  "master_list": [
+    "Michelle Pfeiffer",
+    "Julia Roberts",
+    "Jodie Foster",
+    "Cindy Crawford",
+    "Meg Ryan",
+    "Courteney Cox",
+    "Mel Gibson",
+    "Tom Cruise",
+    "Leonardo DiCaprio",
+    "Catherine Zeta-Jones",
+    "Nicole Kidman",
+    "Halle Berry",
+    "Jennifer Aniston",
+    "Angelina Jolie",
+    "Drew Barrymore",
+    "Kate Hudson",
+    "Rani Rose Hudson Fujikawa",
+    "Christina Applegate",
+    "Jennifer Lopez",
+    "Beyoncé",
+    "Gwyneth Paltrow",
+    "Lupita Nyong'o",
+    "Sandra Bullock",
+    "Pink",
+    "Jennifer Garner",
+    "Goldie Hawn",
+    "Chrissy Teigen",
+    "Helen Mirren",
+    "Melissa McCarthy",
+    "Sofia Vergara",
+    "Demi Moore",
+    "Anne Hathaway"
+  ],
+  "aliases": {
+    "Jennifer Lopez": [
+      "J.Lo",
+      "JLo"
+    ],
+    "Pink": [
+      "P!nk",
+      "Alecia Moore"
+    ],
+    "Catherine Zeta-Jones": [
+      "Catherine Zeta Jones"
+    ],
+    "Lupita Nyong'o": [
+      "Lupita Nyongo",
+      "Lupita"
+    ],
+    "Rani Rose Hudson Fujikawa": [
+      "Rani Rose",
+      "Rani Hudson Fujikawa"
+    ],
+    "Sofia Vergara": [
+      "Sofía Vergara"
+    ],
+    "Beyoncé": [
+      "Beyonce Knowles"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "First Name Starts with M",
+      "count": 4,
+      "items": [
+        "Mel Gibson",
+        "Melissa McCarthy",
+        "Michelle Pfeiffer",
+        "Meg Ryan"
+      ]
+    },
+    {
+      "name": "Last Name Starts with P",
+      "count": 3,
+      "items": [
+        "Gwyneth Paltrow",
+        "Michelle Pfeiffer",
+        "Pink"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 5,
+      "items": [
+        "Jennifer Aniston",
+        "Jodie Foster",
+        "Jennifer Garner",
+        "Jennifer Lopez",
+        "Julia Roberts"
+      ]
+    },
+    {
+      "name": "First Name Starts with C",
+      "count": 5,
+      "items": [
+        "Christina Applegate",
+        "Courteney Cox",
+        "Cindy Crawford",
+        "Chrissy Teigen",
+        "Catherine Zeta-Jones"
+      ]
+    },
+    {
+      "name": "Last Name Starts with C",
+      "count": 3,
+      "items": [
+        "Courteney Cox",
+        "Cindy Crawford",
+        "Tom Cruise"
+      ]
+    },
+    {
+      "name": "Last Name Starts with B",
+      "count": 4,
+      "items": [
+        "Drew Barrymore",
+        "Halle Berry",
+        "Beyoncé",
+        "Sandra Bullock"
+      ]
+    },
+    {
+      "name": "Last Name Starts with H",
+      "count": 3,
+      "items": [
+        "Anne Hathaway",
+        "Goldie Hawn",
+        "Kate Hudson"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 3,
+      "items": [
+        "Melissa McCarthy",
+        "Helen Mirren",
+        "Demi Moore"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "1990s Cover Stars",
+      "count": 9,
+      "items": [
         "Michelle Pfeiffer",
         "Julia Roberts",
         "Jodie Foster",
@@ -9,7 +155,14 @@
         "Courteney Cox",
         "Mel Gibson",
         "Tom Cruise",
-        "Leonardo DiCaprio",
+        "Leonardo DiCaprio"
+      ]
+    },
+    {
+      "name": "2000s Cover Stars",
+      "count": 9,
+      "items": [
+        "Julia Roberts",
         "Catherine Zeta-Jones",
         "Nicole Kidman",
         "Halle Berry",
@@ -17,149 +170,57 @@
         "Angelina Jolie",
         "Drew Barrymore",
         "Kate Hudson",
-        "Rani Hudson Fujikawa",
-        "Christina Applegate",
+        "Christina Applegate"
+      ]
+    },
+    {
+      "name": "2010s Cover Stars",
+      "count": 9,
+      "items": [
+        "Julia Roberts",
         "Jennifer Lopez",
-        "Beyonce",
+        "Beyoncé",
         "Gwyneth Paltrow",
         "Lupita Nyong'o",
         "Sandra Bullock",
+        "Jennifer Aniston",
         "Pink",
-        "Jennifer Garner",
+        "Jennifer Garner"
+      ]
+    },
+    {
+      "name": "2020s Cover Stars",
+      "count": 9,
+      "items": [
         "Goldie Hawn",
+        "Kate Hudson",
+        "Rani Rose Hudson Fujikawa",
         "Chrissy Teigen",
         "Helen Mirren",
         "Melissa McCarthy",
         "Sofia Vergara",
-        "Demi Moore"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with M",
-            "items": [
-                "Mel Gibson",
-                "Melissa McCarthy",
-                "Michelle Pfeiffer",
-                "Meg Ryan"
-            ]
-        },
-        {
-            "name": "First Name Starts with J",
-            "items": [
-                "Jennifer Aniston",
-                "Jodie Foster",
-                "Jennifer Garner",
-                "Jennifer Lopez",
-                "Julia Roberts"
-            ]
-        },
-        {
-            "name": "First Name Starts with C",
-            "items": [
-                "Christina Applegate",
-                "Courteney Cox",
-                "Cindy Crawford",
-                "Chrissy Teigen",
-                "Catherine Zeta-Jones"
-            ]
-        },
-        {
-            "name": "Last Name Starts with C",
-            "items": [
-                "Courteney Cox",
-                "Cindy Crawford",
-                "Tom Cruise"
-            ]
-        },
-        {
-            "name": "Last Name Starts with B",
-            "items": [
-                "Drew Barrymore",
-                "Halle Berry",
-                "Sandra Bullock"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "Melissa McCarthy",
-                "Helen Mirren",
-                "Demi Moore"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "90s Cover Stars",
-            "items": [
-                "Cindy Crawford",
-                "Courteney Cox",
-                "Jodie Foster",
-                "Julia Roberts",
-                "Leonardo DiCaprio",
-                "Meg Ryan",
-                "Mel Gibson",
-                "Michelle Pfeiffer",
-                "Tom Cruise"
-            ]
-        },
-        {
-            "name": "2000s Cover Stars",
-            "items": [
-                "Angelina Jolie",
-                "Catherine Zeta-Jones",
-                "Christina Applegate",
-                "Drew Barrymore",
-                "Halle Berry",
-                "Jennifer Aniston",
-                "Julia Roberts",
-                "Kate Hudson",
-                "Nicole Kidman"
-            ]
-        },
-        {
-            "name": "2010s Cover Stars",
-            "items": [
-                "Beyonce",
-                "Gwyneth Paltrow",
-                "Jennifer Aniston",
-                "Jennifer Garner",
-                "Jennifer Lopez",
-                "Julia Roberts",
-                "Lupita Nyong'o",
-                "Pink",
-                "Sandra Bullock"
-            ]
-        },
-        {
-            "name": "2020s Cover Stars",
-            "items": [
-                "Chrissy Teigen",
-                "Demi Moore",
-                "Goldie Hawn",
-                "Helen Mirren",
-                "Kate Hudson",
-                "Melissa McCarthy",
-                "Rani Hudson Fujikawa",
-                "Sofia Vergara"
-            ]
-        },
-        {
-            "name": "Multiple Wins (Cover)",
-            "items": [
-                "Jennifer Aniston",
-                "Julia Roberts",
-                "Kate Hudson",
-                "Michelle Pfeiffer"
-            ]
-        },
-        {
-            "name": "Men on the Cover",
-            "items": [
-                "Leonardo DiCaprio",
-                "Mel Gibson",
-                "Tom Cruise"
-            ]
-        }
-    ]
+        "Demi Moore",
+        "Anne Hathaway"
+      ]
+    },
+    {
+      "name": "Multiple Covers",
+      "count": 4,
+      "items": [
+        "Michelle Pfeiffer",
+        "Julia Roberts",
+        "Jennifer Aniston",
+        "Kate Hudson"
+      ]
+    },
+    {
+      "name": "Men on the Cover",
+      "count": 3,
+      "items": [
+        "Mel Gibson",
+        "Tom Cruise",
+        "Leonardo DiCaprio"
+      ]
+    }
+  ]
 }

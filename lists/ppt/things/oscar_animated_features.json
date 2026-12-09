@@ -1,0 +1,136 @@
+{
+  "category_name": "Oscar Best Animated Feature Winners",
+  "master_list": [
+    "Shrek",
+    "Spirited Away",
+    "Finding Nemo",
+    "The Incredibles",
+    "Wallace & Gromit: The Curse of the Were-Rabbit",
+    "Happy Feet",
+    "Ratatouille",
+    "WALL-E",
+    "Up",
+    "Toy Story 3",
+    "Rango",
+    "Brave",
+    "Frozen",
+    "Big Hero 6",
+    "Inside Out",
+    "Zootopia",
+    "Coco",
+    "Spider-Man: Into the Spider-Verse",
+    "Toy Story 4",
+    "Soul",
+    "Encanto",
+    "Guillermo del Toro's Pinocchio",
+    "The Boy and the Heron",
+    "Flow",
+    "KPop Demon Hunters"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Pixar Winners",
+      "items": [
+        "Finding Nemo",
+        "The Incredibles",
+        "Ratatouille",
+        "WALL-E",
+        "Up",
+        "Toy Story 3",
+        "Brave",
+        "Inside Out",
+        "Coco",
+        "Toy Story 4",
+        "Soul"
+      ]
+    },
+    {
+      "name": "Walt Disney Animation Winners",
+      "items": [
+        "Frozen",
+        "Big Hero 6",
+        "Zootopia",
+        "Encanto"
+      ]
+    },
+    {
+      "name": "Not Made by Disney or Pixar",
+      "items": [
+        "Shrek",
+        "Spirited Away",
+        "Wallace & Gromit: The Curse of the Were-Rabbit",
+        "Happy Feet",
+        "Rango",
+        "Spider-Man: Into the Spider-Verse",
+        "Guillermo del Toro's Pinocchio",
+        "The Boy and the Heron",
+        "Flow",
+        "KPop Demon Hunters"
+      ]
+    },
+    {
+      "name": "Won in the 2020s",
+      "items": [
+        "Soul",
+        "Encanto",
+        "Guillermo del Toro's Pinocchio",
+        "The Boy and the Heron",
+        "Flow",
+        "KPop Demon Hunters"
+      ]
+    },
+    {
+      "name": "Won 2002 to 2010",
+      "items": [
+        "Shrek",
+        "Spirited Away",
+        "Finding Nemo",
+        "The Incredibles",
+        "Wallace & Gromit: The Curse of the Were-Rabbit",
+        "Happy Feet",
+        "Ratatouille",
+        "WALL-E",
+        "Up"
+      ]
+    },
+    {
+      "name": "Hand-Drawn or Stop-Motion",
+      "items": [
+        "Spirited Away",
+        "Wallace & Gromit: The Curse of the Were-Rabbit",
+        "Guillermo del Toro's Pinocchio",
+        "The Boy and the Heron"
+      ]
+    }
+  ],
+  "aliases": {
+    "Wallace & Gromit: The Curse of the Were-Rabbit": [
+      "Wallace and Gromit",
+      "Curse of the Were-Rabbit",
+      "Wallace & Gromit",
+      "Wallace and Gromit: The Curse of the Were-Rabbit"
+    ],
+    "Spider-Man: Into the Spider-Verse": [
+      "Into the Spider-Verse",
+      "Spider-Verse"
+    ],
+    "Guillermo del Toro's Pinocchio": [
+      "Pinocchio"
+    ],
+    "WALL-E": [
+      "Wall E",
+      "Walle"
+    ],
+    "KPop Demon Hunters": [
+      "K-Pop Demon Hunters"
+    ],
+    "The Incredibles": [
+      "Incredibles"
+    ],
+    "The Boy and the Heron": [
+      "Boy and the Heron"
+    ]
+  },
+  "source": "https://www.oscars.org/oscars/ceremonies"
+}

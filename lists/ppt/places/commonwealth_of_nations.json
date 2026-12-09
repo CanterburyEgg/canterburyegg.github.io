@@ -1,289 +1,294 @@
 {
     "category_name": "Commonwealth of Nations",
+    "source": "https://thecommonwealth.org/our-member-countries",
     "master_list": [
-        "antigua and barbuda",
-        "australia",
-        "bahamas",
-        "bangladesh",
-        "barbados",
-        "belize",
-        "botswana",
-        "brunei",
-        "cameroon",
-        "canada",
-        "cyprus",
-        "dominica",
-        "eswatini",
-        "fiji",
-        "gabon",
-        "gambia",
-        "ghana",
-        "grenada",
-        "guyana",
-        "india",
-        "jamaica",
-        "kenya",
-        "kiribati",
-        "lesotho",
-        "malawi",
-        "malaysia",
-        "maldives",
-        "malta",
-        "mauritius",
-        "mozambique",
-        "namibia",
-        "nauru",
-        "new zealand",
-        "nigeria",
-        "pakistan",
-        "papua new guinea",
-        "rwanda",
-        "saint kitts and nevis",
-        "saint lucia",
-        "saint vincent and the grenadines",
-        "samoa",
-        "seychelles",
-        "sierra leone",
-        "singapore",
-        "solomon islands",
-        "south africa",
-        "sri lanka",
-        "tanzania",
-        "togo",
-        "tonga",
-        "trinidad and tobago",
-        "tuvalu",
-        "uganda",
-        "united kingdom",
-        "vanuatu",
-        "zambia"
+        "Antigua and Barbuda",
+        "Australia",
+        "Bahamas",
+        "Bangladesh",
+        "Barbados",
+        "Belize",
+        "Botswana",
+        "Brunei",
+        "Cameroon",
+        "Canada",
+        "Cyprus",
+        "Dominica",
+        "Eswatini",
+        "Fiji",
+        "Gabon",
+        "Gambia",
+        "Ghana",
+        "Grenada",
+        "Guyana",
+        "India",
+        "Jamaica",
+        "Kenya",
+        "Kiribati",
+        "Lesotho",
+        "Malawi",
+        "Malaysia",
+        "Maldives",
+        "Malta",
+        "Mauritius",
+        "Mozambique",
+        "Namibia",
+        "Nauru",
+        "New Zealand",
+        "Nigeria",
+        "Pakistan",
+        "Papua New Guinea",
+        "Rwanda",
+        "Saint Kitts and Nevis",
+        "Saint Lucia",
+        "Saint Vincent and the Grenadines",
+        "Samoa",
+        "Seychelles",
+        "Sierra Leone",
+        "Singapore",
+        "Solomon Islands",
+        "South Africa",
+        "Sri Lanka",
+        "Tanzania",
+        "Togo",
+        "Tonga",
+        "Trinidad and Tobago",
+        "Tuvalu",
+        "Uganda",
+        "United Kingdom",
+        "Vanuatu",
+        "Zambia"
     ],
     "auto_subsets": [
         {
             "name": "Starts with B",
             "items": [
-                "bahamas",
-                "bangladesh",
-                "barbados",
-                "belize",
-                "botswana",
-                "brunei"
+                "Bahamas",
+                "Bangladesh",
+                "Barbados",
+                "Belize",
+                "Botswana",
+                "Brunei"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "cameroon",
-                "canada",
-                "cyprus"
+                "Cameroon",
+                "Canada",
+                "Cyprus"
             ]
         },
         {
             "name": "Starts with G",
             "items": [
-                "gabon",
-                "gambia",
-                "ghana",
-                "grenada",
-                "guyana"
+                "Gabon",
+                "Gambia",
+                "Ghana",
+                "Grenada",
+                "Guyana"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "malawi",
-                "malaysia",
-                "maldives",
-                "malta",
-                "mauritius",
-                "mozambique"
+                "Malawi",
+                "Malaysia",
+                "Maldives",
+                "Malta",
+                "Mauritius",
+                "Mozambique"
             ]
         },
         {
             "name": "Starts with N",
             "items": [
-                "namibia",
-                "nauru",
-                "new zealand",
-                "nigeria"
+                "Namibia",
+                "Nauru",
+                "New Zealand",
+                "Nigeria"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines",
-                "samoa",
-                "seychelles",
-                "sierra leone",
-                "singapore",
-                "solomon islands",
-                "south africa",
-                "sri lanka"
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines",
+                "Samoa",
+                "Seychelles",
+                "Sierra Leone",
+                "Singapore",
+                "Solomon Islands",
+                "South Africa",
+                "Sri Lanka"
             ]
         },
         {
             "name": "Starts with T",
             "items": [
-                "tanzania",
-                "togo",
-                "tonga",
-                "trinidad and tobago",
-                "tuvalu"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "australia",
-                "mauritius",
-                "singapore"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "bahamas",
-                "grenada",
-                "jamaica",
-                "lesotho",
-                "namibia",
-                "nigeria",
-                "vanuatu"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "bangladesh",
-                "mozambique",
-                "new zealand",
-                "saint lucia",
-                "seychelles"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "barbados",
-                "botswana",
-                "cameroon",
-                "dominica",
-                "eswatini",
-                "kiribati",
-                "malaysia",
-                "maldives",
-                "pakistan",
-                "sri lanka",
-                "tanzania"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "belize",
-                "brunei",
-                "canada",
-                "cyprus",
-                "gambia",
-                "guyana",
-                "malawi",
-                "rwanda",
-                "tuvalu",
-                "uganda",
-                "zambia"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "gabon",
-                "ghana",
-                "india",
-                "kenya",
-                "malta",
-                "nauru",
-                "samoa",
-                "tonga"
+                "Tanzania",
+                "Togo",
+                "Tonga",
+                "Trinidad and Tobago",
+                "Tuvalu"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Commonwealth Realms",
+            "name": "Commonwealth Realms (King Charles is head of state)",
             "items": [
-                "antigua and barbuda",
-                "australia",
-                "bahamas",
-                "belize",
-                "canada",
-                "grenada",
-                "jamaica",
-                "new zealand",
-                "papua new guinea",
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines",
-                "solomon islands",
-                "tuvalu",
-                "united kingdom"
+                "Antigua and Barbuda",
+                "Australia",
+                "Bahamas",
+                "Belize",
+                "Canada",
+                "Grenada",
+                "Jamaica",
+                "New Zealand",
+                "Papua New Guinea",
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines",
+                "Solomon Islands",
+                "Tuvalu",
+                "United Kingdom"
             ]
         },
         {
-            "name": "Asian Commonwealth Members",
+            "name": "Asian Members",
             "items": [
-                "bangladesh",
-                "brunei",
-                "india",
-                "malaysia",
-                "maldives",
-                "pakistan",
-                "singapore",
-                "sri lanka"
+                "Bangladesh",
+                "Brunei",
+                "India",
+                "Malaysia",
+                "Maldives",
+                "Pakistan",
+                "Singapore",
+                "Sri Lanka"
             ]
         },
         {
-            "name": "African Commonwealth Members",
+            "name": "African Members",
             "items": [
-                "botswana",
-                "cameroon",
-                "eswatini",
-                "gabon",
-                "gambia",
-                "ghana",
-                "kenya",
-                "lesotho",
-                "malawi",
-                "mauritius",
-                "mozambique",
-                "namibia",
-                "nigeria",
-                "rwanda",
-                "seychelles",
-                "sierra leone",
-                "south africa",
-                "tanzania",
-                "togo",
-                "uganda",
-                "zambia"
+                "Botswana",
+                "Cameroon",
+                "Eswatini",
+                "Gabon",
+                "Gambia",
+                "Ghana",
+                "Kenya",
+                "Lesotho",
+                "Malawi",
+                "Mauritius",
+                "Mozambique",
+                "Namibia",
+                "Nigeria",
+                "Rwanda",
+                "Seychelles",
+                "Sierra Leone",
+                "South Africa",
+                "Tanzania",
+                "Togo",
+                "Uganda",
+                "Zambia"
             ]
         },
         {
-            "name": "Oceanian & Pacific Commonwealth Members",
+            "name": "Oceania Members",
             "items": [
-                "australia",
-                "fiji",
-                "kiribati",
-                "nauru",
-                "new zealand",
-                "papua new guinea",
-                "samoa",
-                "solomon islands",
-                "tonga",
-                "tuvalu",
-                "vanuatu"
+                "Australia",
+                "Fiji",
+                "Kiribati",
+                "Nauru",
+                "New Zealand",
+                "Papua New Guinea",
+                "Samoa",
+                "Solomon Islands",
+                "Tonga",
+                "Tuvalu",
+                "Vanuatu"
+            ]
+        },
+        {
+            "name": "Americas Members",
+            "items": [
+                "Antigua and Barbuda",
+                "Bahamas",
+                "Barbados",
+                "Belize",
+                "Canada",
+                "Dominica",
+                "Grenada",
+                "Guyana",
+                "Jamaica",
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines",
+                "Trinidad and Tobago"
+            ]
+        },
+        {
+            "name": "European Members",
+            "items": [
+                "Cyprus",
+                "Malta",
+                "United Kingdom"
+            ]
+        },
+        {
+            "name": "Never Part of the British Empire",
+            "items": [
+                "Gabon",
+                "Mozambique",
+                "Rwanda",
+                "Togo"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Antigua and Barbuda": [
+            "Antigua"
+        ],
+        "Bahamas": [
+            "The Bahamas"
+        ],
+        "Brunei": [
+            "Brunei Darussalam"
+        ],
+        "Eswatini": [
+            "Swaziland"
+        ],
+        "Gambia": [
+            "The Gambia"
+        ],
+        "Papua New Guinea": [
+            "PNG"
+        ],
+        "Saint Kitts and Nevis": [
+            "St. Kitts and Nevis",
+            "St Kitts",
+            "Saint Kitts"
+        ],
+        "Saint Lucia": [
+            "St. Lucia"
+        ],
+        "Saint Vincent and the Grenadines": [
+            "St. Vincent and the Grenadines",
+            "Saint Vincent",
+            "St. Vincent"
+        ],
+        "Solomon Islands": [
+            "Solomons"
+        ],
+        "Trinidad and Tobago": [
+            "Trinidad"
+        ],
+        "United Kingdom": [
+            "UK",
+            "Britain",
+            "Great Britain"
+        ]
+    }
 }

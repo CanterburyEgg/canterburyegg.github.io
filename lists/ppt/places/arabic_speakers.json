@@ -1,83 +1,116 @@
 {
-    "category_name": "Exclusively Arabic-Speaking Countries",
+    "category_name": "Arab League Members",
+    "source": "https://en.wikipedia.org/wiki/Member_states_of_the_Arab_League",
     "master_list": [
-        "bahrain",
-        "egypt",
-        "jordan",
-        "kuwait",
-        "lebanon",
-        "libya",
-        "mauritania",
-        "oman",
-        "palestine",
-        "qatar",
-        "saudi arabia",
-        "syria",
-        "tunisia",
-        "united arab emirates",
-        "yemen"
+        "Algeria",
+        "Bahrain",
+        "Comoros",
+        "Djibouti",
+        "Egypt",
+        "Iraq",
+        "Jordan",
+        "Kuwait",
+        "Lebanon",
+        "Libya",
+        "Mauritania",
+        "Morocco",
+        "Oman",
+        "Palestine",
+        "Qatar",
+        "Saudi Arabia",
+        "Somalia",
+        "Sudan",
+        "Syria",
+        "Tunisia",
+        "United Arab Emirates",
+        "Yemen"
     ],
     "auto_subsets": [
         {
-            "name": "7 Letters Long",
+            "name": "Starts with S",
             "items": [
-                "bahrain",
-                "lebanon",
-                "tunisia"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "egypt",
-                "libya",
-                "qatar",
-                "syria",
-                "yemen"
+                "Saudi Arabia",
+                "Somalia",
+                "Sudan",
+                "Syria"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "GCC Member States",
+            "name": "Gulf Cooperation Council",
             "items": [
-                "bahrain",
-                "kuwait",
-                "oman",
-                "qatar",
-                "saudi arabia",
-                "united arab emirates"
+                "Bahrain",
+                "Kuwait",
+                "Oman",
+                "Qatar",
+                "Saudi Arabia",
+                "United Arab Emirates"
             ]
         },
         {
             "name": "The Levant",
             "items": [
-                "jordan",
-                "lebanon",
-                "palestine",
-                "syria"
+                "Jordan",
+                "Lebanon",
+                "Palestine",
+                "Syria"
             ]
         },
         {
-            "name": "North African Nations",
+            "name": "Arabian Peninsula",
             "items": [
-                "egypt",
-                "libya",
-                "mauritania",
-                "tunisia"
+                "Bahrain",
+                "Kuwait",
+                "Oman",
+                "Qatar",
+                "Saudi Arabia",
+                "United Arab Emirates",
+                "Yemen"
             ]
         },
         {
-            "name": "The Arabian Peninsula",
+            "name": "The Maghreb",
             "items": [
-                "bahrain",
-                "kuwait",
-                "oman",
-                "qatar",
-                "saudi arabia",
-                "united arab emirates",
-                "yemen"
+                "Morocco",
+                "Algeria",
+                "Tunisia",
+                "Libya",
+                "Mauritania"
+            ]
+        },
+        {
+            "name": "Mediterranean Coast",
+            "items": [
+                "Morocco",
+                "Algeria",
+                "Tunisia",
+                "Libya",
+                "Egypt",
+                "Palestine",
+                "Lebanon",
+                "Syria"
+            ]
+        },
+        {
+            "name": "OPEC Members",
+            "items": [
+                "Algeria",
+                "Iraq",
+                "Kuwait",
+                "Libya",
+                "Saudi Arabia",
+                "United Arab Emirates"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Palestine": [
+            "State of Palestine"
+        ],
+        "United Arab Emirates": [
+            "UAE",
+            "Emirates"
+        ]
+    }
 }

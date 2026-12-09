@@ -1,158 +1,153 @@
 {
-    "category_name": "Western & Chinese Zodiac",
-    "master_list": [
-        "aries",
-        "taurus",
-        "gemini",
-        "cancer",
-        "leo",
-        "virgo",
-        "libra",
-        "scorpio",
-        "sagittarius",
-        "capricorn",
-        "aquarius",
-        "pisces",
-        "rat",
-        "ox",
-        "tiger",
-        "rabbit",
-        "dragon",
-        "snake",
-        "horse",
-        "goat",
-        "monkey",
-        "rooster",
-        "dog",
-        "pig"
+  "category_name": "Western and Chinese Zodiac Signs",
+  "master_list": [
+    "Aries",
+    "Taurus",
+    "Gemini",
+    "Cancer",
+    "Leo",
+    "Virgo",
+    "Libra",
+    "Scorpio",
+    "Sagittarius",
+    "Capricorn",
+    "Aquarius",
+    "Pisces",
+    "Rat",
+    "Ox",
+    "Tiger",
+    "Rabbit",
+    "Dragon",
+    "Snake",
+    "Horse",
+    "Goat",
+    "Monkey",
+    "Rooster",
+    "Dog",
+    "Pig"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with R",
+      "items": [
+        "Rabbit",
+        "Rat",
+        "Rooster"
+      ]
+    },
+    {
+      "name": "Starts with S",
+      "items": [
+        "Sagittarius",
+        "Scorpio",
+        "Snake"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Western Zodiac",
+      "items": [
+        "Aries",
+        "Taurus",
+        "Gemini",
+        "Cancer",
+        "Leo",
+        "Virgo",
+        "Libra",
+        "Scorpio",
+        "Sagittarius",
+        "Capricorn",
+        "Aquarius",
+        "Pisces"
+      ]
+    },
+    {
+      "name": "Chinese Zodiac",
+      "items": [
+        "Rat",
+        "Ox",
+        "Tiger",
+        "Rabbit",
+        "Dragon",
+        "Snake",
+        "Horse",
+        "Goat",
+        "Monkey",
+        "Rooster",
+        "Dog",
+        "Pig"
+      ]
+    },
+    {
+      "name": "Fire Signs",
+      "items": [
+        "Aries",
+        "Leo",
+        "Sagittarius"
+      ]
+    },
+    {
+      "name": "Earth Signs",
+      "items": [
+        "Taurus",
+        "Virgo",
+        "Capricorn"
+      ]
+    },
+    {
+      "name": "Air Signs",
+      "items": [
+        "Gemini",
+        "Libra",
+        "Aquarius"
+      ]
+    },
+    {
+      "name": "Water Signs",
+      "items": [
+        "Cancer",
+        "Scorpio",
+        "Pisces"
+      ]
+    },
+    {
+      "name": "Hooved Animals",
+      "items": [
+        "Aries",
+        "Taurus",
+        "Capricorn",
+        "Ox",
+        "Horse",
+        "Goat",
+        "Pig"
+      ]
+    },
+    {
+      "name": "Birthdays in Summer (Jun 21 to Sep 22)",
+      "items": [
+        "Cancer",
+        "Leo",
+        "Virgo"
+      ]
+    }
+  ],
+  "aliases": {
+    "Goat": [
+      "Sheep"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with S",
-            "items": [
-                "sagittarius",
-                "scorpio",
-                "snake"
-            ]
-        },
-        {
-            "name": "Starts with R",
-            "items": [
-                "rabbit",
-                "rat",
-                "rooster"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "aries",
-                "horse",
-                "libra",
-                "snake",
-                "tiger",
-                "virgo"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "cancer",
-                "dragon",
-                "gemini",
-                "monkey",
-                "pisces",
-                "rabbit",
-                "taurus"
-            ]
-        },
-        {
-            "name": "3 Letters Long",
-            "items": [
-                "dog",
-                "leo",
-                "pig",
-                "rat"
-            ]
-        }
+    "Pig": [
+      "Boar"
     ],
-    "manual_subsets": [
-        {
-            "name": "Western Zodiac Signs",
-            "items": [
-                "aries",
-                "taurus",
-                "gemini",
-                "cancer",
-                "leo",
-                "virgo",
-                "libra",
-                "scorpio",
-                "sagittarius",
-                "capricorn",
-                "aquarius",
-                "pisces"
-            ]
-        },
-        {
-            "name": "Chinese Zodiac Animals",
-            "items": [
-                "rat",
-                "ox",
-                "tiger",
-                "rabbit",
-                "dragon",
-                "snake",
-                "horse",
-                "goat",
-                "monkey",
-                "rooster",
-                "dog",
-                "pig"
-            ]
-        },
-        {
-            "name": "Fire Signs",
-            "items": [
-                "aries",
-                "leo",
-                "sagittarius"
-            ]
-        },
-        {
-            "name": "Earth Signs",
-            "items": [
-                "taurus",
-                "virgo",
-                "capricorn"
-            ]
-        },
-        {
-            "name": "Air Signs",
-            "items": [
-                "gemini",
-                "libra",
-                "aquarius"
-            ]
-        },
-        {
-            "name": "Water Signs",
-            "items": [
-                "cancer",
-                "scorpio",
-                "pisces"
-            ]
-        },
-        {
-            "name": "Hooved Animals",
-            "items": [
-                "taurus",
-                "capricorn",
-                "ox",
-                "horse",
-                "goat",
-                "pig"
-            ]
-        }
+    "Rooster": [
+      "Chicken"
+    ],
+    "Capricorn": [
+      "Capricornus"
+    ],
+    "Scorpio": [
+      "Scorpius"
     ]
+  },
+  "source": "https://en.wikipedia.org/wiki/Astrological_sign ; https://en.wikipedia.org/wiki/Chinese_zodiac"
 }

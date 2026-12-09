@@ -1,330 +1,305 @@
 {
-    "category_name": "Books of the Bible",
-    "master_list": [
-        "genesis",
-        "exodus",
-        "leviticus",
-        "numbers",
-        "deuteronomy",
-        "joshua",
-        "judges",
-        "ruth",
-        "samuel",
-        "kings",
-        "chronicles",
-        "ezra",
-        "nehemiah",
-        "esther",
-        "job",
-        "psalms",
-        "proverbs",
-        "ecclesiastes",
-        "song of songs",
-        "isaiah",
-        "jeremiah",
-        "lamentations",
-        "ezekiel",
-        "daniel",
-        "hosea",
-        "joel",
-        "amos",
-        "obadiah",
-        "jonah",
-        "micah",
-        "nahum",
-        "habakkuk",
-        "zephaniah",
-        "haggai",
-        "zechariah",
-        "malachi",
-        "matthew",
-        "mark",
-        "luke",
-        "john",
-        "acts",
-        "romans",
-        "corinthians",
-        "galatians",
-        "ephesians",
-        "philippians",
-        "colossians",
-        "thessalonians",
-        "timothy",
-        "titus",
-        "philemon",
-        "hebrews",
-        "james",
-        "peter",
-        "jude",
-        "revelation"
+  "category_name": "Books of the Bible (numbered books combined)",
+  "master_list": [
+    "Genesis",
+    "Exodus",
+    "Leviticus",
+    "Numbers",
+    "Deuteronomy",
+    "Joshua",
+    "Judges",
+    "Ruth",
+    "Samuel",
+    "Kings",
+    "Chronicles",
+    "Ezra",
+    "Nehemiah",
+    "Esther",
+    "Job",
+    "Psalms",
+    "Proverbs",
+    "Ecclesiastes",
+    "Song of Songs",
+    "Isaiah",
+    "Jeremiah",
+    "Lamentations",
+    "Ezekiel",
+    "Daniel",
+    "Hosea",
+    "Joel",
+    "Amos",
+    "Obadiah",
+    "Jonah",
+    "Micah",
+    "Nahum",
+    "Habakkuk",
+    "Zephaniah",
+    "Haggai",
+    "Zechariah",
+    "Malachi",
+    "Matthew",
+    "Mark",
+    "Luke",
+    "John",
+    "Acts",
+    "Romans",
+    "Corinthians",
+    "Galatians",
+    "Ephesians",
+    "Philippians",
+    "Colossians",
+    "Thessalonians",
+    "Timothy",
+    "Titus",
+    "Philemon",
+    "Hebrews",
+    "James",
+    "Peter",
+    "Jude",
+    "Revelation"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with J",
+      "items": [
+        "James",
+        "Jeremiah",
+        "Job",
+        "Joel",
+        "John",
+        "Jonah",
+        "Joshua",
+        "Jude",
+        "Judges"
+      ]
+    },
+    {
+      "name": "Starts with E",
+      "items": [
+        "Ecclesiastes",
+        "Ephesians",
+        "Esther",
+        "Exodus",
+        "Ezekiel",
+        "Ezra"
+      ]
+    },
+    {
+      "name": "Starts with P",
+      "items": [
+        "Peter",
+        "Philemon",
+        "Philippians",
+        "Proverbs",
+        "Psalms"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "The Pentateuch (Torah)",
+      "items": [
+        "Genesis",
+        "Exodus",
+        "Leviticus",
+        "Numbers",
+        "Deuteronomy"
+      ]
+    },
+    {
+      "name": "The Four Gospels",
+      "items": [
+        "Matthew",
+        "Mark",
+        "Luke",
+        "John"
+      ]
+    },
+    {
+      "name": "Wisdom and Poetry",
+      "items": [
+        "Job",
+        "Psalms",
+        "Proverbs",
+        "Ecclesiastes",
+        "Song of Songs"
+      ]
+    },
+    {
+      "name": "The Major Prophets",
+      "items": [
+        "Isaiah",
+        "Jeremiah",
+        "Lamentations",
+        "Ezekiel",
+        "Daniel"
+      ]
+    },
+    {
+      "name": "The Minor Prophets",
+      "items": [
+        "Hosea",
+        "Joel",
+        "Amos",
+        "Obadiah",
+        "Jonah",
+        "Micah",
+        "Nahum",
+        "Habakkuk",
+        "Zephaniah",
+        "Haggai",
+        "Zechariah",
+        "Malachi"
+      ]
+    },
+    {
+      "name": "Letters of Paul",
+      "items": [
+        "Romans",
+        "Corinthians",
+        "Galatians",
+        "Ephesians",
+        "Philippians",
+        "Colossians",
+        "Thessalonians",
+        "Timothy",
+        "Titus",
+        "Philemon"
+      ]
+    },
+    {
+      "name": "Old Testament",
+      "items": [
+        "Genesis",
+        "Exodus",
+        "Leviticus",
+        "Numbers",
+        "Deuteronomy",
+        "Joshua",
+        "Judges",
+        "Ruth",
+        "Samuel",
+        "Kings",
+        "Chronicles",
+        "Ezra",
+        "Nehemiah",
+        "Esther",
+        "Job",
+        "Psalms",
+        "Proverbs",
+        "Ecclesiastes",
+        "Song of Songs",
+        "Isaiah",
+        "Jeremiah",
+        "Lamentations",
+        "Ezekiel",
+        "Daniel",
+        "Hosea",
+        "Joel",
+        "Amos",
+        "Obadiah",
+        "Jonah",
+        "Micah",
+        "Nahum",
+        "Habakkuk",
+        "Zephaniah",
+        "Haggai",
+        "Zechariah",
+        "Malachi"
+      ]
+    },
+    {
+      "name": "New Testament",
+      "items": [
+        "Matthew",
+        "Mark",
+        "Luke",
+        "John",
+        "Acts",
+        "Romans",
+        "Corinthians",
+        "Galatians",
+        "Ephesians",
+        "Philippians",
+        "Colossians",
+        "Thessalonians",
+        "Timothy",
+        "Titus",
+        "Philemon",
+        "Hebrews",
+        "James",
+        "Peter",
+        "Jude",
+        "Revelation"
+      ]
+    },
+    {
+      "name": "Books with Numbered Parts (1 and 2, or 1 to 3)",
+      "items": [
+        "Samuel",
+        "Kings",
+        "Chronicles",
+        "Corinthians",
+        "Thessalonians",
+        "Timothy",
+        "Peter",
+        "John"
+      ]
+    }
+  ],
+  "aliases": {
+    "Song of Songs": [
+      "Song of Solomon",
+      "Canticles"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with E",
-            "items": [
-                "ecclesiastes",
-                "ephesians",
-                "esther",
-                "exodus",
-                "ezekiel",
-                "ezra"
-            ]
-        },
-        {
-            "name": "Starts with J",
-            "items": [
-                "james",
-                "jeremiah",
-                "job",
-                "joel",
-                "john",
-                "jonah",
-                "joshua",
-                "jude",
-                "judges"
-            ]
-        },
-        {
-            "name": "Starts with P",
-            "items": [
-                "peter",
-                "philemon",
-                "philippians",
-                "proverbs",
-                "psalms"
-            ]
-        },
-        {
-            "name": "Starts with H",
-            "items": [
-                "habakkuk",
-                "haggai",
-                "hebrews",
-                "hosea"
-            ]
-        },
-        {
-            "name": "Starts with M",
-            "items": [
-                "malachi",
-                "mark",
-                "matthew",
-                "micah"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "ezekiel",
-                "genesis",
-                "hebrews",
-                "malachi",
-                "matthew",
-                "numbers",
-                "obadiah",
-                "timothy"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "daniel",
-                "esther",
-                "exodus",
-                "haggai",
-                "isaiah",
-                "joshua",
-                "judges",
-                "psalms",
-                "romans",
-                "samuel"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "ephesians",
-                "galatians",
-                "leviticus",
-                "zechariah",
-                "zephaniah"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "acts",
-                "amos",
-                "ezra",
-                "joel",
-                "john",
-                "jude",
-                "luke",
-                "mark",
-                "ruth"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "hosea",
-                "james",
-                "jonah",
-                "kings",
-                "micah",
-                "nahum",
-                "peter",
-                "titus"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "habakkuk",
-                "jeremiah",
-                "nehemiah",
-                "philemon",
-                "proverbs"
-            ]
-        }
+    "Psalms": [
+      "Psalm"
     ],
-    "manual_subsets": [
-        {
-            "name": "The Pentateuch",
-            "items": [
-                "Genesis",
-                "Exodus",
-                "Leviticus",
-                "Numbers",
-                "Deuteronomy"
-            ]
-        },
-        {
-            "name": "The Four Gospels",
-            "items": [
-                "Matthew",
-                "Mark",
-                "Luke",
-                "John"
-            ]
-        },
-        {
-            "name": "Wisdom and Poetry",
-            "items": [
-                "Job",
-                "Psalms",
-                "Proverbs",
-                "Ecclesiastes",
-                "Song of Songs"
-            ]
-        },
-        {
-            "name": "The Major Prophets",
-            "items": [
-                "Isaiah",
-                "Jeremiah",
-                "Lamentations",
-                "Ezekiel",
-                "Daniel"
-            ]
-        },
-        {
-            "name": "The Minor Prophets",
-            "items": [
-                "Hosea",
-                "Joel",
-                "Amos",
-                "Obadiah",
-                "Jonah",
-                "Micah",
-                "Nahum",
-                "Habakkuk",
-                "Zephaniah",
-                "Haggai",
-                "Zechariah",
-                "Malachi"
-            ]
-        },
-        {
-            "name": "The Pauline Epistles",
-            "items": [
-                "Romans",
-                "Corinthians",
-                "Galatians",
-                "Ephesians",
-                "Philippians",
-                "Colossians",
-                "Thessalonians",
-                "Timothy",
-                "Titus",
-                "Philemon"
-            ]
-        },
-        {
-            "name": "Old Testament",
-            "items": [
-                "Genesis",
-                "Exodus",
-                "Leviticus",
-                "Numbers",
-                "Deuteronomy",
-                "Joshua",
-                "Judges",
-                "Ruth",
-                "Samuel",
-                "Kings",
-                "Chronicles",
-                "Ezra",
-                "Nehemiah",
-                "Esther",
-                "Job",
-                "Psalms",
-                "Proverbs",
-                "Ecclesiastes",
-                "Song of Songs",
-                "Isaiah",
-                "Jeremiah",
-                "Lamentations",
-                "Ezekiel",
-                "Daniel",
-                "Hosea",
-                "Joel",
-                "Amos",
-                "Obadiah",
-                "Jonah",
-                "Micah",
-                "Nahum",
-                "Habakkuk",
-                "Zephaniah",
-                "Haggai",
-                "Zechariah",
-                "Malachi"
-            ]
-        },
-        {
-            "name": "New Testament",
-            "items": [
-                "Matthew",
-                "Mark",
-                "Luke",
-                "John",
-                "Acts",
-                "Romans",
-                "Corinthians",
-                "Galatians",
-                "Ephesians",
-                "Philippians",
-                "Colossians",
-                "Thessalonians",
-                "Timothy",
-                "Titus",
-                "Philemon",
-                "Hebrews",
-                "James",
-                "Peter",
-                "Jude",
-                "Revelation"
-            ]
-        }
+    "Revelation": [
+      "Revelations"
+    ],
+    "Acts": [
+      "Acts of the Apostles"
+    ],
+    "Samuel": [
+      "1 Samuel",
+      "2 Samuel",
+      "First Samuel"
+    ],
+    "Kings": [
+      "1 Kings",
+      "2 Kings",
+      "First Kings"
+    ],
+    "Chronicles": [
+      "1 Chronicles",
+      "2 Chronicles"
+    ],
+    "Corinthians": [
+      "1 Corinthians",
+      "2 Corinthians",
+      "First Corinthians"
+    ],
+    "Thessalonians": [
+      "1 Thessalonians",
+      "2 Thessalonians"
+    ],
+    "Timothy": [
+      "1 Timothy",
+      "2 Timothy"
+    ],
+    "Peter": [
+      "1 Peter",
+      "2 Peter"
+    ],
+    "John": [
+      "1 John",
+      "2 John",
+      "3 John"
+    ],
+    "Lamentations": [
+      "Lamentation"
     ]
+  },
+  "source": "https://www.biblegateway.com/resources/scripture-engagement/books-of-the-bible"
 }

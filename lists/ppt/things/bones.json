@@ -1,262 +1,236 @@
 {
-    "category_name": "Bones of the Human Body",
-    "master_list": [
-        "occipital",
-        "parietal",
-        "frontal",
-        "temporal",
-        "sphenoid",
-        "ethmoid",
-        "nasal",
-        "maxilla",
-        "lacrimal",
-        "zygomatic",
-        "palatine",
-        "inferior nasal concha",
-        "vomer",
-        "mandible",
-        "malleus",
-        "incus",
-        "stapes",
-        "hyoid",
-        "sternum",
-        "rib",
-        "vertebrae",
-        "sacrum",
-        "coccyx",
-        "ilium",
-        "ischium",
-        "pubis",
-        "clavicle",
-        "scapula",
-        "humerus",
-        "ulna",
-        "radius",
-        "carpal",
-        "metacarpal",
-        "phalange",
-        "femur",
-        "patella",
-        "tibia",
-        "fibula",
-        "tarsus",
-        "metatarsal"
+  "category_name": "Bones of the Human Skeleton",
+  "master_list": [
+    "Frontal",
+    "Parietal",
+    "Temporal",
+    "Occipital",
+    "Sphenoid",
+    "Ethmoid",
+    "Nasal",
+    "Maxilla",
+    "Lacrimal",
+    "Zygomatic",
+    "Palatine",
+    "Inferior Nasal Concha",
+    "Vomer",
+    "Mandible",
+    "Malleus",
+    "Incus",
+    "Stapes",
+    "Hyoid",
+    "Sternum",
+    "Ribs",
+    "Vertebrae",
+    "Sacrum",
+    "Coccyx",
+    "Ilium",
+    "Ischium",
+    "Pubis",
+    "Clavicle",
+    "Scapula",
+    "Humerus",
+    "Radius",
+    "Ulna",
+    "Carpals",
+    "Metacarpals",
+    "Phalanges",
+    "Femur",
+    "Patella",
+    "Tibia",
+    "Fibula",
+    "Tarsals",
+    "Metatarsals"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with M",
+      "items": [
+        "Malleus",
+        "Mandible",
+        "Maxilla",
+        "Metacarpals",
+        "Metatarsals"
+      ]
+    },
+    {
+      "name": "Starts with P",
+      "items": [
+        "Palatine",
+        "Parietal",
+        "Patella",
+        "Phalanges",
+        "Pubis"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Cranial Bones",
+      "items": [
+        "Frontal",
+        "Parietal",
+        "Temporal",
+        "Occipital",
+        "Sphenoid",
+        "Ethmoid"
+      ]
+    },
+    {
+      "name": "Facial Bones",
+      "items": [
+        "Nasal",
+        "Maxilla",
+        "Lacrimal",
+        "Zygomatic",
+        "Palatine",
+        "Inferior Nasal Concha",
+        "Vomer",
+        "Mandible"
+      ]
+    },
+    {
+      "name": "Ear Bones (Ossicles)",
+      "items": [
+        "Malleus",
+        "Incus",
+        "Stapes"
+      ]
+    },
+    {
+      "name": "Arm and Hand",
+      "items": [
+        "Humerus",
+        "Radius",
+        "Ulna",
+        "Carpals",
+        "Metacarpals",
+        "Phalanges"
+      ]
+    },
+    {
+      "name": "Leg and Foot",
+      "items": [
+        "Femur",
+        "Patella",
+        "Tibia",
+        "Fibula",
+        "Tarsals",
+        "Metatarsals",
+        "Phalanges"
+      ]
+    },
+    {
+      "name": "Pelvis",
+      "items": [
+        "Ilium",
+        "Ischium",
+        "Pubis",
+        "Sacrum",
+        "Coccyx"
+      ]
+    },
+    {
+      "name": "Bones with a Common Nickname",
+      "items": [
+        "Clavicle",
+        "Scapula",
+        "Sternum",
+        "Coccyx",
+        "Mandible",
+        "Femur",
+        "Patella",
+        "Tibia",
+        "Zygomatic",
+        "Malleus",
+        "Incus",
+        "Stapes"
+      ]
+    }
+  ],
+  "aliases": {
+    "Clavicle": [
+      "Collarbone"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with P",
-            "items": [
-                "palatine",
-                "parietal",
-                "patella",
-                "phalange",
-                "pubis"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "sacrum",
-                "scapula",
-                "sphenoid",
-                "stapes",
-                "sternum"
-            ]
-        },
-        {
-            "name": "Starts with M",
-            "items": [
-                "malleus",
-                "mandible",
-                "maxilla",
-                "metacarpal",
-                "metatarsal"
-            ]
-        },
-        {
-            "name": "Starts with I",
-            "items": [
-                "ilium",
-                "incus",
-                "inferior nasal concha",
-                "ischium"
-            ]
-        },
-        {
-            "name": "Ends with a",
-            "items": [
-                "fibula",
-                "inferior nasal concha",
-                "maxilla",
-                "patella",
-                "scapula",
-                "tibia",
-                "ulna"
-            ]
-        },
-        {
-            "name": "Ends with e",
-            "items": [
-                "clavicle",
-                "mandible",
-                "palatine",
-                "phalange",
-                "vertebrae"
-            ]
-        },
-        {
-            "name": "Ends with s",
-            "items": [
-                "humerus",
-                "incus",
-                "malleus",
-                "pubis",
-                "radius",
-                "stapes",
-                "tarsus"
-            ]
-        },
-        {
-            "name": "Ends with m",
-            "items": [
-                "ilium",
-                "ischium",
-                "sacrum",
-                "sternum"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "femur",
-                "hyoid",
-                "ilium",
-                "incus",
-                "nasal",
-                "pubis",
-                "tibia",
-                "vomer"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "carpal",
-                "coccyx",
-                "fibula",
-                "radius",
-                "sacrum",
-                "stapes",
-                "tarsus"
-            ]
-        }
+    "Scapula": [
+      "Shoulder Blade"
     ],
-    "manual_subsets": [
-        {
-            "name": "Axial Skeleton",
-            "items": [
-                "occipital",
-                "parietal",
-                "frontal",
-                "temporal",
-                "sphenoid",
-                "ethmoid",
-                "nasal",
-                "maxilla",
-                "lacrimal",
-                "zygomatic",
-                "palatine",
-                "inferior nasal concha",
-                "vomer",
-                "mandible",
-                "malleus",
-                "incus",
-                "stapes",
-                "hyoid",
-                "sternum",
-                "rib",
-                "vertebrae",
-                "sacrum",
-                "coccyx"
-            ]
-        },
-        {
-            "name": "Appendicular Skeleton",
-            "items": [
-                "ilium",
-                "ischium",
-                "pubis",
-                "clavicle",
-                "scapula",
-                "humerus",
-                "ulna",
-                "radius",
-                "carpal",
-                "metacarpal",
-                "phalange",
-                "femur",
-                "patella",
-                "tibia",
-                "fibula",
-                "tarsus",
-                "metatarsal"
-            ]
-        },
-        {
-            "name": "Cranial Bones",
-            "items": [
-                "occipital",
-                "parietal",
-                "frontal",
-                "temporal",
-                "sphenoid",
-                "ethmoid"
-            ]
-        },
-        {
-            "name": "Facial Bones",
-            "items": [
-                "nasal",
-                "maxilla",
-                "lacrimal",
-                "zygomatic",
-                "palatine",
-                "inferior nasal concha",
-                "vomer",
-                "mandible"
-            ]
-        },
-        {
-            "name": "Bones of the Arm and Hand",
-            "items": [
-                "humerus",
-                "ulna",
-                "radius",
-                "carpal",
-                "metacarpal",
-                "phalange"
-            ]
-        },
-        {
-            "name": "Bones of the Leg and Foot",
-            "items": [
-                "femur",
-                "patella",
-                "tibia",
-                "fibula",
-                "tarsus",
-                "metatarsal",
-                "phalange"
-            ]
-        },
-        {
-            "name": "Pelvic Girdle",
-            "items": [
-                "ilium",
-                "ischium",
-                "pubis",
-                "sacrum"
-            ]
-        }
+    "Sternum": [
+      "Breastbone"
+    ],
+    "Coccyx": [
+      "Tailbone"
+    ],
+    "Mandible": [
+      "Jawbone",
+      "Jaw"
+    ],
+    "Maxilla": [
+      "Upper Jaw"
+    ],
+    "Femur": [
+      "Thigh Bone"
+    ],
+    "Patella": [
+      "Kneecap"
+    ],
+    "Tibia": [
+      "Shin Bone",
+      "Shinbone"
+    ],
+    "Zygomatic": [
+      "Cheekbone",
+      "Zygoma"
+    ],
+    "Malleus": [
+      "Hammer"
+    ],
+    "Incus": [
+      "Anvil"
+    ],
+    "Stapes": [
+      "Stirrup"
+    ],
+    "Ribs": [
+      "Rib"
+    ],
+    "Vertebrae": [
+      "Vertebra",
+      "Spine"
+    ],
+    "Carpals": [
+      "Carpal",
+      "Scaphoid",
+      "Lunate",
+      "Hamate",
+      "Capitate",
+      "Wrist Bones"
+    ],
+    "Metacarpals": [
+      "Metacarpal"
+    ],
+    "Phalanges": [
+      "Phalanx",
+      "Phalange",
+      "Finger Bones"
+    ],
+    "Tarsals": [
+      "Tarsal",
+      "Tarsus",
+      "Calcaneus",
+      "Talus",
+      "Heel Bone"
+    ],
+    "Metatarsals": [
+      "Metatarsal"
+    ],
+    "Ilium": [
+      "Hip Bone"
+    ],
+    "Inferior Nasal Concha": [
+      "Nasal Concha",
+      "Turbinate"
     ]
+  },
+  "source": "https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton"
 }

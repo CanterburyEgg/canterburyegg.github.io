@@ -1,236 +1,204 @@
 {
-    "category_name": "Summer Olympics Sports",
-    "master_list": [
-        "basketball",
-        "archery",
-        "artistic swimming",
-        "athletics",
-        "badminton",
-        "baseball",
-        "boxing",
-        "canoeing",
-        "cricket",
-        "cycling",
-        "diving",
-        "equestrian",
-        "fencing",
-        "field hockey",
-        "flag football",
-        "football",
-        "golf",
-        "gymnastics",
-        "handball",
-        "judo",
-        "lacrosse",
-        "pentathlon",
-        "rowing",
-        "rugby",
-        "sailing",
-        "shooting",
-        "skateboarding",
-        "softball",
-        "climbing",
-        "squash",
-        "surfing",
-        "swimming",
-        "table tennis",
-        "taekwondo",
-        "tennis",
-        "triathlon",
-        "volleyball",
-        "water polo",
-        "weightlifting",
-        "wrestling"
+  "category_name": "Sports at the LA 2028 Summer Olympics",
+  "master_list": [
+    "Basketball",
+    "Archery",
+    "Artistic Swimming",
+    "Athletics",
+    "Badminton",
+    "Baseball",
+    "Boxing",
+    "Canoeing",
+    "Cricket",
+    "Cycling",
+    "Diving",
+    "Equestrian",
+    "Fencing",
+    "Field Hockey",
+    "Flag Football",
+    "Football",
+    "Golf",
+    "Gymnastics",
+    "Handball",
+    "Judo",
+    "Lacrosse",
+    "Modern Pentathlon",
+    "Rowing",
+    "Rugby Sevens",
+    "Sailing",
+    "Shooting",
+    "Skateboarding",
+    "Softball",
+    "Sport Climbing",
+    "Squash",
+    "Surfing",
+    "Swimming",
+    "Table Tennis",
+    "Taekwondo",
+    "Tennis",
+    "Triathlon",
+    "Volleyball",
+    "Water Polo",
+    "Weightlifting",
+    "Wrestling"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with S",
+      "items": [
+        "Sailing",
+        "Shooting",
+        "Skateboarding",
+        "Softball",
+        "Sport Climbing",
+        "Squash",
+        "Surfing",
+        "Swimming"
+      ]
+    },
+    {
+      "name": "Starts with B",
+      "items": [
+        "Badminton",
+        "Baseball",
+        "Basketball",
+        "Boxing"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "New or Returning for LA 2028",
+      "items": [
+        "Baseball",
+        "Softball",
+        "Cricket",
+        "Flag Football",
+        "Lacrosse",
+        "Squash"
+      ]
+    },
+    {
+      "name": "Combat Sports",
+      "items": [
+        "Boxing",
+        "Fencing",
+        "Judo",
+        "Taekwondo",
+        "Wrestling"
+      ]
+    },
+    {
+      "name": "In or On the Water",
+      "items": [
+        "Artistic Swimming",
+        "Canoeing",
+        "Diving",
+        "Rowing",
+        "Sailing",
+        "Surfing",
+        "Swimming",
+        "Water Polo"
+      ]
+    },
+    {
+      "name": "Racket Sports",
+      "items": [
+        "Badminton",
+        "Squash",
+        "Table Tennis",
+        "Tennis"
+      ]
+    },
+    {
+      "name": "Ball in the Name",
+      "items": [
+        "Baseball",
+        "Basketball",
+        "Softball",
+        "Handball",
+        "Volleyball",
+        "Football",
+        "Flag Football"
+      ]
+    },
+    {
+      "name": "Team Ball Sports",
+      "items": [
+        "Baseball",
+        "Basketball",
+        "Cricket",
+        "Field Hockey",
+        "Flag Football",
+        "Football",
+        "Handball",
+        "Lacrosse",
+        "Rugby Sevens",
+        "Softball",
+        "Volleyball",
+        "Water Polo"
+      ]
+    },
+    {
+      "name": "Joined the Olympics since 2016",
+      "items": [
+        "Golf",
+        "Rugby Sevens",
+        "Skateboarding",
+        "Sport Climbing",
+        "Surfing",
+        "Flag Football",
+        "Squash",
+        "Cricket",
+        "Lacrosse"
+      ]
+    }
+  ],
+  "aliases": {
+    "Athletics": [
+      "Track and Field",
+      "Track"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with B",
-            "items": [
-                "badminton",
-                "baseball",
-                "basketball",
-                "boxing"
-            ]
-        },
-        {
-            "name": "Starts with A",
-            "items": [
-                "archery",
-                "artistic swimming",
-                "athletics"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "canoeing",
-                "climbing",
-                "cricket",
-                "cycling"
-            ]
-        },
-        {
-            "name": "Starts with F",
-            "items": [
-                "fencing",
-                "field hockey",
-                "flag football",
-                "football"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "sailing",
-                "shooting",
-                "skateboarding",
-                "softball",
-                "squash",
-                "surfing",
-                "swimming"
-            ]
-        },
-        {
-            "name": "Starts with T",
-            "items": [
-                "table tennis",
-                "taekwondo",
-                "tennis",
-                "triathlon"
-            ]
-        },
-        {
-            "name": "Starts with W",
-            "items": [
-                "water polo",
-                "weightlifting",
-                "wrestling"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "basketball",
-                "equestrian",
-                "gymnastics",
-                "pentathlon",
-                "volleyball"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "archery",
-                "cricket",
-                "cycling",
-                "fencing",
-                "sailing",
-                "surfing"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "athletics",
-                "badminton",
-                "taekwondo",
-                "triathlon",
-                "water polo",
-                "wrestling"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "baseball",
-                "canoeing",
-                "climbing",
-                "football",
-                "handball",
-                "lacrosse",
-                "shooting",
-                "softball",
-                "swimming"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "boxing",
-                "diving",
-                "rowing",
-                "squash",
-                "tennis"
-            ]
-        }
+    "Football": [
+      "Soccer"
     ],
-    "manual_subsets": [
-        {
-            "name": "The LA 2028 Additions",
-            "items": [
-                "baseball",
-                "softball",
-                "cricket",
-                "flag football",
-                "lacrosse",
-                "squash"
-            ]
-        },
-        {
-            "name": "Combat Sports",
-            "items": [
-                "boxing",
-                "fencing",
-                "judo",
-                "taekwondo",
-                "wrestling"
-            ]
-        },
-        {
-            "name": "Aquatic Sports",
-            "items": [
-                "artistic swimming",
-                "canoeing",
-                "diving",
-                "rowing",
-                "sailing",
-                "surfing",
-                "swimming",
-                "water polo"
-            ]
-        },
-        {
-            "name": "Racket and Paddle Sports",
-            "items": [
-                "badminton",
-                "squash",
-                "table tennis",
-                "tennis"
-            ]
-        },
-        {
-            "name": "Target and Accuracy Sports",
-            "items": [
-                "archery",
-                "golf",
-                "shooting",
-                "pentathlon"
-            ]
-        },
-        {
-            "name": "Team Ball Sports",
-            "items": [
-                "basketball",
-                "cricket",
-                "field hockey",
-                "flag football",
-                "football",
-                "handball",
-                "lacrosse",
-                "rugby",
-                "volleyball",
-                "water polo"
-            ]
-        }
+    "Field Hockey": [
+      "Hockey"
+    ],
+    "Artistic Swimming": [
+      "Synchronized Swimming"
+    ],
+    "Canoeing": [
+      "Canoe",
+      "Kayaking",
+      "Canoe Kayak"
+    ],
+    "Equestrian": [
+      "Horse Riding",
+      "Equestrianism"
+    ],
+    "Table Tennis": [
+      "Ping Pong"
+    ],
+    "Modern Pentathlon": [
+      "Pentathlon"
+    ],
+    "Sport Climbing": [
+      "Climbing",
+      "Rock Climbing"
+    ],
+    "Rugby Sevens": [
+      "Rugby"
+    ],
+    "Volleyball": [
+      "Beach Volleyball"
+    ],
+    "Cycling": [
+      "BMX"
+    ],
+    "Gymnastics": [
+      "Trampoline"
     ]
+  },
+  "source": "https://la28.org/en/games-plan/olympics.html"
 }

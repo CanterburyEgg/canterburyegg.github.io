@@ -1,0 +1,111 @@
+{
+    "category_name": "20 Most Populous Countries (2025)",
+    "source": "https://population.un.org/wpp/",
+    "master_list": [
+        "India",
+        "China",
+        "United States",
+        "Indonesia",
+        "Pakistan",
+        "Nigeria",
+        "Brazil",
+        "Bangladesh",
+        "Russia",
+        "Ethiopia",
+        "Mexico",
+        "Japan",
+        "Egypt",
+        "Philippines",
+        "Democratic Republic of the Congo",
+        "Vietnam",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "Thailand"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Top Five",
+            "items": [
+                "India",
+                "China",
+                "United States",
+                "Indonesia",
+                "Pakistan"
+            ]
+        },
+        {
+            "name": "African",
+            "items": [
+                "Nigeria",
+                "Ethiopia",
+                "Egypt",
+                "Democratic Republic of the Congo"
+            ]
+        },
+        {
+            "name": "Southeast Asian",
+            "items": [
+                "Indonesia",
+                "Philippines",
+                "Vietnam",
+                "Thailand"
+            ]
+        },
+        {
+            "name": "South Asian",
+            "items": [
+                "India",
+                "Pakistan",
+                "Bangladesh"
+            ]
+        },
+        {
+            "name": "In the Americas",
+            "items": [
+                "United States",
+                "Brazil",
+                "Mexico"
+            ]
+        },
+        {
+            "name": "G7 Members",
+            "items": [
+                "United States",
+                "Japan",
+                "Germany"
+            ]
+        },
+        {
+            "name": "Starts with I",
+            "items": [
+                "India",
+                "Indonesia",
+                "Iran"
+            ]
+        }
+    ],
+    "aliases": {
+        "United States": [
+            "USA",
+            "US",
+            "U.S.",
+            "America",
+            "United States of America"
+        ],
+        "Russia": [
+            "Russian Federation"
+        ],
+        "Democratic Republic of the Congo": [
+            "DRC",
+            "DR Congo",
+            "Congo-Kinshasa",
+            "Congo Kinshasa",
+            "Congo"
+        ],
+        "Turkey": [
+            "Türkiye"
+        ]
+    }
+}

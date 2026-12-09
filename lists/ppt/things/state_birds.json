@@ -1,107 +1,186 @@
 {
-    "category_name": "US State Birds",
-    "master_list": [
-        "willow ptarmigan",
-        "cactus wren",
-        "northern mockingbird",
-        "california quail",
-        "lark bunting",
-        "american robin",
-        "blue hen chicken",
-        "wood thrush",
-        "brown thrasher",
-        "nene",
-        "mountain bluebird",
-        "northern cardinal",
-        "eastern goldfinch",
-        "western meadowlark",
-        "eastern brown pelican",
-        "chickadee",
-        "baltimore oriole",
-        "black-capped chickadee",
-        "common loon",
-        "eastern bluebird",
-        "purple finch",
-        "greater roadrunner",
-        "scissor-tailed flycatcher",
-        "ruffed grouse",
-        "rhode island red",
-        "carolina wren",
-        "ring-necked pheasant",
-        "california gull",
-        "hermit thrush",
-        "willow goldfinch"
+  "category_name": "US State Birds",
+  "master_list": [
+    "Northern Cardinal",
+    "Western Meadowlark",
+    "Northern Mockingbird",
+    "American Robin",
+    "American Goldfinch",
+    "Eastern Bluebird",
+    "Mountain Bluebird",
+    "Black-capped Chickadee",
+    "Brown Pelican",
+    "California Quail",
+    "Lark Bunting",
+    "Blue Hen Chicken",
+    "Brown Thrasher",
+    "Nene",
+    "Willow Ptarmigan",
+    "Cactus Wren",
+    "Northern Flicker",
+    "Baltimore Oriole",
+    "Common Loon",
+    "Purple Finch",
+    "Greater Roadrunner",
+    "Scissor-tailed Flycatcher",
+    "Ruffed Grouse",
+    "Rhode Island Red",
+    "Carolina Wren",
+    "Ring-necked Pheasant",
+    "California Gull",
+    "Hermit Thrush"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with B",
+      "items": [
+        "Baltimore Oriole",
+        "Black-capped Chickadee",
+        "Blue Hen Chicken",
+        "Brown Pelican",
+        "Brown Thrasher"
+      ]
+    },
+    {
+      "name": "Starts with C",
+      "items": [
+        "Cactus Wren",
+        "California Gull",
+        "California Quail",
+        "Carolina Wren",
+        "Common Loon"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "State Bird of Three or More States",
+      "items": [
+        "Northern Cardinal",
+        "Western Meadowlark",
+        "Northern Mockingbird",
+        "American Robin",
+        "American Goldfinch"
+      ]
+    },
+    {
+      "name": "Has a Place Name in It",
+      "items": [
+        "California Quail",
+        "California Gull",
+        "Carolina Wren",
+        "Rhode Island Red",
+        "Baltimore Oriole"
+      ]
+    },
+    {
+      "name": "Game Birds and Chickens",
+      "items": [
+        "Willow Ptarmigan",
+        "California Quail",
+        "Blue Hen Chicken",
+        "Ruffed Grouse",
+        "Rhode Island Red",
+        "Ring-necked Pheasant"
+      ]
+    },
+    {
+      "name": "Starts with a Direction",
+      "items": [
+        "Northern Cardinal",
+        "Northern Mockingbird",
+        "Northern Flicker",
+        "Eastern Bluebird",
+        "Western Meadowlark"
+      ]
+    },
+    {
+      "name": "Has a Color in the Name",
+      "items": [
+        "Brown Pelican",
+        "Brown Thrasher",
+        "Blue Hen Chicken",
+        "Purple Finch",
+        "Rhode Island Red",
+        "Black-capped Chickadee"
+      ]
+    }
+  ],
+  "aliases": {
+    "Northern Cardinal": [
+      "Cardinal"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with W",
-            "items": [
-                "western meadowlark",
-                "willow goldfinch",
-                "willow ptarmigan",
-                "wood thrush"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "cactus wren",
-                "california gull",
-                "california quail",
-                "carolina wren",
-                "chickadee",
-                "common loon"
-            ]
-        },
-        {
-            "name": "Starts with N",
-            "items": [
-                "nene",
-                "northern cardinal",
-                "northern mockingbird"
-            ]
-        },
-        {
-            "name": "Starts with B",
-            "items": [
-                "baltimore oriole",
-                "black-capped chickadee",
-                "blue hen chicken",
-                "brown thrasher"
-            ]
-        },
-        {
-            "name": "Starts with R",
-            "items": [
-                "rhode island red",
-                "ring-necked pheasant",
-                "ruffed grouse"
-            ]
-        }
+    "Western Meadowlark": [
+      "Meadowlark"
     ],
-    "manual_subsets": [
-        {
-            "name": "Game Birds and Domestic Fowl",
-            "items": [
-                "willow ptarmigan",
-                "california quail",
-                "blue hen chicken",
-                "ruffed grouse",
-                "rhode island red",
-                "ring-necked pheasant"
-            ]
-        },
-        {
-            "name": "Directional Birds",
-            "items": [
-                "northern mockingbird",
-                "northern cardinal",
-                "eastern goldfinch",
-                "western meadowlark",
-                "eastern brown pelican",
-                "eastern bluebird",
-                "greater roadrunner"
-            ]
-        }
+    "Northern Mockingbird": [
+      "Mockingbird"
+    ],
+    "American Robin": [
+      "Robin"
+    ],
+    "American Goldfinch": [
+      "Goldfinch",
+      "Eastern Goldfinch",
+      "Willow Goldfinch"
+    ],
+    "Black-capped Chickadee": [
+      "Chickadee"
+    ],
+    "Brown Pelican": [
+      "Pelican",
+      "Eastern Brown Pelican"
+    ],
+    "Nene": [
+      "Hawaiian Goose"
+    ],
+    "Willow Ptarmigan": [
+      "Ptarmigan"
+    ],
+    "Northern Flicker": [
+      "Yellowhammer",
+      "Flicker"
+    ],
+    "Baltimore Oriole": [
+      "Oriole"
+    ],
+    "Common Loon": [
+      "Loon"
+    ],
+    "Greater Roadrunner": [
+      "Roadrunner"
+    ],
+    "Scissor-tailed Flycatcher": [
+      "Flycatcher"
+    ],
+    "Ruffed Grouse": [
+      "Grouse"
+    ],
+    "Ring-necked Pheasant": [
+      "Pheasant"
+    ],
+    "California Gull": [
+      "Seagull",
+      "Gull"
+    ],
+    "Brown Thrasher": [
+      "Thrasher"
+    ],
+    "Lark Bunting": [
+      "Bunting"
+    ],
+    "Hermit Thrush": [
+      "Thrush"
+    ],
+    "Purple Finch": [
+      "Finch"
+    ],
+    "California Quail": [
+      "Quail"
+    ],
+    "Blue Hen Chicken": [
+      "Blue Hen"
     ]
+  },
+  "source": "https://www.statesymbolsusa.org/categories/state-bird"
 }

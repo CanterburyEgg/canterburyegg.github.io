@@ -1,6 +1,145 @@
 {
-    "category_name": "Lead Actress in Comedy Emmy Winners since 1980",
-    "master_list": [
+  "category_name": "Lead Actress in a Comedy Emmy Winners since 1980",
+  "source": "https://en.wikipedia.org/wiki/Primetime_Emmy_Award_for_Outstanding_Lead_Actress_in_a_Comedy_Series",
+  "master_list": [
+    "Cathryn Damon",
+    "Isabel Sanford",
+    "Carol Kane",
+    "Shelley Long",
+    "Jane Curtin",
+    "Betty White",
+    "Rue McClanahan",
+    "Bea Arthur",
+    "Candice Bergen",
+    "Kirstie Alley",
+    "Roseanne Barr",
+    "Helen Hunt",
+    "Patricia Heaton",
+    "Jennifer Aniston",
+    "Debra Messing",
+    "Sarah Jessica Parker",
+    "Felicity Huffman",
+    "Julia Louis-Dreyfus",
+    "America Ferrera",
+    "Tina Fey",
+    "Toni Collette",
+    "Edie Falco",
+    "Melissa McCarthy",
+    "Rachel Brosnahan",
+    "Phoebe Waller-Bridge",
+    "Catherine O'Hara",
+    "Jean Smart",
+    "Quinta Brunson"
+  ],
+  "aliases": {
+    "Bea Arthur": [
+      "Beatrice Arthur"
+    ],
+    "Roseanne Barr": [
+      "Roseanne"
+    ],
+    "Julia Louis-Dreyfus": [
+      "JLD",
+      "Julia Louis Dreyfus"
+    ],
+    "Sarah Jessica Parker": [
+      "SJP"
+    ],
+    "Phoebe Waller-Bridge": [
+      "Phoebe Waller Bridge"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "First Name Starts with C",
+      "count": 4,
+      "items": [
+        "Candice Bergen",
+        "Cathryn Damon",
+        "Carol Kane",
+        "Catherine O'Hara"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 4,
+      "items": [
+        "Jennifer Aniston",
+        "Jane Curtin",
+        "Julia Louis-Dreyfus",
+        "Jean Smart"
+      ]
+    },
+    {
+      "name": "First Name Starts with R",
+      "count": 3,
+      "items": [
+        "Roseanne Barr",
+        "Rachel Brosnahan",
+        "Rue McClanahan"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 3,
+      "items": [
+        "Melissa McCarthy",
+        "Rue McClanahan",
+        "Debra Messing"
+      ]
+    },
+    {
+      "name": "Last Name Starts with A",
+      "count": 3,
+      "items": [
+        "Kirstie Alley",
+        "Jennifer Aniston",
+        "Bea Arthur"
+      ]
+    },
+    {
+      "name": "Last Name Starts with B",
+      "count": 4,
+      "items": [
+        "Roseanne Barr",
+        "Candice Bergen",
+        "Rachel Brosnahan",
+        "Quinta Brunson"
+      ]
+    },
+    {
+      "name": "Last Name Starts with H",
+      "count": 3,
+      "items": [
+        "Patricia Heaton",
+        "Felicity Huffman",
+        "Helen Hunt"
+      ]
+    },
+    {
+      "name": "Last Name Starts with F",
+      "count": 3,
+      "items": [
+        "Edie Falco",
+        "America Ferrera",
+        "Tina Fey"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "The Golden Girls",
+      "count": 3,
+      "items": [
+        "Betty White",
+        "Rue McClanahan",
+        "Bea Arthur"
+      ]
+    },
+    {
+      "name": "1980s Winners",
+      "count": 9,
+      "items": [
         "Cathryn Damon",
         "Isabel Sanford",
         "Carol Kane",
@@ -9,10 +148,23 @@
         "Betty White",
         "Rue McClanahan",
         "Bea Arthur",
+        "Candice Bergen"
+      ]
+    },
+    {
+      "name": "1990s Winners",
+      "count": 4,
+      "items": [
         "Candice Bergen",
         "Kirstie Alley",
         "Roseanne Barr",
-        "Helen Hunt",
+        "Helen Hunt"
+      ]
+    },
+    {
+      "name": "2000s Winners",
+      "count": 9,
+      "items": [
         "Patricia Heaton",
         "Jennifer Aniston",
         "Debra Messing",
@@ -21,164 +173,49 @@
         "Julia Louis-Dreyfus",
         "America Ferrera",
         "Tina Fey",
-        "Toni Collette",
+        "Toni Collette"
+      ]
+    },
+    {
+      "name": "2010s Winners",
+      "count": 5,
+      "items": [
         "Edie Falco",
         "Melissa McCarthy",
+        "Julia Louis-Dreyfus",
         "Rachel Brosnahan",
-        "Phoebe Waller-Bridge",
+        "Phoebe Waller-Bridge"
+      ]
+    },
+    {
+      "name": "2020s Winners",
+      "count": 3,
+      "items": [
         "Catherine O'Hara",
         "Jean Smart",
         "Quinta Brunson"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with C",
-            "items": [
-                "Candice Bergen",
-                "Cathryn Damon",
-                "Carol Kane",
-                "Catherine O'Hara"
-            ]
-        },
-        {
-            "name": "First Name Starts with J",
-            "items": [
-                "Jennifer Aniston",
-                "Jane Curtin",
-                "Julia Louis-Dreyfus",
-                "Jean Smart"
-            ]
-        },
-        {
-            "name": "First Name Starts with R",
-            "items": [
-                "Roseanne Barr",
-                "Rachel Brosnahan",
-                "Rue McClanahan"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "Melissa McCarthy",
-                "Rue McClanahan",
-                "Debra Messing"
-            ]
-        },
-        {
-            "name": "Last Name Starts with A",
-            "items": [
-                "Kirstie Alley",
-                "Jennifer Aniston",
-                "Bea Arthur"
-            ]
-        },
-        {
-            "name": "Last Name Starts with B",
-            "items": [
-                "Roseanne Barr",
-                "Candice Bergen",
-                "Rachel Brosnahan",
-                "Quinta Brunson"
-            ]
-        },
-        {
-            "name": "Last Name Starts with H",
-            "items": [
-                "Patricia Heaton",
-                "Felicity Huffman",
-                "Helen Hunt"
-            ]
-        },
-        {
-            "name": "Last Name Starts with F",
-            "items": [
-                "Edie Falco",
-                "America Ferrera",
-                "Tina Fey"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "The Golden Girls",
-            "items": [
-                "Bea Arthur",
-                "Betty White",
-                "Rue McClanahan"
-            ]
-        },
-        {
-            "name": "1980s Winners",
-            "items": [
-                "Bea Arthur",
-                "Betty White",
-                "Candice Bergen",
-                "Carol Kane",
-                "Cathryn Damon",
-                "Isabel Sanford",
-                "Jane Curtin",
-                "Rue McClanahan",
-                "Shelley Long"
-            ]
-        },
-        {
-            "name": "1990s Winners",
-            "items": [
-                "Helen Hunt",
-                "Kirstie Alley",
-                "Roseanne Barr"
-            ]
-        },
-        {
-            "name": "2000s Winners",
-            "items": [
-                "America Ferrera",
-                "Debra Messing",
-                "Felicity Huffman",
-                "Jennifer Aniston",
-                "Julia Louis-Dreyfus",
-                "Patricia Heaton",
-                "Sarah Jessica Parker",
-                "Tina Fey",
-                "Toni Collette"
-            ]
-        },
-        {
-            "name": "2010s Winners",
-            "items": [
-                "Edie Falco",
-                "Melissa McCarthy",
-                "Phoebe Waller-Bridge",
-                "Rachel Brosnahan"
-            ]
-        },
-        {
-            "name": "2020s Winners",
-            "items": [
-                "Catherine O'Hara",
-                "Jean Smart",
-                "Quinta Brunson"
-            ]
-        },
-        {
-            "name": "Multiple Wins",
-            "items": [
-                "Candice Bergen",
-                "Helen Hunt",
-                "Jane Curtin",
-                "Jean Smart",
-                "Julia Louis-Dreyfus",
-                "Patricia Heaton"
-            ]
-        },
-        {
-            "name": "SNL Alumni",
-            "items": [
-                "Jane Curtin",
-                "Julia Louis-Dreyfus",
-                "Tina Fey"
-            ]
-        }
-    ]
+      ]
+    },
+    {
+      "name": "Won More Than Once",
+      "count": 6,
+      "items": [
+        "Jane Curtin",
+        "Candice Bergen",
+        "Helen Hunt",
+        "Patricia Heaton",
+        "Julia Louis-Dreyfus",
+        "Jean Smart"
+      ]
+    },
+    {
+      "name": "SNL Alumni",
+      "count": 3,
+      "items": [
+        "Jane Curtin",
+        "Julia Louis-Dreyfus",
+        "Tina Fey"
+      ]
+    }
+  ]
 }

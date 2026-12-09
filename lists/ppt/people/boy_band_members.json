@@ -1,0 +1,109 @@
+{
+  "category_name": "Members of NSYNC, Backstreet Boys, One Direction and the Jonas Brothers",
+  "source": "https://en.wikipedia.org/wiki/NSYNC",
+  "master_list": [
+    "Justin Timberlake",
+    "JC Chasez",
+    "Chris Kirkpatrick",
+    "Joey Fatone",
+    "Lance Bass",
+    "Nick Carter",
+    "Brian Littrell",
+    "Howie Dorough",
+    "AJ McLean",
+    "Kevin Richardson",
+    "Harry Styles",
+    "Niall Horan",
+    "Liam Payne",
+    "Louis Tomlinson",
+    "Zayn Malik",
+    "Kevin Jonas",
+    "Joe Jonas",
+    "Nick Jonas"
+  ],
+  "aliases": {
+    "JC Chasez": [
+      "J.C. Chasez"
+    ],
+    "AJ McLean": [
+      "A.J. McLean"
+    ],
+    "Howie Dorough": [
+      "Howie D",
+      "Howie D."
+    ],
+    "Zayn Malik": [
+      "Zayn"
+    ],
+    "Justin Timberlake": [
+      "JT"
+    ],
+    "Harry Styles": [
+      "Harry"
+    ],
+    "Niall Horan": [
+      "Niall"
+    ],
+    "Louis Tomlinson": [
+      "Louis"
+    ],
+    "Liam Payne": [
+      "Liam"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "NSYNC",
+      "count": 5,
+      "items": [
+        "Justin Timberlake",
+        "JC Chasez",
+        "Chris Kirkpatrick",
+        "Joey Fatone",
+        "Lance Bass"
+      ]
+    },
+    {
+      "name": "Backstreet Boys",
+      "count": 5,
+      "items": [
+        "Nick Carter",
+        "Brian Littrell",
+        "Howie Dorough",
+        "AJ McLean",
+        "Kevin Richardson"
+      ]
+    },
+    {
+      "name": "One Direction",
+      "count": 5,
+      "items": [
+        "Harry Styles",
+        "Niall Horan",
+        "Liam Payne",
+        "Louis Tomlinson",
+        "Zayn Malik"
+      ]
+    },
+    {
+      "name": "Jonas Brothers",
+      "count": 3,
+      "items": [
+        "Kevin Jonas",
+        "Joe Jonas",
+        "Nick Jonas"
+      ]
+    },
+    {
+      "name": "Named Nick or Kevin",
+      "count": 4,
+      "items": [
+        "Nick Carter",
+        "Kevin Richardson",
+        "Kevin Jonas",
+        "Nick Jonas"
+      ]
+    }
+  ]
+}

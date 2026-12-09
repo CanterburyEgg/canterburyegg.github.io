@@ -1,0 +1,96 @@
+{
+  "category_name": "The Twelve Apostles (plus Matthias)",
+  "source": "https://en.wikipedia.org/wiki/Apostles#List_of_the_Twelve_Apostles",
+  "master_list": [
+    "Peter",
+    "Andrew",
+    "James son of Zebedee",
+    "John",
+    "Philip",
+    "Bartholomew",
+    "Thomas",
+    "Matthew",
+    "James son of Alphaeus",
+    "Thaddeus",
+    "Simon the Zealot",
+    "Judas Iscariot",
+    "Matthias"
+  ],
+  "aliases": {
+    "Peter": [
+      "Simon Peter",
+      "Saint Peter"
+    ],
+    "James son of Zebedee": [
+      "James the Greater",
+      "James the Great"
+    ],
+    "James son of Alphaeus": [
+      "James the Less",
+      "James the Lesser"
+    ],
+    "Thaddeus": [
+      "Jude",
+      "Jude Thaddeus",
+      "Saint Jude"
+    ],
+    "Simon the Zealot": [
+      "Simon Zelotes",
+      "Simon the Canaanite"
+    ],
+    "Judas Iscariot": [
+      "Judas"
+    ],
+    "Bartholomew": [
+      "Nathanael"
+    ],
+    "Thomas": [
+      "Doubting Thomas",
+      "Didymus"
+    ],
+    "Matthew": [
+      "Levi"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Fishermen",
+      "count": 4,
+      "items": [
+        "Peter",
+        "Andrew",
+        "James son of Zebedee",
+        "John"
+      ]
+    },
+    {
+      "name": "Inner Circle (at the Transfiguration)",
+      "count": 3,
+      "items": [
+        "Peter",
+        "James son of Zebedee",
+        "John"
+      ]
+    },
+    {
+      "name": "Names Starting with J",
+      "count": 4,
+      "items": [
+        "James son of Zebedee",
+        "John",
+        "James son of Alphaeus",
+        "Judas Iscariot"
+      ]
+    },
+    {
+      "name": "Have a Bible Book Named for Them",
+      "count": 3,
+      "items": [
+        "Peter",
+        "John",
+        "Matthew"
+      ]
+    }
+  ]
+}

@@ -1,166 +1,246 @@
 {
-    "category_name": "Shakespeare Plays",
-    "master_list": [
-        "all's well that ends well",
-        "antony and cleopatra",
-        "as you like it",
-        "the comedy of errors",
-        "coriolanus",
-        "cymbeline",
-        "hamlet",
-        "henry iv, part 1",
-        "henry iv, part 2",
-        "henry v",
-        "henry vi, part 1",
-        "henry vi, part 2",
-        "henry vi, part 3",
-        "henry viii",
-        "julius caesar",
-        "king john",
-        "king lear",
-        "love's labour's lost",
-        "macbeth",
-        "measure for measure",
-        "the merchant of venice",
-        "the merry wives of windsor",
-        "a midsummer night's dream",
-        "much ado about nothing",
-        "othello",
-        "pericles, prince of tyre",
-        "richard ii",
-        "richard iii",
-        "romeo and juliet",
-        "the taming of the shrew",
-        "the tempest",
-        "timon of athens",
-        "titus andronicus",
-        "troilus and cressida",
-        "twelfth night",
-        "two gentlemen of verona",
-        "the winter's tale",
-        "the two noble kinsmen"
+  "category_name": "Shakespeare's Plays",
+  "master_list": [
+    "All's Well That Ends Well",
+    "Antony and Cleopatra",
+    "As You Like It",
+    "The Comedy of Errors",
+    "Coriolanus",
+    "Cymbeline",
+    "Hamlet",
+    "Henry IV, Part 1",
+    "Henry IV, Part 2",
+    "Henry V",
+    "Henry VI, Part 1",
+    "Henry VI, Part 2",
+    "Henry VI, Part 3",
+    "Henry VIII",
+    "Julius Caesar",
+    "King John",
+    "King Lear",
+    "Love's Labour's Lost",
+    "Macbeth",
+    "Measure for Measure",
+    "The Merchant of Venice",
+    "The Merry Wives of Windsor",
+    "A Midsummer Night's Dream",
+    "Much Ado About Nothing",
+    "Othello",
+    "Pericles, Prince of Tyre",
+    "Richard II",
+    "Richard III",
+    "Romeo and Juliet",
+    "The Taming of the Shrew",
+    "The Tempest",
+    "Timon of Athens",
+    "Titus Andronicus",
+    "Troilus and Cressida",
+    "Twelfth Night",
+    "The Two Gentlemen of Verona",
+    "The Winter's Tale",
+    "The Two Noble Kinsmen"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with H",
+      "items": [
+        "Hamlet",
+        "Henry IV, Part 1",
+        "Henry IV, Part 2",
+        "Henry V",
+        "Henry VI, Part 1",
+        "Henry VI, Part 2",
+        "Henry VI, Part 3",
+        "Henry VIII"
+      ]
+    },
+    {
+      "name": "Starts with T (ignoring The/A)",
+      "items": [
+        "The Taming of the Shrew",
+        "The Tempest",
+        "Timon of Athens",
+        "Titus Andronicus",
+        "Troilus and Cressida",
+        "Twelfth Night",
+        "The Two Gentlemen of Verona",
+        "The Two Noble Kinsmen"
+      ]
+    },
+    {
+      "name": "Starts with M (ignoring The/A)",
+      "items": [
+        "Macbeth",
+        "Measure for Measure",
+        "The Merchant of Venice",
+        "The Merry Wives of Windsor",
+        "A Midsummer Night's Dream",
+        "Much Ado About Nothing"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "The Tragedies",
+      "items": [
+        "Antony and Cleopatra",
+        "Coriolanus",
+        "Hamlet",
+        "Julius Caesar",
+        "King Lear",
+        "Macbeth",
+        "Othello",
+        "Romeo and Juliet",
+        "Timon of Athens",
+        "Titus Andronicus"
+      ]
+    },
+    {
+      "name": "The Comedies",
+      "items": [
+        "All's Well That Ends Well",
+        "As You Like It",
+        "The Comedy of Errors",
+        "Love's Labour's Lost",
+        "Measure for Measure",
+        "The Merchant of Venice",
+        "The Merry Wives of Windsor",
+        "A Midsummer Night's Dream",
+        "Much Ado About Nothing",
+        "The Taming of the Shrew",
+        "Twelfth Night",
+        "The Two Gentlemen of Verona"
+      ]
+    },
+    {
+      "name": "The Histories",
+      "items": [
+        "Henry IV, Part 1",
+        "Henry IV, Part 2",
+        "Henry V",
+        "Henry VI, Part 1",
+        "Henry VI, Part 2",
+        "Henry VI, Part 3",
+        "Henry VIII",
+        "King John",
+        "Richard II",
+        "Richard III"
+      ]
+    },
+    {
+      "name": "The Roman Plays",
+      "items": [
+        "Antony and Cleopatra",
+        "Coriolanus",
+        "Julius Caesar",
+        "Titus Andronicus"
+      ]
+    },
+    {
+      "name": "The Late Romances",
+      "items": [
+        "Cymbeline",
+        "Pericles, Prince of Tyre",
+        "The Tempest",
+        "The Winter's Tale",
+        "The Two Noble Kinsmen"
+      ]
+    },
+    {
+      "name": "One-Word Titles",
+      "items": [
+        "Hamlet",
+        "Macbeth",
+        "Othello",
+        "Coriolanus",
+        "Cymbeline"
+      ]
+    },
+    {
+      "name": "Two Lovers in the Title",
+      "items": [
+        "Romeo and Juliet",
+        "Antony and Cleopatra",
+        "Troilus and Cressida"
+      ]
+    }
+  ],
+  "aliases": {
+    "Henry IV, Part 1": [
+      "Henry IV Part One",
+      "1 Henry IV"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with A",
-            "items": [
-                "all's well that ends well",
-                "antony and cleopatra",
-                "as you like it"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "coriolanus",
-                "cymbeline",
-                "the comedy of errors"
-            ]
-        },
-        {
-            "name": "Starts with H",
-            "items": [
-                "hamlet",
-                "henry iv, part 1",
-                "henry iv, part 2",
-                "henry v",
-                "henry vi, part 1",
-                "henry vi, part 2",
-                "henry vi, part 3",
-                "henry viii"
-            ]
-        },
-        {
-            "name": "Starts with M",
-            "items": [
-                "a midsummer night's dream",
-                "macbeth",
-                "measure for measure",
-                "much ado about nothing",
-                "the merchant of venice",
-                "the merry wives of windsor"
-            ]
-        },
-        {
-            "name": "Starts with T",
-            "items": [
-                "the taming of the shrew",
-                "the tempest",
-                "the two noble kinsmen",
-                "timon of athens",
-                "titus andronicus",
-                "troilus and cressida",
-                "twelfth night",
-                "two gentlemen of verona"
-            ]
-        }
+    "Henry IV, Part 2": [
+      "Henry IV Part Two",
+      "2 Henry IV"
     ],
-    "manual_subsets": [
-        {
-            "name": "The Tragedies",
-            "items": [
-                "antony and cleopatra",
-                "coriolanus",
-                "hamlet",
-                "julius caesar",
-                "king lear",
-                "macbeth",
-                "othello",
-                "romeo and juliet",
-                "timon of athens",
-                "titus andronicus"
-            ]
-        },
-        {
-            "name": "The Comedies",
-            "items": [
-                "all's well that ends well",
-                "as you like it",
-                "the comedy of errors",
-                "love's labour's lost",
-                "measure for measure",
-                "the merchant of venice",
-                "the merry wives of windsor",
-                "a midsummer night's dream",
-                "much ado about nothing",
-                "the taming of the shrew",
-                "twelfth night",
-                "two gentlemen of verona"
-            ]
-        },
-        {
-            "name": "The Histories",
-            "items": [
-                "henry iv, part 1",
-                "henry iv, part 2",
-                "henry v",
-                "henry vi, part 1",
-                "henry vi, part 2",
-                "henry vi, part 3",
-                "henry viii",
-                "king john",
-                "richard ii",
-                "richard iii"
-            ]
-        },
-        {
-            "name": "The Roman Plays",
-            "items": [
-                "antony and cleopatra",
-                "coriolanus",
-                "julius caesar",
-                "titus andronicus"
-            ]
-        },
-        {
-            "name": "Late Romances",
-            "items": [
-                "cymbeline",
-                "pericles, prince of tyre",
-                "the tempest",
-                "the winter's tale",
-                "the two noble kinsmen"
-            ]
-        }
+    "Henry VI, Part 1": [
+      "Henry VI Part One",
+      "1 Henry VI"
+    ],
+    "Henry VI, Part 2": [
+      "Henry VI Part Two",
+      "2 Henry VI"
+    ],
+    "Henry VI, Part 3": [
+      "Henry VI Part Three",
+      "3 Henry VI"
+    ],
+    "Henry V": [
+      "Henry 5"
+    ],
+    "Henry VIII": [
+      "Henry 8"
+    ],
+    "Richard II": [
+      "Richard 2"
+    ],
+    "Richard III": [
+      "Richard 3"
+    ],
+    "Romeo and Juliet": [
+      "Romeo & Juliet"
+    ],
+    "Antony and Cleopatra": [
+      "Antony & Cleopatra",
+      "Anthony and Cleopatra"
+    ],
+    "Pericles, Prince of Tyre": [
+      "Pericles"
+    ],
+    "Troilus and Cressida": [
+      "Troilus & Cressida"
+    ],
+    "Love's Labour's Lost": [
+      "Love's Labor's Lost"
+    ],
+    "The Comedy of Errors": [
+      "Comedy of Errors"
+    ],
+    "The Merchant of Venice": [
+      "Merchant of Venice"
+    ],
+    "The Merry Wives of Windsor": [
+      "Merry Wives of Windsor"
+    ],
+    "A Midsummer Night's Dream": [
+      "Midsummer Night's Dream"
+    ],
+    "The Taming of the Shrew": [
+      "Taming of the Shrew"
+    ],
+    "The Tempest": [
+      "Tempest"
+    ],
+    "The Two Gentlemen of Verona": [
+      "Two Gentlemen of Verona"
+    ],
+    "The Winter's Tale": [
+      "Winter's Tale"
+    ],
+    "The Two Noble Kinsmen": [
+      "Two Noble Kinsmen"
     ]
+  },
+  "source": "https://www.folger.edu/explore/shakespeares-works/all-works/"
 }

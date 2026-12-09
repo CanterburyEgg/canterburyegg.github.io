@@ -1,6 +1,214 @@
 {
-    "category_name": "Album of the Year Grammy Winners",
-    "master_list": [
+  "category_name": "Album of the Year Grammy Winners (performers)",
+  "source": "https://www.grammy.com/awards",
+  "master_list": [
+    "Henry Mancini",
+    "Frank Sinatra",
+    "Bob Newhart",
+    "Judy Garland",
+    "Vaughn Meader",
+    "Barbra Streisand",
+    "Stan Getz",
+    "João Gilberto",
+    "The Beatles",
+    "Glen Campbell",
+    "Blood, Sweat & Tears",
+    "Simon & Garfunkel",
+    "Carole King",
+    "George Harrison",
+    "Stevie Wonder",
+    "Paul Simon",
+    "Fleetwood Mac",
+    "Bee Gees",
+    "Billy Joel",
+    "Christopher Cross",
+    "John Lennon",
+    "Yoko Ono",
+    "Toto",
+    "Michael Jackson",
+    "Lionel Richie",
+    "Phil Collins",
+    "U2",
+    "George Michael",
+    "Bonnie Raitt",
+    "Quincy Jones",
+    "Natalie Cole",
+    "Eric Clapton",
+    "Whitney Houston",
+    "Tony Bennett",
+    "Alanis Morissette",
+    "Celine Dion",
+    "Bob Dylan",
+    "Lauryn Hill",
+    "Santana",
+    "Steely Dan",
+    "Norah Jones",
+    "OutKast",
+    "Ray Charles",
+    "Dixie Chicks",
+    "Herbie Hancock",
+    "Robert Plant",
+    "Alison Krauss",
+    "Taylor Swift",
+    "Arcade Fire",
+    "Adele",
+    "Mumford & Sons",
+    "Daft Punk",
+    "Beck",
+    "Bruno Mars",
+    "Kacey Musgraves",
+    "Billie Eilish",
+    "Jon Batiste",
+    "Harry Styles",
+    "Beyoncé",
+    "Bad Bunny"
+  ],
+  "aliases": {
+    "Dixie Chicks": [
+      "The Chicks"
+    ],
+    "Blood, Sweat & Tears": [
+      "Blood Sweat and Tears",
+      "Blood Sweat & Tears",
+      "BS&T"
+    ],
+    "Simon & Garfunkel": [
+      "Simon and Garfunkel"
+    ],
+    "Mumford & Sons": [
+      "Mumford and Sons"
+    ],
+    "Bee Gees": [
+      "The Bee Gees"
+    ],
+    "The Beatles": [
+      "Beatles"
+    ],
+    "Beyoncé": [
+      "Beyonce Knowles"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "First Name Starts with H",
+      "count": 3,
+      "items": [
+        "Herbie Hancock",
+        "Henry Mancini",
+        "Harry Styles"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 6,
+      "items": [
+        "Henry Mancini",
+        "Bruno Mars",
+        "Vaughn Meader",
+        "George Michael",
+        "Alanis Morissette",
+        "Kacey Musgraves"
+      ]
+    },
+    {
+      "name": "Last Name Starts with S",
+      "count": 5,
+      "items": [
+        "Paul Simon",
+        "Frank Sinatra",
+        "Barbra Streisand",
+        "Harry Styles",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "name": "First Name Starts with B",
+      "count": 7,
+      "items": [
+        "Bob Dylan",
+        "Billie Eilish",
+        "Billy Joel",
+        "Bruno Mars",
+        "Bob Newhart",
+        "Bonnie Raitt",
+        "Barbra Streisand"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 4,
+      "items": [
+        "Jon Batiste",
+        "Judy Garland",
+        "João Gilberto",
+        "John Lennon"
+      ]
+    },
+    {
+      "name": "Last Name Starts with G",
+      "count": 3,
+      "items": [
+        "Judy Garland",
+        "Stan Getz",
+        "João Gilberto"
+      ]
+    },
+    {
+      "name": "First Name Starts with G",
+      "count": 3,
+      "items": [
+        "Glen Campbell",
+        "George Harrison",
+        "George Michael"
+      ]
+    },
+    {
+      "name": "Last Name Starts with C",
+      "count": 6,
+      "items": [
+        "Glen Campbell",
+        "Ray Charles",
+        "Eric Clapton",
+        "Natalie Cole",
+        "Phil Collins",
+        "Christopher Cross"
+      ]
+    },
+    {
+      "name": "First Name Starts with C",
+      "count": 3,
+      "items": [
+        "Christopher Cross",
+        "Celine Dion",
+        "Carole King"
+      ]
+    },
+    {
+      "name": "Last Name Starts with H",
+      "count": 4,
+      "items": [
+        "Herbie Hancock",
+        "George Harrison",
+        "Lauryn Hill",
+        "Whitney Houston"
+      ]
+    },
+    {
+      "name": "Last Name Starts with J",
+      "count": 4,
+      "items": [
+        "Michael Jackson",
+        "Billy Joel",
+        "Quincy Jones",
+        "Norah Jones"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "1950s & 1960s Ceremonies",
+      "count": 10,
+      "items": [
         "Henry Mancini",
         "Frank Sinatra",
         "Bob Newhart",
@@ -8,9 +216,15 @@
         "Vaughn Meader",
         "Barbra Streisand",
         "Stan Getz",
-        "Joao Gilberto",
+        "João Gilberto",
         "The Beatles",
-        "Glen Campbell",
+        "Glen Campbell"
+      ]
+    },
+    {
+      "name": "1970s Ceremonies",
+      "count": 8,
+      "items": [
         "Blood, Sweat & Tears",
         "Simon & Garfunkel",
         "Carole King",
@@ -18,6 +232,13 @@
         "Stevie Wonder",
         "Paul Simon",
         "Fleetwood Mac",
+        "Bee Gees"
+      ]
+    },
+    {
+      "name": "1980s Ceremonies",
+      "count": 11,
+      "items": [
         "Billy Joel",
         "Christopher Cross",
         "John Lennon",
@@ -26,8 +247,15 @@
         "Michael Jackson",
         "Lionel Richie",
         "Phil Collins",
+        "Paul Simon",
         "U2",
-        "George Michael",
+        "George Michael"
+      ]
+    },
+    {
+      "name": "1990s Ceremonies",
+      "count": 10,
+      "items": [
         "Bonnie Raitt",
         "Quincy Jones",
         "Natalie Cole",
@@ -37,16 +265,29 @@
         "Alanis Morissette",
         "Celine Dion",
         "Bob Dylan",
-        "Lauryn Hill",
+        "Lauryn Hill"
+      ]
+    },
+    {
+      "name": "2000s Ceremonies",
+      "count": 10,
+      "items": [
         "Santana",
         "Steely Dan",
         "Norah Jones",
         "OutKast",
         "Ray Charles",
+        "U2",
         "Dixie Chicks",
         "Herbie Hancock",
         "Robert Plant",
-        "Alison Krauss",
+        "Alison Krauss"
+      ]
+    },
+    {
+      "name": "2010s Ceremonies",
+      "count": 8,
+      "items": [
         "Taylor Swift",
         "Arcade Fire",
         "Adele",
@@ -54,266 +295,52 @@
         "Daft Punk",
         "Beck",
         "Bruno Mars",
-        "Kacey Musgraves",
+        "Kacey Musgraves"
+      ]
+    },
+    {
+      "name": "2020s Ceremonies",
+      "count": 6,
+      "items": [
         "Billie Eilish",
+        "Taylor Swift",
         "Jon Batiste",
         "Harry Styles",
-        "Beyonce"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with H",
-            "items": [
-                "Herbie Hancock",
-                "Henry Mancini",
-                "Harry Styles"
-            ]
-        },
-        {
-            "name": "First Name Starts with B",
-            "items": [
-                "Beck",
-                "Beyonce",
-                "Bob Dylan",
-                "Billie Eilish",
-                "Billy Joel",
-                "Bruno Mars",
-                "Bob Newhart",
-                "Bonnie Raitt",
-                "Barbra Streisand",
-                "Blood, Sweat & Tears"
-            ]
-        },
-        {
-            "name": "First Name Starts with J",
-            "items": [
-                "Jon Batiste",
-                "Judy Garland",
-                "Joao Gilberto",
-                "John Lennon"
-            ]
-        },
-        {
-            "name": "First Name Starts with S",
-            "items": [
-                "Steely Dan",
-                "Simon & Garfunkel",
-                "Stan Getz",
-                "Santana",
-                "Stevie Wonder"
-            ]
-        },
-        {
-            "name": "First Name Starts with T",
-            "items": [
-                "The Beatles",
-                "Tony Bennett",
-                "Taylor Swift",
-                "Toto"
-            ]
-        },
-        {
-            "name": "First Name Starts with G",
-            "items": [
-                "Glen Campbell",
-                "George Harrison",
-                "George Michael"
-            ]
-        },
-        {
-            "name": "First Name Starts with C",
-            "items": [
-                "Christopher Cross",
-                "Celine Dion",
-                "Carole King"
-            ]
-        },
-        {
-            "name": "First Name Starts with A",
-            "items": [
-                "Adele",
-                "Arcade Fire",
-                "Alison Krauss",
-                "Alanis Morissette"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "Fleetwood Mac",
-                "Henry Mancini",
-                "Bruno Mars",
-                "Vaughn Meader",
-                "George Michael",
-                "Alanis Morissette",
-                "Kacey Musgraves"
-            ]
-        },
-        {
-            "name": "Last Name Starts with S",
-            "items": [
-                "Santana",
-                "Paul Simon",
-                "Frank Sinatra",
-                "Barbra Streisand",
-                "Harry Styles",
-                "Taylor Swift"
-            ]
-        },
-        {
-            "name": "Last Name Starts with G",
-            "items": [
-                "Judy Garland",
-                "Stan Getz",
-                "Joao Gilberto"
-            ]
-        },
-        {
-            "name": "Last Name Starts with C",
-            "items": [
-                "Glen Campbell",
-                "Ray Charles",
-                "Eric Clapton",
-                "Natalie Cole",
-                "Phil Collins",
-                "Christopher Cross"
-            ]
-        },
-        {
-            "name": "Last Name Starts with H",
-            "items": [
-                "Herbie Hancock",
-                "George Harrison",
-                "Lauryn Hill",
-                "Whitney Houston"
-            ]
-        },
-        {
-            "name": "Last Name Starts with J",
-            "items": [
-                "Michael Jackson",
-                "Billy Joel",
-                "Quincy Jones",
-                "Norah Jones"
-            ]
-        },
-        {
-            "name": "Last Name Starts with D",
-            "items": [
-                "Steely Dan",
-                "Celine Dion",
-                "Bob Dylan"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "1950s & 1960s Winners",
-            "items": [
-                "Barbra Streisand",
-                "Bob Newhart",
-                "Frank Sinatra",
-                "Glen Campbell",
-                "Henry Mancini",
-                "Joao Gilberto",
-                "Judy Garland",
-                "Stan Getz",
-                "The Beatles",
-                "Vaughn Meader"
-            ]
-        },
-        {
-            "name": "1970s Winners",
-            "items": [
-                "Billy Joel",
-                "Blood, Sweat & Tears",
-                "Carole King",
-                "Fleetwood Mac",
-                "George Harrison",
-                "Paul Simon",
-                "Simon & Garfunkel",
-                "Stevie Wonder"
-            ]
-        },
-        {
-            "name": "1980s Winners",
-            "items": [
-                "Christopher Cross",
-                "George Michael",
-                "John Lennon",
-                "Lionel Richie",
-                "Michael Jackson",
-                "Phil Collins",
-                "Toto",
-                "U2",
-                "Yoko Ono"
-            ]
-        },
-        {
-            "name": "1990s Winners",
-            "items": [
-                "Alanis Morissette",
-                "Bob Dylan",
-                "Bonnie Raitt",
-                "Celine Dion",
-                "Eric Clapton",
-                "Lauryn Hill",
-                "Natalie Cole",
-                "Quincy Jones",
-                "Tony Bennett",
-                "Whitney Houston"
-            ]
-        },
-        {
-            "name": "2000s Winners",
-            "items": [
-                "Alison Krauss",
-                "Dixie Chicks",
-                "Herbie Hancock",
-                "Norah Jones",
-                "OutKast",
-                "Ray Charles",
-                "Robert Plant",
-                "Santana",
-                "Steely Dan",
-                "Taylor Swift"
-            ]
-        },
-        {
-            "name": "2010s Winners",
-            "items": [
-                "Adele",
-                "Arcade Fire",
-                "Beck",
-                "Bruno Mars",
-                "Daft Punk",
-                "Kacey Musgraves",
-                "Mumford & Sons",
-                "Taylor Swift"
-            ]
-        },
-        {
-            "name": "2020s Winners",
-            "items": [
-                "Beyonce",
-                "Billie Eilish",
-                "Harry Styles",
-                "Jon Batiste",
-                "Taylor Swift"
-            ]
-        },
-        {
-            "name": "Multiple Wins (Performer)",
-            "items": [
-                "Adele",
-                "Frank Sinatra",
-                "George Harrison",
-                "John Lennon",
-                "Paul Simon",
-                "Stevie Wonder",
-                "Taylor Swift",
-                "U2"
-            ]
-        }
-    ]
+        "Beyoncé",
+        "Bad Bunny"
+      ]
+    },
+    {
+      "name": "Won More Than Once",
+      "count": 6,
+      "items": [
+        "Frank Sinatra",
+        "Stevie Wonder",
+        "Paul Simon",
+        "U2",
+        "Adele",
+        "Taylor Swift"
+      ]
+    },
+    {
+      "name": "Groups & Duos",
+      "count": 14,
+      "items": [
+        "The Beatles",
+        "Blood, Sweat & Tears",
+        "Simon & Garfunkel",
+        "Fleetwood Mac",
+        "Bee Gees",
+        "Toto",
+        "U2",
+        "Santana",
+        "Steely Dan",
+        "OutKast",
+        "Dixie Chicks",
+        "Arcade Fire",
+        "Mumford & Sons",
+        "Daft Punk"
+      ]
+    }
+  ]
 }

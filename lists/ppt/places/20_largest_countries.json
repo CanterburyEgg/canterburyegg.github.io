@@ -1,0 +1,124 @@
+{
+    "category_name": "20 Largest Countries by Area",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+    "master_list": [
+        "Russia",
+        "Canada",
+        "United States",
+        "China",
+        "Brazil",
+        "Australia",
+        "India",
+        "Argentina",
+        "Kazakhstan",
+        "Algeria",
+        "Democratic Republic of the Congo",
+        "Saudi Arabia",
+        "Mexico",
+        "Indonesia",
+        "Sudan",
+        "Libya",
+        "Iran",
+        "Mongolia",
+        "Peru",
+        "Chad"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Top Five",
+            "items": [
+                "Russia",
+                "Canada",
+                "United States",
+                "China",
+                "Brazil"
+            ]
+        },
+        {
+            "name": "African",
+            "items": [
+                "Algeria",
+                "Democratic Republic of the Congo",
+                "Sudan",
+                "Libya",
+                "Chad"
+            ]
+        },
+        {
+            "name": "In the Americas",
+            "items": [
+                "Canada",
+                "United States",
+                "Brazil",
+                "Argentina",
+                "Mexico",
+                "Peru"
+            ]
+        },
+        {
+            "name": "Landlocked",
+            "items": [
+                "Kazakhstan",
+                "Mongolia",
+                "Chad"
+            ]
+        },
+        {
+            "name": "Asian",
+            "items": [
+                "China",
+                "India",
+                "Kazakhstan",
+                "Saudi Arabia",
+                "Indonesia",
+                "Iran",
+                "Mongolia"
+            ]
+        },
+        {
+            "name": "Arab League Members",
+            "items": [
+                "Algeria",
+                "Saudi Arabia",
+                "Sudan",
+                "Libya"
+            ]
+        },
+        {
+            "name": "Starts with A",
+            "items": [
+                "Algeria",
+                "Argentina",
+                "Australia"
+            ]
+        },
+        {
+            "name": "Starts with C",
+            "items": [
+                "Canada",
+                "Chad",
+                "China"
+            ]
+        }
+    ],
+    "aliases": {
+        "Russia": [
+            "Russian Federation"
+        ],
+        "United States": [
+            "USA",
+            "US",
+            "U.S.",
+            "America",
+            "United States of America"
+        ],
+        "Democratic Republic of the Congo": [
+            "DRC",
+            "DR Congo",
+            "Congo-Kinshasa",
+            "Congo Kinshasa",
+            "Congo"
+        ]
+    }
+}

@@ -1,0 +1,124 @@
+{
+  "category_name": "Wimbledon Women's Singles Champions (Open Era)",
+  "source": "https://www.wimbledon.com/en_GB/draws_archive/champions.html",
+  "master_list": [
+    "Billie Jean King",
+    "Ann Haydon-Jones",
+    "Margaret Court",
+    "Evonne Goolagong",
+    "Chris Evert",
+    "Virginia Wade",
+    "Martina Navratilova",
+    "Steffi Graf",
+    "Conchita Martínez",
+    "Martina Hingis",
+    "Jana Novotná",
+    "Lindsay Davenport",
+    "Venus Williams",
+    "Serena Williams",
+    "Maria Sharapova",
+    "Amélie Mauresmo",
+    "Petra Kvitová",
+    "Marion Bartoli",
+    "Garbiñe Muguruza",
+    "Angelique Kerber",
+    "Simona Halep",
+    "Ash Barty",
+    "Elena Rybakina",
+    "Markéta Vondroušová",
+    "Barbora Krejčíková",
+    "Iga Świątek",
+    "Linda Nosková"
+  ],
+  "aliases": {
+    "Ann Haydon-Jones": [
+      "Ann Jones",
+      "Ann Haydon Jones"
+    ],
+    "Evonne Goolagong": [
+      "Evonne Goolagong Cawley"
+    ],
+    "Steffi Graf": [
+      "Stefanie Graf"
+    ],
+    "Ash Barty": [
+      "Ashleigh Barty"
+    ],
+    "Venus Williams": [
+      "Venus"
+    ],
+    "Serena Williams": [
+      "Serena"
+    ],
+    "Billie Jean King": [
+      "BJK"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Won More Than Once",
+      "count": 8,
+      "items": [
+        "Billie Jean King",
+        "Evonne Goolagong",
+        "Chris Evert",
+        "Martina Navratilova",
+        "Steffi Graf",
+        "Venus Williams",
+        "Serena Williams",
+        "Petra Kvitová"
+      ]
+    },
+    {
+      "name": "Americans",
+      "count": 6,
+      "items": [
+        "Billie Jean King",
+        "Chris Evert",
+        "Martina Navratilova",
+        "Lindsay Davenport",
+        "Venus Williams",
+        "Serena Williams"
+      ]
+    },
+    {
+      "name": "Czech Republic (since 1993)",
+      "count": 5,
+      "items": [
+        "Jana Novotná",
+        "Petra Kvitová",
+        "Markéta Vondroušová",
+        "Barbora Krejčíková",
+        "Linda Nosková"
+      ]
+    },
+    {
+      "name": "Australians",
+      "count": 3,
+      "items": [
+        "Margaret Court",
+        "Evonne Goolagong",
+        "Ash Barty"
+      ]
+    },
+    {
+      "name": "Won since 2010",
+      "count": 12,
+      "items": [
+        "Serena Williams",
+        "Petra Kvitová",
+        "Marion Bartoli",
+        "Garbiñe Muguruza",
+        "Angelique Kerber",
+        "Simona Halep",
+        "Ash Barty",
+        "Elena Rybakina",
+        "Markéta Vondroušová",
+        "Barbora Krejčíková",
+        "Iga Świątek",
+        "Linda Nosková"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "category_name": "MLB 500 Home Run Club",
+  "source": "https://www.baseball-reference.com/leaders/HR_career.shtml",
+  "master_list": [
+    "Barry Bonds",
+    "Hank Aaron",
+    "Babe Ruth",
+    "Albert Pujols",
+    "Alex Rodriguez",
+    "Willie Mays",
+    "Ken Griffey Jr.",
+    "Jim Thome",
+    "Sammy Sosa",
+    "Frank Robinson",
+    "Mark McGwire",
+    "Harmon Killebrew",
+    "Rafael Palmeiro",
+    "Reggie Jackson",
+    "Manny Ramirez",
+    "Mike Schmidt",
+    "David Ortiz",
+    "Mickey Mantle",
+    "Jimmie Foxx",
+    "Willie McCovey",
+    "Frank Thomas",
+    "Ted Williams",
+    "Ernie Banks",
+    "Eddie Mathews",
+    "Mel Ott",
+    "Gary Sheffield",
+    "Eddie Murray",
+    "Miguel Cabrera"
+  ],
+  "aliases": {
+    "Babe Ruth": [
+      "George Herman Ruth"
+    ],
+    "Hank Aaron": [
+      "Henry Aaron"
+    ],
+    "Ken Griffey Jr.": [
+      "Ken Griffey",
+      "Griffey Jr."
+    ],
+    "Alex Rodriguez": [
+      "A-Rod"
+    ],
+    "David Ortiz": [
+      "Big Papi"
+    ],
+    "Reggie Jackson": [
+      "Mr. October"
+    ],
+    "Jimmie Foxx": [
+      "Jimmy Foxx"
+    ],
+    "Mark McGwire": [
+      "Mark McGuire"
+    ],
+    "Miguel Cabrera": [
+      "Miggy"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "600 Home Runs",
+      "count": 9,
+      "items": [
+        "Barry Bonds",
+        "Hank Aaron",
+        "Babe Ruth",
+        "Albert Pujols",
+        "Alex Rodriguez",
+        "Willie Mays",
+        "Ken Griffey Jr.",
+        "Jim Thome",
+        "Sammy Sosa"
+      ]
+    },
+    {
+      "name": "Played for the Red Sox",
+      "count": 4,
+      "items": [
+        "Ted Williams",
+        "David Ortiz",
+        "Jimmie Foxx",
+        "Manny Ramirez"
+      ]
+    },
+    {
+      "name": "Played for the Giants",
+      "count": 4,
+      "items": [
+        "Willie Mays",
+        "Willie McCovey",
+        "Mel Ott",
+        "Barry Bonds"
+      ]
+    },
+    {
+      "name": "Played for the Yankees",
+      "count": 5,
+      "items": [
+        "Babe Ruth",
+        "Mickey Mantle",
+        "Alex Rodriguez",
+        "Reggie Jackson",
+        "Gary Sheffield"
+      ]
+    }
+  ]
+}

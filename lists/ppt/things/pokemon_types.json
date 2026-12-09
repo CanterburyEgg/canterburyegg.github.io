@@ -1,0 +1,86 @@
+{
+  "category_name": "Pokémon Types",
+  "master_list": [
+    "Normal",
+    "Fire",
+    "Water",
+    "Grass",
+    "Electric",
+    "Ice",
+    "Fighting",
+    "Poison",
+    "Ground",
+    "Flying",
+    "Psychic",
+    "Bug",
+    "Rock",
+    "Ghost",
+    "Dragon",
+    "Dark",
+    "Steel",
+    "Fairy"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Original Types (Red and Blue)",
+      "items": [
+        "Normal",
+        "Fire",
+        "Water",
+        "Grass",
+        "Electric",
+        "Ice",
+        "Fighting",
+        "Poison",
+        "Ground",
+        "Flying",
+        "Psychic",
+        "Bug",
+        "Rock",
+        "Ghost",
+        "Dragon"
+      ]
+    },
+    {
+      "name": "Added after Generation 1",
+      "items": [
+        "Dark",
+        "Steel",
+        "Fairy"
+      ]
+    },
+    {
+      "name": "Starter Pokémon Types",
+      "items": [
+        "Fire",
+        "Water",
+        "Grass"
+      ]
+    },
+    {
+      "name": "Eevee Evolution Types",
+      "items": [
+        "Water",
+        "Electric",
+        "Fire",
+        "Psychic",
+        "Dark",
+        "Grass",
+        "Ice",
+        "Fairy"
+      ]
+    },
+    {
+      "name": "Pikachu, Charizard and Mewtwo Types",
+      "items": [
+        "Electric",
+        "Fire",
+        "Flying",
+        "Psychic"
+      ]
+    }
+  ],
+  "aliases": {},
+  "source": "https://bulbapedia.bulbagarden.net/wiki/Type"
+}

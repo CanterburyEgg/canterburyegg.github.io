@@ -1,68 +1,109 @@
 {
-    "category_name": "Winter Olympics Sports",
-    "master_list": [
-        "alpine skiing",
-        "biathlon",
-        "bobsleigh",
-        "cross-country skiing",
-        "curling",
-        "figure skating",
-        "freestyle skiing",
-        "ice hockey",
-        "luge",
-        "nordic combined",
-        "speed skating",
-        "skeleton",
-        "ski jumping",
-        "ski mountaineering",
-        "snowboarding"
+  "category_name": "Winter Olympic Disciplines (Milano Cortina 2026)",
+  "master_list": [
+    "Alpine Skiing",
+    "Biathlon",
+    "Bobsleigh",
+    "Cross-Country Skiing",
+    "Curling",
+    "Figure Skating",
+    "Freestyle Skiing",
+    "Ice Hockey",
+    "Luge",
+    "Nordic Combined",
+    "Short Track Speed Skating",
+    "Skeleton",
+    "Ski Jumping",
+    "Ski Mountaineering",
+    "Snowboarding",
+    "Speed Skating"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with S",
+      "items": [
+        "Short Track Speed Skating",
+        "Skeleton",
+        "Ski Jumping",
+        "Ski Mountaineering",
+        "Snowboarding",
+        "Speed Skating"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Sliding Sports",
+      "items": [
+        "Bobsleigh",
+        "Luge",
+        "Skeleton"
+      ]
+    },
+    {
+      "name": "Nordic Skiing",
+      "items": [
+        "Biathlon",
+        "Cross-Country Skiing",
+        "Nordic Combined",
+        "Ski Jumping"
+      ]
+    },
+    {
+      "name": "Skating",
+      "items": [
+        "Figure Skating",
+        "Speed Skating",
+        "Short Track Speed Skating"
+      ]
+    },
+    {
+      "name": "Played or Raced on Ice",
+      "items": [
+        "Curling",
+        "Figure Skating",
+        "Ice Hockey",
+        "Short Track Speed Skating",
+        "Speed Skating",
+        "Bobsleigh",
+        "Luge",
+        "Skeleton"
+      ]
+    },
+    {
+      "name": "On Skis or a Board",
+      "items": [
+        "Alpine Skiing",
+        "Biathlon",
+        "Cross-Country Skiing",
+        "Freestyle Skiing",
+        "Nordic Combined",
+        "Ski Jumping",
+        "Ski Mountaineering",
+        "Snowboarding"
+      ]
+    }
+  ],
+  "aliases": {
+    "Bobsleigh": [
+      "Bobsled"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with S",
-            "items": [
-                "skeleton",
-                "ski jumping",
-                "ski mountaineering",
-                "snowboarding",
-                "speed skating"
-            ]
-        }
+    "Ice Hockey": [
+      "Hockey"
     ],
-    "manual_subsets": [
-        {
-            "name": "Sledding Sports",
-            "items": [
-                "bobsleigh",
-                "luge",
-                "skeleton"
-            ]
-        },
-        {
-            "name": "Nordic Skiing Disciplines",
-            "items": [
-                "biathlon",
-                "cross-country skiing",
-                "nordic combined",
-                "ski jumping"
-            ]
-        },
-        {
-            "name": "Alpine and Vertical Skiing",
-            "items": [
-                "alpine skiing",
-                "freestyle skiing",
-                "snowboarding",
-                "ski mountaineering"
-            ]
-        },
-        {
-            "name": "Ice Skating Disciplines",
-            "items": [
-                "figure skating",
-                "speed skating",
-                "ice hockey"
-            ]
-        }
+    "Short Track Speed Skating": [
+      "Short Track"
+    ],
+    "Ski Mountaineering": [
+      "Skimo"
+    ],
+    "Alpine Skiing": [
+      "Downhill Skiing",
+      "Downhill"
+    ],
+    "Cross-Country Skiing": [
+      "Cross Country"
     ]
+  },
+  "source": "https://www.olympics.com/en/milano-cortina-2026/sports"
 }

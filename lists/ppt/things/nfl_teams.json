@@ -1,285 +1,318 @@
 {
-    "category_name": "NFL Teams",
-    "master_list": [
-        "bengals",
-        "ravens",
-        "browns",
-        "steelers",
-        "patriots",
-        "bills",
-        "dolphins",
-        "jets",
-        "chiefs",
-        "broncos",
-        "raiders",
-        "chargers",
-        "jaguars",
-        "titans",
-        "colts",
-        "texans",
-        "seahawks",
+  "category_name": "NFL Teams",
+  "master_list": [
+    "Bills",
+    "Dolphins",
+    "Patriots",
+    "Jets",
+    "Ravens",
+    "Bengals",
+    "Browns",
+    "Steelers",
+    "Texans",
+    "Colts",
+    "Jaguars",
+    "Titans",
+    "Broncos",
+    "Chiefs",
+    "Raiders",
+    "Chargers",
+    "Cowboys",
+    "Giants",
+    "Eagles",
+    "Commanders",
+    "Bears",
+    "Lions",
+    "Packers",
+    "Vikings",
+    "Falcons",
+    "Panthers",
+    "Saints",
+    "Buccaneers",
+    "Cardinals",
+    "Rams",
+    "49ers",
+    "Seahawks"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with B",
+      "items": [
+        "Bears",
+        "Bengals",
+        "Bills",
+        "Broncos",
+        "Browns",
+        "Buccaneers"
+      ]
+    },
+    {
+      "name": "Starts with C",
+      "items": [
+        "Cardinals",
+        "Chargers",
+        "Chiefs",
+        "Colts",
+        "Commanders",
+        "Cowboys"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "AFC",
+      "items": [
+        "Bills",
+        "Dolphins",
+        "Patriots",
+        "Jets",
+        "Ravens",
+        "Bengals",
+        "Browns",
+        "Steelers",
+        "Texans",
+        "Colts",
+        "Jaguars",
+        "Titans",
+        "Broncos",
+        "Chiefs",
+        "Raiders",
+        "Chargers"
+      ]
+    },
+    {
+      "name": "NFC",
+      "items": [
+        "Cowboys",
+        "Giants",
+        "Eagles",
+        "Commanders",
+        "Bears",
+        "Lions",
+        "Packers",
+        "Vikings",
+        "Falcons",
+        "Panthers",
+        "Saints",
+        "Buccaneers",
+        "Cardinals",
+        "Rams",
         "49ers",
-        "rams",
-        "cardinals",
-        "panthers",
-        "falcons",
-        "saints",
-        "buccaneers",
-        "vikings",
-        "packers",
-        "bears",
-        "lions",
-        "cowboys",
-        "eagles",
-        "giants",
-        "commanders"
+        "Seahawks"
+      ]
+    },
+    {
+      "name": "AFC East",
+      "items": [
+        "Bills",
+        "Dolphins",
+        "Patriots",
+        "Jets"
+      ]
+    },
+    {
+      "name": "AFC North",
+      "items": [
+        "Ravens",
+        "Bengals",
+        "Browns",
+        "Steelers"
+      ]
+    },
+    {
+      "name": "AFC South",
+      "items": [
+        "Texans",
+        "Colts",
+        "Jaguars",
+        "Titans"
+      ]
+    },
+    {
+      "name": "AFC West",
+      "items": [
+        "Broncos",
+        "Chiefs",
+        "Raiders",
+        "Chargers"
+      ]
+    },
+    {
+      "name": "NFC East",
+      "items": [
+        "Cowboys",
+        "Giants",
+        "Eagles",
+        "Commanders"
+      ]
+    },
+    {
+      "name": "NFC North",
+      "items": [
+        "Bears",
+        "Lions",
+        "Packers",
+        "Vikings"
+      ]
+    },
+    {
+      "name": "NFC South",
+      "items": [
+        "Falcons",
+        "Panthers",
+        "Saints",
+        "Buccaneers"
+      ]
+    },
+    {
+      "name": "NFC West",
+      "items": [
+        "Cardinals",
+        "Rams",
+        "49ers",
+        "Seahawks"
+      ]
+    },
+    {
+      "name": "Named After Birds",
+      "items": [
+        "Ravens",
+        "Seahawks",
+        "Cardinals",
+        "Falcons",
+        "Eagles"
+      ]
+    },
+    {
+      "name": "Named After Big Cats",
+      "items": [
+        "Bengals",
+        "Jaguars",
+        "Panthers",
+        "Lions"
+      ]
+    },
+    {
+      "name": "Florida Teams",
+      "items": [
+        "Dolphins",
+        "Jaguars",
+        "Buccaneers"
+      ]
+    },
+    {
+      "name": "California Teams",
+      "items": [
+        "Chargers",
+        "Rams",
+        "49ers"
+      ]
+    }
+  ],
+  "aliases": {
+    "Bills": [
+      "Buffalo Bills"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with B",
-            "items": [
-                "bears",
-                "bengals",
-                "bills",
-                "broncos",
-                "browns",
-                "buccaneers"
-            ]
-        },
-        {
-            "name": "Starts with R",
-            "items": [
-                "raiders",
-                "rams",
-                "ravens"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "saints",
-                "seahawks",
-                "steelers"
-            ]
-        },
-        {
-            "name": "Starts with P",
-            "items": [
-                "packers",
-                "panthers",
-                "patriots"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "cardinals",
-                "chargers",
-                "chiefs",
-                "colts",
-                "commanders",
-                "cowboys"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "bengals",
-                "broncos",
-                "cowboys",
-                "falcons",
-                "jaguars",
-                "packers",
-                "raiders",
-                "vikings"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "browns",
-                "chiefs",
-                "eagles",
-                "giants",
-                "ravens",
-                "saints",
-                "texans",
-                "titans"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "chargers",
-                "dolphins",
-                "panthers",
-                "patriots",
-                "seahawks",
-                "steelers"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "49ers",
-                "bears",
-                "bills",
-                "colts",
-                "lions"
-            ]
-        }
+    "Dolphins": [
+      "Miami Dolphins"
     ],
-    "manual_subsets": [
-        {
-            "name": "American Football Conference (AFC)",
-            "items": [
-                "bengals",
-                "ravens",
-                "browns",
-                "steelers",
-                "patriots",
-                "bills",
-                "dolphins",
-                "jets",
-                "chiefs",
-                "broncos",
-                "raiders",
-                "chargers",
-                "jaguars",
-                "titans",
-                "colts",
-                "texans"
-            ]
-        },
-        {
-            "name": "National Football Conference (NFC)",
-            "items": [
-                "seahawks",
-                "49ers",
-                "rams",
-                "cardinals",
-                "panthers",
-                "falcons",
-                "saints",
-                "buccaneers",
-                "vikings",
-                "packers",
-                "bears",
-                "lions",
-                "cowboys",
-                "eagles",
-                "giants",
-                "commanders"
-            ]
-        },
-        {
-            "name": "AFC North",
-            "items": [
-                "bengals",
-                "ravens",
-                "browns",
-                "steelers"
-            ]
-        },
-        {
-            "name": "AFC East",
-            "items": [
-                "patriots",
-                "bills",
-                "dolphins",
-                "jets"
-            ]
-        },
-        {
-            "name": "AFC West",
-            "items": [
-                "chiefs",
-                "broncos",
-                "raiders",
-                "chargers"
-            ]
-        },
-        {
-            "name": "AFC South",
-            "items": [
-                "jaguars",
-                "titans",
-                "colts",
-                "texans"
-            ]
-        },
-        {
-            "name": "NFC West",
-            "items": [
-                "seahawks",
-                "49ers",
-                "rams",
-                "cardinals"
-            ]
-        },
-        {
-            "name": "NFC South",
-            "items": [
-                "panthers",
-                "falcons",
-                "saints",
-                "buccaneers"
-            ]
-        },
-        {
-            "name": "NFC North",
-            "items": [
-                "vikings",
-                "packers",
-                "bears",
-                "lions"
-            ]
-        },
-        {
-            "name": "NFC East",
-            "items": [
-                "cowboys",
-                "eagles",
-                "giants",
-                "commanders"
-            ]
-        },
-        {
-            "name": "Animal-Themed Names",
-            "items": [
-                "bengals",
-                "ravens",
-                "dolphins",
-                "jaguars",
-                "colts",
-                "seahawks",
-                "rams",
-                "cardinals",
-                "panthers",
-                "falcons",
-                "bears",
-                "lions",
-                "eagles"
-            ]
-        },
-        {
-            "name": "Bird-Specific Teams",
-            "items": [
-                "ravens",
-                "seahawks",
-                "cardinals",
-                "falcons",
-                "eagles"
-            ]
-        },
-        {
-            "name": "Cat-Specific Teams",
-            "items": [
-                "bengals",
-                "jaguars",
-                "panthers",
-                "lions"
-            ]
-        }
+    "Patriots": [
+      "New England Patriots",
+      "Pats"
+    ],
+    "Jets": [
+      "New York Jets"
+    ],
+    "Ravens": [
+      "Baltimore Ravens"
+    ],
+    "Bengals": [
+      "Cincinnati Bengals"
+    ],
+    "Browns": [
+      "Cleveland Browns"
+    ],
+    "Steelers": [
+      "Pittsburgh Steelers"
+    ],
+    "Texans": [
+      "Houston Texans"
+    ],
+    "Colts": [
+      "Indianapolis Colts"
+    ],
+    "Jaguars": [
+      "Jacksonville Jaguars",
+      "Jags"
+    ],
+    "Titans": [
+      "Tennessee Titans"
+    ],
+    "Broncos": [
+      "Denver Broncos"
+    ],
+    "Chiefs": [
+      "Kansas City Chiefs"
+    ],
+    "Raiders": [
+      "Las Vegas Raiders"
+    ],
+    "Chargers": [
+      "Los Angeles Chargers"
+    ],
+    "Cowboys": [
+      "Dallas Cowboys"
+    ],
+    "Giants": [
+      "New York Giants"
+    ],
+    "Eagles": [
+      "Philadelphia Eagles"
+    ],
+    "Commanders": [
+      "Washington Commanders",
+      "Redskins",
+      "Washington Football Team"
+    ],
+    "Bears": [
+      "Chicago Bears"
+    ],
+    "Lions": [
+      "Detroit Lions"
+    ],
+    "Packers": [
+      "Green Bay Packers"
+    ],
+    "Vikings": [
+      "Minnesota Vikings"
+    ],
+    "Falcons": [
+      "Atlanta Falcons"
+    ],
+    "Panthers": [
+      "Carolina Panthers"
+    ],
+    "Saints": [
+      "New Orleans Saints"
+    ],
+    "Buccaneers": [
+      "Tampa Bay Buccaneers",
+      "Bucs"
+    ],
+    "Cardinals": [
+      "Arizona Cardinals"
+    ],
+    "Rams": [
+      "Los Angeles Rams"
+    ],
+    "49ers": [
+      "San Francisco 49ers",
+      "Niners",
+      "Forty Niners"
+    ],
+    "Seahawks": [
+      "Seattle Seahawks"
     ]
+  },
+  "source": "https://www.nfl.com/teams/"
 }

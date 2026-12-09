@@ -1,336 +1,276 @@
 {
-    "category_name": "US Capitals",
+    "category_name": "US State Capitals",
+    "source": "https://www.loc.gov/rr/geogmap/placename/capitals.html",
     "master_list": [
-        "montgomery",
-        "juneau",
-        "phoenix",
-        "little rock",
-        "sacramento",
-        "denver",
-        "hartford",
-        "dover",
-        "tallahassee",
-        "atlanta",
-        "honolulu",
-        "boise",
-        "springfield",
-        "indianapolis",
-        "des moines",
-        "topeka",
-        "frankfort",
-        "baton rouge",
-        "augusta",
-        "annapolis",
-        "boston",
-        "lansing",
-        "saint paul",
-        "jackson",
-        "jefferson city",
-        "helena",
-        "lincoln",
-        "carson city",
-        "concord",
-        "trenton",
-        "santa fe",
-        "albany",
-        "raleigh",
-        "bismarck",
-        "columbus",
-        "oklahoma city",
-        "salem",
-        "harrisburg",
-        "providence",
-        "columbia",
-        "pierre",
-        "nashville",
-        "austin",
-        "salt lake city",
-        "montpelier",
-        "richmond",
-        "olympia",
-        "charleston",
-        "madison",
-        "cheyenne"
+        "Montgomery",
+        "Juneau",
+        "Phoenix",
+        "Little Rock",
+        "Sacramento",
+        "Denver",
+        "Hartford",
+        "Dover",
+        "Tallahassee",
+        "Atlanta",
+        "Honolulu",
+        "Boise",
+        "Springfield",
+        "Indianapolis",
+        "Des Moines",
+        "Topeka",
+        "Frankfort",
+        "Baton Rouge",
+        "Augusta",
+        "Annapolis",
+        "Boston",
+        "Lansing",
+        "Saint Paul",
+        "Jackson",
+        "Jefferson City",
+        "Helena",
+        "Lincoln",
+        "Carson City",
+        "Concord",
+        "Trenton",
+        "Santa Fe",
+        "Albany",
+        "Raleigh",
+        "Bismarck",
+        "Columbus",
+        "Oklahoma City",
+        "Salem",
+        "Harrisburg",
+        "Providence",
+        "Columbia",
+        "Pierre",
+        "Nashville",
+        "Austin",
+        "Salt Lake City",
+        "Montpelier",
+        "Richmond",
+        "Olympia",
+        "Charleston",
+        "Madison",
+        "Cheyenne"
     ],
     "auto_subsets": [
         {
-            "name": "Starts with M",
-            "items": [
-                "madison",
-                "montgomery",
-                "montpelier"
-            ]
-        },
-        {
-            "name": "Starts with J",
-            "items": [
-                "jackson",
-                "jefferson city",
-                "juneau"
-            ]
-        },
-        {
-            "name": "Starts with P",
-            "items": [
-                "phoenix",
-                "pierre",
-                "providence"
-            ]
-        },
-        {
-            "name": "Starts with L",
-            "items": [
-                "lansing",
-                "lincoln",
-                "little rock"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "sacramento",
-                "saint paul",
-                "salem",
-                "salt lake city",
-                "santa fe",
-                "springfield"
-            ]
-        },
-        {
-            "name": "Starts with D",
-            "items": [
-                "denver",
-                "des moines",
-                "dover"
-            ]
-        },
-        {
-            "name": "Starts with H",
-            "items": [
-                "harrisburg",
-                "hartford",
-                "helena",
-                "honolulu"
-            ]
-        },
-        {
-            "name": "Starts with T",
-            "items": [
-                "tallahassee",
-                "topeka",
-                "trenton"
-            ]
-        },
-        {
             "name": "Starts with A",
             "items": [
-                "albany",
-                "annapolis",
-                "atlanta",
-                "augusta",
-                "austin"
+                "Albany",
+                "Annapolis",
+                "Atlanta",
+                "Augusta",
+                "Austin"
             ]
         },
         {
             "name": "Starts with B",
             "items": [
-                "baton rouge",
-                "bismarck",
-                "boise",
-                "boston"
+                "Baton Rouge",
+                "Bismarck",
+                "Boise",
+                "Boston"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "carson city",
-                "charleston",
-                "cheyenne",
-                "columbia",
-                "columbus",
-                "concord"
+                "Carson City",
+                "Charleston",
+                "Cheyenne",
+                "Columbia",
+                "Columbus",
+                "Concord"
             ]
         },
         {
-            "name": "10 Letters Long",
+            "name": "Starts with D",
             "items": [
-                "baton rouge",
-                "carson city",
-                "charleston",
-                "harrisburg",
-                "little rock",
-                "montgomery",
-                "montpelier",
-                "providence",
-                "sacramento"
+                "Denver",
+                "Des Moines",
+                "Dover"
             ]
         },
         {
-            "name": "6 Letters Long",
+            "name": "Starts with H",
             "items": [
-                "albany",
-                "austin",
-                "boston",
-                "denver",
-                "helena",
-                "juneau",
-                "pierre",
-                "topeka"
+                "Harrisburg",
+                "Hartford",
+                "Helena",
+                "Honolulu"
             ]
         },
         {
-            "name": "7 Letters Long",
+            "name": "Starts with J",
             "items": [
-                "atlanta",
-                "augusta",
-                "concord",
-                "jackson",
-                "lansing",
-                "lincoln",
-                "madison",
-                "olympia",
-                "phoenix",
-                "raleigh",
-                "santa fe",
-                "trenton"
+                "Jackson",
+                "Jefferson City",
+                "Juneau"
             ]
         },
         {
-            "name": "8 Letters Long",
+            "name": "Starts with L",
             "items": [
-                "bismarck",
-                "cheyenne",
-                "columbia",
-                "columbus",
-                "hartford",
-                "honolulu",
-                "richmond"
+                "Lansing",
+                "Lincoln",
+                "Little Rock"
             ]
         },
         {
-            "name": "5 Letters Long",
+            "name": "Starts with M",
             "items": [
-                "boise",
-                "dover",
-                "salem"
+                "Madison",
+                "Montgomery",
+                "Montpelier"
             ]
         },
         {
-            "name": "9 Letters Long",
+            "name": "Starts with P",
             "items": [
-                "annapolis",
-                "des moines",
-                "frankfort",
-                "nashville",
-                "saint paul"
+                "Phoenix",
+                "Pierre",
+                "Providence"
+            ]
+        },
+        {
+            "name": "Starts with S",
+            "items": [
+                "Sacramento",
+                "Saint Paul",
+                "Salem",
+                "Salt Lake City",
+                "Santa Fe",
+                "Springfield"
+            ]
+        },
+        {
+            "name": "Starts with T",
+            "items": [
+                "Tallahassee",
+                "Topeka",
+                "Trenton"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Northeast Region Capitals",
+            "name": "Northeast",
             "items": [
-                "albany",
-                "augusta",
-                "annapolis",
-                "boston",
-                "concord",
-                "dover",
-                "harrisburg",
-                "hartford",
-                "montpelier",
-                "providence",
-                "trenton"
+                "Albany",
+                "Augusta",
+                "Boston",
+                "Concord",
+                "Harrisburg",
+                "Hartford",
+                "Montpelier",
+                "Providence",
+                "Trenton"
             ]
         },
         {
-            "name": "Midwest Region Capitals",
+            "name": "Midwest",
             "items": [
-                "bismarck",
-                "columbus",
-                "des moines",
-                "indianapolis",
-                "jefferson city",
-                "lansing",
-                "lincoln",
-                "madison",
-                "pierre",
-                "saint paul",
-                "springfield",
-                "topeka"
+                "Bismarck",
+                "Columbus",
+                "Des Moines",
+                "Indianapolis",
+                "Jefferson City",
+                "Lansing",
+                "Lincoln",
+                "Madison",
+                "Pierre",
+                "Saint Paul",
+                "Springfield",
+                "Topeka"
             ]
         },
         {
-            "name": "Southern Region Capitals",
+            "name": "South",
             "items": [
-                "atlanta",
-                "austin",
-                "baton rouge",
-                "charleston",
-                "columbia",
-                "frankfort",
-                "jackson",
-                "little rock",
-                "montgomery",
-                "nashville",
-                "oklahoma city",
-                "raleigh",
-                "richmond",
-                "tallahassee"
+                "Annapolis",
+                "Atlanta",
+                "Austin",
+                "Baton Rouge",
+                "Charleston",
+                "Columbia",
+                "Dover",
+                "Frankfort",
+                "Jackson",
+                "Little Rock",
+                "Montgomery",
+                "Nashville",
+                "Oklahoma City",
+                "Raleigh",
+                "Richmond",
+                "Tallahassee"
             ]
         },
         {
-            "name": "Western Region Capitals",
+            "name": "West",
             "items": [
-                "boise",
-                "carson city",
-                "cheyenne",
-                "denver",
-                "helena",
-                "honolulu",
-                "juneau",
-                "olympia",
-                "phoenix",
-                "sacramento",
-                "salem",
-                "salt lake city",
-                "santa fe"
+                "Boise",
+                "Carson City",
+                "Cheyenne",
+                "Denver",
+                "Helena",
+                "Honolulu",
+                "Juneau",
+                "Olympia",
+                "Phoenix",
+                "Sacramento",
+                "Salem",
+                "Salt Lake City",
+                "Santa Fe"
             ]
         },
         {
-            "name": "Capitals Named After People",
+            "name": "Has 'City' in Its Name",
             "items": [
-                "bismarck",
-                "columbus",
-                "jackson",
-                "jefferson city",
-                "lincoln",
-                "madison",
-                "raleigh",
-                "saint paul"
+                "Carson City",
+                "Jefferson City",
+                "Oklahoma City",
+                "Salt Lake City"
             ]
         },
         {
-            "name": "Capitals that are the State's Largest City",
+            "name": "Named After a US President",
             "items": [
-                "atlanta",
-                "boise",
-                "boston",
-                "charleston",
-                "cheyenne",
-                "columbus",
-                "denver",
-                "des moines",
-                "honolulu",
-                "indianapolis",
-                "jackson",
-                "little rock",
-                "nashville",
-                "oklahoma city",
-                "phoenix",
-                "providence",
-                "salt lake city"
+                "Jackson",
+                "Jefferson City",
+                "Lincoln",
+                "Madison"
+            ]
+        },
+        {
+            "name": "Two or More Words",
+            "items": [
+                "Baton Rouge",
+                "Carson City",
+                "Des Moines",
+                "Jefferson City",
+                "Little Rock",
+                "Oklahoma City",
+                "Saint Paul",
+                "Salt Lake City",
+                "Santa Fe"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Saint Paul": [
+            "St. Paul",
+            "St Paul"
+        ],
+        "Salt Lake City": [
+            "Salt Lake",
+            "SLC"
+        ],
+        "Oklahoma City": [
+            "OKC"
+        ],
+        "Indianapolis": [
+            "Indy"
+        ]
+    }
 }

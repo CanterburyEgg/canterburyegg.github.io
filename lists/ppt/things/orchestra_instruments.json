@@ -1,188 +1,151 @@
 {
-    "category_name": "Orchestra Instruments",
-    "master_list": [
-        "violin",
-        "viola",
-        "cello",
-        "double bass",
-        "harp",
-        "flute",
-        "piccolo",
-        "oboe",
-        "english horn",
-        "clarinet",
-        "bass clarinet",
-        "bassoon",
-        "contrabassoon",
-        "trumpet",
-        "french horn",
-        "trombone",
-        "bass trombone",
-        "tuba",
-        "timpani",
-        "snare drum",
-        "bass drum",
-        "cymbals",
-        "triangle",
-        "tambourine",
-        "xylophone",
-        "glockenspiel",
-        "chimes",
-        "piano",
-        "celesta"
+  "category_name": "Symphony Orchestra Instruments",
+  "master_list": [
+    "Violin",
+    "Viola",
+    "Cello",
+    "Double Bass",
+    "Harp",
+    "Flute",
+    "Piccolo",
+    "Oboe",
+    "English Horn",
+    "Clarinet",
+    "Bass Clarinet",
+    "Bassoon",
+    "Contrabassoon",
+    "Trumpet",
+    "French Horn",
+    "Trombone",
+    "Bass Trombone",
+    "Tuba",
+    "Timpani",
+    "Snare Drum",
+    "Bass Drum",
+    "Cymbals",
+    "Triangle",
+    "Tambourine",
+    "Xylophone",
+    "Glockenspiel",
+    "Chimes",
+    "Piano",
+    "Celesta"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with C",
+      "items": [
+        "Celesta",
+        "Cello",
+        "Chimes",
+        "Clarinet",
+        "Contrabassoon",
+        "Cymbals"
+      ]
+    },
+    {
+      "name": "Starts with T",
+      "items": [
+        "Tambourine",
+        "Timpani",
+        "Triangle",
+        "Trombone",
+        "Trumpet",
+        "Tuba"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "String Family",
+      "items": [
+        "Violin",
+        "Viola",
+        "Cello",
+        "Double Bass",
+        "Harp"
+      ]
+    },
+    {
+      "name": "Woodwind Family",
+      "items": [
+        "Flute",
+        "Piccolo",
+        "Oboe",
+        "English Horn",
+        "Clarinet",
+        "Bass Clarinet",
+        "Bassoon",
+        "Contrabassoon"
+      ]
+    },
+    {
+      "name": "Brass Family",
+      "items": [
+        "Trumpet",
+        "French Horn",
+        "Trombone",
+        "Bass Trombone",
+        "Tuba"
+      ]
+    },
+    {
+      "name": "Pitched Percussion and Keyboards",
+      "items": [
+        "Timpani",
+        "Xylophone",
+        "Glockenspiel",
+        "Chimes",
+        "Piano",
+        "Celesta"
+      ]
+    },
+    {
+      "name": "Unpitched Percussion",
+      "items": [
+        "Snare Drum",
+        "Bass Drum",
+        "Cymbals",
+        "Triangle",
+        "Tambourine"
+      ]
+    },
+    {
+      "name": "Double Reeds",
+      "items": [
+        "Oboe",
+        "English Horn",
+        "Bassoon",
+        "Contrabassoon"
+      ]
+    }
+  ],
+  "aliases": {
+    "French Horn": [
+      "Horn"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with C",
-            "items": [
-                "celesta",
-                "cello",
-                "chimes",
-                "clarinet",
-                "contrabassoon",
-                "cymbals"
-            ]
-        },
-        {
-            "name": "Starts with B",
-            "items": [
-                "bass clarinet",
-                "bass drum",
-                "bass trombone",
-                "bassoon"
-            ]
-        },
-        {
-            "name": "Starts with T",
-            "items": [
-                "tambourine",
-                "timpani",
-                "triangle",
-                "trombone",
-                "trumpet",
-                "tuba"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "cello",
-                "flute",
-                "piano",
-                "viola"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "harp",
-                "oboe",
-                "tuba"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "bassoon",
-                "celesta",
-                "cymbals",
-                "piccolo",
-                "timpani",
-                "trumpet"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "bass drum",
-                "clarinet",
-                "triangle",
-                "trombone"
-            ]
-        }
+    "Double Bass": [
+      "Contrabass",
+      "Upright Bass",
+      "String Bass"
     ],
-    "manual_subsets": [
-        {
-            "name": "String Family",
-            "items": [
-                "violin",
-                "viola",
-                "cello",
-                "double bass",
-                "harp"
-            ]
-        },
-        {
-            "name": "Woodwind Family",
-            "items": [
-                "flute",
-                "piccolo",
-                "oboe",
-                "english horn",
-                "clarinet",
-                "bass clarinet",
-                "bassoon",
-                "contrabassoon"
-            ]
-        },
-        {
-            "name": "Brass Family",
-            "items": [
-                "trumpet",
-                "french horn",
-                "trombone",
-                "bass trombone",
-                "tuba"
-            ]
-        },
-        {
-            "name": "Pitched Percussion and Keyboards",
-            "items": [
-                "timpani",
-                "xylophone",
-                "glockenspiel",
-                "chimes",
-                "piano",
-                "celesta"
-            ]
-        },
-        {
-            "name": "Unpitched Percussion",
-            "items": [
-                "snare drum",
-                "bass drum",
-                "cymbals",
-                "triangle",
-                "tambourine"
-            ]
-        },
-        {
-            "name": "Treble Clef Primary",
-            "items": [
-                "violin",
-                "flute",
-                "piccolo",
-                "oboe",
-                "english horn",
-                "clarinet",
-                "trumpet",
-                "french horn",
-                "xylophone",
-                "glockenspiel"
-            ]
-        },
-        {
-            "name": "Bass Clef Primary",
-            "items": [
-                "cello",
-                "double bass",
-                "bassoon",
-                "contrabassoon",
-                "trombone",
-                "bass trombone",
-                "tuba",
-                "timpani"
-            ]
-        }
+    "English Horn": [
+      "Cor Anglais"
+    ],
+    "Timpani": [
+      "Kettle Drums",
+      "Kettledrums",
+      "Timpano"
+    ],
+    "Chimes": [
+      "Tubular Bells"
+    ],
+    "Cymbals": [
+      "Cymbal"
+    ],
+    "Cello": [
+      "Violoncello"
     ]
+  },
+  "source": "https://en.wikipedia.org/wiki/Orchestra#Instrumentation"
 }

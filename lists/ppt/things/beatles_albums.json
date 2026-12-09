@@ -1,0 +1,81 @@
+{
+  "category_name": "The Beatles' Studio Albums",
+  "master_list": [
+    "Please Please Me",
+    "With the Beatles",
+    "A Hard Day's Night",
+    "Beatles for Sale",
+    "Help!",
+    "Rubber Soul",
+    "Revolver",
+    "Sgt. Pepper's Lonely Hearts Club Band",
+    "Magical Mystery Tour",
+    "The Beatles",
+    "Yellow Submarine",
+    "Abbey Road",
+    "Let It Be"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Released 1963 to 1965",
+      "items": [
+        "Please Please Me",
+        "With the Beatles",
+        "A Hard Day's Night",
+        "Beatles for Sale",
+        "Help!",
+        "Rubber Soul"
+      ]
+    },
+    {
+      "name": "Released 1966 to 1970",
+      "items": [
+        "Revolver",
+        "Sgt. Pepper's Lonely Hearts Club Band",
+        "Magical Mystery Tour",
+        "The Beatles",
+        "Yellow Submarine",
+        "Abbey Road",
+        "Let It Be"
+      ]
+    },
+    {
+      "name": "Shares a Title with a Beatles Film",
+      "items": [
+        "A Hard Day's Night",
+        "Help!",
+        "Magical Mystery Tour",
+        "Yellow Submarine",
+        "Let It Be"
+      ]
+    },
+    {
+      "name": "Beatles in the Title",
+      "items": [
+        "With the Beatles",
+        "Beatles for Sale",
+        "The Beatles"
+      ]
+    }
+  ],
+  "aliases": {
+    "Sgt. Pepper's Lonely Hearts Club Band": [
+      "Sgt. Pepper",
+      "Sergeant Pepper",
+      "Sgt Peppers"
+    ],
+    "The Beatles": [
+      "The White Album",
+      "White Album",
+      "Beatles"
+    ],
+    "Help!": [
+      "Help"
+    ],
+    "A Hard Day's Night": [
+      "Hard Day's Night"
+    ]
+  },
+  "source": "https://www.thebeatles.com/albums"
+}

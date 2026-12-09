@@ -1,0 +1,122 @@
+{
+  "category_name": "Masters Champions since 1980",
+  "source": "https://www.masters.com/en_US/history/champions.html",
+  "master_list": [
+    "Seve Ballesteros",
+    "Tom Watson",
+    "Craig Stadler",
+    "Ben Crenshaw",
+    "Bernhard Langer",
+    "Jack Nicklaus",
+    "Larry Mize",
+    "Sandy Lyle",
+    "Nick Faldo",
+    "Ian Woosnam",
+    "Fred Couples",
+    "José María Olazábal",
+    "Tiger Woods",
+    "Mark O'Meara",
+    "Vijay Singh",
+    "Mike Weir",
+    "Phil Mickelson",
+    "Zach Johnson",
+    "Trevor Immelman",
+    "Ángel Cabrera",
+    "Charl Schwartzel",
+    "Bubba Watson",
+    "Adam Scott",
+    "Jordan Spieth",
+    "Danny Willett",
+    "Sergio García",
+    "Patrick Reed",
+    "Dustin Johnson",
+    "Hideki Matsuyama",
+    "Scottie Scheffler",
+    "Jon Rahm",
+    "Rory McIlroy"
+  ],
+  "aliases": {
+    "Seve Ballesteros": [
+      "Severiano Ballesteros",
+      "Seve"
+    ],
+    "Tiger Woods": [
+      "Tiger"
+    ],
+    "José María Olazábal": [
+      "Jose Maria Olazabal"
+    ],
+    "Ángel Cabrera": [
+      "Angel Cabrera"
+    ],
+    "Sergio García": [
+      "Sergio Garcia"
+    ],
+    "Bubba Watson": [
+      "Bubba"
+    ],
+    "Scottie Scheffler": [
+      "Scotty Scheffler"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Won More Than Once (since 1980)",
+      "count": 10,
+      "items": [
+        "Seve Ballesteros",
+        "Ben Crenshaw",
+        "Bernhard Langer",
+        "Nick Faldo",
+        "José María Olazábal",
+        "Tiger Woods",
+        "Phil Mickelson",
+        "Bubba Watson",
+        "Scottie Scheffler",
+        "Rory McIlroy"
+      ]
+    },
+    {
+      "name": "Spaniards",
+      "count": 4,
+      "items": [
+        "Seve Ballesteros",
+        "José María Olazábal",
+        "Sergio García",
+        "Jon Rahm"
+      ]
+    },
+    {
+      "name": "From the UK",
+      "count": 5,
+      "items": [
+        "Sandy Lyle",
+        "Nick Faldo",
+        "Ian Woosnam",
+        "Danny Willett",
+        "Rory McIlroy"
+      ]
+    },
+    {
+      "name": "Won since 2010",
+      "count": 14,
+      "items": [
+        "Phil Mickelson",
+        "Charl Schwartzel",
+        "Bubba Watson",
+        "Adam Scott",
+        "Jordan Spieth",
+        "Danny Willett",
+        "Sergio García",
+        "Patrick Reed",
+        "Tiger Woods",
+        "Dustin Johnson",
+        "Hideki Matsuyama",
+        "Scottie Scheffler",
+        "Jon Rahm",
+        "Rory McIlroy"
+      ]
+    }
+  ]
+}

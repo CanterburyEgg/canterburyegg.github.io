@@ -1,60 +1,74 @@
 {
-    "category_name": "OPEC Members",
+    "category_name": "OPEC Members (2026)",
+    "source": "https://www.opec.org/member-countries.html",
     "master_list": [
-        "algeria",
-        "congo",
-        "equatorial guinea",
-        "gabon",
-        "iran",
-        "iraq",
-        "kuwait",
-        "libya",
-        "nigeria",
-        "saudi arabia",
-        "united arab emirates",
-        "venezuela"
+        "Algeria",
+        "Republic of the Congo",
+        "Equatorial Guinea",
+        "Gabon",
+        "Iran",
+        "Iraq",
+        "Kuwait",
+        "Libya",
+        "Nigeria",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Venezuela"
     ],
-    "auto_subsets": [
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "congo",
-                "gabon",
-                "libya"
-            ]
-        }
-    ],
+    "auto_subsets": [],
     "manual_subsets": [
         {
-            "name": "OPEC Founder Members (1960)",
+            "name": "Founding Members (1960)",
             "items": [
-                "iran",
-                "iraq",
-                "kuwait",
-                "saudi arabia",
-                "venezuela"
+                "Iran",
+                "Iraq",
+                "Kuwait",
+                "Saudi Arabia",
+                "Venezuela"
             ]
         },
         {
-            "name": "African OPEC Nations",
+            "name": "African Members",
             "items": [
-                "algeria",
-                "congo",
-                "equatorial guinea",
-                "gabon",
-                "libya",
-                "nigeria"
+                "Algeria",
+                "Republic of the Congo",
+                "Equatorial Guinea",
+                "Gabon",
+                "Libya",
+                "Nigeria"
             ]
         },
         {
-            "name": "Middle Eastern OPEC Nations",
+            "name": "Persian Gulf Members",
             "items": [
-                "iran",
-                "iraq",
-                "kuwait",
-                "saudi arabia",
-                "united arab emirates"
+                "Iran",
+                "Iraq",
+                "Kuwait",
+                "Saudi Arabia",
+                "United Arab Emirates"
+            ]
+        },
+        {
+            "name": "Arab League Members",
+            "items": [
+                "Algeria",
+                "Iraq",
+                "Kuwait",
+                "Libya",
+                "Saudi Arabia",
+                "United Arab Emirates"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Republic of the Congo": [
+            "Congo-Brazzaville",
+            "Congo Brazzaville",
+            "Congo"
+        ],
+        "United Arab Emirates": [
+            "UAE",
+            "Emirates"
+        ]
+    }
 }

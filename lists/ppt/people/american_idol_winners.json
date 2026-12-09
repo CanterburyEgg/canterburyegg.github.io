@@ -1,0 +1,103 @@
+{
+  "category_name": "American Idol Winners",
+  "source": "https://en.wikipedia.org/wiki/American_Idol#Finalists",
+  "master_list": [
+    "Kelly Clarkson",
+    "Ruben Studdard",
+    "Fantasia Barrino",
+    "Carrie Underwood",
+    "Taylor Hicks",
+    "Jordin Sparks",
+    "David Cook",
+    "Kris Allen",
+    "Lee DeWyze",
+    "Scotty McCreery",
+    "Phillip Phillips",
+    "Candice Glover",
+    "Caleb Johnson",
+    "Nick Fradiani",
+    "Trent Harmon",
+    "Maddie Poppe",
+    "Laine Hardy",
+    "Just Sam",
+    "Chayce Beckham",
+    "Noah Thompson",
+    "Iam Tongi",
+    "Abi Carter",
+    "Jamal Roberts",
+    "Hannah Harper"
+  ],
+  "aliases": {
+    "Fantasia Barrino": [
+      "Fantasia"
+    ],
+    "Just Sam": [
+      "Samantha Diaz"
+    ],
+    "Ruben Studdard": [
+      "Reuben Studdard"
+    ],
+    "Phillip Phillips": [
+      "Phil Phillips"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "First Five Seasons",
+      "count": 5,
+      "items": [
+        "Kelly Clarkson",
+        "Ruben Studdard",
+        "Fantasia Barrino",
+        "Carrie Underwood",
+        "Taylor Hicks"
+      ]
+    },
+    {
+      "name": "Simon Cowell Era (Seasons 1-9)",
+      "count": 9,
+      "items": [
+        "Kelly Clarkson",
+        "Ruben Studdard",
+        "Fantasia Barrino",
+        "Carrie Underwood",
+        "Taylor Hicks",
+        "Jordin Sparks",
+        "David Cook",
+        "Kris Allen",
+        "Lee DeWyze"
+      ]
+    },
+    {
+      "name": "ABC Era (Seasons 16+)",
+      "count": 9,
+      "items": [
+        "Maddie Poppe",
+        "Laine Hardy",
+        "Just Sam",
+        "Chayce Beckham",
+        "Noah Thompson",
+        "Iam Tongi",
+        "Abi Carter",
+        "Jamal Roberts",
+        "Hannah Harper"
+      ]
+    },
+    {
+      "name": "Women",
+      "count": 9,
+      "items": [
+        "Kelly Clarkson",
+        "Fantasia Barrino",
+        "Carrie Underwood",
+        "Jordin Sparks",
+        "Candice Glover",
+        "Maddie Poppe",
+        "Just Sam",
+        "Abi Carter",
+        "Hannah Harper"
+      ]
+    }
+  ]
+}

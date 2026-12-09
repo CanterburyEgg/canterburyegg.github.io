@@ -1,0 +1,127 @@
+{
+  "category_name": "Starter Pokémon (Generations 1 to 9)",
+  "master_list": [
+    "Bulbasaur",
+    "Charmander",
+    "Squirtle",
+    "Chikorita",
+    "Cyndaquil",
+    "Totodile",
+    "Treecko",
+    "Torchic",
+    "Mudkip",
+    "Turtwig",
+    "Chimchar",
+    "Piplup",
+    "Snivy",
+    "Tepig",
+    "Oshawott",
+    "Chespin",
+    "Fennekin",
+    "Froakie",
+    "Rowlet",
+    "Litten",
+    "Popplio",
+    "Grookey",
+    "Scorbunny",
+    "Sobble",
+    "Sprigatito",
+    "Fuecoco",
+    "Quaxly"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Grass Starters",
+      "items": [
+        "Bulbasaur",
+        "Chikorita",
+        "Treecko",
+        "Turtwig",
+        "Snivy",
+        "Chespin",
+        "Rowlet",
+        "Grookey",
+        "Sprigatito"
+      ]
+    },
+    {
+      "name": "Fire Starters",
+      "items": [
+        "Charmander",
+        "Cyndaquil",
+        "Torchic",
+        "Chimchar",
+        "Tepig",
+        "Fennekin",
+        "Litten",
+        "Scorbunny",
+        "Fuecoco"
+      ]
+    },
+    {
+      "name": "Water Starters",
+      "items": [
+        "Squirtle",
+        "Totodile",
+        "Mudkip",
+        "Piplup",
+        "Oshawott",
+        "Froakie",
+        "Popplio",
+        "Sobble",
+        "Quaxly"
+      ]
+    },
+    {
+      "name": "Generations 1 to 3",
+      "items": [
+        "Bulbasaur",
+        "Charmander",
+        "Squirtle",
+        "Chikorita",
+        "Cyndaquil",
+        "Totodile",
+        "Treecko",
+        "Torchic",
+        "Mudkip"
+      ]
+    },
+    {
+      "name": "Generations 7 to 9",
+      "items": [
+        "Rowlet",
+        "Litten",
+        "Popplio",
+        "Grookey",
+        "Scorbunny",
+        "Sobble",
+        "Sprigatito",
+        "Fuecoco",
+        "Quaxly"
+      ]
+    },
+    {
+      "name": "Starts with C",
+      "items": [
+        "Charmander",
+        "Chespin",
+        "Chikorita",
+        "Chimchar",
+        "Cyndaquil"
+      ]
+    },
+    {
+      "name": "Starts with S",
+      "items": [
+        "Scorbunny",
+        "Snivy",
+        "Sobble",
+        "Sprigatito",
+        "Squirtle"
+      ]
+    }
+  ],
+  "aliases": {},
+  "source": "https://bulbapedia.bulbagarden.net/wiki/Starter_Pok%C3%A9mon"
+}

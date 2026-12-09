@@ -1,398 +1,304 @@
 {
-    "category_name": "Oscar Best Picture Winners",
-    "master_list": [
-        "anora",
-        "oppenheimer",
-        "everything everywhere all at once",
-        "coda",
-        "nomadland",
-        "parasite",
-        "green book",
-        "the shape of water",
-        "moonlight",
-        "spotlight",
-        "birdman",
-        "12 years a slave",
-        "argo",
-        "the artist",
-        "the king's speech",
-        "the hurt locker",
-        "slumdog millionaire",
-        "no country for old men",
-        "the departed",
-        "crash",
-        "million dollar baby",
-        "the lord of the rings: the return of the king",
-        "chicago",
-        "a beautiful mind",
-        "gladiator",
-        "american beauty",
-        "shakespeare in love",
-        "titanic",
-        "the english patient",
-        "braveheart",
-        "forrest gump",
-        "schindler\u2019s list",
-        "unforgiven",
-        "the silence of the lambs",
-        "dances with wolves",
-        "driving miss daisy",
-        "rain man",
-        "the last emperor",
-        "platoon",
-        "out of africa",
-        "amadeus",
-        "terms of endearment",
-        "gandhi",
-        "chariots of fire",
-        "ordinary people",
-        "kramer vs. kramer",
-        "the deer hunter",
-        "annie hall",
-        "rocky",
-        "one flew over the cuckoo's nest",
-        "the godfather part ii",
-        "the sting",
-        "the godfather",
-        "the french connection",
-        "patton",
-        "midnight cowboy",
-        "oliver!",
-        "in the heat of the night",
-        "a man for all seasons",
-        "the sound of music",
-        "my fair lady",
-        "tom jones",
-        "lawrence of arabia",
-        "west side story",
-        "the apartment",
-        "ben-hur",
-        "gigi",
-        "the bridge on the river kwai",
-        "around the world in 80 days",
-        "marty",
-        "on the waterfront",
-        "from here to eternity",
-        "the greatest show on earth",
-        "an american in paris",
-        "all about eve",
-        "all the kings men",
-        "hamlet",
-        "gentleman's agreement",
-        "the best years of our lives",
-        "the lost weekend",
-        "going my way",
-        "casablanca",
-        "mrs. miniver",
-        "how green was my valley",
-        "rebecca",
-        "gone with the wind",
-        "you can't take it with you",
-        "the life of emile zola",
-        "the great ziegfeld",
-        "mutiny on the bounty",
-        "it happened one night",
-        "cavalcade",
-        "grand hotel",
-        "cimarron",
-        "all quiet on the western front",
-        "the broadway melody",
-        "wings"
+  "category_name": "Oscar Best Picture Winners since 1970",
+  "master_list": [
+    "Patton",
+    "The French Connection",
+    "The Godfather",
+    "The Sting",
+    "The Godfather Part II",
+    "One Flew Over the Cuckoo's Nest",
+    "Rocky",
+    "Annie Hall",
+    "The Deer Hunter",
+    "Kramer vs. Kramer",
+    "Ordinary People",
+    "Chariots of Fire",
+    "Gandhi",
+    "Terms of Endearment",
+    "Amadeus",
+    "Out of Africa",
+    "Platoon",
+    "The Last Emperor",
+    "Rain Man",
+    "Driving Miss Daisy",
+    "Dances with Wolves",
+    "The Silence of the Lambs",
+    "Unforgiven",
+    "Schindler's List",
+    "Forrest Gump",
+    "Braveheart",
+    "The English Patient",
+    "Titanic",
+    "Shakespeare in Love",
+    "American Beauty",
+    "Gladiator",
+    "A Beautiful Mind",
+    "Chicago",
+    "The Lord of the Rings: The Return of the King",
+    "Million Dollar Baby",
+    "Crash",
+    "The Departed",
+    "No Country for Old Men",
+    "Slumdog Millionaire",
+    "The Hurt Locker",
+    "The King's Speech",
+    "The Artist",
+    "Argo",
+    "12 Years a Slave",
+    "Birdman",
+    "Spotlight",
+    "Moonlight",
+    "The Shape of Water",
+    "Green Book",
+    "Parasite",
+    "Nomadland",
+    "CODA",
+    "Everything Everywhere All at Once",
+    "Oppenheimer",
+    "Anora",
+    "One Battle After Another"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with S (ignoring The/A)",
+      "items": [
+        "Schindler's List",
+        "Shakespeare in Love",
+        "The Shape of Water",
+        "The Silence of the Lambs",
+        "Slumdog Millionaire",
+        "Spotlight",
+        "The Sting"
+      ]
+    },
+    {
+      "name": "Starts with A (ignoring The/A)",
+      "items": [
+        "Amadeus",
+        "American Beauty",
+        "Annie Hall",
+        "Anora",
+        "Argo",
+        "The Artist"
+      ]
+    },
+    {
+      "name": "Starts with G (ignoring The/A)",
+      "items": [
+        "Gandhi",
+        "Gladiator",
+        "The Godfather",
+        "The Godfather Part II",
+        "Green Book"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Films from the 1970s",
+      "items": [
+        "Patton",
+        "The French Connection",
+        "The Godfather",
+        "The Sting",
+        "The Godfather Part II",
+        "One Flew Over the Cuckoo's Nest",
+        "Rocky",
+        "Annie Hall",
+        "The Deer Hunter",
+        "Kramer vs. Kramer"
+      ]
+    },
+    {
+      "name": "Films from the 1980s",
+      "items": [
+        "Ordinary People",
+        "Chariots of Fire",
+        "Gandhi",
+        "Terms of Endearment",
+        "Amadeus",
+        "Out of Africa",
+        "Platoon",
+        "The Last Emperor",
+        "Rain Man",
+        "Driving Miss Daisy"
+      ]
+    },
+    {
+      "name": "Films from the 1990s",
+      "items": [
+        "Dances with Wolves",
+        "The Silence of the Lambs",
+        "Unforgiven",
+        "Schindler's List",
+        "Forrest Gump",
+        "Braveheart",
+        "The English Patient",
+        "Titanic",
+        "Shakespeare in Love",
+        "American Beauty"
+      ]
+    },
+    {
+      "name": "Films from the 2000s",
+      "items": [
+        "Gladiator",
+        "A Beautiful Mind",
+        "Chicago",
+        "The Lord of the Rings: The Return of the King",
+        "Million Dollar Baby",
+        "Crash",
+        "The Departed",
+        "No Country for Old Men",
+        "Slumdog Millionaire",
+        "The Hurt Locker"
+      ]
+    },
+    {
+      "name": "Films from the 2010s",
+      "items": [
+        "The King's Speech",
+        "The Artist",
+        "Argo",
+        "12 Years a Slave",
+        "Birdman",
+        "Spotlight",
+        "Moonlight",
+        "The Shape of Water",
+        "Green Book",
+        "Parasite"
+      ]
+    },
+    {
+      "name": "Films from the 2020s",
+      "items": [
+        "Nomadland",
+        "CODA",
+        "Everything Everywhere All at Once",
+        "Oppenheimer",
+        "Anora",
+        "One Battle After Another"
+      ]
+    },
+    {
+      "name": "One-Word Titles",
+      "items": [
+        "Patton",
+        "The Godfather",
+        "The Sting",
+        "Rocky",
+        "Gandhi",
+        "Amadeus",
+        "Platoon",
+        "Unforgiven",
+        "Braveheart",
+        "Titanic",
+        "Gladiator",
+        "Chicago",
+        "Crash",
+        "The Departed",
+        "The Artist",
+        "Argo",
+        "Birdman",
+        "Spotlight",
+        "Moonlight",
+        "Parasite",
+        "Nomadland",
+        "CODA",
+        "Oppenheimer",
+        "Anora"
+      ]
+    },
+    {
+      "name": "Crime Films",
+      "items": [
+        "The French Connection",
+        "The Godfather",
+        "The Sting",
+        "The Godfather Part II",
+        "The Departed",
+        "No Country for Old Men",
+        "The Silence of the Lambs"
+      ]
+    },
+    {
+      "name": "War Films",
+      "items": [
+        "Patton",
+        "The Deer Hunter",
+        "Platoon",
+        "The Hurt Locker",
+        "Schindler's List",
+        "The English Patient"
+      ]
+    }
+  ],
+  "aliases": {
+    "The Lord of the Rings: The Return of the King": [
+      "Return of the King",
+      "Lord of the Rings",
+      "Lord of the Rings: The Return of the King"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with A",
-            "items": [
-                "all about eve",
-                "all quiet on the western front",
-                "all the kings men",
-                "amadeus",
-                "american beauty",
-                "an american in paris",
-                "annie hall",
-                "anora",
-                "argo",
-                "around the world in 80 days",
-                "the apartment",
-                "the artist"
-            ]
-        },
-        {
-            "name": "Starts with O",
-            "items": [
-                "oliver!",
-                "on the waterfront",
-                "one flew over the cuckoo's nest",
-                "oppenheimer",
-                "ordinary people",
-                "out of africa"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "casablanca",
-                "cavalcade",
-                "chariots of fire",
-                "chicago",
-                "cimarron",
-                "coda",
-                "crash"
-            ]
-        },
-        {
-            "name": "Starts with G",
-            "items": [
-                "gandhi",
-                "gentleman's agreement",
-                "gigi",
-                "gladiator",
-                "going my way",
-                "gone with the wind",
-                "grand hotel",
-                "green book",
-                "the godfather",
-                "the godfather part ii",
-                "the great ziegfeld",
-                "the greatest show on earth"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "schindler\u2019s list",
-                "shakespeare in love",
-                "slumdog millionaire",
-                "spotlight",
-                "the shape of water",
-                "the silence of the lambs",
-                "the sound of music",
-                "the sting"
-            ]
-        },
-        {
-            "name": "Starts with M",
-            "items": [
-                "a man for all seasons",
-                "marty",
-                "midnight cowboy",
-                "million dollar baby",
-                "moonlight",
-                "mrs. miniver",
-                "mutiny on the bounty",
-                "my fair lady"
-            ]
-        },
-        {
-            "name": "Starts with B",
-            "items": [
-                "a beautiful mind",
-                "ben-hur",
-                "birdman",
-                "braveheart",
-                "the best years of our lives",
-                "the bridge on the river kwai",
-                "the broadway melody"
-            ]
-        },
-        {
-            "name": "Starts with D",
-            "items": [
-                "dances with wolves",
-                "driving miss daisy",
-                "the deer hunter",
-                "the departed"
-            ]
-        },
-        {
-            "name": "Starts with L",
-            "items": [
-                "lawrence of arabia",
-                "the last emperor",
-                "the life of emile zola",
-                "the lord of the rings: the return of the king",
-                "the lost weekend"
-            ]
-        }
+    "Everything Everywhere All at Once": [
+      "Everything Everywhere"
     ],
-    "manual_subsets": [
-        {
-            "name": "One-Word Titles",
-            "items": [
-                "anora",
-                "oppenheimer",
-                "coda",
-                "nomadland",
-                "parasite",
-                "moonlight",
-                "spotlight",
-                "birdman",
-                "argo",
-                "crash",
-                "chicago",
-                "gladiator",
-                "titanic",
-                "unforgiven",
-                "platoon",
-                "amadeus",
-                "gandhi",
-                "rocky",
-                "patton",
-                "oliver!",
-                "gigi",
-                "marty",
-                "hamlet",
-                "rebecca",
-                "cavalcade",
-                "wings"
-            ]
-        },
-        {
-            "name": "The 2020s Winners",
-            "items": [
-                "anora",
-                "oppenheimer",
-                "everything everywhere all at once",
-                "coda",
-                "nomadland"
-            ]
-        },
-        {
-            "name": "The 2010s Winners",
-            "items": [
-                "parasite",
-                "green book",
-                "the shape of water",
-                "moonlight",
-                "spotlight",
-                "birdman",
-                "12 years a slave",
-                "argo",
-                "the artist",
-                "the king's speech"
-            ]
-        },
-        {
-            "name": "The 2000s Winners",
-            "items": [
-                "the hurt locker",
-                "slumdog millionaire",
-                "no country for old men",
-                "the departed",
-                "crash",
-                "million dollar baby",
-                "the lord of the rings: the return of the king",
-                "chicago",
-                "a beautiful mind",
-                "gladiator"
-            ]
-        },
-        {
-            "name": "The 1990s Winners",
-            "items": [
-                "american beauty",
-                "shakespeare in love",
-                "titanic",
-                "the english patient",
-                "braveheart",
-                "forrest gump",
-                "schindler\u2019s list",
-                "unforgiven",
-                "the silence of the lambs",
-                "dances with wolves"
-            ]
-        },
-        {
-            "name": "The 1980s Winners",
-            "items": [
-                "driving miss daisy",
-                "rain man",
-                "the last emperor",
-                "platoon",
-                "out of africa",
-                "amadeus",
-                "terms of endearment",
-                "gandhi",
-                "chariots of fire",
-                "ordinary people"
-            ]
-        },
-        {
-            "name": "The 1970s Winners",
-            "items": [
-                "kramer vs. kramer",
-                "the deer hunter",
-                "annie hall",
-                "rocky",
-                "one flew over the cuckoo's nest",
-                "the godfather part ii",
-                "the sting",
-                "the godfather",
-                "the french connection",
-                "patton"
-            ]
-        },
-        {
-            "name": "The 1960s Winners",
-            "items": [
-                "midnight cowboy",
-                "oliver!",
-                "in the heat of the night",
-                "a man for all seasons",
-                "the sound of music",
-                "my fair lady",
-                "tom jones",
-                "lawrence of arabia",
-                "west side story",
-                "the apartment"
-            ]
-        },
-        {
-            "name": "The 1950s Winners",
-            "items": [
-                "ben-hur",
-                "gigi",
-                "the bridge on the river kwai",
-                "around the world in 80 days",
-                "marty",
-                "on the waterfront",
-                "from here to eternity",
-                "the greatest show on earth",
-                "an american in paris",
-                "all about eve"
-            ]
-        },
-        {
-            "name": "The 1940s Winners",
-            "items": [
-                "all the kings men",
-                "hamlet",
-                "gentleman's agreement",
-                "the best years of our lives",
-                "the lost weekend",
-                "going my way",
-                "casablanca",
-                "mrs. miniver",
-                "how green was my valley",
-                "rebecca"
-            ]
-        },
-        {
-            "name": "The 1920s and 30s Winners",
-            "items": [
-                "gone with the wind",
-                "you can't take it with you",
-                "the life of emile zola",
-                "the great ziegfeld",
-                "mutiny on the bounty",
-                "it happened one night",
-                "cavalcade",
-                "grand hotel",
-                "cimarron",
-                "all quiet on the western front",
-                "the broadway melody",
-                "wings"
-            ]
-        }
+    "Birdman": [
+      "Birdman or (The Unexpected Virtue of Ignorance)"
+    ],
+    "The Godfather Part II": [
+      "Godfather 2",
+      "Godfather Part 2",
+      "The Godfather 2",
+      "Godfather Part II"
+    ],
+    "Kramer vs. Kramer": [
+      "Kramer versus Kramer"
+    ],
+    "12 Years a Slave": [
+      "Twelve Years a Slave"
+    ],
+    "One Flew Over the Cuckoo's Nest": [
+      "Cuckoo's Nest"
+    ],
+    "The French Connection": [
+      "French Connection"
+    ],
+    "The Godfather": [
+      "Godfather"
+    ],
+    "The Sting": [
+      "Sting"
+    ],
+    "The Deer Hunter": [
+      "Deer Hunter"
+    ],
+    "The Last Emperor": [
+      "Last Emperor"
+    ],
+    "The Silence of the Lambs": [
+      "Silence of the Lambs"
+    ],
+    "The English Patient": [
+      "English Patient"
+    ],
+    "A Beautiful Mind": [
+      "Beautiful Mind"
+    ],
+    "The Departed": [
+      "Departed"
+    ],
+    "The Hurt Locker": [
+      "Hurt Locker"
+    ],
+    "The King's Speech": [
+      "King's Speech"
+    ],
+    "The Artist": [
+      "Artist"
+    ],
+    "The Shape of Water": [
+      "Shape of Water"
     ]
+  },
+  "source": "https://www.oscars.org/oscars/ceremonies"
 }

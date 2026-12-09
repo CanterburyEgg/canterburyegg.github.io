@@ -1,19 +1,164 @@
 {
-    "category_name": "SNL Five-Timers",
-    "master_list": [
+  "category_name": "SNL Five-Timers Club",
+  "source": "https://snl.fandom.com/wiki/Five-Timers_Club",
+  "master_list": [
+    "Buck Henry",
+    "Steve Martin",
+    "Elliott Gould",
+    "Paul Simon",
+    "Chevy Chase",
+    "Candice Bergen",
+    "Tom Hanks",
+    "Danny DeVito",
+    "John Goodman",
+    "Alec Baldwin",
+    "Bill Murray",
+    "Christopher Walken",
+    "Drew Barrymore",
+    "Justin Timberlake",
+    "Ben Affleck",
+    "Tina Fey",
+    "Scarlett Johansson",
+    "Melissa McCarthy",
+    "Dwayne Johnson",
+    "Jonah Hill",
+    "Will Ferrell",
+    "Paul Rudd",
+    "John Mulaney",
+    "Woody Harrelson",
+    "Emma Stone",
+    "Kristen Wiig",
+    "Martin Short",
+    "Jack Black"
+  ],
+  "aliases": {
+    "Dwayne Johnson": [
+      "The Rock"
+    ],
+    "Justin Timberlake": [
+      "JT"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "First Name Starts with B",
+      "count": 3,
+      "items": [
+        "Ben Affleck",
         "Buck Henry",
-        "Steve Martin",
-        "Elliott Gould",
-        "Paul Simon",
-        "Chevy Chase",
-        "Candice Bergen",
+        "Bill Murray"
+      ]
+    },
+    {
+      "name": "Last Name Starts with H",
+      "count": 4,
+      "items": [
         "Tom Hanks",
-        "Danny DeVito",
-        "John Goodman",
+        "Woody Harrelson",
+        "Buck Henry",
+        "Jonah Hill"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 4,
+      "items": [
+        "Steve Martin",
+        "Melissa McCarthy",
+        "John Mulaney",
+        "Bill Murray"
+      ]
+    },
+    {
+      "name": "Last Name Starts with S",
+      "count": 3,
+      "items": [
+        "Martin Short",
+        "Paul Simon",
+        "Emma Stone"
+      ]
+    },
+    {
+      "name": "First Name Starts with C",
+      "count": 3,
+      "items": [
+        "Candice Bergen",
+        "Chevy Chase",
+        "Christopher Walken"
+      ]
+    },
+    {
+      "name": "Last Name Starts with B",
+      "count": 4,
+      "items": [
         "Alec Baldwin",
-        "Bill Murray",
-        "Christopher Walken",
         "Drew Barrymore",
+        "Candice Bergen",
+        "Jack Black"
+      ]
+    },
+    {
+      "name": "First Name Starts with D",
+      "count": 3,
+      "items": [
+        "Drew Barrymore",
+        "Danny DeVito",
+        "Dwayne Johnson"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 5,
+      "items": [
+        "Jack Black",
+        "John Goodman",
+        "Jonah Hill",
+        "John Mulaney",
+        "Justin Timberlake"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Former Cast Members",
+      "count": 6,
+      "items": [
+        "Chevy Chase",
+        "Bill Murray",
+        "Tina Fey",
+        "Will Ferrell",
+        "Kristen Wiig",
+        "Martin Short"
+      ]
+    },
+    {
+      "name": "Hosted 10+ Times",
+      "count": 5,
+      "items": [
+        "Alec Baldwin",
+        "Steve Martin",
+        "John Goodman",
+        "Buck Henry",
+        "Tom Hanks"
+      ]
+    },
+    {
+      "name": "Joined in the 2020s",
+      "count": 7,
+      "items": [
+        "Paul Rudd",
+        "John Mulaney",
+        "Woody Harrelson",
+        "Emma Stone",
+        "Kristen Wiig",
+        "Martin Short",
+        "Jack Black"
+      ]
+    },
+    {
+      "name": "Joined in the 2010s",
+      "count": 8,
+      "items": [
         "Justin Timberlake",
         "Ben Affleck",
         "Tina Fey",
@@ -21,126 +166,30 @@
         "Melissa McCarthy",
         "Dwayne Johnson",
         "Jonah Hill",
-        "Will Ferrell",
-        "Paul Rudd",
-        "John Mulaney",
-        "Woody Harrelson",
+        "Will Ferrell"
+      ]
+    },
+    {
+      "name": "Women in the Club",
+      "count": 7,
+      "items": [
+        "Candice Bergen",
+        "Drew Barrymore",
+        "Tina Fey",
+        "Scarlett Johansson",
+        "Melissa McCarthy",
         "Emma Stone",
-        "Kristen Wiig",
-        "Martin Short"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with B",
-            "items": [
-                "Ben Affleck",
-                "Buck Henry",
-                "Bill Murray"
-            ]
-        },
-        {
-            "name": "First Name Starts with C",
-            "items": [
-                "Candice Bergen",
-                "Chevy Chase",
-                "Christopher Walken"
-            ]
-        },
-        {
-            "name": "First Name Starts with D",
-            "items": [
-                "Drew Barrymore",
-                "Danny DeVito",
-                "Dwayne Johnson"
-            ]
-        },
-        {
-            "name": "First Name Starts with J",
-            "items": [
-                "John Goodman",
-                "Jonah Hill",
-                "John Mulaney",
-                "Justin Timberlake"
-            ]
-        },
-        {
-            "name": "Last Name Starts with H",
-            "items": [
-                "Tom Hanks",
-                "Woody Harrelson",
-                "Buck Henry",
-                "Jonah Hill"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "Steve Martin",
-                "Melissa McCarthy",
-                "John Mulaney",
-                "Bill Murray"
-            ]
-        },
-        {
-            "name": "Last Name Starts with S",
-            "items": [
-                "Martin Short",
-                "Paul Simon",
-                "Emma Stone"
-            ]
-        },
-        {
-            "name": "Last Name Starts with B",
-            "items": [
-                "Alec Baldwin",
-                "Drew Barrymore",
-                "Candice Bergen"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "The Original Club (1990 Sketch)",
-            "items": [
-                "Buck Henry",
-                "Steve Martin",
-                "Elliott Gould",
-                "Chevy Chase",
-                "Candice Bergen",
-                "Tom Hanks"
-            ]
-        },
-        {
-            "name": "Former Cast Members",
-            "items": [
-                "Chevy Chase",
-                "Bill Murray",
-                "Tina Fey",
-                "Will Ferrell",
-                "Kristen Wiig",
-                "Martin Short"
-            ]
-        },
-        {
-            "name": "The Double-Digit Hosts",
-            "items": [
-                "Alec Baldwin",
-                "Steve Martin",
-                "John Goodman",
-                "Buck Henry",
-                "Tom Hanks"
-            ]
-        },
-        {
-            "name": "2020s Inductees",
-            "items": [
-                "Paul Rudd",
-                "John Mulaney",
-                "Woody Harrelson",
-                "Emma Stone",
-                "Kristen Wiig",
-                "Martin Short"
-            ]
-        }
-    ]
+        "Kristen Wiig"
+      ]
+    },
+    {
+      "name": "Musicians",
+      "count": 3,
+      "items": [
+        "Paul Simon",
+        "Justin Timberlake",
+        "Jack Black"
+      ]
+    }
+  ]
 }

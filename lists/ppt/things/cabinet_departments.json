@@ -1,85 +1,113 @@
 {
-    "category_name": "US Cabinet Departments",
-    "master_list": [
-        "agriculture",
-        "commerce",
-        "defense",
-        "education",
-        "energy",
-        "health and human services",
-        "homeland security",
-        "housing and urban development",
-        "interior",
-        "labor",
-        "state",
-        "transportation",
-        "treasury",
-        "veterans affairs",
-        "justice"
+  "category_name": "US Cabinet Departments",
+  "master_list": [
+    "State",
+    "Treasury",
+    "Defense",
+    "Justice",
+    "Interior",
+    "Agriculture",
+    "Commerce",
+    "Labor",
+    "Health and Human Services",
+    "Housing and Urban Development",
+    "Transportation",
+    "Energy",
+    "Education",
+    "Veterans Affairs",
+    "Homeland Security"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "The Big Four (Oldest)",
+      "items": [
+        "State",
+        "Treasury",
+        "Defense",
+        "Justice"
+      ]
+    },
+    {
+      "name": "Created after World War II",
+      "items": [
+        "Defense",
+        "Health and Human Services",
+        "Housing and Urban Development",
+        "Transportation",
+        "Energy",
+        "Education",
+        "Veterans Affairs",
+        "Homeland Security"
+      ]
+    },
+    {
+      "name": "Created since 1970",
+      "items": [
+        "Energy",
+        "Education",
+        "Veterans Affairs",
+        "Homeland Security",
+        "Health and Human Services"
+      ]
+    },
+    {
+      "name": "Security and Foreign Policy",
+      "items": [
+        "State",
+        "Defense",
+        "Justice",
+        "Homeland Security"
+      ]
+    },
+    {
+      "name": "One-Word Names",
+      "items": [
+        "State",
+        "Treasury",
+        "Defense",
+        "Justice",
+        "Interior",
+        "Agriculture",
+        "Commerce",
+        "Labor",
+        "Transportation",
+        "Energy",
+        "Education"
+      ]
+    }
+  ],
+  "aliases": {
+    "Defense": [
+      "War",
+      "Department of War",
+      "Pentagon",
+      "DoD"
     ],
-    "auto_subsets": [
-        {
-            "name": "Ends with e",
-            "items": [
-                "agriculture",
-                "commerce",
-                "defense",
-                "justice",
-                "state"
-            ]
-        }
+    "Health and Human Services": [
+      "HHS",
+      "Health"
     ],
-    "manual_subsets": [
-        {
-            "name": "The Big Four",
-            "items": [
-                "state",
-                "treasury",
-                "defense",
-                "justice"
-            ]
-        },
-        {
-            "name": "Modern Era Departments",
-            "items": [
-                "defense",
-                "health and human services",
-                "housing and urban development",
-                "transportation",
-                "energy",
-                "education",
-                "veterans affairs",
-                "homeland security"
-            ]
-        },
-        {
-            "name": "Economic and Labor Departments",
-            "items": [
-                "commerce",
-                "agriculture",
-                "labor",
-                "treasury",
-                "energy"
-            ]
-        },
-        {
-            "name": "Infrastructure and Resources",
-            "items": [
-                "agriculture",
-                "interior",
-                "housing and urban development",
-                "transportation",
-                "energy"
-            ]
-        },
-        {
-            "name": "Security and Foreign Policy",
-            "items": [
-                "state",
-                "defense",
-                "justice",
-                "homeland security"
-            ]
-        }
+    "Housing and Urban Development": [
+      "HUD",
+      "Housing"
+    ],
+    "Veterans Affairs": [
+      "VA",
+      "Veterans"
+    ],
+    "Homeland Security": [
+      "DHS"
+    ],
+    "Justice": [
+      "DOJ"
+    ],
+    "Transportation": [
+      "DOT"
+    ],
+    "Energy": [
+      "DOE"
     ]
+  },
+  "source": "https://www.usa.gov/agencies (executive departments)"
 }

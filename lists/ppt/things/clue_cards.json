@@ -1,0 +1,126 @@
+{
+  "category_name": "Clue Board Game Cards (Classic)",
+  "master_list": [
+    "Miss Scarlet",
+    "Colonel Mustard",
+    "Mrs. White",
+    "Mr. Green",
+    "Mrs. Peacock",
+    "Professor Plum",
+    "Candlestick",
+    "Knife",
+    "Lead Pipe",
+    "Revolver",
+    "Rope",
+    "Wrench",
+    "Kitchen",
+    "Ballroom",
+    "Conservatory",
+    "Dining Room",
+    "Billiard Room",
+    "Library",
+    "Lounge",
+    "Hall",
+    "Study"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Suspects",
+      "items": [
+        "Miss Scarlet",
+        "Colonel Mustard",
+        "Mrs. White",
+        "Mr. Green",
+        "Mrs. Peacock",
+        "Professor Plum"
+      ]
+    },
+    {
+      "name": "Weapons",
+      "items": [
+        "Candlestick",
+        "Knife",
+        "Lead Pipe",
+        "Revolver",
+        "Rope",
+        "Wrench"
+      ]
+    },
+    {
+      "name": "Rooms",
+      "items": [
+        "Kitchen",
+        "Ballroom",
+        "Conservatory",
+        "Dining Room",
+        "Billiard Room",
+        "Library",
+        "Lounge",
+        "Hall",
+        "Study"
+      ]
+    },
+    {
+      "name": "Corner Rooms with Secret Passages",
+      "items": [
+        "Kitchen",
+        "Conservatory",
+        "Lounge",
+        "Study"
+      ]
+    },
+    {
+      "name": "Rooms with Room in the Name",
+      "items": [
+        "Ballroom",
+        "Dining Room",
+        "Billiard Room"
+      ]
+    }
+  ],
+  "aliases": {
+    "Miss Scarlet": [
+      "Scarlet",
+      "Miss Scarlett",
+      "Scarlett"
+    ],
+    "Colonel Mustard": [
+      "Mustard",
+      "Col. Mustard"
+    ],
+    "Mrs. White": [
+      "White"
+    ],
+    "Mr. Green": [
+      "Green",
+      "Reverend Green",
+      "Rev. Green"
+    ],
+    "Mrs. Peacock": [
+      "Peacock"
+    ],
+    "Professor Plum": [
+      "Plum",
+      "Prof. Plum"
+    ],
+    "Knife": [
+      "Dagger"
+    ],
+    "Wrench": [
+      "Spanner"
+    ],
+    "Revolver": [
+      "Gun",
+      "Pistol"
+    ],
+    "Lead Pipe": [
+      "Pipe",
+      "Lead Piping"
+    ],
+    "Billiard Room": [
+      "Billiards Room"
+    ]
+  },
+  "source": "https://en.wikipedia.org/wiki/Cluedo"
+}

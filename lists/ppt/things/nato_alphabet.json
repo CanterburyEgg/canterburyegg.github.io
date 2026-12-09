@@ -1,127 +1,134 @@
 {
-    "category_name": "NATO Alphabet",
-    "master_list": [
-        "alfa",
-        "bravo",
-        "charlie",
-        "delta",
-        "echo",
-        "foxtrot",
-        "golf",
-        "hotel",
-        "india",
-        "juliet",
-        "kilo",
-        "lima",
-        "mike",
-        "november",
-        "oscar",
-        "papa",
-        "quebec",
-        "romeo",
-        "sierra",
-        "tango",
-        "uniform",
-        "victor",
-        "whiskey",
-        "xray",
-        "yankee",
-        "zulu"
+  "category_name": "NATO Phonetic Alphabet",
+  "master_list": [
+    "Alfa",
+    "Bravo",
+    "Charlie",
+    "Delta",
+    "Echo",
+    "Foxtrot",
+    "Golf",
+    "Hotel",
+    "India",
+    "Juliett",
+    "Kilo",
+    "Lima",
+    "Mike",
+    "November",
+    "Oscar",
+    "Papa",
+    "Quebec",
+    "Romeo",
+    "Sierra",
+    "Tango",
+    "Uniform",
+    "Victor",
+    "Whiskey",
+    "X-ray",
+    "Yankee",
+    "Zulu"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Vowels",
+      "items": [
+        "Alfa",
+        "Echo",
+        "India",
+        "Oscar",
+        "Uniform"
+      ]
+    },
+    {
+      "name": "Consonants",
+      "items": [
+        "Bravo",
+        "Charlie",
+        "Delta",
+        "Foxtrot",
+        "Golf",
+        "Hotel",
+        "Juliett",
+        "Kilo",
+        "Lima",
+        "Mike",
+        "November",
+        "Papa",
+        "Quebec",
+        "Romeo",
+        "Sierra",
+        "Tango",
+        "Victor",
+        "Whiskey",
+        "X-ray",
+        "Yankee",
+        "Zulu"
+      ]
+    },
+    {
+      "name": "Also People's Names",
+      "items": [
+        "Charlie",
+        "Juliett",
+        "Mike",
+        "Oscar",
+        "Romeo",
+        "Victor"
+      ]
+    },
+    {
+      "name": "Also Real Places",
+      "items": [
+        "India",
+        "Lima",
+        "Quebec"
+      ]
+    },
+    {
+      "name": "Letters A to J",
+      "items": [
+        "Alfa",
+        "Bravo",
+        "Charlie",
+        "Delta",
+        "Echo",
+        "Foxtrot",
+        "Golf",
+        "Hotel",
+        "India",
+        "Juliett"
+      ]
+    },
+    {
+      "name": "Letters Q to Z",
+      "items": [
+        "Quebec",
+        "Romeo",
+        "Sierra",
+        "Tango",
+        "Uniform",
+        "Victor",
+        "Whiskey",
+        "X-ray",
+        "Yankee",
+        "Zulu"
+      ]
+    }
+  ],
+  "aliases": {
+    "Alfa": [
+      "Alpha"
     ],
-    "auto_subsets": [
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "alfa",
-                "echo",
-                "golf",
-                "kilo",
-                "lima",
-                "mike",
-                "papa",
-                "xray",
-                "zulu"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "bravo",
-                "delta",
-                "hotel",
-                "india",
-                "oscar",
-                "romeo",
-                "tango"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "charlie",
-                "foxtrot",
-                "uniform",
-                "whiskey"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "juliet",
-                "quebec",
-                "sierra",
-                "victor",
-                "yankee"
-            ]
-        }
+    "Juliett": [
+      "Juliet"
     ],
-    "manual_subsets": [
-        {
-            "name": "Names of People",
-            "items": [
-                "charlie",
-                "juliet",
-                "mike",
-                "oscar",
-                "romeo",
-                "victor"
-            ]
-        },
-        {
-            "name": "Vowels",
-            "items": [
-                "alfa",
-                "echo",
-                "india",
-                "oscar",
-                "uniform"
-            ]
-        },
-        {
-            "name": "Consonants",
-            "items": [
-                "bravo",
-                "charlie",
-                "delta",
-                "foxtrot",
-                "golf",
-                "hotel",
-                "juliet",
-                "kilo",
-                "lima",
-                "mike",
-                "november",
-                "papa",
-                "quebec",
-                "romeo",
-                "sierra",
-                "tango",
-                "victor",
-                "whiskey",
-                "xray",
-                "yankee",
-                "zulu"
-            ]
-        }
+    "X-ray": [
+      "Xray"
+    ],
+    "Whiskey": [
+      "Whisky"
     ]
+  },
+  "source": "https://www.nato.int/cps/en/natohq/declassified_136216.htm"
 }

@@ -1,259 +1,270 @@
 {
     "category_name": "Island Countries",
+    "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
     "master_list": [
-        "antigua and barbuda",
-        "bahamas",
-        "bahrain",
-        "barbados",
-        "brunei",
-        "cape verde",
-        "comoros",
-        "cuba",
-        "cyprus",
-        "dominica",
-        "dominican republic",
-        "east timor",
-        "fiji",
-        "grenada",
-        "haiti",
-        "iceland",
-        "indonesia",
-        "ireland",
-        "jamaica",
-        "japan",
-        "kiribati",
-        "madagascar",
-        "maldives",
-        "malta",
-        "marshall islands",
-        "mauritius",
-        "micronesia",
-        "nauru",
-        "new zealand",
-        "palau",
-        "papua new guinea",
-        "philippines",
-        "saint kitts and nevis",
-        "saint lucia",
-        "saint vincent and the grenadines",
-        "samoa",
-        "sao tome and principe",
-        "seychelles",
-        "singapore",
-        "solomon islands",
-        "sri lanka",
-        "tonga",
-        "trinidad and tobago",
-        "tuvalu",
-        "united kingdom",
-        "vanuatu",
-        "taiwan"
+        "Antigua and Barbuda",
+        "Bahamas",
+        "Bahrain",
+        "Barbados",
+        "Brunei",
+        "Cabo Verde",
+        "Comoros",
+        "Cuba",
+        "Cyprus",
+        "Dominica",
+        "Dominican Republic",
+        "East Timor",
+        "Fiji",
+        "Grenada",
+        "Haiti",
+        "Iceland",
+        "Indonesia",
+        "Ireland",
+        "Jamaica",
+        "Japan",
+        "Kiribati",
+        "Madagascar",
+        "Maldives",
+        "Malta",
+        "Marshall Islands",
+        "Mauritius",
+        "Micronesia",
+        "Nauru",
+        "New Zealand",
+        "Palau",
+        "Papua New Guinea",
+        "Philippines",
+        "Saint Kitts and Nevis",
+        "Saint Lucia",
+        "Saint Vincent and the Grenadines",
+        "Samoa",
+        "São Tomé and Príncipe",
+        "Seychelles",
+        "Singapore",
+        "Solomon Islands",
+        "Sri Lanka",
+        "Taiwan",
+        "Tonga",
+        "Trinidad and Tobago",
+        "Tuvalu",
+        "United Kingdom",
+        "Vanuatu"
     ],
     "auto_subsets": [
         {
             "name": "Starts with B",
             "items": [
-                "bahamas",
-                "bahrain",
-                "barbados",
-                "brunei"
+                "Bahamas",
+                "Bahrain",
+                "Barbados",
+                "Brunei"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "cape verde",
-                "comoros",
-                "cuba",
-                "cyprus"
+                "Cabo Verde",
+                "Comoros",
+                "Cuba",
+                "Cyprus"
             ]
         },
         {
             "name": "Starts with I",
             "items": [
-                "iceland",
-                "indonesia",
-                "ireland"
+                "Iceland",
+                "Indonesia",
+                "Ireland"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "madagascar",
-                "maldives",
-                "malta",
-                "marshall islands",
-                "mauritius",
-                "micronesia"
+                "Madagascar",
+                "Maldives",
+                "Malta",
+                "Marshall Islands",
+                "Mauritius",
+                "Micronesia"
             ]
         },
         {
             "name": "Starts with P",
             "items": [
-                "palau",
-                "papua new guinea",
-                "philippines"
+                "Palau",
+                "Papua New Guinea",
+                "Philippines"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines",
-                "samoa",
-                "sao tome and principe",
-                "seychelles",
-                "singapore",
-                "solomon islands",
-                "sri lanka"
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines",
+                "Samoa",
+                "São Tomé and Príncipe",
+                "Seychelles",
+                "Singapore",
+                "Solomon Islands",
+                "Sri Lanka"
             ]
         },
         {
             "name": "Starts with T",
             "items": [
-                "taiwan",
-                "tonga",
-                "trinidad and tobago",
-                "tuvalu"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "bahamas",
-                "bahrain",
-                "comoros",
-                "grenada",
-                "iceland",
-                "ireland",
-                "jamaica",
-                "vanuatu"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "barbados",
-                "dominica",
-                "kiribati",
-                "maldives",
-                "sri lanka"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "brunei",
-                "cyprus",
-                "taiwan",
-                "tuvalu"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "madagascar",
-                "micronesia",
-                "new zealand",
-                "saint lucia",
-                "seychelles"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "haiti",
-                "japan",
-                "malta",
-                "nauru",
-                "palau",
-                "samoa",
-                "tonga"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "cape verde",
-                "east timor",
-                "indonesia",
-                "mauritius",
-                "singapore"
+                "Taiwan",
+                "Tonga",
+                "Trinidad and Tobago",
+                "Tuvalu"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Caribbean Island Nations",
+            "name": "Caribbean",
             "items": [
-                "antigua and barbuda",
-                "bahamas",
-                "barbados",
-                "cuba",
-                "dominica",
-                "dominican republic",
-                "grenada",
-                "haiti",
-                "jamaica",
-                "saint kitts and nevis",
-                "saint lucia",
-                "saint vincent and the grenadines",
-                "trinidad and tobago"
+                "Antigua and Barbuda",
+                "Bahamas",
+                "Barbados",
+                "Cuba",
+                "Dominica",
+                "Dominican Republic",
+                "Grenada",
+                "Haiti",
+                "Jamaica",
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines",
+                "Trinidad and Tobago"
             ]
         },
         {
-            "name": "Pacific Island Nations",
+            "name": "Oceania",
             "items": [
-                "fiji",
-                "kiribati",
-                "marshall islands",
-                "micronesia",
-                "nauru",
-                "palau",
-                "papua new guinea",
-                "samoa",
-                "solomon islands",
-                "tonga",
-                "tuvalu",
-                "vanuatu"
+                "Fiji",
+                "Kiribati",
+                "Marshall Islands",
+                "Micronesia",
+                "Nauru",
+                "New Zealand",
+                "Palau",
+                "Papua New Guinea",
+                "Samoa",
+                "Solomon Islands",
+                "Tonga",
+                "Tuvalu",
+                "Vanuatu"
             ]
         },
         {
-            "name": "Indian Ocean Island Nations",
+            "name": "Indian Ocean",
             "items": [
-                "bahrain",
-                "comoros",
-                "madagascar",
-                "maldives",
-                "mauritius",
-                "seychelles",
-                "sri lanka"
+                "Comoros",
+                "Madagascar",
+                "Maldives",
+                "Mauritius",
+                "Seychelles",
+                "Sri Lanka"
             ]
         },
         {
-            "name": "Archipelagic States (UNCLOS)",
+            "name": "Europe",
             "items": [
-                "bahamas",
-                "fiji",
-                "indonesia",
-                "jamaica",
-                "papua new guinea",
-                "philippines",
-                "solomon islands",
-                "vanuatu"
+                "Cyprus",
+                "Iceland",
+                "Ireland",
+                "Malta",
+                "United Kingdom"
             ]
         },
         {
-            "name": "Northern Island Nations",
+            "name": "Shares an Island with Another Country",
             "items": [
-                "iceland",
-                "ireland",
-                "japan",
-                "malta",
-                "united kingdom",
-                "taiwan"
+                "Brunei",
+                "Dominican Republic",
+                "East Timor",
+                "Haiti",
+                "Indonesia",
+                "Ireland",
+                "Papua New Guinea",
+                "United Kingdom"
+            ]
+        },
+        {
+            "name": "East and Southeast Asia",
+            "items": [
+                "Brunei",
+                "East Timor",
+                "Indonesia",
+                "Japan",
+                "Philippines",
+                "Singapore",
+                "Taiwan"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Antigua and Barbuda": [
+            "Antigua"
+        ],
+        "Bahamas": [
+            "The Bahamas"
+        ],
+        "Brunei": [
+            "Brunei Darussalam"
+        ],
+        "Cabo Verde": [
+            "Cape Verde"
+        ],
+        "East Timor": [
+            "Timor-Leste",
+            "Timor Leste"
+        ],
+        "Ireland": [
+            "Republic of Ireland",
+            "Eire"
+        ],
+        "Marshall Islands": [
+            "Marshalls"
+        ],
+        "Micronesia": [
+            "Federated States of Micronesia",
+            "FSM"
+        ],
+        "Papua New Guinea": [
+            "PNG"
+        ],
+        "Saint Kitts and Nevis": [
+            "St. Kitts and Nevis",
+            "St Kitts",
+            "Saint Kitts"
+        ],
+        "Saint Lucia": [
+            "St. Lucia"
+        ],
+        "Saint Vincent and the Grenadines": [
+            "St. Vincent and the Grenadines",
+            "Saint Vincent",
+            "St. Vincent"
+        ],
+        "São Tomé and Príncipe": [
+            "Sao Tome"
+        ],
+        "Solomon Islands": [
+            "Solomons"
+        ],
+        "Trinidad and Tobago": [
+            "Trinidad"
+        ],
+        "United Kingdom": [
+            "UK",
+            "Britain",
+            "Great Britain"
+        ],
+        "Taiwan": [
+            "Republic of China",
+            "ROC"
+        ]
+    }
 }

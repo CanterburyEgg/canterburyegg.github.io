@@ -1,0 +1,101 @@
+{
+  "category_name": "Stark Family Members in Game of Thrones (TV)",
+  "source": "https://gameofthrones.fandom.com/wiki/House_Stark",
+  "master_list": [
+    "Eddard Stark",
+    "Catelyn Stark",
+    "Robb Stark",
+    "Talisa Stark",
+    "Sansa Stark",
+    "Arya Stark",
+    "Bran Stark",
+    "Rickon Stark",
+    "Jon Snow",
+    "Benjen Stark",
+    "Lyanna Stark"
+  ],
+  "aliases": {
+    "Eddard Stark": [
+      "Ned Stark",
+      "Ned"
+    ],
+    "Bran Stark": [
+      "Brandon Stark",
+      "Bran",
+      "Three-Eyed Raven"
+    ],
+    "Jon Snow": [
+      "Jon",
+      "Aegon Targaryen"
+    ],
+    "Catelyn Stark": [
+      "Catelyn Tully",
+      "Cat Stark"
+    ],
+    "Talisa Stark": [
+      "Talisa Maegyr"
+    ],
+    "Arya Stark": [
+      "Arya"
+    ],
+    "Sansa Stark": [
+      "Sansa"
+    ],
+    "Robb Stark": [
+      "Robb"
+    ],
+    "Rickon Stark": [
+      "Rickon"
+    ],
+    "Benjen Stark": [
+      "Benjen"
+    ],
+    "Lyanna Stark": [
+      "Lyanna"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Ned and Catelyn's Children",
+      "count": 5,
+      "items": [
+        "Robb Stark",
+        "Sansa Stark",
+        "Arya Stark",
+        "Bran Stark",
+        "Rickon Stark"
+      ]
+    },
+    {
+      "name": "Alive at the End of the Series",
+      "count": 4,
+      "items": [
+        "Sansa Stark",
+        "Arya Stark",
+        "Bran Stark",
+        "Jon Snow"
+      ]
+    },
+    {
+      "name": "Killed at the Red Wedding",
+      "count": 3,
+      "items": [
+        "Catelyn Stark",
+        "Robb Stark",
+        "Talisa Stark"
+      ]
+    },
+    {
+      "name": "Women",
+      "count": 5,
+      "items": [
+        "Catelyn Stark",
+        "Talisa Stark",
+        "Sansa Stark",
+        "Arya Stark",
+        "Lyanna Stark"
+      ]
+    }
+  ]
+}

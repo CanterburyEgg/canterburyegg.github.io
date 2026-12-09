@@ -1,284 +1,303 @@
 {
-    "category_name": "Disney Animation Studios Films",
-    "master_list": [
-        "snow white and the seven dwarfs",
-        "pinocchio",
-        "fantasia",
-        "dumbo",
-        "bambi",
-        "saludos amigos",
-        "the three caballeros",
-        "make mine music",
-        "fun and fancy free",
-        "melody time",
-        "the adventures of ichabod and mr. toad",
-        "cinderella",
-        "alice in wonderland",
-        "peter pan",
-        "lady and the tramp",
-        "sleeping beauty",
-        "one hundred and one dalmatians",
-        "the sword in the stone",
-        "the jungle book",
-        "the aristocats",
-        "robin hood",
-        "the many adventures of winnie the pooh",
-        "the rescuers",
-        "the fox and the hound",
-        "the black cauldron",
-        "the great mouse detective",
-        "oliver & company",
-        "the little mermaid",
-        "the rescuers down under",
-        "beauty and the beast",
-        "aladdin",
-        "the lion king",
-        "pocahontas",
-        "the hunchback of notre dame",
-        "hercules",
-        "mulan",
-        "tarzan",
-        "fantasia 2000",
-        "dinosaur",
-        "the emperor's new groove",
-        "atlantis: the lost empire",
-        "lilo & stitch",
-        "treasure planet",
-        "brother bear",
-        "home on the range",
-        "chicken little",
-        "meet the robinsons",
-        "bolt",
-        "the princess and the frog",
-        "tangled",
-        "winnie the pooh",
-        "wreck-it ralph",
-        "frozen",
-        "big hero 6",
-        "zootopia",
-        "moana",
-        "ralph breaks the internet",
-        "frozen ii",
-        "raya and the last dragon",
-        "encanto",
-        "strange world",
-        "wish",
-        "moana 2",
-        "zootopia 2"
+  "category_name": "Walt Disney Animation Studios Films",
+  "master_list": [
+    "Snow White and the Seven Dwarfs",
+    "Pinocchio",
+    "Fantasia",
+    "Dumbo",
+    "Bambi",
+    "Saludos Amigos",
+    "The Three Caballeros",
+    "Make Mine Music",
+    "Fun and Fancy Free",
+    "Melody Time",
+    "The Adventures of Ichabod and Mr. Toad",
+    "Cinderella",
+    "Alice in Wonderland",
+    "Peter Pan",
+    "Lady and the Tramp",
+    "Sleeping Beauty",
+    "One Hundred and One Dalmatians",
+    "The Sword in the Stone",
+    "The Jungle Book",
+    "The Aristocats",
+    "Robin Hood",
+    "The Many Adventures of Winnie the Pooh",
+    "The Rescuers",
+    "The Fox and the Hound",
+    "The Black Cauldron",
+    "The Great Mouse Detective",
+    "Oliver & Company",
+    "The Little Mermaid",
+    "The Rescuers Down Under",
+    "Beauty and the Beast",
+    "Aladdin",
+    "The Lion King",
+    "Pocahontas",
+    "The Hunchback of Notre Dame",
+    "Hercules",
+    "Mulan",
+    "Tarzan",
+    "Fantasia 2000",
+    "Dinosaur",
+    "The Emperor's New Groove",
+    "Atlantis: The Lost Empire",
+    "Lilo & Stitch",
+    "Treasure Planet",
+    "Brother Bear",
+    "Home on the Range",
+    "Chicken Little",
+    "Meet the Robinsons",
+    "Bolt",
+    "The Princess and the Frog",
+    "Tangled",
+    "Winnie the Pooh",
+    "Wreck-It Ralph",
+    "Frozen",
+    "Big Hero 6",
+    "Zootopia",
+    "Moana",
+    "Ralph Breaks the Internet",
+    "Frozen II",
+    "Raya and the Last Dragon",
+    "Encanto",
+    "Strange World",
+    "Wish",
+    "Moana 2",
+    "Zootopia 2",
+    "Hexed"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with M (ignoring The/A)",
+      "items": [
+        "Make Mine Music",
+        "The Many Adventures of Winnie the Pooh",
+        "Meet the Robinsons",
+        "Melody Time",
+        "Moana",
+        "Moana 2",
+        "Mulan"
+      ]
+    },
+    {
+      "name": "Starts with B (ignoring The/A)",
+      "items": [
+        "Bambi",
+        "Beauty and the Beast",
+        "Big Hero 6",
+        "The Black Cauldron",
+        "Bolt",
+        "Brother Bear"
+      ]
+    },
+    {
+      "name": "Starts with F (ignoring The/A)",
+      "items": [
+        "Fantasia",
+        "Fantasia 2000",
+        "The Fox and the Hound",
+        "Frozen",
+        "Frozen II",
+        "Fun and Fancy Free"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "The Golden Age (1937 to 1942)",
+      "items": [
+        "Snow White and the Seven Dwarfs",
+        "Pinocchio",
+        "Fantasia",
+        "Dumbo",
+        "Bambi"
+      ]
+    },
+    {
+      "name": "The Package Films (1943 to 1949)",
+      "items": [
+        "Saludos Amigos",
+        "The Three Caballeros",
+        "Make Mine Music",
+        "Fun and Fancy Free",
+        "Melody Time",
+        "The Adventures of Ichabod and Mr. Toad"
+      ]
+    },
+    {
+      "name": "The Silver Age (1950 to 1967)",
+      "items": [
+        "Cinderella",
+        "Alice in Wonderland",
+        "Peter Pan",
+        "Lady and the Tramp",
+        "Sleeping Beauty",
+        "One Hundred and One Dalmatians",
+        "The Sword in the Stone",
+        "The Jungle Book"
+      ]
+    },
+    {
+      "name": "The Disney Renaissance (1989 to 1999)",
+      "items": [
+        "The Little Mermaid",
+        "The Rescuers Down Under",
+        "Beauty and the Beast",
+        "Aladdin",
+        "The Lion King",
+        "Pocahontas",
+        "The Hunchback of Notre Dame",
+        "Hercules",
+        "Mulan",
+        "Tarzan"
+      ]
+    },
+    {
+      "name": "Released 2000 to 2008",
+      "items": [
+        "Fantasia 2000",
+        "Dinosaur",
+        "The Emperor's New Groove",
+        "Atlantis: The Lost Empire",
+        "Lilo & Stitch",
+        "Treasure Planet",
+        "Brother Bear",
+        "Home on the Range",
+        "Chicken Little",
+        "Meet the Robinsons",
+        "Bolt"
+      ]
+    },
+    {
+      "name": "Released since 2009",
+      "items": [
+        "The Princess and the Frog",
+        "Tangled",
+        "Winnie the Pooh",
+        "Wreck-It Ralph",
+        "Frozen",
+        "Big Hero 6",
+        "Zootopia",
+        "Moana",
+        "Ralph Breaks the Internet",
+        "Frozen II",
+        "Raya and the Last Dragon",
+        "Encanto",
+        "Strange World",
+        "Wish",
+        "Moana 2",
+        "Zootopia 2",
+        "Hexed"
+      ]
+    },
+    {
+      "name": "Sequels",
+      "items": [
+        "The Rescuers Down Under",
+        "Fantasia 2000",
+        "Ralph Breaks the Internet",
+        "Frozen II",
+        "Moana 2",
+        "Zootopia 2"
+      ]
+    },
+    {
+      "name": "Royal Heroines (Princess or Queen)",
+      "items": [
+        "Snow White and the Seven Dwarfs",
+        "Cinderella",
+        "Sleeping Beauty",
+        "The Little Mermaid",
+        "Beauty and the Beast",
+        "Aladdin",
+        "Pocahontas",
+        "Mulan",
+        "The Princess and the Frog",
+        "Tangled",
+        "Frozen",
+        "Moana"
+      ]
+    }
+  ],
+  "aliases": {
+    "Snow White and the Seven Dwarfs": [
+      "Snow White"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with S",
-            "items": [
-                "saludos amigos",
-                "sleeping beauty",
-                "snow white and the seven dwarfs",
-                "strange world",
-                "the sword in the stone"
-            ]
-        },
-        {
-            "name": "Starts with P",
-            "items": [
-                "peter pan",
-                "pinocchio",
-                "pocahontas",
-                "the princess and the frog"
-            ]
-        },
-        {
-            "name": "Starts with F",
-            "items": [
-                "fantasia",
-                "fantasia 2000",
-                "frozen",
-                "frozen ii",
-                "fun and fancy free",
-                "the fox and the hound"
-            ]
-        },
-        {
-            "name": "Starts with B",
-            "items": [
-                "bambi",
-                "beauty and the beast",
-                "big hero 6",
-                "bolt",
-                "brother bear",
-                "the black cauldron"
-            ]
-        },
-        {
-            "name": "Starts with T",
-            "items": [
-                "tangled",
-                "tarzan",
-                "the three caballeros",
-                "treasure planet"
-            ]
-        },
-        {
-            "name": "Starts with M",
-            "items": [
-                "make mine music",
-                "meet the robinsons",
-                "melody time",
-                "moana",
-                "moana 2",
-                "mulan",
-                "the many adventures of winnie the pooh"
-            ]
-        },
-        {
-            "name": "Starts with A",
-            "items": [
-                "aladdin",
-                "alice in wonderland",
-                "atlantis: the lost empire",
-                "the adventures of ichabod and mr. toad",
-                "the aristocats"
-            ]
-        },
-        {
-            "name": "Starts with L",
-            "items": [
-                "lady and the tramp",
-                "lilo & stitch",
-                "the lion king",
-                "the little mermaid"
-            ]
-        },
-        {
-            "name": "Starts with R",
-            "items": [
-                "ralph breaks the internet",
-                "raya and the last dragon",
-                "robin hood",
-                "the rescuers",
-                "the rescuers down under"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "big hero 6",
-                "dinosaur",
-                "fantasia",
-                "frozen ii",
-                "hercules",
-                "peter pan",
-                "zootopia"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "bambi",
-                "dumbo",
-                "moana",
-                "mulan"
-            ]
-        }
+    "One Hundred and One Dalmatians": [
+      "101 Dalmatians"
     ],
-    "manual_subsets": [
-        {
-            "name": "The Golden Age (1937\u20131942)",
-            "items": [
-                "snow white and the seven dwarfs",
-                "pinocchio",
-                "fantasia",
-                "dumbo",
-                "bambi"
-            ]
-        },
-        {
-            "name": "The Package Era (1943\u20131949)",
-            "items": [
-                "saludos amigos",
-                "the three caballeros",
-                "make mine music",
-                "fun and fancy free",
-                "melody time",
-                "the adventures of ichabod and mr. toad"
-            ]
-        },
-        {
-            "name": "The Silver Age (1950\u20131967)",
-            "items": [
-                "cinderella",
-                "alice in wonderland",
-                "peter pan",
-                "lady and the tramp",
-                "sleeping beauty",
-                "one hundred and one dalmatians",
-                "the sword in the stone",
-                "the jungle book"
-            ]
-        },
-        {
-            "name": "The Bronze Age (1970\u20131988)",
-            "items": [
-                "the aristocats",
-                "robin hood",
-                "the many adventures of winnie the pooh",
-                "the rescuers",
-                "the fox and the hound",
-                "the black cauldron",
-                "the great mouse detective",
-                "oliver & company"
-            ]
-        },
-        {
-            "name": "The Disney Renaissance (1989\u20131999)",
-            "items": [
-                "the little mermaid",
-                "the rescuers down under",
-                "beauty and the beast",
-                "aladdin",
-                "the lion king",
-                "pocahontas",
-                "the hunchback of notre dame",
-                "hercules",
-                "mulan",
-                "tarzan"
-            ]
-        },
-        {
-            "name": "The Post-Renaissance Era (2000\u20132008)",
-            "items": [
-                "fantasia 2000",
-                "dinosaur",
-                "the emperor's new groove",
-                "atlantis: the lost empire",
-                "lilo & stitch",
-                "treasure planet",
-                "brother bear",
-                "home on the range",
-                "chicken little",
-                "meet the robinsons",
-                "bolt"
-            ]
-        },
-        {
-            "name": "The Revival Era (2009\u2013Present)",
-            "items": [
-                "the princess and the frog",
-                "tangled",
-                "winnie the pooh",
-                "wreck-it ralph",
-                "frozen",
-                "big hero 6",
-                "zootopia",
-                "moana",
-                "ralph breaks the internet",
-                "frozen ii",
-                "raya and the last dragon",
-                "encanto",
-                "strange world",
-                "wish",
-                "moana 2",
-                "zootopia 2"
-            ]
-        }
+    "The Many Adventures of Winnie the Pooh": [
+      "Many Adventures of Winnie the Pooh"
+    ],
+    "The Adventures of Ichabod and Mr. Toad": [
+      "Ichabod and Mr. Toad",
+      "Adventures of Ichabod and Mr. Toad"
+    ],
+    "Atlantis: The Lost Empire": [
+      "Atlantis"
+    ],
+    "Frozen II": [
+      "Frozen 2"
+    ],
+    "Big Hero 6": [
+      "Big Hero Six"
+    ],
+    "Raya and the Last Dragon": [
+      "Raya"
+    ],
+    "The Hunchback of Notre Dame": [
+      "Hunchback",
+      "Hunchback of Notre Dame"
+    ],
+    "Ralph Breaks the Internet": [
+      "Wreck-It Ralph 2"
+    ],
+    "The Three Caballeros": [
+      "Three Caballeros"
+    ],
+    "The Sword in the Stone": [
+      "Sword in the Stone"
+    ],
+    "The Jungle Book": [
+      "Jungle Book"
+    ],
+    "The Aristocats": [
+      "Aristocats"
+    ],
+    "The Rescuers": [
+      "Rescuers"
+    ],
+    "The Fox and the Hound": [
+      "Fox and the Hound"
+    ],
+    "The Black Cauldron": [
+      "Black Cauldron"
+    ],
+    "The Great Mouse Detective": [
+      "Great Mouse Detective"
+    ],
+    "Oliver & Company": [
+      "Oliver and Company"
+    ],
+    "The Little Mermaid": [
+      "Little Mermaid"
+    ],
+    "The Rescuers Down Under": [
+      "Rescuers Down Under"
+    ],
+    "The Lion King": [
+      "Lion King"
+    ],
+    "The Emperor's New Groove": [
+      "Emperor's New Groove"
+    ],
+    "Lilo & Stitch": [
+      "Lilo and Stitch"
+    ],
+    "The Princess and the Frog": [
+      "Princess and the Frog"
     ]
+  },
+  "source": "https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films"
 }

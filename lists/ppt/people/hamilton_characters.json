@@ -1,0 +1,105 @@
+{
+  "category_name": "Characters in Hamilton (the musical)",
+  "source": "https://en.wikipedia.org/wiki/Hamilton_(musical)#Principal_roles",
+  "master_list": [
+    "Alexander Hamilton",
+    "Aaron Burr",
+    "Eliza Hamilton",
+    "Angelica Schuyler",
+    "Peggy Schuyler",
+    "George Washington",
+    "Thomas Jefferson",
+    "James Madison",
+    "Marquis de Lafayette",
+    "Hercules Mulligan",
+    "John Laurens",
+    "King George III",
+    "Philip Hamilton",
+    "Maria Reynolds",
+    "James Reynolds",
+    "Samuel Seabury",
+    "Charles Lee",
+    "George Eacker"
+  ],
+  "aliases": {
+    "Eliza Hamilton": [
+      "Eliza",
+      "Eliza Schuyler",
+      "Elizabeth Schuyler"
+    ],
+    "Marquis de Lafayette": [
+      "Lafayette"
+    ],
+    "King George III": [
+      "King George",
+      "George III"
+    ],
+    "Alexander Hamilton": [
+      "Alexander"
+    ],
+    "Angelica Schuyler": [
+      "Angelica"
+    ],
+    "Peggy Schuyler": [
+      "Peggy"
+    ],
+    "Maria Reynolds": [
+      "Maria"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "The Schuyler Sisters",
+      "count": 3,
+      "items": [
+        "Angelica Schuyler",
+        "Eliza Hamilton",
+        "Peggy Schuyler"
+      ]
+    },
+    {
+      "name": "The Revolutionary Set",
+      "count": 4,
+      "items": [
+        "Alexander Hamilton",
+        "John Laurens",
+        "Marquis de Lafayette",
+        "Hercules Mulligan"
+      ]
+    },
+    {
+      "name": "Future Presidents",
+      "count": 3,
+      "items": [
+        "George Washington",
+        "Thomas Jefferson",
+        "James Madison"
+      ]
+    },
+    {
+      "name": "Women",
+      "count": 4,
+      "items": [
+        "Eliza Hamilton",
+        "Angelica Schuyler",
+        "Peggy Schuyler",
+        "Maria Reynolds"
+      ]
+    },
+    {
+      "name": "Double-Cast Roles (Acts 1 and 2)",
+      "count": 8,
+      "items": [
+        "Marquis de Lafayette",
+        "Thomas Jefferson",
+        "Hercules Mulligan",
+        "James Madison",
+        "John Laurens",
+        "Philip Hamilton",
+        "Peggy Schuyler",
+        "Maria Reynolds"
+      ]
+    }
+  ]
+}

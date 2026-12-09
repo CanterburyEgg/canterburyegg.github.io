@@ -1,84 +1,135 @@
 {
-    "category_name": "People On US Currency",
-    "master_list": [
+  "category_name": "People on US Paper Money and Standard Coins (since 1928)",
+  "source": "https://www.uscurrency.gov/denominations",
+  "master_list": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Abraham Lincoln",
+    "Alexander Hamilton",
+    "Andrew Jackson",
+    "Ulysses S. Grant",
+    "Benjamin Franklin",
+    "William McKinley",
+    "Grover Cleveland",
+    "James Madison",
+    "Salmon P. Chase",
+    "Woodrow Wilson",
+    "Franklin D. Roosevelt",
+    "John F. Kennedy",
+    "Dwight D. Eisenhower",
+    "Susan B. Anthony",
+    "Sacagawea"
+  ],
+  "aliases": {
+    "Franklin D. Roosevelt": [
+      "FDR",
+      "Franklin Roosevelt"
+    ],
+    "John F. Kennedy": [
+      "JFK"
+    ],
+    "Dwight D. Eisenhower": [
+      "Ike",
+      "Dwight Eisenhower"
+    ],
+    "Benjamin Franklin": [
+      "Ben Franklin"
+    ],
+    "Ulysses S. Grant": [
+      "Ulysses Grant"
+    ],
+    "Abraham Lincoln": [
+      "Abe Lincoln"
+    ],
+    "Salmon P. Chase": [
+      "Salmon Chase"
+    ],
+    "Susan B. Anthony": [
+      "Susan Anthony"
+    ],
+    "Sacagawea": [
+      "Sakakawea",
+      "Sacajawea"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "First Name Starts with A",
+      "count": 3,
+      "items": [
+        "Alexander Hamilton",
+        "Andrew Jackson",
+        "Abraham Lincoln"
+      ]
+    },
+    {
+      "name": "First Name Starts with S",
+      "count": 3,
+      "items": [
+        "Susan B. Anthony",
+        "Salmon P. Chase",
+        "Sacagawea"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "On Current Paper Bills",
+      "count": 7,
+      "items": [
         "George Washington",
+        "Thomas Jefferson",
         "Abraham Lincoln",
         "Alexander Hamilton",
         "Andrew Jackson",
         "Ulysses S. Grant",
-        "Benjamin Franklin",
+        "Benjamin Franklin"
+      ]
+    },
+    {
+      "name": "On Coins Minted Since 2000",
+      "count": 6,
+      "items": [
+        "Abraham Lincoln",
         "Thomas Jefferson",
+        "Franklin D. Roosevelt",
+        "George Washington",
+        "John F. Kennedy",
+        "Sacagawea"
+      ]
+    },
+    {
+      "name": "Discontinued Big Bills ($500 and up)",
+      "count": 5,
+      "items": [
         "William McKinley",
         "Grover Cleveland",
         "James Madison",
-        "Franklin D. Roosevelt",
-        "John F. Kennedy",
-        "Dwight D. Eisenhower",
+        "Salmon P. Chase",
+        "Woodrow Wilson"
+      ]
+    },
+    {
+      "name": "Never President",
+      "count": 5,
+      "items": [
+        "Alexander Hamilton",
+        "Benjamin Franklin",
+        "Salmon P. Chase",
         "Susan B. Anthony",
-        "Sacagawea",
-        "Lady Liberty"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with A",
-            "items": [
-                "Alexander Hamilton",
-                "Andrew Jackson",
-                "Abraham Lincoln"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "On Current Paper Bills",
-            "items": [
-                "Abraham Lincoln",
-                "Alexander Hamilton",
-                "Andrew Jackson",
-                "Benjamin Franklin",
-                "George Washington",
-                "Thomas Jefferson",
-                "Ulysses S. Grant"
-            ]
-        },
-        {
-            "name": "On Current/Recent Coins",
-            "items": [
-                "Abraham Lincoln",
-                "Franklin D. Roosevelt",
-                "George Washington",
-                "John F. Kennedy",
-                "Sacagawea",
-                "Susan B. Anthony"
-            ]
-        },
-        {
-            "name": "High-Denomination (Discontinued)",
-            "items": [
-                "Grover Cleveland",
-                "James Madison",
-                "William McKinley"
-            ]
-        },
-        {
-            "name": "Non-Presidents",
-            "items": [
-                "Alexander Hamilton",
-                "Benjamin Franklin",
-                "Lady Liberty",
-                "Sacagawea",
-                "Susan B. Anthony"
-            ]
-        },
-        {
-            "name": "The Founding Fathers",
-            "items": [
-                "Alexander Hamilton",
-                "Benjamin Franklin",
-                "George Washington",
-                "James Madison",
-                "Thomas Jefferson"
-            ]
-        }
-    ]
+        "Sacagawea"
+      ]
+    },
+    {
+      "name": "Founding Fathers",
+      "count": 5,
+      "items": [
+        "George Washington",
+        "Thomas Jefferson",
+        "James Madison",
+        "Alexander Hamilton",
+        "Benjamin Franklin"
+      ]
+    }
+  ]
 }

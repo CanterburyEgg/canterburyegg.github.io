@@ -1,129 +1,141 @@
 {
     "category_name": "Mediterranean Countries",
+    "source": "https://en.wikipedia.org/wiki/Mediterranean_Basin",
     "master_list": [
-        "spain",
-        "france",
-        "monaco",
-        "italy",
-        "malta",
-        "slovenia",
-        "croatia",
-        "bosnia and herzegovina",
-        "montenegro",
-        "albania",
-        "greece",
-        "morocco",
-        "algeria",
-        "tunisia",
-        "libya",
-        "egypt",
-        "turkey",
-        "syria",
-        "lebanon",
-        "israel",
-        "palestine",
-        "cyprus"
+        "Spain",
+        "France",
+        "Monaco",
+        "Italy",
+        "Malta",
+        "Slovenia",
+        "Croatia",
+        "Bosnia and Herzegovina",
+        "Montenegro",
+        "Albania",
+        "Greece",
+        "Turkey",
+        "Cyprus",
+        "Syria",
+        "Lebanon",
+        "Israel",
+        "Palestine",
+        "Egypt",
+        "Libya",
+        "Tunisia",
+        "Algeria",
+        "Morocco"
     ],
     "auto_subsets": [
         {
-            "name": "Starts with S",
-            "items": [
-                "slovenia",
-                "spain",
-                "syria"
-            ]
-        },
-        {
             "name": "Starts with M",
             "items": [
-                "malta",
-                "monaco",
-                "montenegro",
-                "morocco"
+                "Malta",
+                "Monaco",
+                "Montenegro",
+                "Morocco"
             ]
         },
         {
-            "name": "5 Letters Long",
+            "name": "Starts with S",
             "items": [
-                "egypt",
-                "italy",
-                "libya",
-                "malta",
-                "spain",
-                "syria"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "cyprus",
-                "france",
-                "greece",
-                "israel",
-                "monaco",
-                "turkey"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "albania",
-                "algeria",
-                "croatia",
-                "lebanon",
-                "morocco",
-                "tunisia"
+                "Slovenia",
+                "Spain",
+                "Syria"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "European Mediterranean Nations",
+            "name": "European",
             "items": [
-                "spain",
-                "france",
-                "monaco",
-                "italy",
-                "malta",
-                "slovenia",
-                "croatia",
-                "bosnia and herzegovina",
-                "montenegro",
-                "albania",
-                "greece"
+                "Spain",
+                "France",
+                "Monaco",
+                "Italy",
+                "Malta",
+                "Slovenia",
+                "Croatia",
+                "Bosnia and Herzegovina",
+                "Montenegro",
+                "Albania",
+                "Greece"
             ]
         },
         {
-            "name": "North African Mediterranean Nations",
+            "name": "North African",
             "items": [
-                "morocco",
-                "algeria",
-                "tunisia",
-                "libya",
-                "egypt"
+                "Morocco",
+                "Algeria",
+                "Tunisia",
+                "Libya",
+                "Egypt"
             ]
         },
         {
-            "name": "Levantine & West Asian Nations",
+            "name": "Eastern Mediterranean",
             "items": [
-                "turkey",
-                "syria",
-                "lebanon",
-                "israel",
-                "palestine",
-                "cyprus"
+                "Turkey",
+                "Syria",
+                "Lebanon",
+                "Israel",
+                "Palestine",
+                "Cyprus"
             ]
         },
         {
-            "name": "The Balkan Mediterranean",
+            "name": "Former Yugoslavia",
             "items": [
-                "slovenia",
-                "croatia",
-                "bosnia and herzegovina",
-                "montenegro",
-                "albania",
-                "greece"
+                "Slovenia",
+                "Croatia",
+                "Bosnia and Herzegovina",
+                "Montenegro"
+            ]
+        },
+        {
+            "name": "EU Members",
+            "items": [
+                "Spain",
+                "France",
+                "Italy",
+                "Malta",
+                "Slovenia",
+                "Croatia",
+                "Greece",
+                "Cyprus"
+            ]
+        },
+        {
+            "name": "Hosted the Summer Olympics",
+            "items": [
+                "Spain",
+                "France",
+                "Italy",
+                "Greece"
+            ]
+        },
+        {
+            "name": "Arab League Members",
+            "items": [
+                "Morocco",
+                "Algeria",
+                "Tunisia",
+                "Libya",
+                "Egypt",
+                "Syria",
+                "Lebanon",
+                "Palestine"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Bosnia and Herzegovina": [
+            "Bosnia"
+        ],
+        "Turkey": [
+            "Türkiye"
+        ],
+        "Palestine": [
+            "State of Palestine"
+        ]
+    }
 }

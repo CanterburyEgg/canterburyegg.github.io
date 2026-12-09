@@ -1,179 +1,210 @@
 {
-    "category_name": "Avengers in Endgame",
-    "master_list": [
+  "category_name": "Heroes in Avengers: Endgame",
+  "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame#Cast",
+  "master_list": [
+    "Iron Man",
+    "Captain America",
+    "Hulk",
+    "Thor",
+    "Black Widow",
+    "Hawkeye",
+    "War Machine",
+    "Ant-Man",
+    "Captain Marvel",
+    "Nebula",
+    "Rocket",
+    "Doctor Strange",
+    "Black Panther",
+    "Spider-Man",
+    "Gamora",
+    "Falcon",
+    "Winter Soldier",
+    "Mantis",
+    "Groot",
+    "Star-Lord",
+    "Wasp",
+    "Valkyrie",
+    "Drax",
+    "Scarlet Witch",
+    "Wong",
+    "Okoye",
+    "Shuri",
+    "Rescue"
+  ],
+  "aliases": {
+    "Iron Man": [
+      "Tony Stark"
+    ],
+    "Captain America": [
+      "Steve Rogers",
+      "Cap"
+    ],
+    "Hulk": [
+      "Bruce Banner",
+      "Professor Hulk",
+      "The Hulk"
+    ],
+    "Black Widow": [
+      "Natasha Romanoff",
+      "Natasha"
+    ],
+    "Hawkeye": [
+      "Clint Barton",
+      "Ronin"
+    ],
+    "War Machine": [
+      "James Rhodes",
+      "Rhodey"
+    ],
+    "Ant-Man": [
+      "Scott Lang",
+      "Antman"
+    ],
+    "Captain Marvel": [
+      "Carol Danvers"
+    ],
+    "Doctor Strange": [
+      "Dr. Strange",
+      "Stephen Strange"
+    ],
+    "Black Panther": [
+      "T'Challa"
+    ],
+    "Spider-Man": [
+      "Spiderman",
+      "Peter Parker"
+    ],
+    "Falcon": [
+      "Sam Wilson"
+    ],
+    "Winter Soldier": [
+      "Bucky",
+      "Bucky Barnes"
+    ],
+    "Star-Lord": [
+      "Starlord",
+      "Peter Quill"
+    ],
+    "Wasp": [
+      "Hope van Dyne",
+      "The Wasp"
+    ],
+    "Scarlet Witch": [
+      "Wanda",
+      "Wanda Maximoff"
+    ],
+    "Rocket": [
+      "Rocket Raccoon"
+    ],
+    "Rescue": [
+      "Pepper Potts"
+    ],
+    "Thor": [
+      "Thor Odinson"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Starts with W",
+      "count": 4,
+      "items": [
+        "War Machine",
+        "Wasp",
+        "Winter Soldier",
+        "Wong"
+      ]
+    },
+    {
+      "name": "Starts with S",
+      "count": 4,
+      "items": [
+        "Scarlet Witch",
+        "Shuri",
+        "Spider-Man",
+        "Star-Lord"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Original Avengers",
+      "count": 6,
+      "items": [
         "Iron Man",
         "Captain America",
         "Hulk",
         "Thor",
         "Black Widow",
-        "Hawkeye",
-        "War Machine",
-        "Ant-Man",
-        "Captain Marvel",
-        "Nebula",
-        "Wong",
-        "Rocket",
-        "Doctor Strange",
-        "Black Panther",
-        "Spider-Man",
-        "Gamora",
-        "Black Widow",
-        "Falcon",
-        "Winter Soldier",
-        "Loki",
-        "Mantis",
-        "Groot",
+        "Hawkeye"
+      ]
+    },
+    {
+      "name": "Guardians of the Galaxy",
+      "count": 7,
+      "items": [
         "Star-Lord",
+        "Gamora",
+        "Drax",
+        "Rocket",
+        "Groot",
+        "Mantis",
+        "Nebula"
+      ]
+    },
+    {
+      "name": "Non-human (aliens, gods, a tree)",
+      "count": 8,
+      "items": [
+        "Thor",
+        "Valkyrie",
+        "Gamora",
+        "Nebula",
+        "Drax",
+        "Rocket",
+        "Groot",
+        "Mantis"
+      ]
+    },
+    {
+      "name": "Female Heroes",
+      "count": 11,
+      "items": [
+        "Black Widow",
+        "Captain Marvel",
+        "Gamora",
+        "Nebula",
+        "Mantis",
         "Wasp",
         "Valkyrie",
-        "Vision",
-        "Drax",
-        "Scarlet Witch"
-    ],
-    "auto_subsets": [
-        {
-            "name": "Starts with B",
-            "items": [
-                "Black Panther",
-                "Black Widow",
-                "Black Widow"
-            ]
-        },
-        {
-            "name": "Starts with W",
-            "items": [
-                "War Machine",
-                "Wasp",
-                "Winter Soldier",
-                "Wong"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "Scarlet Witch",
-                "Spider-Man",
-                "Star-Lord"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "Drax",
-                "Hulk",
-                "Loki",
-                "Thor",
-                "Wasp",
-                "Wong"
-            ]
-        },
-        {
-            "name": "11 Letters Long",
-            "items": [
-                "Black Widow",
-                "Black Widow",
-                "War Machine"
-            ]
-        },
-        {
-            "name": "14 Letters Long",
-            "items": [
-                "Captain America",
-                "Captain Marvel",
-                "Doctor Strange",
-                "Winter Soldier"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "Ant-Man",
-                "Falcon",
-                "Gamora",
-                "Mantis",
-                "Nebula",
-                "Rocket",
-                "Vision"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "Original Avengers",
-            "items": [
-                "Black Widow",
-                "Captain America",
-                "Hawkeye",
-                "Hulk",
-                "Iron Man",
-                "Thor"
-            ]
-        },
-        {
-            "name": "Guardians of the Galaxy",
-            "items": [
-                "Drax",
-                "Gamora",
-                "Groot",
-                "Mantis",
-                "Nebula",
-                "Rocket",
-                "Star-Lord"
-            ]
-        },
-        {
-            "name": "Non-human",
-            "items": [
-                "Drax",
-                "Gamora",
-                "Groot",
-                "Hulk",
-                "Loki",
-                "Mantis",
-                "Nebula",
-                "Rocket",
-                "Scarlet Witch",
-                "Thor",
-                "Valkyrie",
-                "Vision"
-            ]
-        },
-        {
-            "name": "Male",
-            "items": [
-                "Ant-Man",
-                "Black Panther",
-                "Captain America",
-                "Doctor Strange",
-                "Drax",
-                "Falcon",
-                "Groot",
-                "Hawkeye",
-                "Hulk",
-                "Iron Man",
-                "Loki",
-                "Rocket",
-                "Spider-Man",
-                "Star-Lord",
-                "Thor",
-                "Vision",
-                "War Machine",
-                "Winter Soldier",
-                "Wong"
-            ]
-        },
-        {
-            "name": "Female",
-            "items": [
-                "Black Widow",
-                "Captain Marvel",
-                "Gamora",
-                "Mantis",
-                "Nebula",
-                "Scarlet Witch",
-                "Valkyrie",
-                "Wasp"
-            ]
-        }
-    ]
+        "Scarlet Witch",
+        "Okoye",
+        "Shuri",
+        "Rescue"
+      ]
+    },
+    {
+      "name": "Wakandans",
+      "count": 3,
+      "items": [
+        "Black Panther",
+        "Okoye",
+        "Shuri"
+      ]
+    },
+    {
+      "name": "Had a Solo MCU Movie by 2019",
+      "count": 9,
+      "items": [
+        "Iron Man",
+        "Captain America",
+        "Thor",
+        "Hulk",
+        "Ant-Man",
+        "Doctor Strange",
+        "Spider-Man",
+        "Black Panther",
+        "Captain Marvel"
+      ]
+    }
+  ]
 }

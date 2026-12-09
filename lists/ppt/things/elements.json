@@ -1,591 +1,411 @@
 {
-    "category_name": "Chemical Elements",
-    "master_list": [
-        "hydrogen",
-        "helium",
-        "lithium",
-        "beryllium",
-        "boron",
-        "carbon",
-        "nitrogen",
-        "oxygen",
-        "fluorine",
-        "neon",
-        "sodium",
-        "magnesium",
-        "aluminium",
-        "silicon",
-        "phosphorus",
-        "sulfur",
-        "chlorine",
-        "argon",
-        "potassium",
-        "calcium",
-        "scandium",
-        "titanium",
-        "vanadium",
-        "chromium",
-        "manganese",
-        "iron",
-        "cobalt",
-        "nickel",
-        "copper",
-        "zinc",
-        "gallium",
-        "germanium",
-        "arsenic",
-        "selenium",
-        "bromine",
-        "krypton",
-        "rubidium",
-        "strontium",
-        "yttrium",
-        "zirconium",
-        "niobium",
-        "molybdenum",
-        "technetium",
-        "ruthenium",
-        "rhodium",
-        "palladium",
-        "silver",
-        "cadmium",
-        "indium",
-        "tin",
-        "antimony",
-        "tellurium",
-        "iodine",
-        "xenon",
-        "caesium",
-        "barium",
-        "lanthanum",
-        "cerium",
-        "praseodymium",
-        "neodymium",
-        "promethium",
-        "samarium",
-        "europium",
-        "gadolinium",
-        "terbium",
-        "dysprosium",
-        "holmium",
-        "erbium",
-        "thulium",
-        "ytterbium",
-        "lutetium",
-        "hafnium",
-        "tantalum",
-        "tungsten",
-        "rhenium",
-        "osmium",
-        "iridium",
-        "platinum",
-        "gold",
-        "mercury",
-        "thallium",
-        "lead",
-        "bismuth",
-        "polonium",
-        "astatine",
-        "radon",
-        "francium",
-        "radium",
-        "actinium",
-        "thorium",
-        "protactinium",
-        "uranium",
-        "neptunium",
-        "plutonium",
-        "americium",
-        "curium",
-        "berkelium",
-        "californium",
-        "einsteinium",
-        "fermium",
-        "mendelevium",
-        "nobelium",
-        "lawrencium",
-        "rutherfordium",
-        "dubnium",
-        "seaborgium",
-        "bohrium",
-        "hassium",
-        "meitnerium",
-        "darmstadtium",
-        "roentgenium",
-        "copernicium",
-        "nihonium",
-        "flerovium",
-        "moscovium",
-        "livermorium",
-        "tennessine",
-        "oganesson"
+  "category_name": "Chemical Elements",
+  "master_list": [
+    "Hydrogen",
+    "Helium",
+    "Lithium",
+    "Beryllium",
+    "Boron",
+    "Carbon",
+    "Nitrogen",
+    "Oxygen",
+    "Fluorine",
+    "Neon",
+    "Sodium",
+    "Magnesium",
+    "Aluminium",
+    "Silicon",
+    "Phosphorus",
+    "Sulfur",
+    "Chlorine",
+    "Argon",
+    "Potassium",
+    "Calcium",
+    "Scandium",
+    "Titanium",
+    "Vanadium",
+    "Chromium",
+    "Manganese",
+    "Iron",
+    "Cobalt",
+    "Nickel",
+    "Copper",
+    "Zinc",
+    "Gallium",
+    "Germanium",
+    "Arsenic",
+    "Selenium",
+    "Bromine",
+    "Krypton",
+    "Rubidium",
+    "Strontium",
+    "Yttrium",
+    "Zirconium",
+    "Niobium",
+    "Molybdenum",
+    "Technetium",
+    "Ruthenium",
+    "Rhodium",
+    "Palladium",
+    "Silver",
+    "Cadmium",
+    "Indium",
+    "Tin",
+    "Antimony",
+    "Tellurium",
+    "Iodine",
+    "Xenon",
+    "Caesium",
+    "Barium",
+    "Lanthanum",
+    "Cerium",
+    "Praseodymium",
+    "Neodymium",
+    "Promethium",
+    "Samarium",
+    "Europium",
+    "Gadolinium",
+    "Terbium",
+    "Dysprosium",
+    "Holmium",
+    "Erbium",
+    "Thulium",
+    "Ytterbium",
+    "Lutetium",
+    "Hafnium",
+    "Tantalum",
+    "Tungsten",
+    "Rhenium",
+    "Osmium",
+    "Iridium",
+    "Platinum",
+    "Gold",
+    "Mercury",
+    "Thallium",
+    "Lead",
+    "Bismuth",
+    "Polonium",
+    "Astatine",
+    "Radon",
+    "Francium",
+    "Radium",
+    "Actinium",
+    "Thorium",
+    "Protactinium",
+    "Uranium",
+    "Neptunium",
+    "Plutonium",
+    "Americium",
+    "Curium",
+    "Berkelium",
+    "Californium",
+    "Einsteinium",
+    "Fermium",
+    "Mendelevium",
+    "Nobelium",
+    "Lawrencium",
+    "Rutherfordium",
+    "Dubnium",
+    "Seaborgium",
+    "Bohrium",
+    "Hassium",
+    "Meitnerium",
+    "Darmstadtium",
+    "Roentgenium",
+    "Copernicium",
+    "Nihonium",
+    "Flerovium",
+    "Moscovium",
+    "Livermorium",
+    "Tennessine",
+    "Oganesson"
+  ],
+  "auto_subsets": [
+    {
+      "name": "Starts with C",
+      "items": [
+        "Cadmium",
+        "Caesium",
+        "Calcium",
+        "Californium",
+        "Carbon",
+        "Cerium",
+        "Chlorine",
+        "Chromium",
+        "Cobalt",
+        "Copernicium",
+        "Copper",
+        "Curium"
+      ]
+    },
+    {
+      "name": "Starts with T",
+      "items": [
+        "Tantalum",
+        "Technetium",
+        "Tellurium",
+        "Tennessine",
+        "Terbium",
+        "Thallium",
+        "Thorium",
+        "Thulium",
+        "Tin",
+        "Titanium",
+        "Tungsten"
+      ]
+    },
+    {
+      "name": "Starts with P",
+      "items": [
+        "Palladium",
+        "Phosphorus",
+        "Platinum",
+        "Plutonium",
+        "Polonium",
+        "Potassium",
+        "Praseodymium",
+        "Promethium",
+        "Protactinium"
+      ]
+    },
+    {
+      "name": "Starts with S",
+      "items": [
+        "Samarium",
+        "Scandium",
+        "Seaborgium",
+        "Selenium",
+        "Silicon",
+        "Silver",
+        "Sodium",
+        "Strontium",
+        "Sulfur"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "Noble Gases",
+      "items": [
+        "Helium",
+        "Neon",
+        "Argon",
+        "Krypton",
+        "Xenon",
+        "Radon",
+        "Oganesson"
+      ]
+    },
+    {
+      "name": "Alkali Metals",
+      "items": [
+        "Lithium",
+        "Sodium",
+        "Potassium",
+        "Rubidium",
+        "Caesium",
+        "Francium"
+      ]
+    },
+    {
+      "name": "Alkaline Earth Metals",
+      "items": [
+        "Beryllium",
+        "Magnesium",
+        "Calcium",
+        "Strontium",
+        "Barium",
+        "Radium"
+      ]
+    },
+    {
+      "name": "Halogens",
+      "items": [
+        "Fluorine",
+        "Chlorine",
+        "Bromine",
+        "Iodine",
+        "Astatine",
+        "Tennessine"
+      ]
+    },
+    {
+      "name": "Lanthanides",
+      "items": [
+        "Lanthanum",
+        "Cerium",
+        "Praseodymium",
+        "Neodymium",
+        "Promethium",
+        "Samarium",
+        "Europium",
+        "Gadolinium",
+        "Terbium",
+        "Dysprosium",
+        "Holmium",
+        "Erbium",
+        "Thulium",
+        "Ytterbium",
+        "Lutetium"
+      ]
+    },
+    {
+      "name": "Actinides",
+      "items": [
+        "Actinium",
+        "Thorium",
+        "Protactinium",
+        "Uranium",
+        "Neptunium",
+        "Plutonium",
+        "Americium",
+        "Curium",
+        "Berkelium",
+        "Californium",
+        "Einsteinium",
+        "Fermium",
+        "Mendelevium",
+        "Nobelium",
+        "Lawrencium"
+      ]
+    },
+    {
+      "name": "Metalloids",
+      "items": [
+        "Boron",
+        "Silicon",
+        "Germanium",
+        "Arsenic",
+        "Antimony",
+        "Tellurium",
+        "Polonium"
+      ]
+    },
+    {
+      "name": "Transition Metals",
+      "items": [
+        "Scandium",
+        "Titanium",
+        "Vanadium",
+        "Chromium",
+        "Manganese",
+        "Iron",
+        "Cobalt",
+        "Nickel",
+        "Copper",
+        "Zinc",
+        "Yttrium",
+        "Zirconium",
+        "Niobium",
+        "Molybdenum",
+        "Technetium",
+        "Ruthenium",
+        "Rhodium",
+        "Palladium",
+        "Silver",
+        "Cadmium",
+        "Hafnium",
+        "Tantalum",
+        "Tungsten",
+        "Rhenium",
+        "Osmium",
+        "Iridium",
+        "Platinum",
+        "Gold",
+        "Mercury",
+        "Rutherfordium",
+        "Dubnium",
+        "Seaborgium",
+        "Bohrium",
+        "Hassium",
+        "Meitnerium",
+        "Darmstadtium",
+        "Roentgenium",
+        "Copernicium"
+      ]
+    },
+    {
+      "name": "Gases at Room Temperature",
+      "items": [
+        "Hydrogen",
+        "Helium",
+        "Nitrogen",
+        "Oxygen",
+        "Fluorine",
+        "Neon",
+        "Chlorine",
+        "Argon",
+        "Krypton",
+        "Xenon",
+        "Radon"
+      ]
+    },
+    {
+      "name": "Symbol Doesn't Match English Name",
+      "items": [
+        "Sodium",
+        "Potassium",
+        "Iron",
+        "Copper",
+        "Silver",
+        "Tin",
+        "Antimony",
+        "Tungsten",
+        "Gold",
+        "Mercury",
+        "Lead"
+      ]
+    },
+    {
+      "name": "One-Letter Symbols",
+      "items": [
+        "Hydrogen",
+        "Boron",
+        "Carbon",
+        "Nitrogen",
+        "Oxygen",
+        "Fluorine",
+        "Phosphorus",
+        "Sulfur",
+        "Potassium",
+        "Vanadium",
+        "Yttrium",
+        "Iodine",
+        "Tungsten",
+        "Uranium"
+      ]
+    },
+    {
+      "name": "Named After People",
+      "items": [
+        "Gadolinium",
+        "Samarium",
+        "Curium",
+        "Einsteinium",
+        "Fermium",
+        "Mendelevium",
+        "Nobelium",
+        "Lawrencium",
+        "Rutherfordium",
+        "Seaborgium",
+        "Bohrium",
+        "Meitnerium",
+        "Roentgenium",
+        "Copernicium",
+        "Oganesson"
+      ]
+    }
+  ],
+  "aliases": {
+    "Aluminium": [
+      "Aluminum"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with H",
-            "items": [
-                "hafnium",
-                "hassium",
-                "helium",
-                "holmium",
-                "hydrogen"
-            ]
-        },
-        {
-            "name": "Starts with L",
-            "items": [
-                "lanthanum",
-                "lawrencium",
-                "lead",
-                "lithium",
-                "livermorium",
-                "lutetium"
-            ]
-        },
-        {
-            "name": "Starts with B",
-            "items": [
-                "barium",
-                "berkelium",
-                "beryllium",
-                "bismuth",
-                "bohrium",
-                "boron",
-                "bromine"
-            ]
-        },
-        {
-            "name": "Starts with C",
-            "items": [
-                "cadmium",
-                "caesium",
-                "calcium",
-                "californium",
-                "carbon",
-                "cerium",
-                "chlorine",
-                "chromium",
-                "cobalt",
-                "copernicium",
-                "copper",
-                "curium"
-            ]
-        },
-        {
-            "name": "Starts with N",
-            "items": [
-                "neodymium",
-                "neon",
-                "neptunium",
-                "nickel",
-                "nihonium",
-                "niobium",
-                "nitrogen",
-                "nobelium"
-            ]
-        },
-        {
-            "name": "Starts with F",
-            "items": [
-                "fermium",
-                "flerovium",
-                "fluorine",
-                "francium"
-            ]
-        },
-        {
-            "name": "Starts with S",
-            "items": [
-                "samarium",
-                "scandium",
-                "seaborgium",
-                "selenium",
-                "silicon",
-                "silver",
-                "sodium",
-                "strontium",
-                "sulfur"
-            ]
-        },
-        {
-            "name": "Starts with M",
-            "items": [
-                "magnesium",
-                "manganese",
-                "meitnerium",
-                "mendelevium",
-                "mercury",
-                "molybdenum",
-                "moscovium"
-            ]
-        },
-        {
-            "name": "Starts with A",
-            "items": [
-                "actinium",
-                "aluminium",
-                "americium",
-                "antimony",
-                "argon",
-                "arsenic",
-                "astatine"
-            ]
-        },
-        {
-            "name": "Starts with P",
-            "items": [
-                "palladium",
-                "phosphorus",
-                "platinum",
-                "plutonium",
-                "polonium",
-                "potassium",
-                "praseodymium",
-                "promethium",
-                "protactinium"
-            ]
-        },
-        {
-            "name": "Starts with T",
-            "items": [
-                "tantalum",
-                "technetium",
-                "tellurium",
-                "tennessine",
-                "terbium",
-                "thallium",
-                "thorium",
-                "thulium",
-                "tin",
-                "titanium",
-                "tungsten"
-            ]
-        },
-        {
-            "name": "Starts with I",
-            "items": [
-                "indium",
-                "iodine",
-                "iridium",
-                "iron"
-            ]
-        },
-        {
-            "name": "Starts with G",
-            "items": [
-                "gadolinium",
-                "gallium",
-                "germanium",
-                "gold"
-            ]
-        },
-        {
-            "name": "Starts with R",
-            "items": [
-                "radium",
-                "radon",
-                "rhenium",
-                "rhodium",
-                "roentgenium",
-                "rubidium",
-                "ruthenium",
-                "rutherfordium"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "actinium",
-                "antimony",
-                "astatine",
-                "chlorine",
-                "chromium",
-                "europium",
-                "fluorine",
-                "francium",
-                "hydrogen",
-                "lutetium",
-                "nihonium",
-                "nitrogen",
-                "nobelium",
-                "platinum",
-                "polonium",
-                "rubidium",
-                "samarium",
-                "scandium",
-                "selenium",
-                "tantalum",
-                "thallium",
-                "titanium",
-                "tungsten",
-                "vanadium"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "barium",
-                "carbon",
-                "cerium",
-                "cobalt",
-                "copper",
-                "curium",
-                "erbium",
-                "helium",
-                "indium",
-                "iodine",
-                "nickel",
-                "osmium",
-                "oxygen",
-                "radium",
-                "silver",
-                "sodium",
-                "sulfur"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "arsenic",
-                "bismuth",
-                "bohrium",
-                "bromine",
-                "cadmium",
-                "caesium",
-                "calcium",
-                "dubnium",
-                "fermium",
-                "gallium",
-                "hafnium",
-                "hassium",
-                "holmium",
-                "iridium",
-                "krypton",
-                "lithium",
-                "mercury",
-                "niobium",
-                "rhenium",
-                "rhodium",
-                "silicon",
-                "terbium",
-                "thorium",
-                "thulium",
-                "uranium",
-                "yttrium"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "aluminium",
-                "americium",
-                "berkelium",
-                "beryllium",
-                "flerovium",
-                "germanium",
-                "lanthanum",
-                "magnesium",
-                "manganese",
-                "moscovium",
-                "neodymium",
-                "neptunium",
-                "oganesson",
-                "palladium",
-                "plutonium",
-                "potassium",
-                "ruthenium",
-                "strontium",
-                "tellurium",
-                "ytterbium",
-                "zirconium"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "argon",
-                "boron",
-                "radon",
-                "xenon"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "gold",
-                "iron",
-                "lead",
-                "neon",
-                "zinc"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "dysprosium",
-                "gadolinium",
-                "lawrencium",
-                "meitnerium",
-                "molybdenum",
-                "phosphorus",
-                "promethium",
-                "seaborgium",
-                "technetium",
-                "tennessine"
-            ]
-        },
-        {
-            "name": "11 Letters Long",
-            "items": [
-                "californium",
-                "copernicium",
-                "einsteinium",
-                "livermorium",
-                "mendelevium",
-                "roentgenium"
-            ]
-        }
+    "Caesium": [
+      "Cesium"
     ],
-    "manual_subsets": [
-        {
-            "name": "Noble Gases",
-            "items": [
-                "helium",
-                "neon",
-                "argon",
-                "krypton",
-                "xenon",
-                "radon",
-                "oganesson"
-            ]
-        },
-        {
-            "name": "Alkali Metals",
-            "items": [
-                "lithium",
-                "sodium",
-                "potassium",
-                "rubidium",
-                "caesium",
-                "francium"
-            ]
-        },
-        {
-            "name": "Alkaline Earth Metals",
-            "items": [
-                "beryllium",
-                "magnesium",
-                "calcium",
-                "strontium",
-                "barium",
-                "radium"
-            ]
-        },
-        {
-            "name": "Halogens",
-            "items": [
-                "fluorine",
-                "chlorine",
-                "bromine",
-                "iodine",
-                "astatine",
-                "tennessine"
-            ]
-        },
-        {
-            "name": "Lanthanides",
-            "items": [
-                "lanthanum",
-                "cerium",
-                "praseodymium",
-                "neodymium",
-                "promethium",
-                "samarium",
-                "europium",
-                "gadolinium",
-                "terbium",
-                "dysprosium",
-                "holmium",
-                "erbium",
-                "thulium",
-                "ytterbium",
-                "lutetium"
-            ]
-        },
-        {
-            "name": "Actinides",
-            "items": [
-                "actinium",
-                "thorium",
-                "protactinium",
-                "uranium",
-                "neptunium",
-                "plutonium",
-                "americium",
-                "curium",
-                "berkelium",
-                "californium",
-                "einsteinium",
-                "fermium",
-                "mendelevium",
-                "nobelium",
-                "lawrencium"
-            ]
-        },
-        {
-            "name": "Metalloids",
-            "items": [
-                "boron",
-                "silicon",
-                "germanium",
-                "arsenic",
-                "antimony",
-                "tellurium",
-                "polonium"
-            ]
-        },
-        {
-            "name": "Transition Metals",
-            "items": [
-                "scandium",
-                "titanium",
-                "vanadium",
-                "chromium",
-                "manganese",
-                "iron",
-                "cobalt",
-                "nickel",
-                "copper",
-                "zinc",
-                "yttrium",
-                "zirconium",
-                "niobium",
-                "molybdenum",
-                "technetium",
-                "ruthenium",
-                "rhodium",
-                "palladium",
-                "silver",
-                "cadmium",
-                "hafnium",
-                "tantalum",
-                "tungsten",
-                "rhenium",
-                "osmium",
-                "iridium",
-                "platinum",
-                "gold",
-                "mercury",
-                "rutherfordium",
-                "dubnium",
-                "seaborgium",
-                "bohrium",
-                "hassium",
-                "meitnerium",
-                "darmstadtium",
-                "roentgenium",
-                "copernicium"
-            ]
-        }
+    "Sulfur": [
+      "Sulphur"
     ]
+  },
+  "source": "https://iupac.org/what-we-do/periodic-table-of-elements/"
 }

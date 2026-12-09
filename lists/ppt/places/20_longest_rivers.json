@@ -1,146 +1,161 @@
 {
     "category_name": "20 Longest Rivers",
+    "source": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
     "master_list": [
-        "nile",
-        "amazon",
-        "yangtze",
-        "mississippi",
-        "yenisey",
-        "yellow",
-        "ob",
-        "rio de la plata",
-        "congo",
-        "amur",
-        "lena",
-        "mekong",
-        "mackenzie",
-        "niger",
-        "brahmaputra",
-        "murray",
-        "tocantins",
-        "volga",
-        "shatt al-arab",
-        "madeira"
+        "Nile",
+        "Amazon",
+        "Yangtze",
+        "Mississippi",
+        "Yenisey",
+        "Yellow",
+        "Ob",
+        "Paraná",
+        "Congo",
+        "Amur",
+        "Lena",
+        "Mekong",
+        "Mackenzie",
+        "Niger",
+        "Brahmaputra",
+        "Murray",
+        "Tocantins",
+        "Volga",
+        "Shatt al-Arab",
+        "Madeira"
     ],
     "auto_subsets": [
         {
-            "name": "Starts with Y",
-            "items": [
-                "yangtze",
-                "yellow",
-                "yenisey"
-            ]
-        },
-        {
             "name": "Starts with M",
             "items": [
-                "mackenzie",
-                "madeira",
-                "mekong",
-                "mississippi",
-                "murray"
+                "Mackenzie",
+                "Madeira",
+                "Mekong",
+                "Mississippi",
+                "Murray"
             ]
         },
         {
-            "name": "4 Letters Long",
+            "name": "Starts with Y",
             "items": [
-                "amur",
-                "lena",
-                "nile"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "amazon",
-                "mekong",
-                "murray",
-                "yellow"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "madeira",
-                "yangtze",
-                "yenisey"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "congo",
-                "niger",
-                "volga"
+                "Yangtze",
+                "Yellow",
+                "Yenisey"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "The Big Three (Over 6,000km)",
+            "name": "The Big Three (over 6,000 km)",
             "items": [
-                "nile",
-                "amazon",
-                "yangtze"
+                "Nile",
+                "Amazon",
+                "Yangtze"
             ]
         },
         {
-            "name": "Arctic Ocean Drainage",
+            "name": "Arctic Ocean Rivers",
             "items": [
-                "yenisey",
-                "ob",
-                "lena",
-                "mackenzie"
+                "Yenisey",
+                "Ob",
+                "Lena",
+                "Mackenzie"
             ]
         },
         {
-            "name": "Atlantic Ocean Drainage",
+            "name": "Flows Through Russia",
             "items": [
-                "amazon",
-                "congo",
-                "niger",
-                "tocantins",
-                "madeira"
+                "Yenisey",
+                "Ob",
+                "Amur",
+                "Lena",
+                "Volga"
             ]
         },
         {
-            "name": "Pacific Ocean Drainage",
+            "name": "Asian Rivers",
             "items": [
-                "yangtze",
-                "yellow",
-                "amur",
-                "mekong"
-            ]
-        },
-        {
-            "name": "Asian Continental Rivers",
-            "items": [
-                "yangtze",
-                "yenisey",
-                "yellow",
-                "ob",
-                "amur",
-                "lena",
-                "mekong",
-                "brahmaputra"
+                "Yangtze",
+                "Yenisey",
+                "Yellow",
+                "Ob",
+                "Amur",
+                "Lena",
+                "Mekong",
+                "Brahmaputra",
+                "Shatt al-Arab"
             ]
         },
         {
             "name": "South American Rivers",
             "items": [
-                "amazon",
-                "rio de la plata",
-                "tocantins",
-                "madeira"
+                "Amazon",
+                "Paraná",
+                "Tocantins",
+                "Madeira"
             ]
         },
         {
             "name": "African Rivers",
             "items": [
-                "nile",
-                "congo",
-                "niger"
+                "Nile",
+                "Congo",
+                "Niger"
+            ]
+        },
+        {
+            "name": "Starts in or Flows Through China",
+            "items": [
+                "Yangtze",
+                "Yellow",
+                "Amur",
+                "Mekong",
+                "Brahmaputra"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Yangtze": [
+            "Chang Jiang",
+            "Yangtze River"
+        ],
+        "Yellow": [
+            "Yellow River",
+            "Huang He",
+            "Huang Ho"
+        ],
+        "Yenisey": [
+            "Yenisei"
+        ],
+        "Paraná": [
+            "Rio de la Plata",
+            "Río de la Plata",
+            "Parana-Rio de la Plata"
+        ],
+        "Murray": [
+            "Murray-Darling",
+            "Murray Darling"
+        ],
+        "Shatt al-Arab": [
+            "Euphrates",
+            "Tigris-Euphrates",
+            "Shatt al Arab"
+        ],
+        "Ob": [
+            "Ob-Irtysh",
+            "Irtysh"
+        ],
+        "Mississippi": [
+            "Mississippi-Missouri",
+            "Missouri"
+        ],
+        "Brahmaputra": [
+            "Yarlung Tsangpo"
+        ],
+        "Tocantins": [
+            "Tocantins-Araguaia"
+        ],
+        "Congo": [
+            "Zaire"
+        ]
+    }
 }

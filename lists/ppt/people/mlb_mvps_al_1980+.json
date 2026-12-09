@@ -1,0 +1,335 @@
+{
+  "category_name": "AL MVPs since 1980",
+  "source": "https://www.baseball-reference.com/awards/mvp.shtml",
+  "master_list": [
+    "George Brett",
+    "Rollie Fingers",
+    "Robin Yount",
+    "Cal Ripken Jr.",
+    "Willie Hernandez",
+    "Don Mattingly",
+    "Roger Clemens",
+    "George Bell",
+    "Jose Canseco",
+    "Rickey Henderson",
+    "Dennis Eckersley",
+    "Frank Thomas",
+    "Mo Vaughn",
+    "Juan Gonzalez",
+    "Ken Griffey Jr.",
+    "Ivan Rodriguez",
+    "Jason Giambi",
+    "Ichiro Suzuki",
+    "Miguel Tejada",
+    "Alex Rodriguez",
+    "Vladimir Guerrero",
+    "Justin Morneau",
+    "Dustin Pedroia",
+    "Joe Mauer",
+    "Josh Hamilton",
+    "Justin Verlander",
+    "Miguel Cabrera",
+    "Mike Trout",
+    "Josh Donaldson",
+    "Jose Altuve",
+    "Mookie Betts",
+    "Jose Abreu",
+    "Shohei Ohtani",
+    "Aaron Judge",
+    "Yordan Alvarez"
+  ],
+  "aliases": {
+    "Cal Ripken Jr.": [
+      "Cal Ripken"
+    ],
+    "Ken Griffey Jr.": [
+      "Ken Griffey",
+      "Griffey Jr."
+    ],
+    "Ivan Rodriguez": [
+      "Pudge",
+      "Pudge Rodriguez",
+      "Iván Rodríguez"
+    ],
+    "Alex Rodriguez": [
+      "A-Rod",
+      "ARod"
+    ],
+    "Ichiro Suzuki": [
+      "Ichiro"
+    ],
+    "Shohei Ohtani": [
+      "Shohei"
+    ],
+    "Yordan Alvarez": [
+      "Yordan",
+      "Yordan Álvarez"
+    ],
+    "Jose Abreu": [
+      "José Abreu"
+    ],
+    "Jose Altuve": [
+      "José Altuve"
+    ],
+    "Jose Canseco": [
+      "José Canseco"
+    ],
+    "Juan Gonzalez": [
+      "Juan González",
+      "Juan Gone"
+    ],
+    "Vladimir Guerrero": [
+      "Vlad Guerrero",
+      "Vladimir Guerrero Sr."
+    ],
+    "Frank Thomas": [
+      "The Big Hurt"
+    ],
+    "Dennis Eckersley": [
+      "Eck"
+    ],
+    "Rickey Henderson": [
+      "Ricky Henderson"
+    ],
+    "Mo Vaughn": [
+      "Maurice Vaughn"
+    ],
+    "Miguel Cabrera": [
+      "Miggy"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Last Name Starts with B",
+      "count": 3,
+      "items": [
+        "George Bell",
+        "Mookie Betts",
+        "George Brett"
+      ]
+    },
+    {
+      "name": "First Name Starts with R",
+      "count": 4,
+      "items": [
+        "Roger Clemens",
+        "Rollie Fingers",
+        "Rickey Henderson",
+        "Robin Yount"
+      ]
+    },
+    {
+      "name": "Last Name Starts with R",
+      "count": 3,
+      "items": [
+        "Cal Ripken Jr.",
+        "Ivan Rodriguez",
+        "Alex Rodriguez"
+      ]
+    },
+    {
+      "name": "Last Name Starts with H",
+      "count": 3,
+      "items": [
+        "Josh Hamilton",
+        "Rickey Henderson",
+        "Willie Hernandez"
+      ]
+    },
+    {
+      "name": "First Name Starts with D",
+      "count": 3,
+      "items": [
+        "Dennis Eckersley",
+        "Don Mattingly",
+        "Dustin Pedroia"
+      ]
+    },
+    {
+      "name": "Last Name Starts with M",
+      "count": 3,
+      "items": [
+        "Don Mattingly",
+        "Joe Mauer",
+        "Justin Morneau"
+      ]
+    },
+    {
+      "name": "Last Name Starts with C",
+      "count": 3,
+      "items": [
+        "Miguel Cabrera",
+        "Jose Canseco",
+        "Roger Clemens"
+      ]
+    },
+    {
+      "name": "First Name Starts with J",
+      "count": 10,
+      "items": [
+        "Jose Abreu",
+        "Jose Altuve",
+        "Jose Canseco",
+        "Josh Donaldson",
+        "Jason Giambi",
+        "Juan Gonzalez",
+        "Josh Hamilton",
+        "Joe Mauer",
+        "Justin Morneau",
+        "Justin Verlander"
+      ]
+    },
+    {
+      "name": "Last Name Starts with T",
+      "count": 3,
+      "items": [
+        "Miguel Tejada",
+        "Frank Thomas",
+        "Mike Trout"
+      ]
+    },
+    {
+      "name": "First Name Starts with M",
+      "count": 5,
+      "items": [
+        "Mookie Betts",
+        "Miguel Cabrera",
+        "Miguel Tejada",
+        "Mike Trout",
+        "Mo Vaughn"
+      ]
+    },
+    {
+      "name": "Last Name Starts with G",
+      "count": 4,
+      "items": [
+        "Jason Giambi",
+        "Juan Gonzalez",
+        "Ken Griffey Jr.",
+        "Vladimir Guerrero"
+      ]
+    },
+    {
+      "name": "Last Name Starts with A",
+      "count": 3,
+      "items": [
+        "Jose Abreu",
+        "Jose Altuve",
+        "Yordan Alvarez"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "1980s Winners",
+      "count": 9,
+      "items": [
+        "George Brett",
+        "Rollie Fingers",
+        "Robin Yount",
+        "Cal Ripken Jr.",
+        "Willie Hernandez",
+        "Don Mattingly",
+        "Roger Clemens",
+        "George Bell",
+        "Jose Canseco"
+      ]
+    },
+    {
+      "name": "1990s Winners",
+      "count": 8,
+      "items": [
+        "Rickey Henderson",
+        "Cal Ripken Jr.",
+        "Dennis Eckersley",
+        "Frank Thomas",
+        "Mo Vaughn",
+        "Juan Gonzalez",
+        "Ken Griffey Jr.",
+        "Ivan Rodriguez"
+      ]
+    },
+    {
+      "name": "2000s Winners",
+      "count": 8,
+      "items": [
+        "Jason Giambi",
+        "Ichiro Suzuki",
+        "Miguel Tejada",
+        "Alex Rodriguez",
+        "Vladimir Guerrero",
+        "Justin Morneau",
+        "Dustin Pedroia",
+        "Joe Mauer"
+      ]
+    },
+    {
+      "name": "2010s Winners",
+      "count": 7,
+      "items": [
+        "Josh Hamilton",
+        "Justin Verlander",
+        "Miguel Cabrera",
+        "Mike Trout",
+        "Josh Donaldson",
+        "Jose Altuve",
+        "Mookie Betts"
+      ]
+    },
+    {
+      "name": "2020s Winners",
+      "count": 4,
+      "items": [
+        "Jose Abreu",
+        "Shohei Ohtani",
+        "Aaron Judge",
+        "Yordan Alvarez"
+      ]
+    },
+    {
+      "name": "Won More Than Once",
+      "count": 9,
+      "items": [
+        "Robin Yount",
+        "Cal Ripken Jr.",
+        "Frank Thomas",
+        "Juan Gonzalez",
+        "Alex Rodriguez",
+        "Miguel Cabrera",
+        "Mike Trout",
+        "Shohei Ohtani",
+        "Aaron Judge"
+      ]
+    },
+    {
+      "name": "Pitchers",
+      "count": 5,
+      "items": [
+        "Rollie Fingers",
+        "Willie Hernandez",
+        "Roger Clemens",
+        "Dennis Eckersley",
+        "Justin Verlander"
+      ]
+    },
+    {
+      "name": "Won with the Red Sox",
+      "count": 4,
+      "items": [
+        "Roger Clemens",
+        "Mo Vaughn",
+        "Dustin Pedroia",
+        "Mookie Betts"
+      ]
+    },
+    {
+      "name": "Won with the Yankees",
+      "count": 3,
+      "items": [
+        "Don Mattingly",
+        "Alex Rodriguez",
+        "Aaron Judge"
+      ]
+    }
+  ]
+}

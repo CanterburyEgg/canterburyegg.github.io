@@ -1,0 +1,110 @@
+{
+  "category_name": "Supreme Court Justices Who Have Served since 2000",
+  "source": "https://www.supremecourt.gov/about/members_text.aspx",
+  "master_list": [
+    "William Rehnquist",
+    "John Paul Stevens",
+    "Sandra Day O'Connor",
+    "Antonin Scalia",
+    "Anthony Kennedy",
+    "David Souter",
+    "Ruth Bader Ginsburg",
+    "Stephen Breyer",
+    "John Roberts",
+    "Clarence Thomas",
+    "Samuel Alito",
+    "Sonia Sotomayor",
+    "Elena Kagan",
+    "Neil Gorsuch",
+    "Brett Kavanaugh",
+    "Amy Coney Barrett",
+    "Ketanji Brown Jackson"
+  ],
+  "aliases": {
+    "Ruth Bader Ginsburg": [
+      "RBG",
+      "Ruth Ginsburg"
+    ],
+    "Ketanji Brown Jackson": [
+      "KBJ",
+      "Ketanji Jackson"
+    ],
+    "Amy Coney Barrett": [
+      "ACB",
+      "Amy Barrett"
+    ],
+    "Sandra Day O'Connor": [
+      "Sandra O'Connor"
+    ],
+    "Samuel Alito": [
+      "Sam Alito"
+    ],
+    "Antonin Scalia": [
+      "Nino Scalia"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Current Court (2026)",
+      "count": 9,
+      "items": [
+        "John Roberts",
+        "Clarence Thomas",
+        "Samuel Alito",
+        "Sonia Sotomayor",
+        "Elena Kagan",
+        "Neil Gorsuch",
+        "Brett Kavanaugh",
+        "Amy Coney Barrett",
+        "Ketanji Brown Jackson"
+      ]
+    },
+    {
+      "name": "No Longer on the Court",
+      "count": 8,
+      "items": [
+        "William Rehnquist",
+        "John Paul Stevens",
+        "Sandra Day O'Connor",
+        "Antonin Scalia",
+        "Anthony Kennedy",
+        "David Souter",
+        "Ruth Bader Ginsburg",
+        "Stephen Breyer"
+      ]
+    },
+    {
+      "name": "Women",
+      "count": 6,
+      "items": [
+        "Sandra Day O'Connor",
+        "Ruth Bader Ginsburg",
+        "Sonia Sotomayor",
+        "Elena Kagan",
+        "Amy Coney Barrett",
+        "Ketanji Brown Jackson"
+      ]
+    },
+    {
+      "name": "Appointed by Democratic Presidents",
+      "count": 5,
+      "items": [
+        "Ruth Bader Ginsburg",
+        "Stephen Breyer",
+        "Sonia Sotomayor",
+        "Elena Kagan",
+        "Ketanji Brown Jackson"
+      ]
+    },
+    {
+      "name": "Appointed by Trump",
+      "count": 3,
+      "items": [
+        "Neil Gorsuch",
+        "Brett Kavanaugh",
+        "Amy Coney Barrett"
+      ]
+    }
+  ]
+}

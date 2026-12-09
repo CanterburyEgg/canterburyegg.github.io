@@ -1,253 +1,243 @@
 {
     "category_name": "Landlocked Countries",
+    "source": "https://en.wikipedia.org/wiki/Landlocked_country",
     "master_list": [
-        "afghanistan",
-        "andorra",
-        "armenia",
-        "austria",
-        "azerbaijan",
-        "belarus",
-        "bhutan",
-        "bolivia",
-        "botswana",
-        "burkina faso",
-        "burundi",
-        "central african republic",
-        "chad",
-        "czech republic",
-        "eswatini",
-        "ethiopia",
-        "hungary",
-        "kazakhstan",
-        "kosovo",
-        "kyrgyzstan",
-        "laos",
-        "lesotho",
-        "liechtenstein",
-        "luxembourg",
-        "malawi",
-        "mali",
-        "moldova",
-        "mongolia",
-        "nepal",
-        "niger",
-        "north macedonia",
-        "paraguay",
-        "rwanda",
-        "san marino",
-        "serbia",
-        "slovakia",
-        "south sudan",
-        "switzerland",
-        "tajikistan",
-        "turkmenistan",
-        "uganda",
-        "uzbekistan",
-        "vatican city",
-        "zambia",
-        "zimbabwe"
+        "Afghanistan",
+        "Andorra",
+        "Armenia",
+        "Austria",
+        "Azerbaijan",
+        "Belarus",
+        "Bhutan",
+        "Bolivia",
+        "Botswana",
+        "Burkina Faso",
+        "Burundi",
+        "Central African Republic",
+        "Chad",
+        "Czechia",
+        "Eswatini",
+        "Ethiopia",
+        "Hungary",
+        "Kazakhstan",
+        "Kosovo",
+        "Kyrgyzstan",
+        "Laos",
+        "Lesotho",
+        "Liechtenstein",
+        "Luxembourg",
+        "Malawi",
+        "Mali",
+        "Moldova",
+        "Mongolia",
+        "Nepal",
+        "Niger",
+        "North Macedonia",
+        "Paraguay",
+        "Rwanda",
+        "San Marino",
+        "Serbia",
+        "Slovakia",
+        "South Sudan",
+        "Switzerland",
+        "Tajikistan",
+        "Turkmenistan",
+        "Uganda",
+        "Uzbekistan",
+        "Vatican City",
+        "Zambia",
+        "Zimbabwe"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "afghanistan",
-                "andorra",
-                "armenia",
-                "austria",
-                "azerbaijan"
+                "Afghanistan",
+                "Andorra",
+                "Armenia",
+                "Austria",
+                "Azerbaijan"
             ]
         },
         {
             "name": "Starts with B",
             "items": [
-                "belarus",
-                "bhutan",
-                "bolivia",
-                "botswana",
-                "burkina faso",
-                "burundi"
+                "Belarus",
+                "Bhutan",
+                "Bolivia",
+                "Botswana",
+                "Burkina Faso",
+                "Burundi"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "central african republic",
-                "chad",
-                "czech republic"
+                "Central African Republic",
+                "Chad",
+                "Czechia"
             ]
         },
         {
             "name": "Starts with K",
             "items": [
-                "kazakhstan",
-                "kosovo",
-                "kyrgyzstan"
+                "Kazakhstan",
+                "Kosovo",
+                "Kyrgyzstan"
             ]
         },
         {
             "name": "Starts with L",
             "items": [
-                "laos",
-                "lesotho",
-                "liechtenstein",
-                "luxembourg"
+                "Laos",
+                "Lesotho",
+                "Liechtenstein",
+                "Luxembourg"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "malawi",
-                "mali",
-                "moldova",
-                "mongolia"
+                "Malawi",
+                "Mali",
+                "Moldova",
+                "Mongolia"
             ]
         },
         {
             "name": "Starts with N",
             "items": [
-                "nepal",
-                "niger",
-                "north macedonia"
+                "Nepal",
+                "Niger",
+                "North Macedonia"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "san marino",
-                "serbia",
-                "slovakia",
-                "south sudan",
-                "switzerland"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "andorra",
-                "armenia",
-                "austria",
-                "belarus",
-                "bolivia",
-                "burundi",
-                "hungary",
-                "lesotho",
-                "moldova"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "azerbaijan",
-                "kazakhstan",
-                "kyrgyzstan",
-                "luxembourg",
-                "south sudan",
-                "tajikistan",
-                "uzbekistan"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "bhutan",
-                "kosovo",
-                "malawi",
-                "rwanda",
-                "serbia",
-                "uganda",
-                "zambia"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "botswana",
-                "eswatini",
-                "ethiopia",
-                "mongolia",
-                "paraguay",
-                "slovakia",
-                "zimbabwe"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "chad",
-                "laos",
-                "mali"
+                "San Marino",
+                "Serbia",
+                "Slovakia",
+                "South Sudan",
+                "Switzerland"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Landlocked African Nations",
+            "name": "African",
             "items": [
-                "botswana",
-                "burkina faso",
-                "burundi",
-                "central african republic",
-                "chad",
-                "eswatini",
-                "ethiopia",
-                "lesotho",
-                "malawi",
-                "mali",
-                "niger",
-                "rwanda",
-                "south sudan",
-                "uganda",
-                "zambia",
-                "zimbabwe"
+                "Botswana",
+                "Burkina Faso",
+                "Burundi",
+                "Central African Republic",
+                "Chad",
+                "Eswatini",
+                "Ethiopia",
+                "Lesotho",
+                "Malawi",
+                "Mali",
+                "Niger",
+                "Rwanda",
+                "South Sudan",
+                "Uganda",
+                "Zambia",
+                "Zimbabwe"
             ]
         },
         {
-            "name": "Landlocked Asian Nations",
+            "name": "Asian",
             "items": [
-                "afghanistan",
-                "armenia",
-                "azerbaijan",
-                "bhutan",
-                "kazakhstan",
-                "kyrgyzstan",
-                "laos",
-                "mongolia",
-                "nepal",
-                "tajikistan",
-                "turkmenistan",
-                "uzbekistan"
+                "Afghanistan",
+                "Armenia",
+                "Azerbaijan",
+                "Bhutan",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Laos",
+                "Mongolia",
+                "Nepal",
+                "Tajikistan",
+                "Turkmenistan",
+                "Uzbekistan"
             ]
         },
         {
-            "name": "Landlocked European Nations",
+            "name": "European",
             "items": [
-                "andorra",
-                "austria",
-                "belarus",
-                "czech republic",
-                "hungary",
-                "kosovo",
-                "liechtenstein",
-                "luxembourg",
-                "moldova",
-                "north macedonia",
-                "san marino",
-                "serbia",
-                "slovakia",
-                "switzerland",
-                "vatican city"
+                "Andorra",
+                "Austria",
+                "Belarus",
+                "Czechia",
+                "Hungary",
+                "Kosovo",
+                "Liechtenstein",
+                "Luxembourg",
+                "Moldova",
+                "North Macedonia",
+                "San Marino",
+                "Serbia",
+                "Slovakia",
+                "Switzerland",
+                "Vatican City"
             ]
         },
         {
-            "name": "Doubly Landlocked & Enclaved Nations",
+            "name": "Completely Surrounded by One Country",
             "items": [
-                "liechtenstein",
-                "uzbekistan",
-                "lesotho",
-                "san marino",
-                "vatican city"
+                "Lesotho",
+                "San Marino",
+                "Vatican City"
+            ]
+        },
+        {
+            "name": "The Stans",
+            "items": [
+                "Afghanistan",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Tajikistan",
+                "Turkmenistan",
+                "Uzbekistan"
+            ]
+        },
+        {
+            "name": "Former Soviet Republics",
+            "items": [
+                "Armenia",
+                "Azerbaijan",
+                "Belarus",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Moldova",
+                "Tajikistan",
+                "Turkmenistan",
+                "Uzbekistan"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Central African Republic": [
+            "CAR"
+        ],
+        "Czechia": [
+            "Czech Republic"
+        ],
+        "Eswatini": [
+            "Swaziland"
+        ],
+        "Kyrgyzstan": [
+            "Kyrgyz Republic"
+        ],
+        "Laos": [
+            "Lao PDR"
+        ],
+        "North Macedonia": [
+            "Macedonia"
+        ],
+        "Vatican City": [
+            "Vatican",
+            "Holy See"
+        ]
+    }
 }

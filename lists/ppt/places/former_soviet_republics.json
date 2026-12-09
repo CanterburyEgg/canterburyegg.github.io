@@ -1,0 +1,96 @@
+{
+    "category_name": "Former Soviet Republics",
+    "source": "https://en.wikipedia.org/wiki/Post-Soviet_states",
+    "master_list": [
+        "Armenia",
+        "Azerbaijan",
+        "Belarus",
+        "Estonia",
+        "Georgia",
+        "Kazakhstan",
+        "Kyrgyzstan",
+        "Latvia",
+        "Lithuania",
+        "Moldova",
+        "Russia",
+        "Tajikistan",
+        "Turkmenistan",
+        "Ukraine",
+        "Uzbekistan"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Baltic States",
+            "items": [
+                "Estonia",
+                "Latvia",
+                "Lithuania"
+            ]
+        },
+        {
+            "name": "Central Asian Stans",
+            "items": [
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Tajikistan",
+                "Turkmenistan",
+                "Uzbekistan"
+            ]
+        },
+        {
+            "name": "The Caucasus",
+            "items": [
+                "Armenia",
+                "Azerbaijan",
+                "Georgia"
+            ]
+        },
+        {
+            "name": "Eastern Europe",
+            "items": [
+                "Belarus",
+                "Moldova",
+                "Russia",
+                "Ukraine"
+            ]
+        },
+        {
+            "name": "Borders the Caspian Sea",
+            "items": [
+                "Azerbaijan",
+                "Kazakhstan",
+                "Russia",
+                "Turkmenistan"
+            ]
+        },
+        {
+            "name": "Borders Russia",
+            "items": [
+                "Azerbaijan",
+                "Belarus",
+                "Estonia",
+                "Georgia",
+                "Kazakhstan",
+                "Latvia",
+                "Lithuania",
+                "Ukraine"
+            ]
+        }
+    ],
+    "aliases": {
+        "Kyrgyzstan": [
+            "Kyrgyz Republic",
+            "Kirghizia"
+        ],
+        "Russia": [
+            "Russian Federation"
+        ],
+        "Belarus": [
+            "Byelorussia"
+        ],
+        "Moldova": [
+            "Moldavia"
+        ]
+    }
+}

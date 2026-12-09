@@ -1,86 +1,120 @@
 {
-    "category_name": "Labors of Hercules",
-    "master_list": [
-        "nemean lion",
-        "lernaean hydra",
-        "ceryneian hind",
-        "erymanthian boar",
-        "augean stables",
-        "stymphalian birds",
-        "cretan bull",
-        "mares of diomedes",
-        "hippolyta's girdle",
-        "geryon's cattle",
-        "apples of the hesperides",
-        "cerberus"
+  "category_name": "Twelve Labors of Hercules",
+  "master_list": [
+    "Nemean Lion",
+    "Lernaean Hydra",
+    "Ceryneian Hind",
+    "Erymanthian Boar",
+    "Augean Stables",
+    "Stymphalian Birds",
+    "Cretan Bull",
+    "Mares of Diomedes",
+    "Girdle of Hippolyta",
+    "Cattle of Geryon",
+    "Apples of the Hesperides",
+    "Cerberus"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "The First Six Labors (in the Peloponnese)",
+      "items": [
+        "Nemean Lion",
+        "Lernaean Hydra",
+        "Ceryneian Hind",
+        "Erymanthian Boar",
+        "Augean Stables",
+        "Stymphalian Birds"
+      ]
+    },
+    {
+      "name": "The Last Six Labors (Beyond the Peloponnese)",
+      "items": [
+        "Cretan Bull",
+        "Mares of Diomedes",
+        "Girdle of Hippolyta",
+        "Cattle of Geryon",
+        "Apples of the Hesperides",
+        "Cerberus"
+      ]
+    },
+    {
+      "name": "Labors Involving Mammals",
+      "items": [
+        "Nemean Lion",
+        "Ceryneian Hind",
+        "Erymanthian Boar",
+        "Cretan Bull",
+        "Mares of Diomedes",
+        "Cattle of Geryon",
+        "Cerberus"
+      ]
+    },
+    {
+      "name": "Not an Animal",
+      "items": [
+        "Augean Stables",
+        "Girdle of Hippolyta",
+        "Apples of the Hesperides"
+      ]
+    },
+    {
+      "name": "Slay the Beast",
+      "items": [
+        "Nemean Lion",
+        "Lernaean Hydra",
+        "Stymphalian Birds"
+      ]
+    }
+  ],
+  "aliases": {
+    "Nemean Lion": [
+      "Lion"
     ],
-    "auto_subsets": [
-        {
-            "name": "Starts with C",
-            "items": [
-                "cerberus",
-                "ceryneian hind",
-                "cretan bull"
-            ]
-        }
+    "Lernaean Hydra": [
+      "Hydra",
+      "Lernean Hydra"
     ],
-    "manual_subsets": [
-        {
-            "name": "The Peloponnesian Labors",
-            "items": [
-                "nemean lion",
-                "lernaean hydra",
-                "ceryneian hind",
-                "erymanthian boar",
-                "augean stables",
-                "stymphalian birds"
-            ]
-        },
-        {
-            "name": "Labors Involving Living Mammals",
-            "items": [
-                "nemean lion",
-                "ceryneian hind",
-                "erymanthian boar",
-                "cretan bull",
-                "mares of diomedes",
-                "geryon's cattle"
-            ]
-        },
-        {
-            "name": "Travel Beyond Greece",
-            "items": [
-                "cretan bull",
-                "mares of diomedes",
-                "hippolyta's girdle",
-                "geryon's cattle",
-                "apples of the hesperides",
-                "cerberus"
-            ]
-        },
-        {
-            "name": "Monsters of Typhon's Lineage",
-            "items": [
-                "nemean lion",
-                "lernaean hydra",
-                "cerberus"
-            ]
-        },
-        {
-            "name": "Inanimate Objects or Crops",
-            "items": [
-                "augean stables",
-                "hippolyta's girdle",
-                "apples of the hesperides"
-            ]
-        },
-        {
-            "name": "Non-Mammalian Mythical Creatures",
-            "items": [
-                "lernaean hydra",
-                "stymphalian birds",
-                "cerberus"
-            ]
-        }
+    "Ceryneian Hind": [
+      "Hind",
+      "Golden Hind",
+      "Cerynitian Hind",
+      "Hind of Ceryneia"
+    ],
+    "Erymanthian Boar": [
+      "Boar"
+    ],
+    "Augean Stables": [
+      "Stables",
+      "Clean the Stables"
+    ],
+    "Stymphalian Birds": [
+      "Birds"
+    ],
+    "Cretan Bull": [
+      "Bull"
+    ],
+    "Mares of Diomedes": [
+      "Mares",
+      "Horses of Diomedes"
+    ],
+    "Girdle of Hippolyta": [
+      "Hippolyta's Girdle",
+      "Hippolyta's Belt",
+      "Belt of Hippolyta",
+      "Girdle"
+    ],
+    "Cattle of Geryon": [
+      "Geryon's Cattle",
+      "Cattle"
+    ],
+    "Apples of the Hesperides": [
+      "Golden Apples",
+      "Apples"
+    ],
+    "Cerberus": [
+      "Kerberos"
     ]
+  },
+  "source": "https://www.britannica.com/topic/Labors-of-Heracles-2234986"
 }

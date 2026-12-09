@@ -1,0 +1,119 @@
+{
+  "category_name": "MLB 3,000 Hit Club",
+  "source": "https://www.baseball-reference.com/leaders/H_career.shtml",
+  "master_list": [
+    "Pete Rose",
+    "Ty Cobb",
+    "Hank Aaron",
+    "Stan Musial",
+    "Tris Speaker",
+    "Derek Jeter",
+    "Cap Anson",
+    "Honus Wagner",
+    "Carl Yastrzemski",
+    "Albert Pujols",
+    "Paul Molitor",
+    "Eddie Collins",
+    "Willie Mays",
+    "Eddie Murray",
+    "Nap Lajoie",
+    "Cal Ripken Jr.",
+    "Miguel Cabrera",
+    "George Brett",
+    "Paul Waner",
+    "Robin Yount",
+    "Tony Gwynn",
+    "Alex Rodriguez",
+    "Dave Winfield",
+    "Ichiro Suzuki",
+    "Craig Biggio",
+    "Rickey Henderson",
+    "Rod Carew",
+    "Lou Brock",
+    "Rafael Palmeiro",
+    "Wade Boggs",
+    "Al Kaline",
+    "Roberto Clemente",
+    "Adrián Beltré"
+  ],
+  "aliases": {
+    "Cal Ripken Jr.": [
+      "Cal Ripken"
+    ],
+    "Ichiro Suzuki": [
+      "Ichiro"
+    ],
+    "Carl Yastrzemski": [
+      "Yaz"
+    ],
+    "Adrián Beltré": [
+      "Adrian Beltre"
+    ],
+    "Nap Lajoie": [
+      "Napoleon Lajoie"
+    ],
+    "Rickey Henderson": [
+      "Ricky Henderson"
+    ],
+    "Pete Rose": [
+      "Charlie Hustle"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Also in the 500 Home Run Club",
+      "count": 7,
+      "items": [
+        "Hank Aaron",
+        "Willie Mays",
+        "Eddie Murray",
+        "Rafael Palmeiro",
+        "Alex Rodriguez",
+        "Albert Pujols",
+        "Miguel Cabrera"
+      ]
+    },
+    {
+      "name": "Spent Whole Career with One Team",
+      "count": 10,
+      "items": [
+        "Stan Musial",
+        "Derek Jeter",
+        "Carl Yastrzemski",
+        "Cal Ripken Jr.",
+        "George Brett",
+        "Robin Yount",
+        "Tony Gwynn",
+        "Craig Biggio",
+        "Al Kaline",
+        "Roberto Clemente"
+      ]
+    },
+    {
+      "name": "Retired before 1950",
+      "count": 7,
+      "items": [
+        "Ty Cobb",
+        "Tris Speaker",
+        "Cap Anson",
+        "Honus Wagner",
+        "Eddie Collins",
+        "Nap Lajoie",
+        "Paul Waner"
+      ]
+    },
+    {
+      "name": "Born in Latin America",
+      "count": 6,
+      "items": [
+        "Roberto Clemente",
+        "Rod Carew",
+        "Rafael Palmeiro",
+        "Albert Pujols",
+        "Miguel Cabrera",
+        "Adrián Beltré"
+      ]
+    }
+  ]
+}

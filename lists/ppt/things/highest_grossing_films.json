@@ -1,0 +1,165 @@
+{
+  "category_name": "Top 25 Highest-Grossing Films Worldwide (2026)",
+  "master_list": [
+    "Avatar",
+    "Avengers: Endgame",
+    "Spider-Man: Brand New Day",
+    "Avatar: The Way of Water",
+    "Titanic",
+    "Ne Zha 2",
+    "Star Wars: The Force Awakens",
+    "Avengers: Infinity War",
+    "Spider-Man: No Way Home",
+    "Zootopia 2",
+    "The Odyssey",
+    "Inside Out 2",
+    "Jurassic World",
+    "The Lion King (2019)",
+    "The Avengers",
+    "Furious 7",
+    "Top Gun: Maverick",
+    "Avatar: Fire and Ash",
+    "Frozen II",
+    "Avengers: Age of Ultron",
+    "Black Panther",
+    "Harry Potter and the Deathly Hallows: Part 2",
+    "Star Wars: The Last Jedi",
+    "Jurassic World: Fallen Kingdom",
+    "Frozen"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Marvel Films",
+      "items": [
+        "Avengers: Endgame",
+        "Spider-Man: Brand New Day",
+        "Avengers: Infinity War",
+        "Spider-Man: No Way Home",
+        "The Avengers",
+        "Avengers: Age of Ultron",
+        "Black Panther"
+      ]
+    },
+    {
+      "name": "Animated Films",
+      "items": [
+        "Ne Zha 2",
+        "Zootopia 2",
+        "Inside Out 2",
+        "Frozen II",
+        "Frozen"
+      ]
+    },
+    {
+      "name": "Avatar Films",
+      "items": [
+        "Avatar",
+        "Avatar: The Way of Water",
+        "Avatar: Fire and Ash"
+      ]
+    },
+    {
+      "name": "The Top 10",
+      "items": [
+        "Avatar",
+        "Avengers: Endgame",
+        "Spider-Man: Brand New Day",
+        "Avatar: The Way of Water",
+        "Titanic",
+        "Ne Zha 2",
+        "Star Wars: The Force Awakens",
+        "Avengers: Infinity War",
+        "Spider-Man: No Way Home",
+        "Zootopia 2"
+      ]
+    },
+    {
+      "name": "Sequels",
+      "items": [
+        "Avatar: The Way of Water",
+        "Ne Zha 2",
+        "Avengers: Infinity War",
+        "Avengers: Endgame",
+        "Zootopia 2",
+        "Inside Out 2",
+        "Furious 7",
+        "Top Gun: Maverick",
+        "Avatar: Fire and Ash",
+        "Frozen II",
+        "Avengers: Age of Ultron",
+        "Star Wars: The Last Jedi",
+        "Jurassic World: Fallen Kingdom",
+        "Harry Potter and the Deathly Hallows: Part 2",
+        "Star Wars: The Force Awakens"
+      ]
+    },
+    {
+      "name": "Dinosaurs or Star Wars",
+      "items": [
+        "Jurassic World",
+        "Jurassic World: Fallen Kingdom",
+        "Star Wars: The Force Awakens",
+        "Star Wars: The Last Jedi"
+      ]
+    }
+  ],
+  "aliases": {
+    "Avengers: Endgame": [
+      "Endgame"
+    ],
+    "Avengers: Infinity War": [
+      "Infinity War"
+    ],
+    "Avengers: Age of Ultron": [
+      "Age of Ultron"
+    ],
+    "The Avengers": [
+      "Avengers"
+    ],
+    "Star Wars: The Force Awakens": [
+      "The Force Awakens"
+    ],
+    "Star Wars: The Last Jedi": [
+      "The Last Jedi"
+    ],
+    "Spider-Man: No Way Home": [
+      "No Way Home"
+    ],
+    "Spider-Man: Brand New Day": [
+      "Brand New Day"
+    ],
+    "Avatar: The Way of Water": [
+      "The Way of Water"
+    ],
+    "Avatar: Fire and Ash": [
+      "Fire and Ash"
+    ],
+    "Harry Potter and the Deathly Hallows: Part 2": [
+      "Deathly Hallows Part 2",
+      "Deathly Hallows"
+    ],
+    "The Lion King (2019)": [
+      "The Lion King",
+      "Lion King",
+      "Lion King (2019)"
+    ],
+    "Frozen II": [
+      "Frozen 2"
+    ],
+    "Top Gun: Maverick": [
+      "Top Gun Maverick",
+      "Maverick"
+    ],
+    "Jurassic World: Fallen Kingdom": [
+      "Fallen Kingdom"
+    ],
+    "Ne Zha 2": [
+      "Nezha 2"
+    ],
+    "Furious 7": [
+      "Fast and Furious 7"
+    ]
+  },
+  "source": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/"
+}

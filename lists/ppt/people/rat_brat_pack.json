@@ -1,82 +1,94 @@
 {
-    "category_name": "Rat Pack & Brat Pack",
-    "master_list": [
-        "Frank Sinatra",
+  "category_name": "Rat Pack & Brat Pack",
+  "source": "https://en.wikipedia.org/wiki/Brat_Pack_(actors)",
+  "master_list": [
+    "Frank Sinatra",
+    "Dean Martin",
+    "Sammy Davis Jr.",
+    "Peter Lawford",
+    "Joey Bishop",
+    "Andrew McCarthy",
+    "Demi Moore",
+    "Emilio Estevez",
+    "Rob Lowe",
+    "Ally Sheedy",
+    "Molly Ringwald",
+    "Anthony Michael Hall",
+    "Judd Nelson"
+  ],
+  "aliases": {
+    "Sammy Davis Jr.": [
+      "Sammy Davis"
+    ]
+  },
+  "auto_subsets": [
+    {
+      "name": "Last Name Starts with M",
+      "count": 3,
+      "items": [
         "Dean Martin",
-        "Sammy Davis Jr.",
-        "Peter Lawford",
+        "Andrew McCarthy",
+        "Demi Moore"
+      ]
+    },
+    {
+      "name": "First Name Starts with A",
+      "count": 3,
+      "items": [
+        "Anthony Michael Hall",
+        "Andrew McCarthy",
+        "Ally Sheedy"
+      ]
+    }
+  ],
+  "manual_subsets": [
+    {
+      "name": "The Rat Pack",
+      "count": 5,
+      "items": [
+        "Dean Martin",
+        "Frank Sinatra",
         "Joey Bishop",
+        "Peter Lawford",
+        "Sammy Davis Jr."
+      ]
+    },
+    {
+      "name": "The Brat Pack",
+      "count": 8,
+      "items": [
+        "Ally Sheedy",
+        "Andrew McCarthy",
+        "Anthony Michael Hall",
+        "Demi Moore",
+        "Emilio Estevez",
+        "Judd Nelson",
+        "Molly Ringwald",
+        "Rob Lowe"
+      ]
+    },
+    {
+      "name": "The 'St. Elmo's Fire' Group",
+      "count": 6,
+      "items": [
+        "Ally Sheedy",
         "Andrew McCarthy",
         "Demi Moore",
         "Emilio Estevez",
-        "Rob Lowe",
+        "Judd Nelson",
+        "Rob Lowe"
+      ]
+    },
+    {
+      "name": "The 'Breakfast Club' Group",
+      "count": 5,
+      "items": [
         "Ally Sheedy",
-        "Molly Ringwald",
         "Anthony Michael Hall",
-        "Judd Nelson"
-    ],
-    "auto_subsets": [
-        {
-            "name": "First Name Starts with A",
-            "items": [
-                "Anthony Michael Hall",
-                "Andrew McCarthy",
-                "Ally Sheedy"
-            ]
-        },
-        {
-            "name": "Last Name Starts with M",
-            "items": [
-                "Dean Martin",
-                "Andrew McCarthy",
-                "Demi Moore"
-            ]
-        }
-    ],
-    "manual_subsets": [
-        {
-            "name": "The Rat Pack",
-            "items": [
-                "Dean Martin",
-                "Frank Sinatra",
-                "Joey Bishop",
-                "Peter Lawford",
-                "Sammy Davis Jr."
-            ]
-        },
-        {
-            "name": "The Brat Pack",
-            "items": [
-                "Ally Sheedy",
-                "Andrew McCarthy",
-                "Anthony Michael Hall",
-                "Demi Moore",
-                "Emilio Estevez",
-                "Judd Nelson",
-                "Molly Ringwald",
-                "Rob Lowe"
-            ]
-        },
-        {
-            "name": "The 'St. Elmo's Fire' Group",
-            "items": [
-                "Ally Sheedy",
-                "Andrew McCarthy",
-                "Demi Moore",
-                "Emilio Estevez",
-                "Judd Nelson",
-                "Rob Lowe"
-            ]
-        },
-        {
-            "name": "The 'Breakfast Club' Group",
-            "items": [
-                "Ally Sheedy",
-                "Anthony Michael Hall",
-                "Emilio Estevez",
-                "Judd Nelson",
-                "Molly Ringwald"
-            ]
-        }
-    ]
+        "Emilio Estevez",
+        "Judd Nelson",
+        "Molly Ringwald"
+      ]
+    }
+  ]
 }

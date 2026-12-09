@@ -1,0 +1,139 @@
+{
+  "category_name": "Super Bowl MVPs",
+  "source": "https://www.pro-football-reference.com/super-bowl/",
+  "master_list": [
+    "Bart Starr",
+    "Joe Namath",
+    "Len Dawson",
+    "Chuck Howley",
+    "Roger Staubach",
+    "Jake Scott",
+    "Larry Csonka",
+    "Franco Harris",
+    "Lynn Swann",
+    "Fred Biletnikoff",
+    "Harvey Martin",
+    "Randy White",
+    "Terry Bradshaw",
+    "Jim Plunkett",
+    "Joe Montana",
+    "John Riggins",
+    "Marcus Allen",
+    "Richard Dent",
+    "Phil Simms",
+    "Doug Williams",
+    "Jerry Rice",
+    "Ottis Anderson",
+    "Mark Rypien",
+    "Troy Aikman",
+    "Emmitt Smith",
+    "Steve Young",
+    "Larry Brown",
+    "Desmond Howard",
+    "Terrell Davis",
+    "John Elway",
+    "Kurt Warner",
+    "Ray Lewis",
+    "Tom Brady",
+    "Dexter Jackson",
+    "Deion Branch",
+    "Hines Ward",
+    "Peyton Manning",
+    "Eli Manning",
+    "Santonio Holmes",
+    "Drew Brees",
+    "Aaron Rodgers",
+    "Joe Flacco",
+    "Malcolm Smith",
+    "Von Miller",
+    "Nick Foles",
+    "Julian Edelman",
+    "Patrick Mahomes",
+    "Cooper Kupp",
+    "Jalen Hurts",
+    "Kenneth Walker III"
+  ],
+  "aliases": {
+    "Kenneth Walker III": [
+      "Kenneth Walker",
+      "Ken Walker"
+    ],
+    "Joe Namath": [
+      "Broadway Joe"
+    ],
+    "Eli Manning": [
+      "Eli"
+    ],
+    "Peyton Manning": [
+      "Peyton"
+    ]
+  },
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Won More Than Once",
+      "count": 6,
+      "items": [
+        "Bart Starr",
+        "Terry Bradshaw",
+        "Joe Montana",
+        "Tom Brady",
+        "Eli Manning",
+        "Patrick Mahomes"
+      ]
+    },
+    {
+      "name": "Defensive Players",
+      "count": 10,
+      "items": [
+        "Chuck Howley",
+        "Jake Scott",
+        "Harvey Martin",
+        "Randy White",
+        "Richard Dent",
+        "Larry Brown",
+        "Ray Lewis",
+        "Dexter Jackson",
+        "Malcolm Smith",
+        "Von Miller"
+      ]
+    },
+    {
+      "name": "Wide Receivers",
+      "count": 8,
+      "items": [
+        "Lynn Swann",
+        "Fred Biletnikoff",
+        "Jerry Rice",
+        "Deion Branch",
+        "Hines Ward",
+        "Santonio Holmes",
+        "Julian Edelman",
+        "Cooper Kupp"
+      ]
+    },
+    {
+      "name": "Running Backs",
+      "count": 8,
+      "items": [
+        "Larry Csonka",
+        "Franco Harris",
+        "John Riggins",
+        "Marcus Allen",
+        "Ottis Anderson",
+        "Emmitt Smith",
+        "Terrell Davis",
+        "Kenneth Walker III"
+      ]
+    },
+    {
+      "name": "Won with the Patriots",
+      "count": 3,
+      "items": [
+        "Tom Brady",
+        "Deion Branch",
+        "Julian Edelman"
+      ]
+    }
+  ]
+}

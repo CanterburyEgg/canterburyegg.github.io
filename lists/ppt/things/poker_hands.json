@@ -1,0 +1,79 @@
+{
+  "category_name": "Poker Hand Rankings",
+  "master_list": [
+    "Royal Flush",
+    "Straight Flush",
+    "Four of a Kind",
+    "Full House",
+    "Flush",
+    "Straight",
+    "Three of a Kind",
+    "Two Pair",
+    "One Pair",
+    "High Card"
+  ],
+  "auto_subsets": [],
+  "manual_subsets": [
+    {
+      "name": "Hands That Beat a Straight",
+      "items": [
+        "Royal Flush",
+        "Straight Flush",
+        "Four of a Kind",
+        "Full House",
+        "Flush"
+      ]
+    },
+    {
+      "name": "Built on Matching Ranks",
+      "items": [
+        "Four of a Kind",
+        "Full House",
+        "Three of a Kind",
+        "Two Pair",
+        "One Pair"
+      ]
+    },
+    {
+      "name": "All Five Cards Same Suit",
+      "items": [
+        "Royal Flush",
+        "Straight Flush",
+        "Flush"
+      ]
+    },
+    {
+      "name": "Five Cards in a Row",
+      "items": [
+        "Royal Flush",
+        "Straight Flush",
+        "Straight"
+      ]
+    },
+    {
+      "name": "Hands Weaker Than a Straight",
+      "items": [
+        "Three of a Kind",
+        "Two Pair",
+        "One Pair",
+        "High Card"
+      ]
+    }
+  ],
+  "aliases": {
+    "Four of a Kind": [
+      "Quads"
+    ],
+    "Three of a Kind": [
+      "Trips",
+      "Set"
+    ],
+    "One Pair": [
+      "Pair"
+    ],
+    "Full House": [
+      "Boat"
+    ]
+  },
+  "source": "https://www.wsop.com/poker-hands/"
+}

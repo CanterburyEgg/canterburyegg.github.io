@@ -1,0 +1,109 @@
+{
+    "category_name": "SEC Schools (2026)",
+    "source": "https://en.wikipedia.org/wiki/Southeastern_Conference",
+    "master_list": [
+        "Alabama",
+        "Arkansas",
+        "Auburn",
+        "Florida",
+        "Georgia",
+        "Kentucky",
+        "LSU",
+        "Mississippi State",
+        "Missouri",
+        "Oklahoma",
+        "Ole Miss",
+        "South Carolina",
+        "Tennessee",
+        "Texas",
+        "Texas A&M",
+        "Vanderbilt"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Tigers",
+            "items": [
+                "Auburn",
+                "LSU",
+                "Missouri"
+            ]
+        },
+        {
+            "name": "Former Big 12 Members",
+            "items": [
+                "Missouri",
+                "Texas A&M",
+                "Texas",
+                "Oklahoma"
+            ]
+        },
+        {
+            "name": "Joined Since 1990",
+            "items": [
+                "Arkansas",
+                "South Carolina",
+                "Missouri",
+                "Texas A&M",
+                "Texas",
+                "Oklahoma"
+            ]
+        },
+        {
+            "name": "Starts with T",
+            "items": [
+                "Tennessee",
+                "Texas",
+                "Texas A&M"
+            ]
+        },
+        {
+            "name": "Starts with A",
+            "items": [
+                "Alabama",
+                "Arkansas",
+                "Auburn"
+            ]
+        },
+        {
+            "name": "In Mississippi, Alabama or Georgia",
+            "items": [
+                "Alabama",
+                "Auburn",
+                "Georgia",
+                "Mississippi State",
+                "Ole Miss"
+            ]
+        }
+    ],
+    "aliases": {
+        "LSU": [
+            "Louisiana State"
+        ],
+        "Ole Miss": [
+            "Mississippi"
+        ],
+        "Mississippi State": [
+            "Mississippi St.",
+            "Miss State",
+            "MSU"
+        ],
+        "Texas A&M": [
+            "Texas A and M",
+            "A&M",
+            "TAMU"
+        ],
+        "Vanderbilt": [
+            "Vandy"
+        ],
+        "Alabama": [
+            "Bama"
+        ],
+        "South Carolina": [
+            "Gamecocks"
+        ],
+        "Missouri": [
+            "Mizzou"
+        ]
+    }
+}

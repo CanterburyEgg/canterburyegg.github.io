@@ -1,0 +1,123 @@
+{
+    "category_name": "Men's World Cup Host Countries (through 2026)",
+    "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup_hosts",
+    "master_list": [
+        "Uruguay",
+        "Italy",
+        "France",
+        "Brazil",
+        "Switzerland",
+        "Sweden",
+        "Chile",
+        "England",
+        "Mexico",
+        "Germany",
+        "Argentina",
+        "Spain",
+        "United States",
+        "South Korea",
+        "Japan",
+        "South Africa",
+        "Russia",
+        "Qatar",
+        "Canada"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Hosted Twice or More",
+            "items": [
+                "Mexico",
+                "Italy",
+                "France",
+                "Brazil",
+                "Germany",
+                "United States"
+            ]
+        },
+        {
+            "name": "Won It as Host",
+            "items": [
+                "Uruguay",
+                "Italy",
+                "England",
+                "Germany",
+                "Argentina",
+                "France"
+            ]
+        },
+        {
+            "name": "South American",
+            "items": [
+                "Uruguay",
+                "Brazil",
+                "Chile",
+                "Argentina"
+            ]
+        },
+        {
+            "name": "Asian",
+            "items": [
+                "South Korea",
+                "Japan",
+                "Qatar"
+            ]
+        },
+        {
+            "name": "2026 Co-Hosts",
+            "items": [
+                "United States",
+                "Canada",
+                "Mexico"
+            ]
+        },
+        {
+            "name": "Hosted Since 2000",
+            "items": [
+                "South Korea",
+                "Japan",
+                "Germany",
+                "South Africa",
+                "Brazil",
+                "Russia",
+                "Qatar",
+                "United States",
+                "Canada",
+                "Mexico"
+            ]
+        },
+        {
+            "name": "Starts with S",
+            "items": [
+                "South Africa",
+                "South Korea",
+                "Spain",
+                "Sweden",
+                "Switzerland"
+            ]
+        }
+    ],
+    "aliases": {
+        "United States": [
+            "USA",
+            "US",
+            "U.S.",
+            "America",
+            "United States of America"
+        ],
+        "South Korea": [
+            "Republic of Korea",
+            "Korea"
+        ],
+        "Russia": [
+            "Russian Federation"
+        ],
+        "Germany": [
+            "West Germany"
+        ],
+        "England": [
+            "United Kingdom",
+            "UK"
+        ]
+    }
+}

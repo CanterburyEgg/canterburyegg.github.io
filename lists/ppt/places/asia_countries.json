@@ -1,312 +1,292 @@
 {
     "category_name": "Asian Countries",
+    "source": "https://en.wikipedia.org/wiki/List_of_Asian_countries_by_area",
     "master_list": [
-        "afghanistan",
-        "armenia",
-        "azerbaijan",
-        "bahrain",
-        "bangladesh",
-        "bhutan",
-        "brunei",
-        "cambodia",
-        "china",
-        "cyprus",
-        "east timor",
-        "egypt",
-        "georgia",
-        "india",
-        "indonesia",
-        "iran",
-        "iraq",
-        "israel",
-        "japan",
-        "jordan",
-        "kazakhstan",
-        "kuwait",
-        "kyrgyzstan",
-        "laos",
-        "lebanon",
-        "malaysia",
-        "maldives",
-        "mongolia",
-        "myanmar",
-        "nepal",
-        "north korea",
-        "oman",
-        "pakistan",
-        "palestine",
-        "philippines",
-        "qatar",
-        "russia",
-        "saudi arabia",
-        "singapore",
-        "south korea",
-        "sri lanka",
-        "syria",
-        "taiwan",
-        "tajikistan",
-        "thailand",
-        "turkey",
-        "turkmenistan",
-        "united arab emirates",
-        "uzbekistan",
-        "vietnam",
-        "yemen"
+        "Afghanistan",
+        "Armenia",
+        "Azerbaijan",
+        "Bahrain",
+        "Bangladesh",
+        "Bhutan",
+        "Brunei",
+        "Cambodia",
+        "China",
+        "Cyprus",
+        "East Timor",
+        "Egypt",
+        "Georgia",
+        "India",
+        "Indonesia",
+        "Iran",
+        "Iraq",
+        "Israel",
+        "Japan",
+        "Jordan",
+        "Kazakhstan",
+        "Kuwait",
+        "Kyrgyzstan",
+        "Laos",
+        "Lebanon",
+        "Malaysia",
+        "Maldives",
+        "Mongolia",
+        "Myanmar",
+        "Nepal",
+        "North Korea",
+        "Oman",
+        "Pakistan",
+        "Palestine",
+        "Philippines",
+        "Qatar",
+        "Russia",
+        "Saudi Arabia",
+        "Singapore",
+        "South Korea",
+        "Sri Lanka",
+        "Syria",
+        "Taiwan",
+        "Tajikistan",
+        "Thailand",
+        "Turkey",
+        "Turkmenistan",
+        "United Arab Emirates",
+        "Uzbekistan",
+        "Vietnam",
+        "Yemen"
     ],
     "auto_subsets": [
         {
             "name": "Starts with A",
             "items": [
-                "afghanistan",
-                "armenia",
-                "azerbaijan"
+                "Afghanistan",
+                "Armenia",
+                "Azerbaijan"
             ]
         },
         {
             "name": "Starts with B",
             "items": [
-                "bahrain",
-                "bangladesh",
-                "bhutan",
-                "brunei"
+                "Bahrain",
+                "Bangladesh",
+                "Bhutan",
+                "Brunei"
             ]
         },
         {
             "name": "Starts with C",
             "items": [
-                "cambodia",
-                "china",
-                "cyprus"
+                "Cambodia",
+                "China",
+                "Cyprus"
             ]
         },
         {
             "name": "Starts with I",
             "items": [
-                "india",
-                "indonesia",
-                "iran",
-                "iraq",
-                "israel"
+                "India",
+                "Indonesia",
+                "Iran",
+                "Iraq",
+                "Israel"
             ]
         },
         {
             "name": "Starts with K",
             "items": [
-                "kazakhstan",
-                "kuwait",
-                "kyrgyzstan"
+                "Kazakhstan",
+                "Kuwait",
+                "Kyrgyzstan"
             ]
         },
         {
             "name": "Starts with M",
             "items": [
-                "malaysia",
-                "maldives",
-                "mongolia",
-                "myanmar"
+                "Malaysia",
+                "Maldives",
+                "Mongolia",
+                "Myanmar"
             ]
         },
         {
             "name": "Starts with P",
             "items": [
-                "pakistan",
-                "palestine",
-                "philippines"
+                "Pakistan",
+                "Palestine",
+                "Philippines"
             ]
         },
         {
             "name": "Starts with S",
             "items": [
-                "saudi arabia",
-                "singapore",
-                "south korea",
-                "sri lanka",
-                "syria"
+                "Saudi Arabia",
+                "Singapore",
+                "South Korea",
+                "Sri Lanka",
+                "Syria"
             ]
         },
         {
             "name": "Starts with T",
             "items": [
-                "taiwan",
-                "tajikistan",
-                "thailand",
-                "turkey",
-                "turkmenistan"
-            ]
-        },
-        {
-            "name": "7 Letters Long",
-            "items": [
-                "armenia",
-                "bahrain",
-                "georgia",
-                "lebanon",
-                "myanmar",
-                "vietnam"
-            ]
-        },
-        {
-            "name": "10 Letters Long",
-            "items": [
-                "azerbaijan",
-                "bangladesh",
-                "kazakhstan",
-                "kyrgyzstan",
-                "north korea",
-                "south korea",
-                "tajikistan",
-                "uzbekistan"
-            ]
-        },
-        {
-            "name": "6 Letters Long",
-            "items": [
-                "bhutan",
-                "brunei",
-                "cyprus",
-                "israel",
-                "jordan",
-                "kuwait",
-                "russia",
-                "taiwan",
-                "turkey"
-            ]
-        },
-        {
-            "name": "8 Letters Long",
-            "items": [
-                "cambodia",
-                "malaysia",
-                "maldives",
-                "mongolia",
-                "pakistan",
-                "sri lanka",
-                "thailand"
-            ]
-        },
-        {
-            "name": "5 Letters Long",
-            "items": [
-                "china",
-                "egypt",
-                "india",
-                "japan",
-                "nepal",
-                "qatar",
-                "syria",
-                "yemen"
-            ]
-        },
-        {
-            "name": "9 Letters Long",
-            "items": [
-                "east timor",
-                "indonesia",
-                "palestine",
-                "singapore"
-            ]
-        },
-        {
-            "name": "4 Letters Long",
-            "items": [
-                "iran",
-                "iraq",
-                "laos",
-                "oman"
+                "Taiwan",
+                "Tajikistan",
+                "Thailand",
+                "Turkey",
+                "Turkmenistan"
             ]
         }
     ],
     "manual_subsets": [
         {
-            "name": "Southeast Asian (ASEAN) Nations",
+            "name": "ASEAN Members",
             "items": [
-                "brunei",
-                "cambodia",
-                "east timor",
-                "indonesia",
-                "laos",
-                "malaysia",
-                "myanmar",
-                "philippines",
-                "singapore",
-                "thailand",
-                "vietnam"
+                "Brunei",
+                "Cambodia",
+                "East Timor",
+                "Indonesia",
+                "Laos",
+                "Malaysia",
+                "Myanmar",
+                "Philippines",
+                "Singapore",
+                "Thailand",
+                "Vietnam"
             ]
         },
         {
-            "name": "Landlocked Asian Nations",
+            "name": "Landlocked",
             "items": [
-                "afghanistan",
-                "armenia",
-                "azerbaijan",
-                "bhutan",
-                "kazakhstan",
-                "kyrgyzstan",
-                "laos",
-                "mongolia",
-                "nepal",
-                "tajikistan",
-                "turkmenistan",
-                "uzbekistan"
+                "Afghanistan",
+                "Armenia",
+                "Azerbaijan",
+                "Bhutan",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Laos",
+                "Mongolia",
+                "Nepal",
+                "Tajikistan",
+                "Turkmenistan",
+                "Uzbekistan"
             ]
         },
         {
-            "name": "Island & Archipelago Nations",
+            "name": "Island Nations",
             "items": [
-                "bahrain",
-                "cyprus",
-                "east timor",
-                "indonesia",
-                "japan",
-                "maldives",
-                "philippines",
-                "singapore",
-                "sri lanka",
-                "taiwan"
+                "Bahrain",
+                "Cyprus",
+                "East Timor",
+                "Indonesia",
+                "Japan",
+                "Maldives",
+                "Philippines",
+                "Singapore",
+                "Sri Lanka",
+                "Taiwan"
             ]
         },
         {
-            "name": "The Stans (Central & South Asia)",
+            "name": "The Stans",
             "items": [
-                "afghanistan",
-                "kazakhstan",
-                "kyrgyzstan",
-                "pakistan",
-                "tajikistan",
-                "turkmenistan",
-                "uzbekistan"
+                "Afghanistan",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Pakistan",
+                "Tajikistan",
+                "Turkmenistan",
+                "Uzbekistan"
             ]
         },
         {
-            "name": "Middle Eastern (West Asian) Nations",
+            "name": "Middle East",
             "items": [
-                "bahrain",
-                "iran",
-                "iraq",
-                "israel",
-                "jordan",
-                "kuwait",
-                "lebanon",
-                "oman",
-                "palestine",
-                "qatar",
-                "saudi arabia",
-                "syria",
-                "turkey",
-                "united arab emirates",
-                "yemen"
+                "Bahrain",
+                "Iran",
+                "Iraq",
+                "Israel",
+                "Jordan",
+                "Kuwait",
+                "Lebanon",
+                "Oman",
+                "Palestine",
+                "Qatar",
+                "Saudi Arabia",
+                "Syria",
+                "Turkey",
+                "United Arab Emirates",
+                "Yemen"
             ]
         },
         {
-            "name": "Transcontinental Nations",
+            "name": "Borders China",
             "items": [
-                "azerbaijan",
-                "egypt",
-                "georgia",
-                "kazakhstan",
-                "russia",
-                "turkey"
+                "Afghanistan",
+                "Bhutan",
+                "India",
+                "Kazakhstan",
+                "Kyrgyzstan",
+                "Laos",
+                "Mongolia",
+                "Myanmar",
+                "Nepal",
+                "North Korea",
+                "Pakistan",
+                "Russia",
+                "Tajikistan",
+                "Vietnam"
+            ]
+        },
+        {
+            "name": "Transcontinental",
+            "items": [
+                "Azerbaijan",
+                "Egypt",
+                "Georgia",
+                "Kazakhstan",
+                "Russia",
+                "Turkey"
             ]
         }
-    ]
+    ],
+    "aliases": {
+        "Brunei": [
+            "Brunei Darussalam"
+        ],
+        "East Timor": [
+            "Timor-Leste",
+            "Timor Leste"
+        ],
+        "Kyrgyzstan": [
+            "Kyrgyz Republic"
+        ],
+        "Laos": [
+            "Lao PDR"
+        ],
+        "Myanmar": [
+            "Burma"
+        ],
+        "North Korea": [
+            "DPRK"
+        ],
+        "Palestine": [
+            "State of Palestine"
+        ],
+        "Russia": [
+            "Russian Federation"
+        ],
+        "South Korea": [
+            "Republic of Korea"
+        ],
+        "Turkey": [
+            "Türkiye"
+        ],
+        "United Arab Emirates": [
+            "UAE",
+            "Emirates"
+        ],
+        "Taiwan": [
+            "Republic of China",
+            "ROC"
+        ]
+    }
 }

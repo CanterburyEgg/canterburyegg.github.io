@@ -1,0 +1,113 @@
+{
+    "category_name": "Disney Theme Parks (2026)",
+    "source": "https://thewaltdisneycompany.com/disney-parks-experiences-and-products/",
+    "master_list": [
+        "Magic Kingdom",
+        "Epcot",
+        "Disney's Hollywood Studios",
+        "Disney's Animal Kingdom",
+        "Disneyland",
+        "Disney California Adventure",
+        "Disneyland Paris",
+        "Disney Adventure World",
+        "Tokyo Disneyland",
+        "Tokyo DisneySea",
+        "Hong Kong Disneyland",
+        "Shanghai Disneyland"
+    ],
+    "auto_subsets": [],
+    "manual_subsets": [
+        {
+            "name": "Walt Disney World",
+            "items": [
+                "Magic Kingdom",
+                "Epcot",
+                "Disney's Hollywood Studios",
+                "Disney's Animal Kingdom"
+            ]
+        },
+        {
+            "name": "Outside the US",
+            "items": [
+                "Disneyland Paris",
+                "Disney Adventure World",
+                "Tokyo Disneyland",
+                "Tokyo DisneySea",
+                "Hong Kong Disneyland",
+                "Shanghai Disneyland"
+            ]
+        },
+        {
+            "name": "Has 'Disneyland' in Its Name",
+            "items": [
+                "Disneyland",
+                "Disneyland Paris",
+                "Tokyo Disneyland",
+                "Hong Kong Disneyland",
+                "Shanghai Disneyland"
+            ]
+        },
+        {
+            "name": "In Asia",
+            "items": [
+                "Tokyo Disneyland",
+                "Tokyo DisneySea",
+                "Hong Kong Disneyland",
+                "Shanghai Disneyland"
+            ]
+        },
+        {
+            "name": "Second Parks at Their Resort",
+            "items": [
+                "Disney California Adventure",
+                "Disney Adventure World",
+                "Tokyo DisneySea",
+                "Epcot"
+            ]
+        },
+        {
+            "name": "Starts with D",
+            "items": [
+                "Disney Adventure World",
+                "Disney California Adventure",
+                "Disneyland",
+                "Disneyland Paris",
+                "Disney's Animal Kingdom",
+                "Disney's Hollywood Studios"
+            ]
+        }
+    ],
+    "aliases": {
+        "Disney's Hollywood Studios": [
+            "Hollywood Studios",
+            "Disney-MGM Studios",
+            "MGM Studios"
+        ],
+        "Disney's Animal Kingdom": [
+            "Animal Kingdom"
+        ],
+        "Disney California Adventure": [
+            "California Adventure",
+            "DCA"
+        ],
+        "Disney Adventure World": [
+            "Walt Disney Studios Park",
+            "Walt Disney Studios"
+        ],
+        "Disneyland": [
+            "Disneyland Park",
+            "Disneyland California",
+            "Disneyland Anaheim"
+        ],
+        "Disneyland Paris": [
+            "Euro Disney",
+            "Disneyland Park Paris"
+        ],
+        "Tokyo DisneySea": [
+            "DisneySea"
+        ],
+        "Epcot": [
+            "EPCOT Center"
+        ]
+    }
+}
