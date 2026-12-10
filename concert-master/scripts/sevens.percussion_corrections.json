@@ -64,7 +64,8 @@
   {
    "measures": "96-103",
    "drum": "BD",
-   "why": "2:34-2:49 (m.96-103): the bass drum's 3+3+2 between the timbale hits, on D, as a try (user, Dec 10: 'can I try all of it and see?'); where it strikes with the timbales the chord stays J+K."
+   "beats_only": true,
+   "why": "2:34-2:49 (m.96-103): the bass drum on the beats the timbales leave empty, on D (user, Dec 10: 'what happens if we only include the bass drum down beats when the timbale isn't on a down beat?'; all of its hits made 'the 4th sixteenth note beat ... impossible'); where it strikes with the timbales the chord stays J+K."
   }
  ]
 }
