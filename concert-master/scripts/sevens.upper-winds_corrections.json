@@ -2,5 +2,10 @@
  "_about": "Sevens, Upper Winds section chart: by-ear corrections (the section build reads this instead of sevens_corrections.json).",
  "trills": [
   {"score_start": 45.367, "why": "0:45: the woodwinds' flourish ends on a trilled held D (flutes, m.34-35; the parts mark tr). User, Dec 9: 'at the end of this WW flourish I hear a trill ... yes include the trill'."}
+ ],
+ "keys": [
+  {"time": 141.1022, "key": "F", "why": "2:21.1-2:21.5: kept on their locked keys F F J after the full chart's timing there was tapped by ear (Dec 10); the timing move alone shifted them to J J K."},
+  {"time": 141.2332, "key": "F", "why": "2:21.1-2:21.5: kept on their locked keys F F J after the full chart's timing there was tapped by ear (Dec 10); the timing move alone shifted them to J J K."},
+  {"time": 141.4752, "key": "J", "why": "2:21.1-2:21.5: kept on their locked keys F F J after the full chart's timing there was tapped by ear (Dec 10); the timing move alone shifted them to J J K."}
  ]
 }

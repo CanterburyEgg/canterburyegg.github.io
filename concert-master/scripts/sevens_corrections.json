@@ -7,5 +7,175 @@
    "down": 53,
    "why": "the final hit is the whole band (low F, C, D under the 77), so it's a chord, [DJ] like the held chord just before it (user, Dec 6: 'The very last note should probably qualify as a chord')."
   }
+ ],
+ "audio_moves": [
+  {
+   "score_start": 140.9798,
+   "midi": 77,
+   "to": 141.1022,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 141.1008,
+   "midi": 77,
+   "to": 141.2332,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 141.3427,
+   "midi": 75,
+   "to": 141.4752,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 141.9476,
+   "midi": 70,
+   "to": 142.0889,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 142.0685,
+   "midi": 72,
+   "to": 142.2206,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 142.1895,
+   "midi": 73,
+   "to": 142.3443,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 142.3105,
+   "midi": 75,
+   "to": 142.4791,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 142.9153,
+   "midi": 77,
+   "to": 142.9868,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 143.0363,
+   "midi": 79,
+   "to": 143.1103,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 143.2782,
+   "midi": 80,
+   "to": 143.3142,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 143.5202,
+   "midi": 79,
+   "to": 143.7241,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 143.7621,
+   "midi": 77,
+   "to": 143.9601,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 144.004,
+   "midi": 75,
+   "to": 144.2115,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 144.246,
+   "midi": 80,
+   "to": 144.4452,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 144.4879,
+   "midi": 79,
+   "to": 144.685,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 144.7298,
+   "midi": 77,
+   "to": 144.9209,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 144.9718,
+   "midi": 75,
+   "to": 145.1791,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 145.2137,
+   "midi": 82,
+   "to": 145.4175,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 145.4556,
+   "midi": 80,
+   "to": 145.6514,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 145.6976,
+   "midi": 79,
+   "to": 145.8863,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 145.9395,
+   "midi": 77,
+   "to": 146.1399,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 146.7863,
+   "midi": 82,
+   "to": 146.8823,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 146.9073,
+   "midi": 80,
+   "to": 147.0179,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 147.1492,
+   "midi": 79,
+   "to": 147.3017,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 147.3911,
+   "midi": 77,
+   "to": 147.5464,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 148.2379,
+   "midi": 72,
+   "to": 148.3489,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 148.3589,
+   "midi": 72,
+   "to": 148.4842,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  },
+  {
+   "score_start": 148.6008,
+   "midi": 72,
+   "to": 148.76,
+   "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
+  }
  ]
 }
