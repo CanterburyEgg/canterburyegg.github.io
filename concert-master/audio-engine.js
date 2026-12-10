@@ -1249,66 +1249,9 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
   setupTrills(notes, lanes);
   setupRolls(notes, lanes);
 
-  // Add Demucs drum/bass stem impacts -> Percussion-Solo Handoff (F/J)
-  let lastPercSolo = -10;
-  let percToggle = 0;
-
-  for (let i = 0; i < features.impacts.length; i++) {
-    const [impTime, impStr] = features.impacts[i];
-    if (impTime < 0.22 || impTime > duration - 0.35) continue;
-
-    // Check if inside a hold OR inside a pure percussion break (>=1.5s melodic rest)
-    let insideHold = false;
-    let nearestMelDist = 999;
-    for (let j = 0; j < notes.length; j++) {
-      const n = notes[j];
-      if (n.lane < 0 || n.isPercussionSolo) continue;
-      if (n.type === 'hold' && impTime > n.time + 0.06 && impTime < n.endTime - 0.05) {
-        insideHold = true;
-        break;
-      }
-      const dist = impTime < n.time ? n.time - impTime : impTime - n.endTime;
-      if (dist < nearestMelDist) nearestMelDist = Math.max(0, dist);
-    }
-    if (insideHold) continue;
-
-    const fIdx = Math.min(features.numFrames - 1, Math.max(0, Math.floor(impTime / features.frameDt)));
-    const inten = features.macroIntensity[fIdx] || 0.5;
-
-    // Pure percussion solo groove (e.g. darbuka/clap groove while winds rest): play on inner home-row keys!
-    // A cluster of impacts within 0.4s: only the sharpest real transient becomes a tap (Arabesque 2:26: the hit after the
-    // woodwind rip), and a very sharp one may sit a little closer to the melody
-    const sharp = features.impacts[i][2] || 0;
-    const outshone = features.impacts.some((o, k) => k !== i && Math.abs(o[0] - impTime) < 0.4 && (o[2] || 0) >= 1.5 * sharp && sharp > 0);
-    const outshines = features.impacts.some((o, k) => k !== i && Math.abs(o[0] - impTime) < 0.4 && (o[2] || 0) > 0 && sharp >= 1.5 * o[2]);
-    const melGap = outshines && sharp >= 3.5 ? 0.5 : 0.72;
-    if (
-      !outshone &&
-      nearestMelDist >= melGap &&
-      impStr >= (isDense ? 0.40 : 0.48) &&
-      impTime - lastPercSolo >= 0.16
-    ) {
-      const centerLeft = Math.max(0, Math.floor(lanes / 2) - 1);
-      const centerRight = Math.min(lanes - 1, Math.floor(lanes / 2));
-      const soloLane = percToggle++ % 2 === 0 ? centerLeft : centerRight;
-      notes.push({
-        id: nextId++,
-        type: 'tap',
-        lane: soloLane,
-        midi: 60,
-        isPercussionSolo: true,
-        time: impTime,
-        endTime: impTime,
-        duration: 0,
-        intensity: inten,
-        hit: false,
-        missed: false,
-        holding: false,
-        completed: false,
-      });
-      lastPercSolo = impTime;
-    }
-  }
+  // (No taps from the recording's drum hits any more: where the tune rests, the pipeline fills the gap with the band's
+  // own notes from the score -- scripts/timing/gap_fills.py; user, Dec 10: "I thought that filling from the score
+  // superceded the need for that")
 
   alignChordHoldEnds(notes);
   notes.sort((a, b) => a.time - b.time || a.lane - b.lane);
