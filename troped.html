@@ -247,6 +247,11 @@
         gap: 12px;
     }
 
+    /* Guess box with Hint and Give Up to its right */
+    .guess-entry { display: flex; align-items: center; gap: 10px; }
+    .guess-entry .search-box { flex: 1; min-width: 0; }
+    .guess-entry .controls { flex-shrink: 0; }
+
     /* Melodle-style input with attached inline submit arrow */
     .search-box {
         position: relative;
@@ -813,12 +818,25 @@
         <div id="loading" class="surface">Loading...</div>
 
         <main id="game-area" class="game surface">
+            <div class="guess-entry">
             <div class="search-box" id="search-box">
                 <input type="text" id="guess-input" placeholder="Guess a TV show..." autocomplete="off" spellcheck="false">
                 <button type="button" class="submit-arrow" id="guess-btn" onclick="submitGuess()" aria-label="Guess">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
                 <ul id="suggestions" class="suggestions-list" role="listbox"></ul>
+            </div>
+                <div class="controls">
+                    <div class="hint-group">
+                        <div class="hint-dots" id="hint-dots" aria-hidden="true">
+                            <span class="hint-dot"></span>
+                            <span class="hint-dot"></span>
+                            <span class="hint-dot"></span>
+                        </div>
+                        <button class="btn" id="hint-btn" onclick="revealNextHint()">Hint</button>
+                    </div>
+                    <button class="btn btn-giveup" id="giveup-btn" onclick="openGiveUpModal()">Give Up</button>
+                </div>
             </div>
 
             <div id="end-banner" class="end-banner">
@@ -844,17 +862,6 @@
 
             <div class="footer-row">
                 <div class="guess-count" id="guess-count"></div>
-                <div class="controls">
-                    <div class="hint-group">
-                        <div class="hint-dots" id="hint-dots" aria-hidden="true">
-                            <span class="hint-dot"></span>
-                            <span class="hint-dot"></span>
-                            <span class="hint-dot"></span>
-                        </div>
-                        <button class="btn" id="hint-btn" onclick="revealNextHint()">Hint</button>
-                    </div>
-                    <button class="btn btn-giveup" id="giveup-btn" onclick="openGiveUpModal()">Give Up</button>
-                </div>
             </div>
         </main>
 
@@ -1443,7 +1450,7 @@
 
     function renderAll(animateLatest = false) {
         const done = status !== 'playing';
-        document.getElementById('search-box').style.display = done ? 'none' : 'flex';
+        document.querySelector('.guess-entry').style.display = done ? 'none' : 'flex';   // Hint and Give Up go with the box
         document.querySelector('.footer-row').style.display = done ? 'none' : 'flex';
         document.getElementById('guess-input').disabled = done;
         document.getElementById('guess-btn').disabled = done;
@@ -1457,6 +1464,7 @@
 
         const countEl = document.getElementById('guess-count');
         countEl.textContent = guesses.length ? `${guesses.length} ${guesses.length === 1 ? 'guess' : 'guesses'}` : '';
+        countEl.parentElement.style.display = guesses.length ? '' : 'none';   // no empty footer before the first guess
 
         document.getElementById('howto-card').classList.toggle('show', !done && guesses.length === 0);
 
@@ -1538,7 +1546,9 @@
             else if (q.length >= 2 && e.norm.includes(q)) substr.push(e);
         }
 
-        currentMatches = starts.concat(wordHit, substr).slice(0, 10);
+        // An exact title match goes to the top, so it's the default highlighted pick
+        const exact = starts.filter(e => e.norm === q);
+        currentMatches = exact.concat(starts.filter(e => e.norm !== q), wordHit, substr).slice(0, 10);
         activeSugIdx = currentMatches.length > 0 ? 0 : -1;
         if (!currentMatches.length) { hideSuggestions(); return; }
 
@@ -1574,8 +1584,12 @@
         const raw = inp.value.trim();
         if (!raw) return;
 
+        // The highlighted suggestion wins whenever the dropdown is open (e.g. "Walker" typed but
+        // "Walker, Texas Ranger" picked with the arrow keys); otherwise fall back to an exact title match
+        const open = document.getElementById('search-box').classList.contains('open');
         const qNorm = normSearch(raw);
-        let match = searchIndex.find(e => e.norm === qNorm);
+        let match = open && activeSugIdx >= 0 ? currentMatches[activeSugIdx] : null;
+        if (!match) match = searchIndex.find(e => e.norm === qNorm);
         if (!match && activeSugIdx >= 0 && currentMatches[activeSugIdx]) match = currentMatches[activeSugIdx];
         if (!match && currentMatches.length === 1) match = currentMatches[0];
 
