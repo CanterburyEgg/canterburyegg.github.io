@@ -26,6 +26,12 @@ def run(ns):
                 r[11] = int(rl) + 1
             n_rolls += 1
             continue
+        if w.get("roll_hold"):
+            # (a roll too short to roll, or a one-note mallet roll: held -- the 9th field 2 forces the hold, letting go
+            # 0.1s before the next note)
+            while len(r) < 9:
+                r.append(0)
+            r[8] = 2
         lane = w.get("chord_lane")
         if lane is not None:
             m = int(r[2])

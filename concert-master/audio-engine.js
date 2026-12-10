@@ -1115,11 +1115,13 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
 
     const gapToNext = nextStart - tStart;
     const isSlow = act < 0.42;
-    const releaseBuf = isSlow ? 0.09 : 0.13;
-    const usableHold = Math.min(tEnd - tStart, gapToNext - releaseBuf);
     // (a note the score wants held -- 9th field 1: the long notes of a 3+1 pattern -- holds down to 0.3s; user, Nov 19:
-    // "some of the 3+1s have the 3s as holds, and some don't ... ALL of them should probably be held")
-    const wantHold = rawMel[i].length > 8 && rawMel[i][8] === 1;
+    // "some of the 3+1s have the 3s as holds, and some don't ... ALL of them should probably be held";
+    // 2: the same, letting go just 0.1s before the next note -- a short drum roll held into its landing tap, Sevens'
+    // Percussion 1:11)
+    const wantHold = rawMel[i].length > 8 && (rawMel[i][8] === 1 || rawMel[i][8] === 2);
+    const releaseBuf = wantHold && rawMel[i][8] === 2 ? 0.1 : isSlow ? 0.09 : 0.13;
+    const usableHold = Math.min(tEnd - tStart, gapToNext - releaseBuf);
     const minHold = wantHold ? 0.3 : isSlow ? 0.46 : 0.56;
     const holdDuration = usableHold >= minHold ? usableHold : 0;
 
@@ -1951,8 +1953,14 @@ export const ROLL_RATE = 8;
 function setupRolls(notes, lanes) {
   for (const n of notes) {
     if (n.wantRoll === null || n.wantRoll === undefined || n.isChordPartner || n.lane < 0 || n.lane >= lanes) continue;
-    const other = Math.max(0, Math.min(lanes - 1, n.wantRoll));
+    // (9: a mallet roll on two notes -- the other key is on the other hand, two keys below the top note, or above it
+    // from D / F)
+    let other = n.wantRoll === 9 ? (n.lane >= 2 ? n.lane - 2 : n.lane + 2) : Math.max(0, Math.min(lanes - 1, n.wantRoll));
+    other = Math.max(0, Math.min(lanes - 1, other));
     if (other === n.lane) continue;
+    // (the first hit is always the left hand's key -- user, Dec 10: "the first hit should always be left hand on rolls")
+    const half = lanes / 2;
+    if (n.lane >= half && other < half) [n.lane, other] = [other, n.lane];
     const end = Math.max(n.endTime, n.rollEnd || n.time);
     const target = Math.floor((end - n.time) * ROLL_RATE);
     if (target < 2) continue;

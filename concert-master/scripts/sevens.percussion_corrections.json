@@ -1,0 +1,30 @@
+{
+ "_about": "Sevens Percussion chart corrections (by ear / by eye).",
+ "keys": [
+  {
+   "time": 138.6928,
+   "key": "D",
+   "why": "2:18: the bells' run F G A-flat B-flat C is D F J K J with no ghost key (user, Dec 10: 'if this is the only ghost note here, we should just do the DFJKJ run')."
+  },
+  {
+   "time": 138.8321,
+   "key": "F",
+   "why": "2:18: the bells' run F G A-flat B-flat C is D F J K J with no ghost key (user, Dec 10: 'if this is the only ghost note here, we should just do the DFJKJ run')."
+  },
+  {
+   "time": 138.9366,
+   "key": "J",
+   "why": "2:18: the bells' run F G A-flat B-flat C is D F J K J with no ghost key (user, Dec 10: 'if this is the only ghost note here, we should just do the DFJKJ run')."
+  },
+  {
+   "time": 139.0411,
+   "key": "K",
+   "why": "2:18: the bells' run F G A-flat B-flat C is D F J K J with no ghost key (user, Dec 10: 'if this is the only ghost note here, we should just do the DFJKJ run')."
+  },
+  {
+   "time": 139.1688,
+   "key": "J",
+   "why": "2:18: the bells' run F G A-flat B-flat C is D F J K J with no ghost key (user, Dec 10: 'if this is the only ghost note here, we should just do the DFJKJ run')."
+  }
+ ]
+}

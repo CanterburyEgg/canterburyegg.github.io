@@ -73,11 +73,16 @@ def run(ns):
         payload["section"] = os.environ["CM_SECTION"]
     elif os.environ.get("CM_SECTION"):
         payload["section"] = "percussion"
+        # (the Percussion chart follows the transcribed parts only: no taps from the recording's drum hits -- user, Dec
+        # 10, 3:30: the "quarter~ notes before and after" the fill aren't there -- and no ghost keys: "if this is the
+        # only ghost note here, we should just do the DFJKJ run")
+        payload["impacts"] = []
+        payload["ghostNotes"] = False
     if chord_notes:
         payload["chordNotes"] = chord_notes
     if chord_hits:
         payload["chordHits"] = chord_hits
-    if ns.get("ghost_notes") is False or ns.get("ghost_notes") == "runs":
+    if (ns.get("ghost_notes") is False or ns.get("ghost_notes") == "runs") and "ghostNotes" not in payload:
         payload["ghostNotes"] = ns["ghost_notes"]  # (corrections_no_ghosts)
     if ns.get("exact_score"):
         payload["exactScore"] = True  # (corrections_no_ghosts: a hand-made exact score that isn't MusicXML)
