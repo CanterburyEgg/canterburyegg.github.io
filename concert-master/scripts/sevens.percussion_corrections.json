@@ -66,6 +66,12 @@
    "drum": "BD",
    "beats_only": true,
    "why": "2:34-2:49 (m.96-103): the bass drum on the beats the timbales leave empty, on D (user, Dec 10: 'what happens if we only include the bass drum down beats when the timbale isn't on a down beat?'; all of its hits made 'the 4th sixteenth note beat ... impossible'); where it strikes with the timbales the chord stays J+K."
+  },
+  {
+   "measures": "128-129",
+   "drum": "BD",
+   "beats_only": true,
+   "why": "3:36-3:40 (m.128-129): the break's groove again, so the bass drum on the beats the timbales leave empty like m.96-103 (user, Dec 10: 'this is perfect. how does this translate to the end fill?')."
   }
  ]
 }
