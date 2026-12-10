@@ -1,16 +1,16 @@
 {
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
-    "sidecar_sha256": "b213ee7be35733bc31d3b029106055bb4d270b5608229c8e459e34a261fa1faa",
+    "sidecar_sha256": "57faee2dd692c52e5c43582224a7474a9c0cf2103b03a0521fca3b7d53793bef",
     "mode": "4k:more",
     "notes": [
       {
         "time": 0.4644,
-        "endTime": 0.4644,
-        "type": "tap",
-        "lane": 1,
-        "midi": 60,
-        "isPercussionSolo": true,
+        "endTime": 4.3082,
+        "type": "hold",
+        "lane": 0,
+        "midi": 48,
+        "isPercussionSolo": false,
         "isChordPartner": false
       },
       {
@@ -275,12 +275,12 @@
         "isChordPartner": false
       },
       {
-        "time": 30.0931,
-        "endTime": 30.0931,
-        "type": "tap",
-        "lane": 2,
-        "midi": 60,
-        "isPercussionSolo": true,
+        "time": 30.0961,
+        "endTime": 34.0414,
+        "type": "hold",
+        "lane": 0,
+        "midi": 48,
+        "isPercussionSolo": false,
         "isChordPartner": false
       },
       {
@@ -635,12 +635,12 @@
         "isChordPartner": false
       },
       {
-        "time": 49.1915,
-        "endTime": 49.1915,
-        "type": "tap",
-        "lane": 1,
-        "midi": 60,
-        "isPercussionSolo": true,
+        "time": 49.1972,
+        "endTime": 52.9656,
+        "type": "hold",
+        "lane": 2,
+        "midi": 41,
+        "isPercussionSolo": false,
         "isChordPartner": false
       },
       {
@@ -3893,12 +3893,57 @@
         "isChordPartner": false
       },
       {
-        "time": 146.4599,
-        "endTime": 146.4599,
+        "time": 145.313,
+        "endTime": 145.313,
         "type": "tap",
-        "lane": 2,
-        "midi": 60,
-        "isPercussionSolo": true,
+        "lane": 0,
+        "midi": 77,
+        "isPercussionSolo": false,
+        "isChordPartner": false
+      },
+      {
+        "time": 145.6007,
+        "endTime": 145.6007,
+        "type": "tap",
+        "lane": 0,
+        "midi": 77,
+        "isPercussionSolo": false,
+        "isChordPartner": false
+      },
+      {
+        "time": 145.8887,
+        "endTime": 145.8887,
+        "type": "tap",
+        "lane": 0,
+        "midi": 77,
+        "isPercussionSolo": false,
+        "isChordPartner": false
+      },
+      {
+        "time": 146.0326,
+        "endTime": 146.0326,
+        "type": "tap",
+        "lane": 1,
+        "midi": 77,
+        "isPercussionSolo": false,
+        "isChordPartner": false
+      },
+      {
+        "time": 146.1766,
+        "endTime": 146.1766,
+        "type": "tap",
+        "lane": 0,
+        "midi": 77,
+        "isPercussionSolo": false,
+        "isChordPartner": false
+      },
+      {
+        "time": 146.4645,
+        "endTime": 146.4645,
+        "type": "tap",
+        "lane": 0,
+        "midi": 77,
+        "isPercussionSolo": false,
         "isChordPartner": false
       },
       {
