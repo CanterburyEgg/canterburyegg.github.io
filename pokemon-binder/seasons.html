@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seasons · Illustration Cards</title>
+  <meta name="description" content="Pokémon TCG illustration cards grouped by the season their artwork depicts.">
+  <meta name="theme-color" content="#f3ece0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://tcgplayer-cdn.tcgplayer.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,50;1,9..144,300..600,50&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --tint: hsl(340 60% 88%); }
+    body[data-season="spring"] { --tint: hsl(340 65% 88%); }
+    body[data-season="summer"] { --tint: hsl(190 60% 84%); }
+    body[data-season="autumn"] { --tint: hsl(28 75% 84%); }
+    body[data-season="winter"] { --tint: hsl(210 45% 88%); }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(900px 600px at 50% -10%, color-mix(in oklab, var(--tint) 85%, transparent), transparent 70%);
+      transition: background .8s var(--ease-out);
+    }
+    .season-pills { display: flex; justify-content: center; margin: 4px 0 clamp(26px, 4vw, 44px); }
+    .season-pills .seg { grid-template-columns: repeat(4, 1fr); width: min(92vw, 460px); margin: 0; }
+    .season-pills .seg__thumb { width: calc(25% - 1.5px); }
+    .season-pills .seg[data-pos="1"] .seg__thumb { transform: translateX(100%); }
+    .season-pills .seg[data-pos="2"] .seg__thumb { transform: translateX(200%); }
+    .season-pills .seg[data-pos="3"] .seg__thumb { transform: translateX(300%); }
+    .season-pills .seg__opt { letter-spacing: .04em; font-size: .9rem; padding: 10px 0; }
+    .count { text-align: center; margin: -22px 0 28px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+
+    .gallery {
+      display: grid; gap: clamp(14px, 2vw, 24px);
+      grid-template-columns: repeat(auto-fill, minmax(min(46vw, 190px), 1fr));
+      max-width: 1320px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 48px) 96px;
+    }
+    .tile {
+      position: relative; aspect-ratio: 63 / 88; padding: 0; border: 0; border-radius: 4.6% / 3.3%;
+      overflow: hidden; background: hsl(40 20% 88%); cursor: pointer;
+      box-shadow: 0 2px 4px hsl(28 30% 20% / .14), 0 14px 26px -14px hsl(28 40% 20% / .4);
+      opacity: 0; transform: translateY(12px); animation: rise .7s var(--ease-out) forwards;
+      animation-delay: calc(var(--i) * 18ms);
+      transition: transform .5s var(--ease-spring), box-shadow .5s var(--ease-out);
+    }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .5s var(--ease-out); }
+    .tile img.is-ready { opacity: 1; }
+    .tile:hover, .tile:focus-visible { transform: translateY(-4px); box-shadow: 0 2px 4px hsl(28 30% 20% / .14), 0 22px 34px -14px hsl(28 40% 20% / .5); }
+    .tile:focus-visible { outline: 2px solid hsl(24 14% 13% / .7); outline-offset: 3px; }
+    .tile__n {
+      position: absolute; right: 7px; bottom: 7px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+      display: grid; place-items: center; font-size: .72rem; font-weight: 600; color: var(--ink);
+      background: hsl(44 50% 98% / .9); box-shadow: 0 2px 6px hsl(28 40% 20% / .3);
+    }
+
+    /* lightbox */
+    .lb { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
+      background: hsl(42 40% 94% / .82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      opacity: 0; transition: opacity .35s var(--ease-out); }
+    .lb[hidden] { display: none; }
+    .lb.is-open { opacity: 1; }
+    .lb__inner { display: grid; grid-template-columns: auto minmax(0, 340px); gap: clamp(20px, 4vw, 48px); align-items: center; max-width: 960px; }
+    .lb__card { width: min(78vw, calc((100dvh - 80px) * 63 / 88), 480px); aspect-ratio: 63 / 88; border-radius: 4.6% / 3.3%; overflow: hidden;
+      box-shadow: 0 30px 60px -22px hsl(28 40% 20% / .5); background: hsl(40 20% 88%); }
+    .lb__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lb__cue { margin: 0 0 14px; font-size: 1.05rem; font-style: italic; color: var(--ink-soft); font-variation-settings: "SOFT" 100; }
+    .prints { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .prints a { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline; padding: 10px 12px; border-radius: 10px;
+      text-decoration: none; color: var(--ink); background: hsl(0 0% 100% / .55); transition: background .25s; }
+    .prints a:hover { background: hsl(0 0% 100% / .9); }
+    .prints .lang { font-size: .68rem; font-weight: 600; letter-spacing: .12em; color: var(--ink-soft); }
+    .prints .set { font-size: .88rem; }
+    .prints .price { font-variant-numeric: tabular-nums; font-size: .95rem; }
+    @media (max-width: 720px) {
+      .lb__inner { grid-template-columns: 1fr; justify-items: center; }
+      .lb__card { width: min(70vw, calc((100dvh - 300px) * 63 / 88)); }
+      .lb__meta { width: min(92vw, 420px); }
+    }
+  </style>
+</head>
+<body data-season="spring">
+  <header class="masthead">
+    <h1 class="wordmark">Seasons</h1>
+    <span class="wordmark__dots" aria-hidden="true"><i></i><i></i></span>
+  </header>
+
+  <div class="season-pills">
+    <div class="seg" role="radiogroup" aria-label="Season" id="seasons">
+      <button type="button" class="seg__opt" role="radio" data-value="spring">Spring</button>
+      <button type="button" class="seg__opt" role="radio" data-value="summer">Summer</button>
+      <button type="button" class="seg__opt" role="radio" data-value="autumn">Autumn</button>
+      <button type="button" class="seg__opt" role="radio" data-value="winter">Winter</button>
+      <span class="seg__thumb" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="count" id="count"></p>
+
+  <main id="gallery" class="gallery" aria-live="polite"></main>
+
+  <div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Card details" hidden>
+    <div class="lb__inner">
+      <div class="lb__card"><img id="lb-img" alt=""></div>
+      <div class="lb__meta">
+        <p id="lb-cue" class="lb__cue"></p>
+        <ul id="lb-prints" class="prints"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="seasons-data.js"></script>
+  <script>
+  (() => {
+    const DATA = window.SEASONS || [];
+    const CDN = 'https://tcgplayer-cdn.tcgplayer.com/product/';
+    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const order = ['spring', 'summer', 'autumn', 'winter'];
+    const $ = id => document.getElementById(id);
+    const seg = $('seasons'), opts = [...seg.querySelectorAll('.seg__opt')];
+    const gallery = $('gallery'), lb = $('lb');
+    let season = (location.hash.slice(1) in { spring: 1, summer: 1, autumn: 1, winter: 1 }) ? location.hash.slice(1) : 'spring';
+
+    function render() {
+      document.body.dataset.season = season;
+      seg.dataset.pos = order.indexOf(season);
+      opts.forEach(b => b.setAttribute('aria-checked', String(b.dataset.value === season)));
+      const list = DATA.filter(a => a.season === season);
+      $('count').textContent = `${list.length} artworks`;
+      gallery.textContent = '';
+      list.forEach((a, i) => {
+        const t = document.createElement('button');
+        t.type = 'button'; t.className = 'tile'; t.style.setProperty('--i', i);
+        t.setAttribute('aria-label', `${a.prints[0].name}, ${a.cue}`);
+        const img = document.createElement('img');
+        img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+        img.src = `${CDN}${a.prints[0].id}_400w.jpg`;
+        img.addEventListener('load', () => img.classList.add('is-ready'), { once: true });
+        t.appendChild(img);
+        if (a.prints.length > 1) { const n = document.createElement('span'); n.className = 'tile__n'; n.textContent = a.prints.length; t.appendChild(n); }
+        t.addEventListener('click', () => open(a));
+        gallery.appendChild(t);
+      });
+      history.replaceState(null, '', `#${season}`);
+    }
+
+    function open(a) {
+      $('lb-img').src = `${CDN}${a.prints[0].id}_400w.jpg`;
+      const full = new Image(); full.onload = () => { $('lb-img').src = full.src; }; full.src = `${CDN}${a.prints[0].id}_in_1000x1000.jpg`;
+      $('lb-cue').textContent = a.cue;
+      const ul = $('lb-prints'); ul.textContent = '';
+      a.prints.forEach(p => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="https://www.tcgplayer.com/product/${p.id}" target="_blank" rel="noopener">
+          <span class="lang">${p.lang.toUpperCase()}</span><span class="set"></span><span class="price">${p.p == null ? '—' : money.format(p.p)}</span></a>`;
+        li.querySelector('.set').textContent = `${p.name.replace(/\s*-\s*[\w/ ]+$/, '')} · ${p.set.replace(/^[^:]+:\s*/, '')}`;
+        ul.appendChild(li);
+      });
+      lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-open'));
+    }
+    function close() { lb.classList.remove('is-open'); setTimeout(() => { lb.hidden = true; }, 300); }
+    lb.addEventListener('click', e => { if (!e.target.closest('.prints a')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+    opts.forEach(b => b.addEventListener('click', () => { season = b.dataset.value; render(); }));
+    render();
+  })();
+  </script>
+</body>
+</html>
