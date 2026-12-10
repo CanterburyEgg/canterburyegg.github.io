@@ -8,6 +8,7 @@ The full chart is the stored, approved one: audio/<recording stem>.cadenza.json.
 import bisect
 import json
 import os
+from pathlib import Path
 
 
 def _place(mo, warped, tm_pairs, full):
@@ -137,3 +138,14 @@ def run(ns):
             if abs(le0 - float(r[1])) > 1e-4:
                 w["pre_rhythm_e"], w["rhythm_end"] = le0, float(r[1])
     print(f"    -> section timing from the full chart: {same} shared notes, {beat} on its beats")
+    # (a section chart's key pins, <song>.<section>_restore.json 'pins' [audio time, lane], are matched on these final
+    # times: restore_pins runs before the notes move onto the full chart's clock, so its times don't line up yet)
+    sp = ns.get("score_path")
+    rp = Path(__file__).resolve().parents[1] / f"{sp.stem.lower()}_restore.json" if sp is not None else None
+    if rp is not None and rp.exists():
+        for t_pin, lane_pin in json.loads(rp.read_text(encoding="utf-8")).get("pins", []):
+            for r in mo:
+                if abs(float(r[0]) - float(t_pin)) < 0.03:
+                    while len(r) < 7:
+                        r.append(0)
+                    r[6] = 20 + int(lane_pin)

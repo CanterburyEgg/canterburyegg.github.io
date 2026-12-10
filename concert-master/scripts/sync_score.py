@@ -1438,7 +1438,13 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
             _run_after_pick(_tctx)
             os.environ["CM_SKIP"] = _skip_env
             _tune = _tctx.lead_notes
-            _from_parts, _runs = _sections.build_from_parts(section, sec_staves, _tune, _grid)
+            _ov = []
+            _cf = Path(__file__).resolve().parent / f"{score_path.stem.lower()}_corrections.json"
+            if _cf.exists():
+                for _o in json.loads(_cf.read_text(encoding="utf-8")).get("parts", []):
+                    _a, _, _b = str(_o["measures"]).partition("-")
+                    _ov.append((int(_a), int(_b or _a), _o["part"]))
+            _from_parts, _runs = _sections.build_from_parts(section, sec_staves, _tune, _grid, _ov)
             if _from_parts is not None:
                 lead_score_notes = _from_parts
                 for m0_, m1_, (p_, r_) in _runs:

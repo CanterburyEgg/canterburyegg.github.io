@@ -7,5 +7,12 @@
    "midi": 29,
    "why": "3:42: the low F on the 'and' under the closing figure's last note, held to the end of the phrase (the whole low section's long F, the string bass an octave down). User, Dec 9: 'this is missing the -and beat low note hold, which is key for this figure. It can be an add-on like we do in other pieces'."
   }
+ ],
+ "parts": [
+  {
+   "measures": "39-40",
+   "part": "Eb Contra Alto Clarinet",
+   "why": "0:54.9-0:56.6: the held B (bassoon, bass clarinet, contra-alto clarinet) rather than the bass line's B B-flat (tuba, string bass, Trombone 3, euphonium); user, Dec 9: 'I don't hear the Bb, I hear one held note starting on that first K. let's go with that (we can make that a song-specific correction since it's auditory)'."
+  }
  ]
 }

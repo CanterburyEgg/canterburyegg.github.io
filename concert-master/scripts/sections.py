@@ -441,7 +441,7 @@ def measure_role(notes, tune, tune_onsets):
     return "counter"
 
 
-def build_from_parts(section, sec_staves, tune_lead, grid):
+def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
     """Returns the section's lead notes (score seconds), or None for sections this doesn't handle."""
     if section == "percussion":
         return None, []
@@ -455,6 +455,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
         tune_by_m.append(({(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in tn}, {round(float(n["start"]) * 20) for n in tn}))
     # per part, per measure: notes and role
     info = {}
+    raw_info = {}  # (each part's own notes, before the misread fix below takes the majority's)
     for x in secs:
         for st in parts[x]:
             ns = sorted(st["notes"], key=lambda n: float(n["start"]))
@@ -464,6 +465,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                 seg = ns[bisect.bisect_left(starts, a):bisect.bisect_left(starts, b)]
                 per.append((seg, measure_role([n for n in seg if not n.get("is_grace")], *tune_by_m[j])))
             info[st["name"]] = per
+            raw_info[st["name"]] = [list(seg) for seg, _ in per]
 
     # (OMR slips: where parts double each other -- the same rhythm, mostly the same notes -- a part that disagrees
     # with the others takes the majority's notes in its own octave; user, Dec 9, Sevens 1:18: Flute 1's repeated F's
@@ -582,6 +584,16 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
         prev = None
         for j in range(M):
             playing = [p for p in bass if info[p][j][1] != "rest"]
+            # (the bass part being followed still holds its note into this bar, and the others only strike that same
+            # note again: it's still one held note -- Sevens Low Winds 0:17, the tuba's re-strike at the bar line)
+            if prev and info[prev][j - 1][0] and playing:
+                last = max(info[prev][j - 1][0], key=lambda n: float(n["end"]))
+                if float(last["end"]) > bounds[j][0] + 0.1 and all(
+                        [int(n["midi"]) % 12 for n in info[p][j][0] if not n.get("is_grace")] == [int(last["midi"]) % 12]
+                        for p in playing):
+                    choice[x][j] = (prev, "held")
+                    info[prev][j] = ([], "held")
+                    continue
             if not playing:
                 if choice[x][j][1] == "accomp":
                     choice[x][j] = (None, "rest")
@@ -590,12 +602,25 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             lo = min(med(p, j) for p in playing)
             # (the bass line: the line most of the playing bass instruments share, in any octave; else the lowest)
             def sig(p):
-                return tuple(sorted((round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in info[p][j][0] if not n.get("is_grace")))
+                # (a re-strike of the same note counts as one held note: a breath, or a tie the scan misread -- Sevens Low
+                # Winds 0:17, the tuba's and contra's B struck twice under the string bass's one; user, Dec 9: "why does
+                # this D double-hit?")
+                out, last = [], None
+                for n in sorted((n for n in info[p][j][0] if not n.get("is_grace")), key=lambda n: float(n["start"])):
+                    if last is not None and int(n["midi"]) == int(last["midi"]) and float(n["start"]) - float(last["end"]) < 0.08:
+                        last = n
+                        continue
+                    out.append((round(float(n["start"]) * 20), int(n["midi"]) % 12))
+                    last = n
+                return tuple(out)
             groups = {}
             for p in playing:
                 groups.setdefault(sig(p), []).append(p)
             line = max(groups.values(), key=lambda g: (len(g), -min(med(p, j) for p in g)))
-            pick = prev if prev in line else min(line, key=lambda p: med(p, j))
+            fewest = min(len(info[p][j][0]) for p in line)
+            clean = [p for p in line if len(info[p][j][0]) == fewest]
+            # (and of those, the one whose notes ring longest -- a held note across the bar line stays one note)
+            pick = prev if prev in clean else min(clean, key=lambda p: (med(p, j), -max(float(n["end"]) for n in info[p][j][0])))
             if info[pick][j][1] in ("held", "accomp"):
                 movers = [st["name"] for st in parts[x] if info[st["name"]][j][1] in ("counter", "melody")
                           and med(st["name"], j) <= lo + 12 and len(info[st["name"]][j][0]) >= 3]
@@ -897,9 +922,24 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             ns_ = [n for n in info[p][j][0] if not n.get("is_grace")]
             # (a lone pickup into the part's next bar counts too: Sevens Low Winds 0:33, the string bass alone a beat
             # ahead of everyone)
-            if playing == [p] and len(ns_) <= 2 and (j == 0 or info[p][j - 1][1] == "rest"):
+            # (but a note stepping straight into the part's next note is a pickup, and stays: Sevens Low Winds 0:12, the
+            # tenor sax's A-flat into its held B-flat; user, Dec 9: "I actually hear a pickup note to the F here")
+            nxt_n = next((n for jj in (j, j + 1) if jj < M for n in sorted(info[p][jj][0], key=lambda n: float(n["start"]))
+                          if not n.get("is_grace") and float(n["start"]) > float(ns_[-1]["start"]) + 0.01), None) if ns_ else None
+            pickup_step = nxt_n is not None and abs(float(nxt_n["start"]) - float(ns_[-1]["end"])) < 0.05 and \
+                0 < abs(int(nxt_n["midi"]) - int(ns_[-1]["midi"])) <= 2
+            if playing == [p] and len(ns_) <= 2 and not pickup_step and (j == 0 or info[p][j - 1][1] == "rest"):
                 choice[x][j] = (None, "rest")
                 lone_dropped.add((x, j))
+
+    # (by-ear part choices, <song>.<section>_corrections.json 'parts': [{measures: "a-b", part, why}] -- e.g. Sevens Low
+    # Winds m.39-40, the held B the user hears rather than the bass line's B B-flat)
+    for m0, m1, part in overrides or []:
+        if part in info:
+            for j in range(max(0, m0 - 1), min(M, m1)):
+                # (the part's own notes, as written: the misread fix may have given it the majority's)
+                info[part][j] = (raw_info[part][j], info[part][j][1])
+                choice[section][j] = (part, info[part][j][1])
 
     # 6. woodwinds down in the brass's octave, doubling what another chart already plays, note for note in the same
     # octave, can't be heard: Upper Winds takes a woodwind part with the line in another octave if there is one, else
