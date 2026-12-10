@@ -26,5 +26,25 @@
    "key": "J",
    "why": "2:18: the bells' run F G A-flat B-flat C is D F J K J with no ghost key (user, Dec 10: 'if this is the only ghost note here, we should just do the DFJKJ run')."
   }
+ ],
+ "line": [
+  {
+   "measures": "88-89",
+   "line": "cym",
+   "why": "2:21.5-2:25.5: the ride cymbal carries m.88-89 instead of the snare and bass drum figure underneath (user, Dec 10: 'I think I'm making an executive decision to cut this weird underlying bass drum / snare part in m.88 and m.89. Can we switch to the ride cymbal there for two measures? I want the snare part after that')."
+  },
+  {
+   "measures": "90",
+   "line": "p1",
+   "why": "m.90: back to the snare after the ride's two bars, the ride's pattern carrying on up to it (user, Dec 10: 'I want the snare part after that')."
+  }
+ ],
+ "add_hits": [
+  {
+   "measure": 90,
+   "sixteenth": 8,
+   "drum": "SD",
+   "why": "m.90 beat 3: the snare's roll is tied into beat 3 in the part, but the recording has a clear hit there (user, Dec 10: 'in m90, there's a tie, but the snare makes a clear and audible hit on beat 3 that I want to pick up')."
+  }
  ]
 }
