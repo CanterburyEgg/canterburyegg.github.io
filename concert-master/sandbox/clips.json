@@ -1,4 +1,5 @@
 [
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.f8c7e8a.cadenza.json","label":"Percussion 2:22-2:26 (m.88-89): last bass drum of each run dropped, DF J F J","start":142.0,"end":146.5,"issue":"left: DF J J DF build · right: now"},
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.368cc27.cadenza.json","label":"Percussion 2:32-2:50: drum break follows the timbales (ghost snare left out)","start":152.0,"end":170.0,"issue":"left: last build · right: now"},
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.368cc27.cadenza.json","label":"Percussion 3:27-3:41: no taps from the recording around the fill; 3:35 follows the timbales","start":207.0,"end":221.0,"issue":"left: last build · right: now"}
 ]
