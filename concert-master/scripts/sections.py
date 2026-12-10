@@ -55,6 +55,9 @@ def sections_for(staves: list[dict]) -> list[str]:
 # reader gives each drum note's staff position (steps above the bottom line); in standard drum notation the bass drum
 # sits in the bottom space, the snare in the third space, and cymbals on or above the top line.
 def drum_lane(pos: int | None) -> int:
+    """The key a drum sits on: bass drum D; the toms spread by pitch over the other three keys (low F, middle J, high
+    K); snare F; cymbals J (user, Dec 9: "toms should also be spread by pitch, on the three keys that the bass drums
+    aren't on")."""
     if pos is None:
         return 1
     if pos <= 2:
@@ -63,23 +66,43 @@ def drum_lane(pos: int | None) -> int:
         return 1  # snare: F
     if pos >= 8:
         return 2  # cymbals: J
-    return 3  # toms and auxiliary percussion: K
+    if pos <= 4:
+        return 1  # low tom: F
+    if pos == 6:
+        return 2  # middle tom: J
+    return 3  # high tom: K
+
+
+# Sticking: quick hits on one drum alternate hands, each finger with its partner on the other hand -- D with K, F with
+# J (user, Dec 9: "sticking happens between HANDS, and specifically fingers per hand. DK and FJ, since that feels the
+# most like alternating hits for drums")
+STICK_PARTNER = {0: 3, 3: 0, 1: 2, 2: 1}
+STICK_GAP = 0.2  # (hits on the same drum this close together are one run)
 
 
 def drum_staff(raw_staves: list[dict]) -> dict | None:
     """The unpitched drum parts as one staff for the Percussion chart's lead picker: each note keyed to its drum
-    (local_hint = key, a one-off pin) and given a stand-in pitch per key so the picker sees a line, not one note."""
+    (local_hint = key, a one-off pin) and given a stand-in pitch per key so the picker sees a line, not one note.
+    Quick runs on one drum alternate between the drum's key and its partner on the other hand (STICK_PARTNER)."""
     notes = []
     for st in raw_staves:
         if not st.get("is_drum") or "timp" in st["name"].lower():
             continue
         for n in st["notes"]:
-            lane = drum_lane(n.get("drum_pos"))
-            notes.append(dict(n, midi=60 + 3 * lane, local_hint=lane))
+            notes.append((n, drum_lane(n.get("drum_pos"))))
     if not notes:
         return None
-    notes.sort(key=lambda n: float(n["start"]))
-    return {"name": "Drums", "notes": notes}
+    notes.sort(key=lambda x: float(x[0]["start"]))
+    out = []
+    last = {}  # drum position -> (time of its last hit, key used)
+    for n, lane in notes:
+        pos = n.get("drum_pos")
+        prev = last.get(pos)
+        if prev is not None and float(n["start"]) - prev[0] < STICK_GAP:
+            lane = STICK_PARTNER[prev[1]] if prev[1] in STICK_PARTNER else lane
+        last[pos] = (float(n["start"]), lane)
+        out.append(dict(n, midi=60 + 3 * lane, local_hint=lane))
+    return {"name": "Drums", "notes": out}
 
 
 def percussion_lead(lead_staves, band_staves, grid):
