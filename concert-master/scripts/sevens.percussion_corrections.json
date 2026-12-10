@@ -59,5 +59,12 @@
    "keys": "DFJK",
    "why": "2:48.6-2:49.2 (m.103): the break's last four hits are one chord, all four keys -- bass drum, ride, snare and the timbales and toms all strike them together (user, Dec 10: 'the last four hits should all be the exact same chord ... It could even be all four notes, if all four are charted to instruments that play')."
   }
+ ],
+ "interject": [
+  {
+   "measures": "96-103",
+   "drum": "BD",
+   "why": "2:34-2:49 (m.96-103): the bass drum's 3+3+2 between the timbale hits, on D, as a try (user, Dec 10: 'can I try all of it and see?'); where it strikes with the timbales the chord stays J+K."
+  }
  ]
 }
