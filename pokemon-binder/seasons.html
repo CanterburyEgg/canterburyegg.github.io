@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Seasons · Illustration Cards</title>
+  <title>Seasons of Pokémon</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16V2A14 14 0 0 0 2 16z' fill='%23eaa2b4'/%3E%3Cpath d='M16 16V2a14 14 0 0 1 14 14z' fill='%237fb069'/%3E%3Cpath d='M16 16h14a14 14 0 0 1-14 14z' fill='%23d9822b'/%3E%3Cpath d='M16 16v14A14 14 0 0 1 2 16z' fill='%236f9fd0'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%2314110f'/%3E%3Ccircle cx='16' cy='16' r='4.6' fill='%23f2ebe0' stroke='%2314110f' stroke-width='2.4'/%3E%3C/svg%3E">
   <meta name="description" content="Pokémon TCG illustration cards grouped by the season their artwork depicts.">
   <meta name="theme-color" content="#f3ece0">
@@ -18,6 +18,15 @@
     body[data-season="summer"] { --tint: hsl(190 60% 84%); }
     body[data-season="autumn"] { --tint: hsl(28 75% 84%); }
     body[data-season="winter"] { --tint: hsl(210 45% 88%); }
+    .seasons-dots i, .seasons-dots i:first-child, .seasons-dots i:last-child { box-shadow: none; transition: box-shadow .4s ease, transform .4s ease; }
+    .seasons-dots i:nth-child(1) { background: #eaa2b4; }
+    .seasons-dots i:nth-child(2) { background: #7fb069; }
+    .seasons-dots i:nth-child(3) { background: #d9822b; }
+    .seasons-dots i:nth-child(4) { background: #6f9fd0; }
+    body[data-season="spring"] .seasons-dots i:nth-child(1) { box-shadow: 0 0 12px #eaa2b4; transform: scale(1.15); }
+    body[data-season="summer"] .seasons-dots i:nth-child(2) { box-shadow: 0 0 12px #7fb069; transform: scale(1.15); }
+    body[data-season="autumn"] .seasons-dots i:nth-child(3) { box-shadow: 0 0 12px #d9822b; transform: scale(1.15); }
+    body[data-season="winter"] .seasons-dots i:nth-child(4) { box-shadow: 0 0 12px #6f9fd0; transform: scale(1.15); }
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background: radial-gradient(900px 600px at 50% -10%, color-mix(in oklab, var(--tint) 85%, transparent), transparent 70%);
@@ -82,8 +91,8 @@
 </head>
 <body data-season="spring">
   <header class="masthead">
-    <h1 class="wordmark">Seasons</h1>
-    <span class="wordmark__dots" aria-hidden="true"><i></i><i></i></span>
+    <h1 class="wordmark">Seasons of Pokémon</h1>
+    <span class="wordmark__dots seasons-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </header>
 
   <div class="season-pills">
