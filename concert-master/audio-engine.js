@@ -5942,7 +5942,10 @@ function addEnsembleChordHits(notes, hits, lanes) {
       passageLane = host.lane;
       delete host.altRun;
     }
-    if (host.ghost || notes.some((x) => x.isChordPartner && Math.abs(x.time - host.time) < 0.03)) continue;
+    // (one partner per note -- except keys fixed by the chart itself, which can stack into a three- or four-key chord:
+    // Sevens' Percussion m.103, every drum striking the fill's last four hits together)
+    const forced = forcedLane !== undefined && forcedLane !== null;
+    if (host.ghost || notes.some((x) => x.isChordPartner && Math.abs(x.time - host.time) < 0.03 && (!forced || x.lane === forcedLane))) continue;
     const cands = [];
     // (any two keys can make a chord, D+F and J+K included; the partner sits on the side of its chord
     // tone (a tone below -> a key to the left), as close as the interval: a 3rd or 4th next door, wider further)

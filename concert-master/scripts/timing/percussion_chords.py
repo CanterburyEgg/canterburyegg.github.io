@@ -32,8 +32,8 @@ def run(ns):
             while len(r) < 9:
                 r.append(0)
             r[8] = 2
-        lane = w.get("chord_lane")
-        if lane is not None:
+        lanes = list(w.get("chord_lanes") or []) or ([w["chord_lane"]] if w.get("chord_lane") is not None else [])
+        for lane in lanes:
             m = int(r[2])
             hits.append([round(float(r[0]), 4), m + 7, m - 5, 0, None, int(lane)])
     ns["chord_hits"] = hits

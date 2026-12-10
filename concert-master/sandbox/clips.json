@@ -1,4 +1,4 @@
 [
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.06c9d0a.cadenza.json","label":"Percussion 2:32-2:50: drum break follows the timbales (ghost snare left out)","start":152.0,"end":170.0,"issue":"left: last build · right: now"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.06c9d0a.cadenza.json","label":"Percussion 3:27-3:41: no taps from the recording around the fill; 3:35 follows the timbales","start":207.0,"end":221.0,"issue":"left: last build · right: now"}
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.3b3fa8e.cadenza.json","label":"Percussion 2:32-2:50: drum break: the timbales alone, last four hits one D F J K chord","start":152.0,"end":170.0,"issue":"left: last build · right: now"},
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.3b3fa8e.cadenza.json","label":"Percussion 3:27-3:41: no taps from the recording around the fill; 3:35 follows the timbales","start":207.0,"end":221.0,"issue":"left: last build · right: now"}
 ]

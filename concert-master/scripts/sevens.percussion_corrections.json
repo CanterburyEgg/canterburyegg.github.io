@@ -46,5 +46,18 @@
    "drum": "SD",
    "why": "m.90 beat 3: the snare's roll is tied into beat 3 in the part, but the recording has a clear hit there (user, Dec 10: 'in m90, there's a tie, but the snare makes a clear and audible hit on beat 3 that I want to pick up')."
   }
+ ],
+ "chords": [
+  {
+   "measure": 103,
+   "sixteenths": [
+    8,
+    9.33,
+    10.67,
+    12
+   ],
+   "keys": "DFJK",
+   "why": "2:48.6-2:49.2 (m.103): the break's last four hits are one chord, all four keys -- bass drum, ride, snare and the timbales and toms all strike them together (user, Dec 10: 'the last four hits should all be the exact same chord ... It could even be all four notes, if all four are charted to instruments that play')."
+  }
  ]
 }
