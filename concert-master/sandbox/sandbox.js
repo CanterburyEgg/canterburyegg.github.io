@@ -177,6 +177,7 @@ async function currentChart(songId, rv, tryRules, src) {
     isChordPartner: Boolean(n.isChordPartner),
     isPercussionSolo: Boolean(n.isPercussionSolo),
     trill: n.trill || null,
+    roll: n.roll || null,
   }));
   state.charts.set(cacheKey, notes);
   return notes;
@@ -692,7 +693,29 @@ function drawHighway(canvas, notes, now, isActive) {
   ctx.fillRect(0, strikeY - 1.5, w, 3);
 
   for (const n of notes) {
-    if (n.endTime < now - LOOK_BEHIND || n.time > now + LOOK_AHEAD) continue;
+    if (Math.max(n.endTime, n.roll ? n.roll.end : 0) < now - LOOK_BEHIND || n.time > now + LOOK_AHEAD) continue;
+    if (n.roll) {
+      // roll: a band over both keys from the first hit to the roll's end, with faint beads alternating between them
+      const yE = yOf(n.roll.end);
+      const yS = yOf(n.time);
+      n.roll.lanes.forEach((rl, side) => {
+        const rx = laneX(rl) + laneWidth(rl) * 0.2;
+        const rw = laneWidth(rl) * 0.6;
+        ctx.fillStyle = 'hsla(44, 80%, 62%, 0.14)';
+        ctx.fillRect(rx, yE, rw, Math.max(0, yS - yE));
+        ctx.strokeStyle = 'hsla(44, 90%, 80%, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(rx + 0.5, yE, rw - 1, Math.max(0, yS - yE));
+        ctx.fillStyle = 'hsla(44, 82%, 74%, 0.42)';
+        for (let k = side; ; k += 2) {
+          const tb = n.time + (k + 1) / n.roll.rate;
+          if (tb > n.roll.end - 0.02) break;
+          ctx.beginPath();
+          ctx.roundRect(laneX(rl) + laneWidth(rl) * 0.31, yOf(tb) - 4, laneWidth(rl) * 0.38, 8, 4);
+          ctx.fill();
+        }
+      });
+    }
     if (isActive && n.hit && n.type !== 'hold') continue; // hit taps vanish
     const x = laneX(n.lane) + laneWidth(n.lane) * 0.12;
     const nw = laneWidth(n.lane) * 0.76;
