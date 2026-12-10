@@ -1,6 +1,4 @@
 [
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 0:00-0:12: the ride cymbal (concert parts)","start":0.0,"end":12.0,"issue":"left: from the fanfare score · right: from the concert parts"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 0:30-0:45: snare, bass drum, ride","start":30.0,"end":45.0,"issue":"left: from the fanfare score · right: from the concert parts"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 1:50-2:20: the mallets while the drums rest","start":110.0,"end":140.0,"issue":"left: from the fanfare score · right: from the concert parts"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 2:33-2:58: the percussion break (timbales, toms)","start":153.0,"end":178.0,"issue":"left: from the fanfare score · right: from the concert parts"}
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.7e8e71c.cadenza.json","label":"Percussion 0:15-0:24: snare pickup, then the bass drum + gong chord over the ride","start":15.0,"end":24.0,"issue":"left: your playthrough · right: now"},
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.7e8e71c.cadenza.json","label":"Percussion 0:26-0:45: the snare + bass drum roll, then the snare/bass drum groove","start":26.0,"end":45.0,"issue":"left: your playthrough · right: now"}
 ]
