@@ -1,4 +1,6 @@
 [
- {"song":"sevens","part":"upper-brass","baseSidecar":"sandbox/parts-base/sevens.upper-brass.5045e88.cadenza.json","label":"Upper Brass 1:42-1:51: call and answer (the trumpets' first G now a short hold)","start":102.0,"end":111.0,"issue":"left: your last playthrough · right: now"},
- {"song":"sevens","part":"upper-brass","baseSidecar":"sandbox/parts-base/sevens.upper-brass.5045e88.cadenza.json","label":"Upper Brass 3:25-3:44: the closing figures on their written rhythm","start":205.5,"end":224.5,"issue":"left: your last playthrough · right: now"}
+ {"song":"sevens","part":"low-winds","baseSidecar":"sandbox/parts-base/sevens.low-winds.ed11f88.cadenza.json","label":"Low Winds 0:10-0:15: the tenor sax's pickup into the held note","start":10.5,"end":15.0,"issue":"left: your last playthrough · right: now"},
+ {"song":"sevens","part":"low-winds","baseSidecar":"sandbox/parts-base/sevens.low-winds.ed11f88.cadenza.json","label":"Low Winds 0:15-0:20: one D hold (no double hit)","start":15.0,"end":20.0,"issue":"left: your last playthrough · right: now"},
+ {"song":"sevens","part":"low-winds","baseSidecar":"sandbox/parts-base/sevens.low-winds.ed11f88.cadenza.json","label":"Low Winds 0:53-0:58: the held B, then G-flat and C going down","start":53.0,"end":58.0,"issue":"left: your last playthrough · right: now"},
+ {"song":"sevens","part":"low-winds","baseSidecar":"sandbox/parts-base/sevens.low-winds.ed11f88.cadenza.json","label":"Low Winds 0:56-1:05: side effect, the string bass's long F without the repeated attacks","start":56.0,"end":65.0,"issue":"left: your last playthrough · right: now"}
 ]
