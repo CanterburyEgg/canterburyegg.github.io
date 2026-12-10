@@ -277,5 +277,91 @@
    "time": 273.07,
    "why": "4:33.1 oboe high D: score marks tr; user, Dec 8, confirmed by ear: 'trill'."
   }
+ ],
+ "keys": [
+  {
+   "time": 138.4025,
+   "key": "J",
+   "why": "2:18.4-2:19.8: keep J J K J F F F after the long run of repeated low F's (user, Dec 10: 'let's just pin it for now'). The repeated-notes change left those F's on D, so the leap up into this figure landed a key lower (F F J F D D D).",
+   "votes": true
+  },
+  {
+   "time": 138.7044,
+   "key": "J",
+   "why": "2:18.4-2:19.8: keep J J K J F F F after the long run of repeated low F's (user, Dec 10: 'let's just pin it for now'). The repeated-notes change left those F's on D, so the leap up into this figure landed a key lower (F F J F D D D).",
+   "votes": true
+  },
+  {
+   "time": 138.8669,
+   "key": "K",
+   "why": "2:18.4-2:19.8: keep J J K J F F F after the long run of repeated low F's (user, Dec 10: 'let's just pin it for now'). The repeated-notes change left those F's on D, so the leap up into this figure landed a key lower (F F J F D D D).",
+   "votes": true
+  },
+  {
+   "time": 139.0063,
+   "key": "J",
+   "why": "2:18.4-2:19.8: keep J J K J F F F after the long run of repeated low F's (user, Dec 10: 'let's just pin it for now'). The repeated-notes change left those F's on D, so the leap up into this figure landed a key lower (F F J F D D D).",
+   "votes": true
+  },
+  {
+   "time": 139.25,
+   "key": "F",
+   "why": "2:18.4-2:19.8: keep J J K J F F F after the long run of repeated low F's (user, Dec 10: 'let's just pin it for now'). The repeated-notes change left those F's on D, so the leap up into this figure landed a key lower (F F J F D D D).",
+   "votes": true
+  },
+  {
+   "time": 139.54,
+   "key": "F",
+   "why": "2:18.4-2:19.8: keep J J K J F F F after the long run of repeated low F's (user, Dec 10: 'let's just pin it for now'). The repeated-notes change left those F's on D, so the leap up into this figure landed a key lower (F F J F D D D).",
+   "votes": true
+  },
+  {
+   "time": 139.83,
+   "key": "F",
+   "why": "2:18.4-2:19.8: keep J J K J F F F after the long run of repeated low F's (user, Dec 10: 'let's just pin it for now'). The repeated-notes change left those F's on D, so the leap up into this figure landed a key lower (F F J F D D D).",
+   "votes": true
+  },
+  {
+   "time": 147.6325,
+   "key": "J",
+   "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
+   "votes": true
+  },
+  {
+   "time": 147.8647,
+   "key": "J",
+   "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
+   "votes": true
+  },
+  {
+   "time": 147.9808,
+   "key": "K",
+   "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
+   "votes": true
+  },
+  {
+   "time": 148.1898,
+   "key": "J",
+   "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
+   "votes": true
+  },
+  {
+   "time": 148.422,
+   "key": "F",
+   "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
+   "votes": true
+  },
+  {
+   "time": 148.747,
+   "key": "F",
+   "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
+   "votes": true
+  },
+  {
+   "time": 148.9792,
+   "key": "F",
+   "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
+   "votes": true
+  }
  ]
 }
