@@ -159,9 +159,19 @@ def percussion_lead(lead_staves, band_staves, grid):
         return out
 
     lead, report = [], []
+    prev_m = None
     for a, b in bounds:
         dr = in_bar(drums, a, b) or in_bar(timp, a, b)
         ml = in_bar(mallets, a, b)
+        # (one mallet instrument per bar, the one with the most notes -- the last bar's on a tie -- so the bells,
+        # xylophone and chimes don't pile up on each other: Sevens 2:10, "YIKES")
+        if ml:
+            cnt = {}
+            for n in ml:
+                cnt[n["staff"]] = cnt.get(n["staff"], 0) + 1
+            pick = max(cnt, key=lambda k: (cnt[k], k == prev_m))
+            ml = [n for n in ml if n["staff"] == pick]
+            prev_m = pick
         what = "drums" if dr else "rest"
         if not dr and ml:
             notes, what = ml, "mallets (drums resting)"

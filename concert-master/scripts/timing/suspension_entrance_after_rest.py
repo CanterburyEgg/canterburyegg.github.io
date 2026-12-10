@@ -172,6 +172,7 @@ def run(ns):
                     "local_hint": n.get("local_hint"),
                     "local_hint_votes": bool(n.get("local_hint_votes", False)),
                     "chord_lane": n.get("chord_lane"),  # (percussion: a second drum struck with this one, its key)
+                    "roll_lane": n.get("roll_lane"),  # (percussion: a roll's other key)
                     "score_start": float(n.get("score_start", n["start"])),
                 }
             )

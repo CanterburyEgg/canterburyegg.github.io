@@ -841,6 +841,10 @@ function onLayoutClock(features, build) {
     n.endTime = Math.max(t0, t1);
     if (n.duration !== undefined) n.duration = n.endTime - n.time;
     if (n.trill && Number.isFinite(n.trill.start)) n.trill.start = toB(n.trill.start);
+    if (n.roll) {
+      n.roll.start = toB(n.roll.start);
+      n.roll.end = toB(n.roll.end);
+    }
     if (Number.isFinite(n.trillStart)) n.trillStart = toB(n.trillStart);
   }
   chart.notes.sort((a, b) => a.time - b.time);
@@ -1135,6 +1139,9 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
       partEntry: rawMel[i].length > 7 && rawMel[i][7] === 1, // the lead moves to a new part here (score)
       wantTrill: isDense && rawMel[i].length > 9 && rawMel[i][9] === 1, // (10th field: a trill; Hard only, Easy holds it)
       trillStart: rawMel[i].length > 10 && rawMel[i][10] > tStart ? rawMel[i][10] : null, // (11th: a later trill start)
+      // (12th field: a roll -- 1 + the other hand's key; both keys alternate through the note's length; Hard only)
+      wantRoll: isDense && rawMel[i].length > 11 && rawMel[i][11] > 0 ? rawMel[i][11] - 1 : null,
+      rollEnd: tEnd,
       unpinnedLane,
       edgeReset,
       hit: false,
@@ -1238,6 +1245,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
   if (isDense) addCounterLine(notes, features.counterNotes || [], lanes);
   fixGraceKeys(notes, lanes);
   setupTrills(notes, lanes);
+  setupRolls(notes, lanes);
 
   // Add Demucs drum/bass stem impacts -> Percussion-Solo Handoff (F/J)
   let lastPercSolo = -10;
@@ -1933,6 +1941,33 @@ function fixGraceKeys(notes, lanes) {
 // should reconfigure so that note lands on a different key").
 export const TRILL_DELAY = 0.15; // (the tr sits halfway, 0.075s after the note and 0.075s before the band)
 export const TRILL_RATE = 6;
+
+// Rolls (Hard): two keys, one per hand, mashed back and forth through a drum roll -- both keys get the trill's
+// translucent band (user, Dec 9: "a 'roll' function ... like a trill, on two notes (not necessarily adjoining, but one
+// per hand), but BOTH sides get the trill translucent bar"). The first hit is a note; each tap on either key after it,
+// up to ROLL_RATE per second of the roll, scores like a trill tap.
+export const ROLL_RATE = 8;
+
+function setupRolls(notes, lanes) {
+  for (const n of notes) {
+    if (n.wantRoll === null || n.wantRoll === undefined || n.isChordPartner || n.lane < 0 || n.lane >= lanes) continue;
+    const other = Math.max(0, Math.min(lanes - 1, n.wantRoll));
+    if (other === n.lane) continue;
+    const end = Math.max(n.endTime, n.rollEnd || n.time);
+    const target = Math.floor((end - n.time) * ROLL_RATE);
+    if (target < 2) continue;
+    n.roll = { lanes: [n.lane, other], start: n.time, end, rate: ROLL_RATE, target };
+    // (a tap, not a hold: nothing is held down through a roll; its partner chord, if any, goes)
+    n.type = 'tap';
+    n.endTime = n.time;
+    n.duration = 0;
+  }
+  const rolls = notes.filter((n) => n.roll);
+  for (let i = notes.length - 1; i >= 0; i--) {
+    const x = notes[i];
+    if (x.isChordPartner && rolls.some((r) => Math.abs(r.time - x.time) < 0.03)) notes.splice(i, 1);
+  }
+}
 
 function setupTrills(notes, lanes) {
   const lead = notes.filter((n) => !n.isChordPartner && n.lane >= 0 && n.lane < lanes);
@@ -6091,6 +6126,8 @@ function addEnsembleChordHits(notes, hits, lanes) {
  *  - A long run (>= 6 strikes without a 0.5s break) or a chain of fast strikes (>= 2 gaps under 145ms) is drum-like:
  *    it rocks between two neighbouring keys so it never turns into a jackhammer.
  */
+const MACHINE_GUN_GAP = 0.3;
+
 function normalizeRepeatedPitchRuns(prim, lanes) {
   const n = prim.length;
   let s = 0;
@@ -6103,7 +6140,13 @@ function normalizeRepeatedPitchRuns(prim, lanes) {
       for (let k = s + 1; k <= e; k++) if (prim[k].time - prim[k - 1].time < 0.145) fastGaps++;
       const base = prim[s].lane;
       // (a "da, da-da-da" of four strikes stays on one key even when quick, e.g. Arabesque 2:02 F FFF)
-      if (len >= 6 || fastGaps >= 3) {
+      // (a long run only alternates when it's genuinely quick -- the start of Ride; quarter-note repeats stay on one
+      // key: user, Dec 9, Sevens 1:53 xylophone, "here they're like quarter notes, so I don't mind repeating them")
+      const gaps = [];
+      for (let k = s + 1; k <= e; k++) gaps.push(prim[k].time - prim[k - 1].time);
+      gaps.sort((a, b) => a - b);
+      const medGap = gaps.length ? gaps[gaps.length >> 1] : 1;
+      if ((len >= 6 && medGap < MACHINE_GUN_GAP) || fastGaps >= 3) {
         const partner = base >= lanes / 2 ? base - 1 : base + 1;
         for (let k = s; k <= e; k++) {
           prim[k].lane = (k - s) % 2 === 0 ? base : partner;

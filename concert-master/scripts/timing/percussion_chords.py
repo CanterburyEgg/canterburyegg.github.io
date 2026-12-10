@@ -13,11 +13,23 @@ def run(ns):
     if not isinstance(mo, list) or not isinstance(warped, list) or len(mo) != len(warped):
         return
     hits = []
+    n_rolls = 0
     for r, w in zip(mo, warped):
+        # (a roll: its other key rides in the 12th field, 1 + key; the note keeps its length -- audio-engine setupRolls)
+        rl = w.get("roll_lane")
+        if rl is not None:
+            while len(r) < 11:
+                r.append(0)
+            if len(r) == 11:
+                r.append(int(rl) + 1)
+            else:
+                r[11] = int(rl) + 1
+            n_rolls += 1
+            continue
         lane = w.get("chord_lane")
         if lane is not None:
             m = int(r[2])
             hits.append([round(float(r[0]), 4), m + 7, m - 5, 0, None, int(lane)])
     ns["chord_hits"] = hits
-    if hits:
-        print(f"    -> percussion chords: {len(hits)}")
+    if hits or n_rolls:
+        print(f"    -> percussion chords: {len(hits)}, rolls: {n_rolls}")

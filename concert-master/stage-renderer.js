@@ -512,6 +512,13 @@ export class StageRenderer {
       visible.push(n);
     }
 
+    // 0. Rolls: both keys' bands, drawn while the roll lasts (the head is a plain note, gone once hit)
+    for (let i = 0; i < notes.length; i++) {
+      const n = notes[i];
+      if (n.time > maxVisibleTime) break;
+      if (n.roll && n.roll.end >= minVisibleTime) this._drawRoll(ctx, n, songTime, approachTime, totalLanes, curveState);
+    }
+
     // 1. Draw Hold Ribbon Tails first (subdivided along the 3D rollercoaster curve!)
     for (let i = visible.length - 1; i >= 0; i--) {
       const n = visible[i];
@@ -701,6 +708,61 @@ export class StageRenderer {
       ctx.fillStyle = `hsla(45, 100%, 92%, ${alpha * fade(zs)})`;
       ctx.fillText('tr', p.x, p.y);
     }
+    ctx.restore();
+  }
+
+  // Roll (n.roll = { lanes: [a, b], start, end, rate }): a drum roll mashed on two keys, one per hand -- the trill's soft
+  // band over BOTH lanes from the first hit to the roll's end, with faint beads alternating between them (guides, not
+  // notes to hit). User, Dec 9: "BOTH sides get the trill translucent bar".
+  _drawRoll(ctx, n, songTime, approachTime, totalLanes, curveState) {
+    const { lanes, start, end, rate } = n.roll;
+    const alpha = n.missed ? 0.3 : 1;
+    const zOf = (t) => (t - songTime) / approachTime;
+    const fade = (z) => Math.min(1, (1.03 - z) * 3.2);
+    const z0 = Math.max(-0.08, zOf(start));
+    const z1 = Math.min(1, zOf(end));
+    ctx.save();
+    lanes.forEach((lane, side) => {
+      const tb = this._laneBoundsU(lane, totalLanes);
+      const hue = this._isLeftLane(lane, totalLanes) ? 198 : 41;
+      if (z1 > z0) {
+        const segs = Math.max(4, Math.ceil((z1 - z0) * 20));
+        const edge = (u) => {
+          const pts = [];
+          for (let k = 0; k <= segs; k++) pts.push(this._project(u, z0 + ((z1 - z0) * k) / segs, curveState));
+          return pts;
+        };
+        const L = edge(tb.left + tb.width * 0.2);
+        const R = edge(tb.right - tb.width * 0.2);
+        ctx.fillStyle = `hsla(${hue}, 80%, 62%, ${alpha * 0.17})`;
+        ctx.beginPath();
+        L.forEach((p, k) => (k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        for (let k = R.length - 1; k >= 0; k--) ctx.lineTo(R[k].x, R[k].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = `hsla(${hue}, 90%, 80%, ${alpha * 0.55})`;
+        ctx.lineWidth = 1.4;
+        for (const e of [L, R]) {
+          ctx.beginPath();
+          e.forEach((p, k) => (k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+          ctx.stroke();
+        }
+      }
+      for (let k = side; ; k += 2) {
+        const t = start + (k + 1) / rate;
+        if (t > end - 0.02) break;
+        const z = zOf(t);
+        if (z < -0.08 || z > 1) continue;
+        const pad = tb.width * 0.31;
+        const pL = this._project(tb.left + pad, z, curveState);
+        const pR = this._project(tb.right - pad, z, curveState);
+        const w = Math.max(3, pR.x - pL.x);
+        const h = Math.max(2.5, 9 * pL.scale);
+        ctx.fillStyle = `hsla(${hue}, 82%, 74%, ${0.42 * alpha * fade(z)})`;
+        this._roundRect(ctx, pL.x, pL.y - h * 0.5, w, h, Math.min(4, h * 0.5));
+        ctx.fill();
+      }
+    });
     ctx.restore();
   }
 

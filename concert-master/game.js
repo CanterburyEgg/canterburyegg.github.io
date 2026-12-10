@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm325';
-import { StageRenderer } from './stage-renderer.js?v=cm325';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm325';
+} from './audio-engine.js?v=cm326';
+import { StageRenderer } from './stage-renderer.js?v=cm326';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm326';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -135,6 +135,7 @@ class ConcertMasterApp {
       base += NOTE_POINTS;
       if (n.type === 'hold') base += HOLD_POINTS_PER_SEC * Math.max(0, n.endTime - n.time);
       if (n.trill) base += NOTE_POINTS * n.trill.target; // (a trill's target taps, at x1)
+      if (n.roll) base += NOTE_POINTS * n.roll.target; // (a roll's target taps, at x1)
     }
     return Math.max(1, base);
   }
@@ -1329,6 +1330,17 @@ class ConcertMasterApp {
       for (let i = Math.max(0, this.scanCursor - 25); i < notes.length; i++) {
         const n = notes[i];
         if (n.time > judgedTime) break;
+        // a roll's keys after its first hit: each tap on either key (up to the target) scores like a trill tap, never
+        // breaks or builds the streak (user, Dec 9: a roll is "like a trill, on two notes ... one per hand")
+        if (n.roll && n.hit && n.roll.lanes.includes(lane) && judgedTime <= n.roll.end + 0.05) {
+          if ((n.rollTaps || 0) < n.roll.target) {
+            n.rollTaps = (n.rollTaps || 0) + 1;
+            this.stats.score += NOTE_POINTS * this._multiplier();
+            this._updateHudStats();
+            this.stage.triggerHitEffect({ lane, totalLanes: this.activeChart.mode.lanes, judgment: 'perfect' });
+          }
+          return;
+        }
         if (!n.trill || n.trill.lane !== lane || judgedTime > n.endTime + 0.05) continue;
         if (n.holding && judgedTime >= n.trill.start - 0.03 && (n.trillTaps || 0) < n.trill.target) {
           n.trillTaps = (n.trillTaps || 0) + 1;
