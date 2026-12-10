@@ -584,9 +584,10 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
         prev = None
         for j in range(M):
             playing = [p for p in bass if info[p][j][1] != "rest"]
-            # (the bass part being followed still holds its note into this bar, and the others only strike that same
-            # note again: it's still one held note -- Sevens Low Winds 0:17, the tuba's re-strike at the bar line)
-            if prev and info[prev][j - 1][0] and playing:
+            # (the bass part being followed still holds its note into this bar, with no new note of its own, and the
+            # others only strike that same note again: it's still one held note -- Sevens Low Winds 0:17, the tuba's
+            # re-strike at the bar line; a re-strike the part itself writes stays, 0:58)
+            if prev and info[prev][j - 1][0] and playing and info[prev][j][1] == "rest":
                 last = max(info[prev][j - 1][0], key=lambda n: float(n["end"]))
                 if float(last["end"]) > bounds[j][0] + 0.1 and all(
                         [int(n["midi"]) % 12 for n in info[p][j][0] if not n.get("is_grace")] == [int(last["midi"]) % 12]
@@ -937,8 +938,15 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
     for m0, m1, part in overrides or []:
         if part in info:
             for j in range(max(0, m0 - 1), min(M, m1)):
+                p0 = choice[section][j][0]
                 # (the part's own notes, as written: the misread fix may have given it the majority's)
-                info[part][j] = (raw_info[part][j], info[part][j][1])
+                own = list(raw_info[part][j])
+                # (and the line it replaces comes back once the chosen part's notes end in the last bar -- Sevens Low
+                # Winds m.40: the held B, then the bass line's F pickup at 0:57 is still the bass line's)
+                if j == min(M, m1) - 1 and p0 and p0 != part and own:
+                    t_end = max(float(n["end"]) for n in own)
+                    own += [n for n in info[p0][j][0] if float(n["start"]) >= t_end - 0.02]
+                info[part][j] = (own, info[part][j][1])
                 choice[section][j] = (part, info[part][j][1])
 
     # 6. woodwinds down in the brass's octave, doubling what another chart already plays, note for note in the same
