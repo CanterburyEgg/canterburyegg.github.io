@@ -566,6 +566,44 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                         r = info[p0][k][1]
                         choice[x][k] = (p0, "melody" if choice[x][j - 1][1] == "melody" and choice[x][j + width][1] == "melody" else r)
 
+    # (Low Winds follows the bass line: the lowest line its bass instruments play -- usually just bass, sometimes a
+    # real low figure; a held bass note gives way to a moving low figure; where the bass instruments rest, an
+    # accompaniment (a pedal, off-beat chords) rests with them. User, Dec 9, Sevens Low Winds: "Follow the bass line by
+    # default: seems good. I want to make sure we really capture the coolest thing the bass line is doing, which is
+    # USUALLY just playing bass but sometimes a real low figure" / 3:32 "BOY can I not hear that part myself")
+    BASS_WORDS = ("tuba", "string bass", "contra", "trombone 3", "baritone sax")
+    if "low-winds" in secs:
+        x = "low-winds"
+        bass = [st["name"] for st in parts[x] if any(w in st["name"].lower() for w in BASS_WORDS)]
+
+        def med(p, j):
+            ms = sorted(int(n["midi"]) for n in info[p][j][0] if not n.get("is_grace"))
+            return ms[len(ms) // 2] if ms else 999
+        prev = None
+        for j in range(M):
+            playing = [p for p in bass if info[p][j][1] != "rest"]
+            if not playing:
+                if choice[x][j][1] == "accomp":
+                    choice[x][j] = (None, "rest")
+                prev = None
+                continue
+            lo = min(med(p, j) for p in playing)
+            # (the bass line: the line most of the playing bass instruments share, in any octave; else the lowest)
+            def sig(p):
+                return tuple(sorted((round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in info[p][j][0] if not n.get("is_grace")))
+            groups = {}
+            for p in playing:
+                groups.setdefault(sig(p), []).append(p)
+            line = max(groups.values(), key=lambda g: (len(g), -min(med(p, j) for p in g)))
+            pick = prev if prev in line else min(line, key=lambda p: med(p, j))
+            if info[pick][j][1] in ("held", "accomp"):
+                movers = [st["name"] for st in parts[x] if info[st["name"]][j][1] in ("counter", "melody")
+                          and med(st["name"], j) <= lo + 12 and len(info[st["name"]][j][0]) >= 3]
+                if movers:
+                    pick = min(movers, key=lambda p: med(p, j))
+            choice[x][j] = (pick, info[pick][j][1])
+            prev = pick
+
     import os as _os
     _dbg = _os.environ.get("CM_SECTION_DEBUG")
 
@@ -733,6 +771,8 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
             nxt = info[p][j + 1]
             if nxt[1] == "rest" or choice[x][j + 1][0] == p:
                 continue
+            if x == "low-winds" and choice[x][j + 1][0] and any(w in choice[x][j + 1][0].lower() for w in BASS_WORDS):
+                continue  # (the bass line coming in wins: Sevens Low Winds 1:52, the low figure after the tenor's rip)
             seg = [n for n in nxt[0] if not n.get("is_grace")]
             ends_held = seg and float(seg[-1]["end"]) - float(seg[-1]["start"]) >= 0.4
             rests_after = j + 2 >= M or info[p][j + 2][1] == "rest"
@@ -839,6 +879,28 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
                 choice[x][j] = (pick, "counter")
 
     dump("s5")
+    lone_dropped = set()
+    # (Low Winds only for now: Upper Winds and Upper Brass were approved with their lone held notes -- Sevens Upper
+    # Brass 0:28 / 1:23 -- and are locked)
+    LONE_SECTIONS = ("low-winds",)
+    # 7. a lone note: one part plays one or two notes in a bar that the rest of its section rests through, with rests
+    # either side -- dropped (the scan's misreads and cue notes; user, Dec 9, Sevens Low Winds 0:22 / 0:33: "I'd much
+    # rather patch them IN then OUT, especially since there's real margin for error on the reader")
+    for x in secs:
+        if x not in LONE_SECTIONS:
+            continue
+        for j in range(M):
+            p = choice[x][j][0]
+            if not p:
+                continue
+            playing = [st["name"] for st in parts[x] if info[st["name"]][j][1] != "rest"]
+            ns_ = [n for n in info[p][j][0] if not n.get("is_grace")]
+            # (a lone pickup into the part's next bar counts too: Sevens Low Winds 0:33, the string bass alone a beat
+            # ahead of everyone)
+            if playing == [p] and len(ns_) <= 2 and (j == 0 or info[p][j - 1][1] == "rest"):
+                choice[x][j] = (None, "rest")
+                lone_dropped.add((x, j))
+
     # 6. woodwinds down in the brass's octave, doubling what another chart already plays, note for note in the same
     # octave, can't be heard: Upper Winds takes a woodwind part with the line in another octave if there is one, else
     # drops out -- user, Dec 9, Sevens 1:40: the clarinets and altos double the horns' lick at F4, "drop out if the
@@ -902,6 +964,8 @@ def build_from_parts(section, sec_staves, tune_lead, grid):
         b, a = choice[x][j][0], choice[x][j - 1][0]
         if not b or b == a or not info[b][j][0]:
             return []
+        if (x, j - 1) in lone_dropped:
+            return []  # (a lone note dropped as a likely misread doesn't come back as a pickup)
         first = min(float(n["start"]) for n in info[b][j][0])
         ns = sorted((n for n in info[b][j - 1][0]), key=lambda n: float(n["start"]))
         run = []
