@@ -6,6 +6,5 @@
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 2:10: one mallet instrument per bar","start":128.0,"end":135.0,"issue":"left: your playthrough · right: now"},
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 2:30: ride 8ths, then the timbales + timpani","start":148.0,"end":155.0,"issue":"left: your playthrough · right: now"},
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 3:15: the timpani's running figure leads, bass drum chords on D","start":193.0,"end":200.0,"issue":"left: your playthrough · right: now"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 3:36: snare 16ths keep the note (J F), bass drum is the chord","start":214.0,"end":222.0,"issue":"left: your playthrough · right: now"},
- {"song":"mars","label":"Mars 2:21.5: one note moves from F to D (same repeated-notes change)","start":138.0,"end":145.0,"issue":"left: locked chart · right: now","keysOnly":true}
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 3:36: snare 16ths keep the note (J F), bass drum is the chord","start":214.0,"end":222.0,"issue":"left: your playthrough · right: now"}
 ]

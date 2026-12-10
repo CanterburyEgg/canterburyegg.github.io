@@ -1,7 +1,7 @@
 {
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
-    "sidecar_sha256": "ce2eb4370d37e7882bf8512a630127a8abb274caed0077ff4a6bd01de9cec8b5",
+    "sidecar_sha256": "b213ee7be35733bc31d3b029106055bb4d270b5608229c8e459e34a261fa1faa",
     "mode": "4k:more",
     "notes": [
       {
@@ -50432,7 +50432,7 @@
         "time": 141.4604,
         "endTime": 141.4604,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
