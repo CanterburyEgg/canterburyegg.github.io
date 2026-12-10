@@ -1446,9 +1446,16 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
                     _ov.append((int(_a), int(_b or _a), _o["part"]))
             _from_parts, _runs = _sections.build_from_parts(section, sec_staves, _tune, _grid, _ov)
             if section == "percussion":
-                # (the rhythm section with the occasional bells lick: sections.percussion_lead)
+                # (the rhythm section with the occasional bells lick: sections.percussion_lead; from the concert parts
+                # where they've been transcribed, scores/<song>.concert_percussion.json -- Sevens: the fanfare score's
+                # percussion staff isn't what the recording plays; user, Dec 9: "are you charting this from the separated
+                # parts, or from the fanfare band chart?")
+                _pp = full_score_path.with_name(f"{full_score_path.stem}.concert_percussion.json")
+                _pstaves = json.loads(_pp.read_text(encoding="utf-8"))["staves"] if _pp.exists() else lead_staves
+                if _pp.exists():
+                    print(f"    -> percussion from {_pp.name}: {', '.join(st['name'] for st in _pstaves)}")
                 _from_parts, _rep = _sections.percussion_lead(
-                    lead_staves, [st for st in sec_staves if _sections.section_of(st["name"]) != "percussion"], _grid)
+                    _pstaves, [st for st in sec_staves if _sections.section_of(st["name"]) != "percussion"], _grid)
                 _runs = []
                 for _j, _w in enumerate(_rep):
                     if _runs and _runs[-1][2][1] == _w:

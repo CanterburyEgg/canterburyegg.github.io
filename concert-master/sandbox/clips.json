@@ -1,5 +1,6 @@
 [
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.b721349.cadenza.json","label":"Percussion 0:00-0:12: the opening tom figures with sticking","start":0.0,"end":12.0,"issue":"left: all toms on K · right: toms by pitch, quick runs alternate D/K and F/J"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.b721349.cadenza.json","label":"Percussion 0:30-0:45: the full band groove","start":30.0,"end":45.0,"issue":"left: all toms on K · right: toms by pitch, sticking"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.b721349.cadenza.json","label":"Percussion 2:33-2:58: the percussion break","start":153.0,"end":178.0,"issue":"left: all toms on K · right: toms by pitch, sticking"}
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 0:00-0:12: the ride cymbal (concert parts)","start":0.0,"end":12.0,"issue":"left: from the fanfare score · right: from the concert parts"},
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 0:30-0:45: snare, bass drum, ride","start":30.0,"end":45.0,"issue":"left: from the fanfare score · right: from the concert parts"},
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 1:50-2:20: the mallets while the drums rest","start":110.0,"end":140.0,"issue":"left: from the fanfare score · right: from the concert parts"},
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.8eebf05.cadenza.json","label":"Percussion 2:33-2:58: the percussion break (timbales, toms)","start":153.0,"end":178.0,"issue":"left: from the fanfare score · right: from the concert parts"}
 ]
