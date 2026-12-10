@@ -93,15 +93,24 @@ def drum_staff(raw_staves: list[dict]) -> dict | None:
     if not notes:
         return None
     notes.sort(key=lambda x: float(x[0]["start"]))
-    out = []
-    last = {}  # drum position -> (time of its last hit, key used)
-    for n, lane in notes:
-        pos = n.get("drum_pos")
-        prev = last.get(pos)
-        if prev is not None and float(n["start"]) - prev[0] < STICK_GAP:
-            lane = STICK_PARTNER[prev[1]] if prev[1] in STICK_PARTNER else lane
-        last[pos] = (float(n["start"]), lane)
-        out.append(dict(n, midi=60 + 3 * lane, local_hint=lane))
+    lanes = [lane for _, lane in notes]
+    # (a quick run lands on the drum's own key; the notes leading into it alternate hands backwards from there, so a
+    # sixteenth into the downbeat is the one that switches -- user, Dec 9, Sevens' ride, "8 8 8 8 8 16")
+    by_pos = {}
+    for i, (n, _) in enumerate(notes):
+        by_pos.setdefault(n.get("drum_pos"), []).append(i)
+    for idx in by_pos.values():
+        run = [idx[0]]
+        for a, b in zip(idx, idx[1:] + [None]):
+            if b is not None and float(notes[b][0]["start"]) - float(notes[a][0]["start"]) < STICK_GAP:
+                run.append(b)
+                continue
+            if len(run) > 1:
+                for back, i in enumerate(reversed(run)):
+                    if back % 2 and notes[i][1] in STICK_PARTNER:
+                        lanes[i] = STICK_PARTNER[notes[i][1]]
+            run = [b] if b is not None else []
+    out = [dict(n, midi=60 + 3 * lane, local_hint=lane) for (n, _), lane in zip(notes, lanes)]
     return {"name": "Drums", "notes": out}
 
 
