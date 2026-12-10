@@ -1445,6 +1445,16 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
                     _a, _, _b = str(_o["measures"]).partition("-")
                     _ov.append((int(_a), int(_b or _a), _o["part"]))
             _from_parts, _runs = _sections.build_from_parts(section, sec_staves, _tune, _grid, _ov)
+            if section == "percussion":
+                # (the rhythm section with the occasional bells lick: sections.percussion_lead)
+                _from_parts, _rep = _sections.percussion_lead(
+                    lead_staves, [st for st in sec_staves if _sections.section_of(st["name"]) != "percussion"], _grid)
+                _runs = []
+                for _j, _w in enumerate(_rep):
+                    if _runs and _runs[-1][2][1] == _w:
+                        _runs[-1][1] = _j + 1
+                    else:
+                        _runs.append([_j + 1, _j + 1, (None, _w)])
             if _from_parts is not None:
                 lead_score_notes = _from_parts
                 for m0_, m1_, (p_, r_) in _runs:

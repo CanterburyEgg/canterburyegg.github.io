@@ -82,6 +82,75 @@ def drum_staff(raw_staves: list[dict]) -> dict | None:
     return {"name": "Drums", "notes": notes}
 
 
+def percussion_lead(lead_staves, band_staves, grid):
+    """The Percussion chart is the rhythm section with the occasional bells lick (user, Dec 9: "HEAVILY favor drums",
+    "I want you to mostly feel like the rhythm section, with occasional bells licks"; "Timpani counts as drums";
+    "Mallets can play whatever they have as long as the drums are resting"). Bar by bar:
+      - the drums (the drum kit; the timpani where the kit rests);
+      - the mallets where the drums rest;
+      - the mallets where they play a tune nobody else in the band has (3+ notes on 3+ different pitches -- a repeated
+        note is a rhythm, not a tune -- under a third of them doubled, while the band plays);
+      - a quick mallet flourish (4+ notes, 0.15s apart or less, stepping one way) where the drums play at most two
+        hits under it -- spliced in, the drums either side.
+    Returns the lead notes (score seconds) and the per-bar report."""
+    drums = [st for st in lead_staves if st["name"] == "Drums"]
+    timp = [st for st in lead_staves if "timp" in st["name"].lower()]
+    mallets = [st for st in lead_staves if st not in drums and st not in timp]
+    bounds = [(float(a) - 0.02, float(b) - 0.02) for a, b in grid]
+
+    def in_bar(sts, a, b):
+        return sorted((dict(n, staff=st["name"]) for st in sts for n in st["notes"] if a <= float(n["start"]) < b),
+                      key=lambda n: float(n["start"]))
+
+    band_starts = sorted(float(n["start"]) for st in band_staves for n in st["notes"])
+
+    band_keys = set()
+    for st in band_staves:
+        for n in st["notes"]:
+            band_keys.add((round(float(n["start"]) * 20), int(n["midi"]) % 12))
+
+    def doubled(n):
+        k = round(float(n["start"]) * 20)
+        return any((k + d, int(n["midi"]) % 12) in band_keys for d in (-1, 0, 1))
+
+    def flourishes(ns):
+        out, i = [], 0
+        while i < len(ns):
+            j = i
+            while j + 1 < len(ns) and float(ns[j + 1]["start"]) - float(ns[j]["start"]) <= 0.15 and \
+                    0 < abs(int(ns[j + 1]["midi"]) - int(ns[j]["midi"])) <= 4 and \
+                    (j == i or (int(ns[j + 1]["midi"]) - int(ns[j]["midi"])) * (int(ns[j]["midi"]) - int(ns[j - 1]["midi"])) > 0):
+                j += 1
+            if j - i + 1 >= 4:
+                out.append(ns[i:j + 1])
+            i = j + 1
+        return out
+
+    lead, report = [], []
+    for a, b in bounds:
+        dr = in_bar(drums, a, b) or in_bar(timp, a, b)
+        ml = in_bar(mallets, a, b)
+        what = "drums" if dr else "rest"
+        if not dr and ml:
+            notes, what = ml, "mallets (drums resting)"
+        elif ml and len(ml) >= 3 and len({int(n["midi"]) for n in ml}) >= 3 and sum(1 for n in ml if doubled(n)) < len(ml) / 3 and \
+                bisect.bisect_left(band_starts, b) - bisect.bisect_left(band_starts, a) >= 3:
+            # (only while the band plays: in a percussion break nothing is doubled, and the drums lead it)
+            notes, what = ml, "mallets (their own tune)"
+        else:
+            notes = list(dr)
+            for fl in flourishes(ml):
+                t0, t1 = float(fl[0]["start"]), float(fl[-1]["end"])
+                under = [n for n in notes if t0 - 0.02 <= float(n["start"]) <= t1]
+                if len(under) <= 2:
+                    notes = [n for n in notes if n not in under] + fl
+                    what = "drums + mallet flourish"
+            notes.sort(key=lambda n: float(n["start"]))
+        lead += notes
+        report.append(what)
+    return lead, report
+
+
 # How a section chart is built (user, Dec 8):
 #   1. "for each section, if there's an instrument playing the melodic line, take that. do that through the piece."
 #      Wherever one of the section's parts plays the full chart's tune (same notes, any octave), the section plays it;
