@@ -166,10 +166,12 @@ def percussion_lead(lead_staves, band_staves, grid):
         # (one mallet instrument per bar, the one with the most notes -- the last bar's on a tie -- so the bells,
         # xylophone and chimes don't pile up on each other: Sevens 2:10, "YIKES")
         if ml:
-            cnt = {}
+            cnt, pitches = {}, {}
             for n in ml:
                 cnt[n["staff"]] = cnt.get(n["staff"], 0) + 1
-            pick = max(cnt, key=lambda k: (cnt[k], k == prev_m))
+                pitches.setdefault(n["staff"], set()).add(int(n["midi"]))
+            # (a moving line beats a one-note pulse -- Sevens 2:11-2:15, the xylophone's figure over the bells' F's)
+            pick = max(cnt, key=lambda k: (len(pitches[k]) > 1, cnt[k], k == prev_m))
             ml = [n for n in ml if n["staff"] == pick]
             prev_m = pick
         what = "drums" if dr else "rest"
