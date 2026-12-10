@@ -225,6 +225,7 @@
         letter-spacing: 0.02em;
         text-transform: uppercase;
     }
+    .name-blank { display: inline-block; width: 4ch; height: 0.9em; border-bottom: 0.12em solid currentColor; vertical-align: baseline; margin: 0 0.05em; }
     .solved-actors { font-size: 18px; font-weight: 500; opacity: 0.85; }
 
     /* Actor grid */
@@ -570,6 +571,9 @@
         renderArchiveList(todayIdx());
     }
 
+    // A real underline bar for the name blank ("Chris ____"), four characters wide
+    const BLANK = '<span class="name-blank" aria-label="blank"></span>';
+
     // Short, NYT-style labels: no colons, no quotes. Applied at display time so archive puzzles match.
     function displayTitle(cat) {
         const t = cat.title;
@@ -578,8 +582,8 @@
         if (cat.subtype === 'directorial_muses') return `${t} Regulars`;
         if ((m = t.match(/^In the movie '(.+)'$/))) return m[1];
         if ((m = t.match(/^In the TV show '(.+)'$/))) return m[1];
-        if ((m = t.match(/^First Name: (.+)$/))) return `${m[1]} ___`;
-        if ((m = t.match(/^Last Name: (.+)$/))) return `___ ${m[1]}`;
+        if ((m = t.match(/^First Name: (.+)$/))) return `${m[1]} ${BLANK}`;
+        if ((m = t.match(/^Last Name: (.+)$/))) return `${BLANK} ${m[1]}`;
         if ((m = t.match(/^Initials: ([A-Za-z]+)$/))) return `Initials ${m[1].split('').join('.')}.`;
         if ((m = t.match(/^Famously Played an? '(.+)'$/))) return `Played a Famous ${m[1]}`;
         if ((m = t.match(/^Names containing '(.+)'$/))) return `${m[1]} in the Name`;
