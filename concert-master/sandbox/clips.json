@@ -6,5 +6,7 @@
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 2:10: one mallet instrument per bar","start":128.0,"end":135.0,"issue":"left: your playthrough · right: now"},
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 2:30: ride 8ths, then the timbales + timpani","start":148.0,"end":155.0,"issue":"left: your playthrough · right: now"},
  {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 3:15: the timpani's running figure leads, bass drum chords on D","start":193.0,"end":200.0,"issue":"left: your playthrough · right: now"},
- {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 3:36: snare 16ths keep the note (J F), bass drum is the chord","start":214.0,"end":222.0,"issue":"left: your playthrough · right: now"}
+ {"song":"sevens","part":"percussion","baseSidecar":"sandbox/parts-base/sevens.percussion.a9b4347.cadenza.json","label":"Percussion 3:36: snare 16ths keep the note (J F), bass drum is the chord","start":214.0,"end":222.0,"issue":"left: your playthrough · right: now"},
+ {"song":"arabesque","label":"Arabesque 2:15-2:21: repeated low notes no longer switch keys (they're ~0.3s apart), so the next figure lands a key lower","start":135.0,"end":141.5,"issue":"left: locked chart · right: now","keysOnly":true},
+ {"song":"mars","label":"Mars 2:21.5: one note moves from F to D (same repeated-notes change)","start":218.0,"end":225.0,"issue":"left: locked chart · right: now","keysOnly":true}
 ]
