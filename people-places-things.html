@@ -141,7 +141,6 @@
     #all-in-toggle:checked + .switch { background: var(--allin); }
     #all-in-toggle:checked + .switch::after { transform: translateX(14px); }
     .allin-text { font-family: var(--font-display); font-weight: 800; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--allin); }
-    .allin-hint { font-size: 12px; color: var(--text-muted); }
 
     .dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .major-column { display: flex; flex-direction: column; gap: 10px; }
@@ -154,10 +153,6 @@
     }
     .card:not(.completed):hover { border-color: var(--border-default); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
     .card h3 { margin: 0; font-family: var(--font-display); font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; justify-content: center; text-align: center; }
-    .card-meta { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); margin-top: -4px; }
-    .card-meta .dots { display: inline-flex; gap: 3px; }
-    .card-meta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-default); }
-    .card-meta .dot.on { background: var(--text-secondary); }
     .wagers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .wager-btn {
         font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: -0.01em;
@@ -173,7 +168,7 @@
     .wager-btn.loss { background: var(--loss-bg); color: var(--loss-fg); }
     .wager-btn.win-gold { background: var(--gold-bg); color: var(--gold-fg); }
     .card.completed { background: var(--bg-surface); }
-    .card.completed h3, .card.completed .card-meta { opacity: 0.6; }
+    .card.completed h3 { opacity: 0.6; }
     body.allin-armed .card:not(.completed) { background: var(--allin-soft); }
 
     /* --- ROUND --- */
@@ -220,9 +215,17 @@
     #reveal-result.loss { background: var(--loss-bg); color: var(--loss-fg); }
     #reveal-title { margin: 10px 0 0; font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.025em; text-align: center; }
     #reveal-sub { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 14px; text-align: center; }
-    .reveal-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 18px; max-width: 860px; }
-    .reveal-item { padding: 6px 12px; border-radius: 999px; background: var(--bg-subtle); font-size: 13.5px; font-weight: 500; color: var(--text-secondary); }
-    .reveal-item.got { background: var(--win-bg); color: var(--win-fg); font-weight: 700; }
+    /* Answers as a plain list in columns: more columns for longer lists */
+    .reveal-grid { column-gap: 28px; width: 100%; max-width: 860px; margin: 0 auto 18px; text-align: left; }
+    .reveal-grid.cols-1 { column-count: 1; max-width: 280px; }
+    .reveal-grid.cols-2 { column-count: 2; max-width: 520px; }
+    .reveal-grid.cols-3 { column-count: 3; max-width: 720px; }
+    .reveal-grid.cols-4 { column-count: 4; }
+    .reveal-item { display: block; break-inside: avoid; padding: 3px 0 3px 18px; position: relative; font-size: 14px; color: var(--text-secondary); border-bottom: 1px solid var(--border-subtle); }
+    .reveal-item::before { content: ''; position: absolute; left: 4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--border-default); }
+    .reveal-item.got { color: var(--text-primary); font-weight: 700; }
+    .reveal-item.got::before { background: var(--win-fg); }
+    @media (max-width: 760px) { .reveal-grid.cols-3, .reveal-grid.cols-4 { column-count: 2; } }
 
     /* --- RESULTS --- */
     #summary-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
@@ -295,7 +298,6 @@
                     <input type="checkbox" id="all-in-toggle" onchange="initDashboard()">
                     <span class="switch"></span>
                     <span class="allin-text">All In</span>
-                    <span class="allin-hint">Wager 3 for +5</span>
                 </label>
             </div>
             <div class="dashboard" id="main-dashboard" style="margin-top: 16px;">
@@ -427,12 +429,8 @@
         const d = await (await fetch(`lists/ppt/${cat}/${file}`)).json();
         const subs = [...(d.auto_subsets || []), ...(d.manual_subsets || [])];
         const sub = subIdx == null ? subs[Math.floor(Math.random() * subs.length)] : subs[subIdx % subs.length];
-        // Difficulty hint: small hidden subsets leave no room for gaps (name all 3 of 3), so the
-        // smaller a list's subsets run on average, the riskier its wagers. Cut points are the terciles.
-        const meanSub = subs.reduce((a, s) => a + s.items.length, 0) / subs.length;
-        const dots = meanSub < 5 ? 3 : meanSub < 6.2 ? 2 : 1;
         return { name: d.category_name, master: d.master_list, keys: buildKeys(d.master_list, d.aliases), secretSub: sub,
-                 dots, done: false, isGold: false };
+                 done: false, isGold: false };
     }
 
     async function startFreePlay() {
@@ -486,9 +484,7 @@
                     if (!listObj.done && allInChecked && w < 3) state = 'disabled';
                     btns += `<button class="wager-btn ${state}" ${state.includes('disabled') || listObj.done ? 'disabled' : `onclick="startSprint('${cat}', ${idx}, ${w})"`}>Wager ${w}</button>`;
                 });
-                const dots = [1, 2, 3].map(i => `<span class="dot${i <= listObj.dots ? ' on' : ''}"></span>`).join('');
-                const meta = `<div class="card-meta"><span>${listObj.master.length} answers</span><span class="dots" title="Wager risk">${dots}</span></div>`;
-                card.innerHTML = `<h3>${listObj.name}</h3>${meta}${btns}</div>`;
+                card.innerHTML = `<h3>${listObj.name}</h3>${btns}</div>`;
                 col.appendChild(card);
             });
         });
@@ -558,6 +554,8 @@
         if (bad) {
             const input = document.getElementById('main-input');
             input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+            // the red border is part of the shake, so drop it as soon as the shake ends
+            input.addEventListener('animationend', () => input.classList.remove('shake'), { once: true });
         }
     }
 
@@ -610,8 +608,10 @@
         document.getElementById('reveal-sub').innerText = wager === 1
             ? `You found ${foundAnswers.length} of 3 needed. The full list:`
             : `${data.secretSub.name}: you found ${foundAnswers.length} of ${activeTask.required} needed`;
-        document.getElementById('reveal-grid').innerHTML = list
-            .map(i => `<span class="reveal-item${foundAnswers.includes(i) ? ' got' : ''}">${i}</span>`).join('');
+        const grid = document.getElementById('reveal-grid');
+        grid.className = 'reveal-grid cols-' + (list.length <= 6 ? 1 : list.length <= 14 ? 2 : list.length <= 30 ? 3 : 4);
+        grid.innerHTML = list
+            .map(i => `<div class="reveal-item${foundAnswers.includes(i) ? ' got' : ''}">${i}</div>`).join('');
         showStage('reveal-stage');
     }
 
