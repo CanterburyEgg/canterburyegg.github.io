@@ -78,6 +78,10 @@ def run(ns):
         # only ghost note here, we should just do the DFJKJ run")
         payload["impacts"] = []
         payload["ghostNotes"] = False
+    _wg = ns.get("warped")
+    if isinstance(_wg, list) and len(_wg) == len(melody_out) and any(w.get("is_grace") for w in _wg):
+        # (the grace notes full_graces.py added: section charts don't take their timing from them)
+        payload["graceTimes"] = [round(float(r[0]), 4) for r, w in zip(melody_out, _wg) if w.get("is_grace")]
     if chord_notes:
         payload["chordNotes"] = chord_notes
     if chord_hits:
@@ -109,7 +113,7 @@ def run(ns):
         lay = lt[0] if lt is not None else [float(r[0]) for r in melody_out]
         # (score time, played time, layout time: the section charts lay their keys out on the full chart's layout clock)
         pairs = sorted({(round(float(w.get("score_start", 0.0)), 4), round(float(r[0]), 4), round(float(l_), 4))
-                        for w, r, l_ in zip(warped_, melody_out, lay)})
+                        for w, r, l_ in zip(warped_, melody_out, lay) if not w.get("is_grace")})
         tm_path = Path(str(out_path).replace(".cadenza.json", ".timemap.json"))
         with open(tm_path, "w", encoding="utf-8") as f:
             json.dump(pairs, f, separators=(",", ":"))

@@ -110,11 +110,16 @@ def run(ns):
     tm_path = audio_path.with_suffix(".timemap.json")
     tm = json.loads(tm_path.read_text(encoding="utf-8")) if tm_path.exists() else []
     payload = json.loads(full_path.read_text(encoding="utf-8"))
-    full = payload.get("melodyNotes", [])
+    # (the full chart's grace notes aren't beats: no section note moves onto one -- full_graces.py)
+    _gr = {round(float(t), 3) for t in payload.get("graceTimes", [])}
+    _keep = [i for i, r in enumerate(payload.get("melodyNotes", [])) if round(float(r[0]), 3) not in _gr]
+    full = [payload["melodyNotes"][i] for i in _keep]
     # (the same placement on the full chart's layout clock -- its times from before evening out repeated statements --
     # gives each section note the time its keys are laid out at, so the full chart's timing clean-up never re-keys a
     # section either; user, Dec 9, Upper Winds locked: "consider this locked")
     lt, le = payload.get("layoutTimes"), payload.get("layoutEnds")
+    if lt and le and len(lt) == len(le) == len(payload.get("melodyNotes", [])):
+        lt, le = [lt[i] for i in _keep], [le[i] for i in _keep]
     lay = None
     if isinstance(warped, list) and len(warped) == len(mo) and lt and le and len(lt) == len(full) == len(le):
         import copy

@@ -931,7 +931,12 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
 
   // Filter neural melody notes by tier (tier 1 = core melody; tier 2 = fast 16th runs/ornaments)
   // (Easy: the melody on the beat -- selectEasyMelody)
-  const rawMel = isDense ? features.melodyNotes.filter((n) => n[4] <= 2) : selectEasyMelody(features.melodyNotes, features.beatLevels);
+  // (grace notes the full chart takes from the concert parts -- 13th field 1 -- stay out of the layout: the chart is laid
+  // out without them, then each goes in on the key next to its note, so adding them never re-keys anything else; Hard
+  // only. User, Dec 10: grace notes into the full Sevens chart)
+  const isGraceRow = (n) => n.length > 12 && n[12] === 1;
+  const graceRows = isDense ? features.melodyNotes.filter((n) => isGraceRow(n) && n[4] <= 2) : [];
+  const rawMel = isDense ? features.melodyNotes.filter((n) => n[4] <= 2 && !isGraceRow(n)) : selectEasyMelody(features.melodyNotes.filter((n) => !isGraceRow(n)), features.beatLevels);
 
   const notes = [];
   let prevLane = Math.floor(lanes / 2);
@@ -1246,6 +1251,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
   } else runLayoutRules(notes, lanes, layoutCtx);
   if (isDense) addCounterLine(notes, features.counterNotes || [], lanes);
   fixGraceKeys(notes, lanes);
+  addGraceRows(notes, graceRows, lanes, () => nextId++);
   setupTrills(notes, lanes);
   setupRolls(notes, lanes);
 
@@ -1884,6 +1890,34 @@ function fixGraceKeys(notes, lanes) {
 // counts as a hit. The top key has no key above, so a trill there moves down a key, taking the notes that lead into
 // it with it where they can all go (user, Dec 8: "we just shouldn't have trills on K if we can help it. the chart
 // should reconfigure so that note lands on a different key").
+// Grace notes laid in after the layout (13th field 1): a grace from below sits a key left of its note, from above a
+// key right; with no room there it takes the key just played before it if that isn't its note's key (user, Dec 9: "for
+// grace notes, it can be the key I just played. so J JK is a fine pattern"), else its note's own key.
+function addGraceRows(notes, rows, lanes, newId) {
+  if (!rows.length) return;
+  const prim = notes.filter((n) => !n.isChordPartner && n.lane >= 0 && n.lane < lanes && !n.isPercussionSolo).sort((a, b) => a.time - b.time);
+  for (const r of rows) {
+    const t = r[0];
+    const i = prim.findIndex((n) => n.time > t + 0.005);
+    if (i < 0) continue;
+    const m = prim[i];
+    if (m.time - t > 0.12) continue;
+    const pv = i > 0 ? prim[i - 1] : null;
+    if (pv && pv.type === 'hold' && pv.endTime > t - 0.03) {
+      // (a hold running into the grace lets go just before it, if it stays a hold; else no grace)
+      if (t - 0.03 - pv.time < 0.3) continue;
+      pv.endTime = t - 0.03;
+      pv.duration = pv.endTime - pv.time;
+    }
+    const dir = Math.sign(m.midi - r[2]);
+    let lane = m.lane - dir;
+    if (!dir || lane < 0 || lane >= lanes) lane = pv && pv.lane !== m.lane ? pv.lane : m.lane;
+    notes.push({ id: newId(), type: 'tap', lane, midi: r[2], time: t, endTime: t, duration: 0, isGrace: true,
+                 hit: false, missed: false, holding: false, completed: false });
+  }
+  notes.sort((a, b) => a.time - b.time);
+}
+
 export const TRILL_DELAY = 0.15; // (the tr sits halfway, 0.075s after the note and 0.075s before the band)
 export const TRILL_RATE = 6;
 

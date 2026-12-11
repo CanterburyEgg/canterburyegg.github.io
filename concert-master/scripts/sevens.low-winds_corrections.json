@@ -14,5 +14,23 @@
    "part": "Eb Contra Alto Clarinet",
    "why": "0:54.9-0:56.6: the held B (bassoon, bass clarinet, contra-alto clarinet) rather than the bass line's B B-flat (tuba, string bass, Trombone 3, euphonium); user, Dec 9: 'I don't hear the Bb, I hear one held note starting on that first K. let's go with that (we can make that a song-specific correction since it's auditory)'."
   }
+ ],
+ "insert_notes": [
+  {
+   "time": 30.3489,
+   "end": 30.62,
+   "midi": 58,
+   "staff": "Bb Tenor Sax",
+   "why": "0:30.35 / 1:25.65: the low climb's B-flat (bass clarinet, tenor and baritone sax, trombones 1-2, baritone) -- Low Winds plays the F then the B-flat and hands the climb to Upper Brass on the C, so the full chart's note belongs to a section (user, Dec 10: 'I'd be surprised if any notes in the master chart didn't track to a single note in any section's part').",
+   "score_start": 30.25
+  },
+  {
+   "time": 85.6458,
+   "end": 85.92,
+   "midi": 58,
+   "staff": "Bb Tenor Sax",
+   "why": "0:30.35 / 1:25.65: the low climb's B-flat (bass clarinet, tenor and baritone sax, trombones 1-2, baritone) -- Low Winds plays the F then the B-flat and hands the climb to Upper Brass on the C, so the full chart's note belongs to a section (user, Dec 10: 'I'd be surprised if any notes in the master chart didn't track to a single note in any section's part').",
+   "score_start": 85.5806
+  }
  ]
 }
