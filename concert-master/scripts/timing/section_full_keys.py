@@ -48,15 +48,38 @@ def run(ns):
     fk.sort()
     ts = [r[0] for r in fk]
     import bisect
-    n = 0
+    # (only where the section comes in with the full chart: a stretch of shared notes is pinned when the full chart's
+    # note just before it is the section's too, or there is a breath before it -- a section that joins a full-chart line
+    # partway through lays the line out from where it joins; user, Dec 10, Sevens Upper Brass 0:30: the horns take
+    # the climb from its third note, and the full chart's keys for it wrapped, "WAY worse")
+    hits = []
     for r in mo:
         t = float(r[0])
         i = bisect.bisect_left(ts, t - 0.03)
-        hit = next((f for f in fk[i:i + 6] if abs(f[0] - t) <= 0.03 and int(f[2]) == int(r[2])), None)
-        if hit is None or (len(r) > 6 and r[6]):
-            continue  # (a key the section already pins -- its restore pins -- stays)
-        while len(r) < 7:
-            r.append(0)
-        r[6] = 20 + int(hit[1])
-        n += 1
+        hits.append(next((q for q in range(i, min(i + 6, len(fk))) if abs(fk[q][0] - t) <= 0.03 and int(fk[q][2]) == int(r[2])), None))
+    shared_idx = {h for h in hits if h is not None}
+    n = 0
+    k = 0
+    while k < len(mo):
+        if hits[k] is None:
+            k += 1
+            continue
+        e = k
+        while e + 1 < len(mo) and hits[e + 1] is not None and hits[e + 1] == hits[e] + 1:
+            e += 1
+        q0 = hits[k]
+        # (the full chart's note before is the section's too, or the run starts a new line there: a breath before it,
+        # or a leap of more than a 5th into it -- Ride Upper Winds 1:52, the jump down into the low climb)
+        joins_with = q0 == 0 or (q0 - 1) in shared_idx or fk[q0][0] - fk[q0 - 1][0] >= 0.5 \
+            or abs(int(fk[q0][2]) - int(fk[q0 - 1][2])) > 7
+        if joins_with:
+            for kk in range(k, e + 1):
+                r = mo[kk]
+                if len(r) > 6 and r[6]:
+                    continue  # (a key the section already pins -- its restore pins -- stays)
+                while len(r) < 7:
+                    r.append(0)
+                r[6] = 20 + int(fk[hits[kk]][1])
+                n += 1
+        k = e + 1
     print(f"    -> keys from the full chart: {n} shared notes pinned")
