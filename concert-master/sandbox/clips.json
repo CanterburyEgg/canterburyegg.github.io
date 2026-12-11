@@ -1,3 +1,4 @@
 [
- {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 2:55: the flute run lands on its own E-flat, S D F J K","start":174.5,"end":177.5,"issue":"left: first build · right: now"}
+ {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 2:55: the flute run lands on its own E-flat, S D F J K","start":174.5,"end":177.5,"issue":"left: first build · right: now"},
+ {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 1:52: the low climb without the ghost key, D F J K, then D on the next note","start":111.5,"end":114.8,"issue":"left: first build · right: now"}
 ]

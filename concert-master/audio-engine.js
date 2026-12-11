@@ -3042,7 +3042,10 @@ function assignGhostLanes(notes, lanes) {
     const len = b - a + 1;
     let sharedTurn = a === lastGhostRunEnd; // this run starts on the last note of a ghost run (an arch)
     let s0 = a;
-    const turnHere = a > 0 && Math.sign(prim[a].midi - prim[a - 1].midi) === -dir;
+    // (a turn: the note before steps INTO this one like a run would -- not a leap from far away: Ride Upper Winds 1:52,
+    // a jump down from E-flat to the low G that starts a six-note climb isn't a V, so no five-note run inside it gets a
+    // ghost; user, Dec 10: "let's go with 1")
+    const turnHere = a > 0 && Math.sign(prim[a].midi - prim[a - 1].midi) === -dir && Math.abs(prim[a].midi - prim[a - 1].midi) <= 7;
     // a real V: the turn note ends a run of 3+ notes going the other way (Ride 0:04). A lone neighbour note (79 80 79 77
     // ..., Arabesque 1:57 & 4:07) is an ornament, not a run: a fall starting on it (or right after it) gets no ghost
     const trueV = turnHere && a > 1 && Math.sign(prim[a - 1].midi - prim[a - 2].midi) === -dir && prim[a].time - prim[a - 2].time < 0.9;
