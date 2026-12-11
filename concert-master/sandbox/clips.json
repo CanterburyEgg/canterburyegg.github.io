@@ -1,8 +1,2 @@
 [
- {"song":"arabesque","label":"Arabesque 4:14-4:18: J K J F D (your correction); the G's before it and the notes after followed it","start":253.5,"end":259.0,"issue":"left: locked · right: now","keysOnly":true},
- {"song":"sevens","label":"Sevens 2:49-2:52: Trombone 1's F C C-sharp C B-flat = K F J F D (your correction)","start":168.5,"end":173.5,"issue":"left: locked · right: now","keysOnly":true},
- {"song":"sevens","label":"Sevens 1:52-1:54: the same trombone figure earlier, now J F J (it follows the correction)","start":111.5,"end":114.5,"issue":"left: locked · right: now","keysOnly":true},
- {"song":"sevens","label":"Sevens 1:59-2:02: the same figure again, K J F J","start":119.0,"end":122.5,"issue":"left: locked · right: now","keysOnly":true},
- {"song":"sevens","label":"Sevens 2:07-2:08: the figure's start again, K J","start":126.5,"end":129.0,"issue":"left: locked · right: now","keysOnly":true},
- {"song":"ride","label":"Ride 2:49-2:58: the walk down is K J F D (accepted)","start":169.0,"end":178.5,"issue":"play"}
 ]

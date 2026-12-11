@@ -1,7 +1,7 @@
 {
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
-    "sidecar_sha256": "57faee2dd692c52e5c43582224a7474a9c0cf2103b03a0521fca3b7d53793bef",
+    "sidecar_sha256": "47af6e48a99f4d1e79265f8bcf5110408771e3b1862c7ecea521194b60eaa1c8",
     "mode": "4k:more",
     "notes": [
       {
@@ -7469,7 +7469,7 @@
         "time": 254.9551,
         "endTime": 254.9551,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -7478,7 +7478,7 @@
         "time": 255.2454,
         "endTime": 255.2454,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 67,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -7487,7 +7487,7 @@
         "time": 255.5356,
         "endTime": 255.5356,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 67,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -7496,7 +7496,7 @@
         "time": 255.6169,
         "endTime": 255.6169,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 69,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -7505,7 +7505,7 @@
         "time": 255.733,
         "endTime": 255.733,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 67,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -7514,7 +7514,7 @@
         "time": 255.8026,
         "endTime": 255.8026,
         "type": "tap",
-        "lane": 3,
+        "lane": 1,
         "midi": 66,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -7586,7 +7586,7 @@
         "time": 257.2771,
         "endTime": 257.2771,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 65,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -7595,7 +7595,7 @@
         "time": 257.5441,
         "endTime": 257.5441,
         "type": "tap",
-        "lane": 1,
+        "lane": 3,
         "midi": 63,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -9710,7 +9710,7 @@
   },
   "sevens": {
     "title": "Sevens (Samuel R. Hazo)",
-    "sidecar_sha256": "091a11d5ad4c1c9960151d32449a94b45f90fab5c72d85f7655d39dec672c414",
+    "sidecar_sha256": "b3523195d53bff4edcc6687cf26adead473253f3cbd466fe64351f7859cab129",
     "mode": "4k:more",
     "notes": [
       {
@@ -13056,7 +13056,7 @@
         "time": 112.5703,
         "endTime": 112.9563,
         "type": "hold",
-        "lane": 3,
+        "lane": 2,
         "midi": 53,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13065,7 +13065,7 @@
         "time": 113.0463,
         "endTime": 113.0463,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 48,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13074,7 +13074,7 @@
         "time": 113.3946,
         "endTime": 113.3946,
         "type": "tap",
-        "lane": 3,
+        "lane": 2,
         "midi": 49,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13227,7 +13227,7 @@
         "time": 119.8253,
         "endTime": 119.8253,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 55,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13236,7 +13236,7 @@
         "time": 120.2213,
         "endTime": 120.637,
         "type": "hold",
-        "lane": 1,
+        "lane": 2,
         "midi": 53,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13245,7 +13245,7 @@
         "time": 120.767,
         "endTime": 120.767,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 48,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13254,7 +13254,7 @@
         "time": 121.1153,
         "endTime": 121.1153,
         "type": "tap",
-        "lane": 3,
+        "lane": 2,
         "midi": 49,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13407,7 +13407,7 @@
         "time": 127.5248,
         "endTime": 127.5248,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 55,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -13416,7 +13416,7 @@
         "time": 127.8723,
         "endTime": 127.8723,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 53,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -15018,7 +15018,7 @@
         "time": 169.6334,
         "endTime": 170.0026,
         "type": "hold",
-        "lane": 1,
+        "lane": 3,
         "midi": 53,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -15027,7 +15027,7 @@
         "time": 170.1326,
         "endTime": 170.467,
         "type": "hold",
-        "lane": 0,
+        "lane": 1,
         "midi": 48,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -15036,7 +15036,7 @@
         "time": 170.597,
         "endTime": 171.0062,
         "type": "hold",
-        "lane": 3,
+        "lane": 2,
         "midi": 49,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -15045,7 +15045,7 @@
         "time": 171.0962,
         "endTime": 171.0962,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 48,
         "isPercussionSolo": false,
         "isChordPartner": false
