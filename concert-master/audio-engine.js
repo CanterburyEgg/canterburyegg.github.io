@@ -1897,9 +1897,8 @@ function fixGraceKeys(notes, lanes) {
 function addGraceRows(notes, rows, lanes, newId) {
   if (!rows.length) return;
   const prim = notes.filter((n) => !n.isChordPartner && n.lane >= 0 && n.lane < lanes && !n.isPercussionSolo).sort((a, b) => a.time - b.time);
-  // (graces leading into the same note make one group: a single grace, or a rip -- laid out as a run into the note,
-  // ending a key before it, or from the edge key when there's no room: Sevens' last chord, B-flat C D-flat E-flat into
-  // F = D F J K J; user, Dec 10: "isn't there a rip into this? I should do that instead")
+  // (graces leading into the same note make one group: a single grace, or a rip -- laid out as a run into the note;
+  // user, Dec 10: "isn't there a rip into this? I should do that instead")
   const sorted = [...rows].sort((a, b) => a[0] - b[0]);
   const groups = [];
   for (const r of sorted) {
@@ -1918,10 +1917,15 @@ function addGraceRows(notes, rows, lanes, newId) {
       if (lane < 0 || lane >= lanes) lane = pv && pv.lane !== m.lane ? pv.lane : m.lane;
       gl = [lane];
     } else {
-      let start = dir > 0 ? m.lane - n : m.lane + n;
-      if (dir > 0 && start < 0) start = 0;
-      if (dir < 0 && start > lanes - 1) start = lanes - 1;
-      gl = gr.map((_, q) => Math.max(0, Math.min(lanes - 1, start + dir * q)));
+      // (a rip ends ON its note: the run climbs (or falls) straight into the note's key, never past it and back. With
+      // too few keys before the note, the note moves to the far key and the rip's first notes go; the note's chord
+      // partners go too -- user, Dec 10, 2:32: "The rip should END on the note (and remove chords)")
+      const keep = Math.min(n, lanes - 1);
+      gr.splice(0, n - keep);
+      if (dir > 0 && m.lane < keep) m.lane = keep;
+      if (dir < 0 && m.lane > lanes - 1 - keep) m.lane = lanes - 1 - keep;
+      gl = gr.map((_, q) => m.lane - dir * (keep - q));
+      for (let k = notes.length - 1; k >= 0; k--) if (notes[k].isChordPartner && Math.abs(notes[k].time - m.time) < 0.03) notes.splice(k, 1);
     }
     gr.forEach((r, q) => notes.push({ id: newId(), type: 'tap', lane: gl[q], midi: r[2], time: r[0], endTime: r[0], duration: 0,
                                       isGrace: true, hit: false, missed: false, holding: false, completed: false }));

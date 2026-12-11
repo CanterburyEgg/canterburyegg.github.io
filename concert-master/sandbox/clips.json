@@ -1,16 +1,4 @@
 [
- {"song":"sevens","label":"Sevens (full) 0:34-0:48: grace notes (holds now let go before them)","start":33.5,"end":48.5,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 0:58-1:02: grace notes (holds now let go before them)","start":57.0,"end":63.0,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 1:35: grace note","start":93.5,"end":95.5,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 1:43-1:50: grace notes (holds now let go before them)","start":102.5,"end":110.5,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 2:08-2:17: grace notes (holds now let go before them)","start":128.0,"end":137.5,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 2:32-2:50: the drum break is now the Percussion chart's","start":152.0,"end":170.5,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 3:04: grace note","start":183.5,"end":186.0,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 2:32.5: a four-note grace run into m.95","start":151.5,"end":153.5,"issue":"left: locked chart · right: now"},
- {"song":"sevens","label":"Sevens (full) 3:45: the rip into the last chord, D F J K then J","start":224.5,"end":227.5,"issue":"left: locked chart · right: now"},
- {"song":"sevens","part":"low-winds","baseSidecar":"sandbox/parts-base/sevens.low-winds.54d876f.cadenza.json","label":"Low Winds 0:29.5-0:34.5: the climb's B-flat, now held","start":29.5,"end":34.5,"issue":"left: locked · right: now"},
- {"song":"sevens","part":"low-winds","baseSidecar":"sandbox/parts-base/sevens.low-winds.54d876f.cadenza.json","label":"Low Winds 1:24.5-1:29.5: the same climb, held","start":84.5,"end":89.5,"issue":"left: locked · right: now"},
- {"song":"sevens","part":"upper-winds","baseSidecar":"sandbox/parts-base/sevens.upper-winds.54d876f.cadenza.json","label":"Upper Winds 1:43-1:45: the hold lets go before the grace note (same rule in the section charts)","start":103.0,"end":105.0,"issue":"left: locked · right: now"},
- {"song":"arabesque","label":"Arabesque 2:22-2:25: a hold 0.02s shorter before a quick grace-like note (side effect of the rule)","start":142.0,"end":145.5,"issue":"left: locked chart · right: now"},
- {"song":"ride","label":"Ride 1:14-1:17: two holds 0.06s shorter before quick grace-like notes (side effect of the rule)","start":74.0,"end":77.0,"issue":"left: locked chart · right: now"}
+ {"song":"sevens","label":"Sevens (full) 2:32.5: the grace run ends on its note, D F J then K","start":151.5,"end":153.5,"issue":"play the chart: the rip into its note"},
+ {"song":"sevens","label":"Sevens (full) 3:45: the rip ends on the last chord's note, D F J then K (its chord dropped)","start":224.5,"end":227.5,"issue":"play the chart: the rip into its note"}
 ]
