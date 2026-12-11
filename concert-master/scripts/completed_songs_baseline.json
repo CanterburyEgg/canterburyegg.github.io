@@ -16681,7 +16681,7 @@
         "time": 0.9752,
         "endTime": 0.9752,
         "type": "tap",
-        "lane": 3,
+        "lane": 2,
         "midi": 75,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16699,7 +16699,7 @@
         "time": 1.7072,
         "endTime": 1.7072,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 72,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16708,7 +16708,7 @@
         "time": 1.7942,
         "endTime": 1.7942,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 72,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16717,7 +16717,7 @@
         "time": 1.8811,
         "endTime": 1.8811,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 72,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16726,7 +16726,7 @@
         "time": 1.9681,
         "endTime": 1.9681,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 72,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16744,7 +16744,7 @@
         "time": 2.2291,
         "endTime": 2.2291,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 78,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16789,7 +16789,7 @@
         "time": 3.1347,
         "endTime": 3.1347,
         "type": "tap",
-        "lane": 3,
+        "lane": 2,
         "midi": 75,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16807,7 +16807,7 @@
         "time": 3.4946,
         "endTime": 3.4946,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16816,7 +16816,7 @@
         "time": 3.692,
         "endTime": 3.692,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 78,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -16825,7 +16825,7 @@
         "time": 3.9474,
         "endTime": 3.9474,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 75,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -17599,7 +17599,7 @@
         "time": 24.1836,
         "endTime": 24.1836,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -17608,7 +17608,7 @@
         "time": 24.2765,
         "endTime": 24.2765,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -17617,7 +17617,7 @@
         "time": 24.3693,
         "endTime": 24.3693,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -17626,7 +17626,7 @@
         "time": 24.4622,
         "endTime": 24.4622,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -17635,7 +17635,7 @@
         "time": 24.5551,
         "endTime": 24.5551,
         "type": "tap",
-        "lane": 3,
+        "lane": 2,
         "midi": 73,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -17644,7 +17644,7 @@
         "time": 24.7409,
         "endTime": 24.7409,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20821,7 +20821,7 @@
         "time": 129.2771,
         "endTime": 129.2771,
         "type": "tap",
-        "lane": 2,
+        "lane": 0,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20839,7 +20839,7 @@
         "time": 129.4454,
         "endTime": 129.4454,
         "type": "tap",
-        "lane": 2,
+        "lane": 0,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20857,7 +20857,7 @@
         "time": 129.6138,
         "endTime": 129.6138,
         "type": "tap",
-        "lane": 3,
+        "lane": 2,
         "midi": 82,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20875,7 +20875,7 @@
         "time": 130.3568,
         "endTime": 130.3568,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20884,7 +20884,7 @@
         "time": 130.4526,
         "endTime": 130.4526,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20893,7 +20893,7 @@
         "time": 130.5484,
         "endTime": 130.5484,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20902,7 +20902,7 @@
         "time": 130.6442,
         "endTime": 130.6442,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20920,7 +20920,7 @@
         "time": 130.9025,
         "endTime": 130.9025,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 85,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20929,7 +20929,7 @@
         "time": 131.4946,
         "endTime": 131.4946,
         "type": "tap",
-        "lane": 2,
+        "lane": 0,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20947,7 +20947,7 @@
         "time": 131.6629,
         "endTime": 131.6629,
         "type": "tap",
-        "lane": 2,
+        "lane": 0,
         "midi": 79,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -20965,7 +20965,7 @@
         "time": 131.8313,
         "endTime": 131.8313,
         "type": "tap",
-        "lane": 3,
+        "lane": 2,
         "midi": 82,
         "isPercussionSolo": false,
         "isChordPartner": false
