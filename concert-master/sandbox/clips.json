@@ -1,14 +1,14 @@
 [
  {
   "song": "ride",
-  "label": "full: 0:00.7 C C C C Eb C = D F D F K F; 0:01.7 C C C C G F# = F J F J K F; 0:02.8 C C C C Eb C = D F D F K F",
+  "label": "full: 0:00.7 C C C C Eb C = D F D F J F; 0:01.7 C C C C G F# = D F D F K J; 0:02.8 C C C C Eb C = D F D F J F",
   "start": 0,
   "end": 4.32,
   "issue": "play"
  },
  {
   "song": "ride",
-  "label": "full: 0:24.2 Bb Bb Bb Bb C# Bb = F J F J K J; 0:25.3 Bb Bb Bb Bb F Eb = D F D F K J",
+  "label": "full: 0:24.2 Bb Bb Bb Bb C# Bb = D F D F J F; 0:25.3 Bb Bb Bb Bb F Eb = D F D F K J",
   "start": 23.18,
   "end": 26.8,
   "issue": "play"
@@ -22,14 +22,14 @@
  },
  {
   "song": "ride",
-  "label": "full: 2:09.3 G G G G Bb G = J F J F K F; 2:10.4 G G G G D C# = F J F J K F; 2:11.5 G G G G Bb G = J F J F K F",
+  "label": "full: 2:09.3 G G G G Bb G = D F D F J F; 2:10.4 G G G G D C# = D F D F K J; 2:11.5 G G G G Bb G = D F D F J F",
   "start": 128.28,
   "end": 132.98,
   "issue": "play"
  },
  {
   "song": "ride",
-  "label": "upper-winds: 0:00.7 C C C C Eb C = D F D F J F; 0:01.7 C C C C G F# = F J F J K F; 0:02.8 C C C C Eb C = D F D F J F",
+  "label": "upper-winds: 0:00.7 C C C C Eb C = D F D F J F; 0:01.7 C C C C G F# = D F D F K J; 0:02.8 C C C C Eb C = D F D F J F",
   "start": 0,
   "end": 4.32,
   "issue": "play",
@@ -37,7 +37,7 @@
  },
  {
   "song": "ride",
-  "label": "upper-winds: 0:24.2 Bb Bb Bb Bb C# Bb = F J F J K J; 0:25.3 Bb Bb Bb Bb F Eb = D F D F K J",
+  "label": "upper-winds: 0:24.2 Bb Bb Bb Bb C# Bb = D F D F J F; 0:25.3 Bb Bb Bb Bb F Eb = D F D F K J",
   "start": 23.18,
   "end": 26.8,
   "issue": "play",
@@ -53,7 +53,7 @@
  },
  {
   "song": "ride",
-  "label": "upper-winds: 2:09.3 G G G G Bb G = D F D F K F; 2:10.4 G G G G D C# = F J F J K F; 2:11.5 G G G G Bb G = D F D F K F",
+  "label": "upper-winds: 2:09.3 G G G G Bb G = D F D F J F; 2:10.4 G G G G D C# = D F D F K J; 2:11.5 G G G G Bb G = D F D F J F",
   "start": 128.28,
   "end": 132.98,
   "issue": "play",
@@ -77,7 +77,7 @@
  },
  {
   "song": "ride",
-  "label": "upper-brass: 2:09.3 G G G G Bb G = D F D F K F; 2:10.4 G G G G D C# = F J F J K F; 2:11.5 G G G G Bb G = D F D F K F",
+  "label": "upper-brass: 2:09.3 G G G G Bb G = D F D F J F; 2:10.4 G G G G D C# = D F D F K J; 2:11.5 G G G G Bb G = D F D F J F",
   "start": 128.28,
   "end": 132.98,
   "issue": "play",
@@ -85,7 +85,7 @@
  },
  {
   "song": "ride",
-  "label": "upper-brass: 2:20.5 C C C C Eb C = D F D F J F; 2:21.6 C C C C G F = F J F J K F",
+  "label": "upper-brass: 2:20.5 C C C C Eb C = D F D F J F; 2:21.6 C C C C G F = D F D F K J",
   "start": 139.45,
   "end": 143.14,
   "issue": "play",
@@ -93,7 +93,7 @@
  },
  {
   "song": "ride",
-  "label": "low-winds: 0:24.2 F# F# F# F# Bb F# = F D F D J D; 0:25.3 F# F# F# F# C# C = J F J F K F; 0:26.7 F# F# F# F# Bb F# = F D F D J F",
+  "label": "low-winds: 0:24.2 F# F# F# F# Bb F# = D F D F J F; 0:25.3 F# F# F# F# C# C = D F D F K J; 0:26.7 F# F# F# F# Bb F# = D F D F J F",
   "start": 23.18,
   "end": 28.25,
   "issue": "play",
@@ -101,7 +101,7 @@
  },
  {
   "song": "ride",
-  "label": "low-winds: 0:34.6 F# F# F# F# Bb F# = D F D F J F; 0:35.7 F# F# F# F# C# C = D F D F K F; 0:37.2 F# F# F# F# Bb F# = F D F D J F",
+  "label": "low-winds: 0:34.6 F# F# F# F# Bb F# = D F D F J F; 0:35.7 F# F# F# F# C# C = D F D F K J; 0:37.2 F# F# F# F# Bb F# = D F D F J F",
   "start": 33.6,
   "end": 38.73,
   "issue": "play",

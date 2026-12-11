@@ -1500,6 +1500,7 @@ const LAYOUT_RULES = [
   ['handoffsTakeTurns', (n, l, c) => { if (c.exactScore) applyHandoffsTakeTurns(n, l); }],
   ['tuneStatementsKeepShape', (n, l, c) => { if (c.exactScore) applyTuneStatementsKeepShape(n, l); }],
   ['quickCellsInPitchOrder', (n, l, c) => { if (c.exactScore) applyQuickCellsInPitchOrder(n, l); }],
+  ['repeatFourFigure', (n, l) => applyRepeatFourFigure(n, l)],
   ['heldNotesKeepRunKey', (n, l) => applyHeldNotesKeepRunKey(n, l)],
   // (a one-off pin onto the S ghost key: Mercury 0:23.3, the violins' run starts S D F after the bassoons' 47; user,
   // Nov 24: "I thought the run should start SDF and it seems to just go FJ")
@@ -4978,6 +4979,54 @@ function applyWalksKeepDirection(notes, lanes) {
       run.forEach((x, j) => (x.lane = start + dir * j));
     }
     a = b - 1;
+  }
+}
+
+/**
+ * The repeated-note figure -- four quick repeats of one note, then two notes twice as long (S S S S E E: Ride's C C C C
+ * E-flat C) -- always takes the same keys, in every chart: D F D F on the repeats; the leap up takes J if it's small (a
+ * major 3rd or less), else K; the last note goes back to F if it's the repeated note again, one key below the leap's
+ * key if it steps back down between them. User, Dec 11, Ride 0:00-0:04: "DFDFJ F   DFDFK J   DFDFJ F K J F"; "I think
+ * everywhere in the chart".
+ */
+function applyRepeatFourFigure(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const n = prim.length;
+  for (let i = 0; i + 5 < n; i++) {
+    const f = prim.slice(i, i + 6);
+    const m0 = f[0].midi;
+    if (!(f[1].midi === m0 && f[2].midi === m0 && f[3].midi === m0) || f[4].midi <= m0) continue;
+    const d = f.slice(1).map((x, k) => x.time - f[k].time);
+    const s = (f[4].time - f[0].time) / 4;
+    if (s < 0.06 || s > 0.2 || d.slice(0, 4).some((x) => Math.abs(x - s) > 0.3 * s) || Math.abs(d[4] - 2 * s) > 0.5 * s) continue;
+    // (the figure stands alone: not the end of a longer string of repeats, and the second long note isn't followed at
+    // once by another quick note)
+    if (i > 0 && prim[i - 1].midi === m0 && f[0].time - prim[i - 1].time < 1.6 * s) continue;
+    if (i + 6 < n && prim[i + 6].time - f[5].time < 1.6 * s) continue;
+    if (f.some((x) => x.fixedLane || x.localPin || x.ghost)) continue; // (the repeats are an alternating run -- altRun -- already)
+    const leap = f[4].midi - m0;
+    const top = leap <= 4 ? 2 : 3;
+    let last;
+    if (f[5].midi === m0) last = 1;
+    else if (f[5].midi < f[4].midi && f[5].midi > m0) last = top - 1;
+    else if (f[5].midi === f[4].midi) last = top;
+    else if (f[5].midi > f[4].midi) last = Math.min(3, top + 1);
+    else last = 0;
+    [0, 1, 0, 1, top, last].forEach((l, k) => (f[k].lane = l));
+    // (going straight on above the leap, the line takes K and walks down from it: the third statement's G F-sharp
+    // E-flat after its C, "DFDFJ F K J F")
+    let j = i + 6;
+    if (j < n && prim[j].time - f[5].time < 3 * s && prim[j].midi > f[4].midi && !prim[j].fixedLane && !prim[j].localPin && !prim[j].ghost) {
+      prim[j].lane = 3;
+      let l = 3;
+      while (j + 1 < n && l > 0 && prim[j + 1].midi < prim[j].midi && prim[j].midi - prim[j + 1].midi <= 4 &&
+             prim[j + 1].time - prim[j].time < 0.6 && !prim[j + 1].fixedLane && !prim[j + 1].localPin && !prim[j + 1].ghost) {
+        prim[j + 1].lane = --l;
+        j++;
+      }
+    }
+    i += 5;
   }
 }
 
