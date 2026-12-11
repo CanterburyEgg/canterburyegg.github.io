@@ -3,8 +3,16 @@
 
   const DEX = window.DEX || [];
   const CDN = 'https://tcgplayer-cdn.tcgplayer.com/product/';
-  const thumbUrl = id => `${CDN}${id}_200w.jpg`;
-  const fullUrl = id => `${CDN}${id}_in_1000x1000.jpg`;
+  // Chinese exclusives aren't on TCGplayer: ids are "cn<PriceCharting id>" with one local image,
+  // and they show under both JP and EN since no other print exists
+  const isLocal = id => typeof id === 'string' && id.startsWith('cn');
+  const thumbUrl = id => isLocal(id) ? `art/cn/${id.slice(2)}.jpg` : `${CDN}${id}_200w.jpg`;
+  const fullUrl = id => isLocal(id) ? `art/cn/${id.slice(2)}.jpg` : `${CDN}${id}_in_1000x1000.jpg`;
+  Object.entries((window.CN && window.CN.dex) || {}).forEach(([n, list]) => {
+    const mon = DEX[Number(n) - 1];
+    if (!mon) return;
+    ['jp', 'en'].forEach(lang => { mon.cards[lang] = [...(mon.cards[lang] || []), ...list]; });
+  });
   const money = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -270,7 +278,7 @@
   }
 
   function renderPrice(c) {
-    priceEl.innerHTML = c.p == null ? '—' : `<span class="cur">$</span>${money.format(c.p)}`;
+    priceEl.innerHTML = (c.p == null ? '—' : `<span class="cur">$</span>${money.format(c.p)}`) + (c.cn ? ' <span class="viewer__tag">Chinese exclusive</span>' : '');
   }
 
   /* ───────── Collect action (bookmark on the card's corner) ───────── */

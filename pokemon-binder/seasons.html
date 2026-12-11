@@ -288,12 +288,16 @@
 
   <script src="seasons-data.js"></script>
   <script src="months-data.js"></script>
+  <script src="cn-data.js"></script>
   <script>
   (() => {
     const CDN = 'https://tcgplayer-cdn.tcgplayer.com/product/';
     const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
     const $ = id => document.getElementById(id);
-    const img400 = pid => `${CDN}${pid}_400w.jpg`;
+    // Chinese exclusives aren't on TCGplayer: their ids are "cn<PriceCharting id>" with one local image
+    const isLocal = pid => typeof pid === 'string' && pid.startsWith('cn');
+    const img400 = pid => isLocal(pid) ? `art/cn/${pid.slice(2)}.jpg` : `${CDN}${pid}_400w.jpg`;
+    const imgFull = pid => isLocal(pid) ? img400(pid) : `${CDN}${pid}_in_1000x1000.jpg`;
     const keyOf = a => String(a.prints[0].id);
     const pick = a => (a.prints.find(p => p.lang === 'jp') || a.prints[0]).id;  // always lead with the Japanese print
 
@@ -307,8 +311,20 @@
       ['萩に猪', 'Bush clover', 'Boar'], ['芒に月', 'Pampas grass', 'Full moon or geese'], ['菊に盃', 'Chrysanthemum', 'Sake cup'],
       ['紅葉に鹿', 'Maple', 'Deer'], ['柳に燕', 'Willow', 'Swallow, or frog in rain'], ['桐に鳳凰', 'Paulownia', 'Phoenix'],
     ];
-    const SEASON_ART = window.SEASONS || [];
-    const MONTH_ART = (window.MONTHLY && window.MONTHLY.arts) || [];
+    const CN = window.CN || {};
+    // slot the Chinese exclusives in alphabetically (seasons) or by confidence (months), keeping the existing order
+    const nameOf = a => a.prints[0].name.toLowerCase();
+    const SEASON_ART = [...(window.SEASONS || [])];
+    (CN.seasons || []).forEach(c => {
+      const at = SEASON_ART.findIndex(a => a.season === c.season && nameOf(a) > nameOf(c));
+      SEASON_ART.splice(at < 0 ? SEASON_ART.length : at, 0, c);
+    });
+    const rankOf = a => ({ high: 0, medium: 1, low: 2 }[a.conf] ?? 3);
+    const MONTH_ART = [...((window.MONTHLY && window.MONTHLY.arts) || [])];
+    (CN.months || []).forEach(c => {
+      const at = MONTH_ART.findIndex(a => a.m > c.m || (a.m === c.m && rankOf(a) > rankOf(c)));
+      MONTH_ART.splice(at < 0 ? MONTH_ART.length : at, 0, c);
+    });
     const byKey = new Map();
     [...SEASON_ART, ...MONTH_ART].forEach(a => { if (!byKey.has(keyOf(a))) byKey.set(keyOf(a), a); });
 
@@ -539,8 +555,8 @@
         el.classList.add('is-swapping');
         const pre = new Image(); pre.onload = pre.onerror = () => { if (lbPid === pid) { if (!el.src.includes(`${pid}_in_`)) el.src = img400(pid); el.classList.remove('is-swapping'); } }; pre.src = img400(pid);
       } else el.src = img400(pid);
-      const full = new Image(); full.onload = () => { if (lbPid === pid) $('lb-img').src = full.src; }; full.src = `${CDN}${pid}_in_1000x1000.jpg`;
-      $('lb-prints').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.pid === pid)));
+      const full = new Image(); full.onload = () => { if (lbPid === pid) $('lb-img').src = full.src; }; full.src = imgFull(pid);
+      $('lb-prints').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pid === String(pid))));
     }
     function syncAction() {
       const at = indexOfKey(keyOf(lbArt));
