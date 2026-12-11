@@ -1445,7 +1445,10 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
                 for _o in json.loads(_cf.read_text(encoding="utf-8")).get("parts", []):
                     _a, _, _b = str(_o["measures"]).partition("-")
                     _ov.append((int(_a), int(_b or _a), _o["part"]))
-            _from_parts, _runs = _sections.build_from_parts(section, sec_staves, _tune, _grid, _ov)
+            _land = []
+            if _cf.exists():
+                _land = [(int(_o["measure"]), _o["part"]) for _o in json.loads(_cf.read_text(encoding="utf-8")).get("landings", [])]
+            _from_parts, _runs = _sections.build_from_parts(section, sec_staves, _tune, _grid, _ov, _land)
             if section == "percussion":
                 # (the rhythm section with the occasional bells lick: sections.percussion_lead; from the concert parts
                 # where they've been transcribed, scores/<song>.concert_percussion.json -- Sevens: the fanfare score's

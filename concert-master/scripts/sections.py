@@ -554,7 +554,7 @@ def measure_role(notes, tune, tune_onsets):
     return "counter"
 
 
-def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
+def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landings=None):
     """Returns the section's lead notes (score seconds), or None for sections this doesn't handle."""
     if section == "percussion":
         return None, []
@@ -1224,8 +1224,19 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
             ref_p = prev_p if d is not None else None
         elif p and not prev_p:
             shift = 0
+        # (a by-ear landing, <song>.<section>_corrections.json 'landings': the bar's first note comes from the named part
+        # -- the run that leads into it lands on its own note -- then the bar's part goes on; Ride 2:55, the flutes' run)
+        land = []
+        for lm, lp in (landings or []):
+            if lm == j + 1 and lp in info and p:
+                first = sorted((n for n in info[lp][j][0] if not n.get("is_grace")), key=lambda n: float(n["start"]))
+                if first:
+                    land = [dict(first[0], staff=lp)]
         if p:
             seg = info[p][j][0]
+            if land:
+                seg = [n for n in seg if float(n["start"]) > float(land[0]["start"]) + 0.02]
+                lead += land
             if handover:
                 h0 = max(float(n["start"]) for n in handover)
                 seg = [n for n in seg if float(n["start"]) > h0 + 0.02]

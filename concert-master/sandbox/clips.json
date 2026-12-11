@@ -1,9 +1,3 @@
 [
- {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 0:18: the oboe's trill","start":17.5,"end":20.0,"issue":"left: last build · right: now"},
- {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 0:50: the tune (clarinet 3) instead of the held G-flat J J J","start":49.5,"end":52.5,"issue":"left: last build · right: now"},
- {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 1:05.8: the alto sax's trill","start":65.0,"end":67.5,"issue":"left: last build · right: now"},
- {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 1:21: off the sax solo onto the oboes, D S D","start":80.0,"end":83.0,"issue":"left: last build · right: now"},
- {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 1:52: the low pickups in their own octave, with the inserted note","start":111.5,"end":114.0,"issue":"left: last build · right: now"},
- {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 2:55: the flute run in its own octave","start":174.5,"end":177.0,"issue":"left: last build · right: now"},
- {"song":"sevens","part":"upper-brass","baseSidecar":"audio/sevens.upper-brass.cadenza.json","sidecar":"sandbox/sevens.upper-brass.candidate.cadenza.json","label":"Sevens Upper Brass 3:21-3:28 (locked; side effect of the octave fix): the quick run at 3:26.9 drops to its written octave, holds before it re-key","start":200.5,"end":208.0,"issue":"left: locked · right: with the fix"}
+ {"song":"ride","part":"upper-winds","baseSidecar":"sandbox/parts-base/ride.upper-winds.b82d95a.cadenza.json","label":"Ride Upper Winds 2:55: the flute run lands on its own E-flat, S D F J K","start":174.5,"end":177.5,"issue":"left: first build · right: now"}
 ]
