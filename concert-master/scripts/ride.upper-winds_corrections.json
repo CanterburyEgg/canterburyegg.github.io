@@ -11,5 +11,39 @@
    "part": "Flute 1",
    "why": "2:55.9 (m.151): the flutes' run lands on their own E-flat, then the oboes go on with the tune -- so the run reads S D F J K like the full chart (user, Dec 10: 'if this chart is using ghost notes, it should use them at 2:54.5')."
   }
+ ],
+ "keys": [
+  {
+   "time": 0.9752,
+   "key": "J",
+   "votes": true,
+   "why": "0:01.0: the first figure's E-flat, C C C C E-flat C = D F D F J F (user, Dec 11: 'it's better as J but fine as K. Don't know why it won't stay where it belongs'; 'yeah let's go ahead and do that'). Voting, so the figure's other statements follow and changes elsewhere can't tip it."
+  },
+  {
+   "time": 2.055,
+   "key": "K",
+   "votes": true,
+   "why": "0:02.1: the second figure jumps higher, C C C C G F-sharp = F J F J K F (user, Dec 11: 'there's two figures right? the second one jumps higher?'); voting, so the G at 0:03.5 stays on K with it."
+  },
+  {
+   "time": 2.2291,
+   "key": "F",
+   "why": "0:02.2: the second figure ends F J F J K F as it was approved (the K pin on its G had pulled the F-sharp onto J)."
+  },
+  {
+   "time": 3.1347,
+   "key": "J",
+   "why": "0:03.1: the third statement's E-flat on J like the first (user, Dec 11: 'better as J')."
+  },
+  {
+   "time": 3.4946,
+   "key": "K",
+   "why": "0:03.5: the third statement's G on K like the second figure's, D F D F J F K F."
+  },
+  {
+   "time": 3.692,
+   "key": "F",
+   "why": "0:03.7: the third statement ends K F like the second figure, as approved."
+  }
  ]
 }
