@@ -8,6 +8,7 @@ trilling begins later than the note. An entry that matches no lead note is repor
 trill in a part the lead isn't following doesn't vanish silently.
 """
 import json
+import os
 from pathlib import Path
 
 
@@ -16,10 +17,33 @@ def run(ns):
     if sp is None or not isinstance(mo, list) or not isinstance(warped, list) or len(mo) != len(warped):
         return
     corr = Path(__file__).resolve().parents[1] / f"{sp.stem.lower()}_corrections.json"
-    if not corr.exists():
-        return
-    for tr in json.loads(corr.read_text(encoding="utf-8")).get("trills", []):
-        if "score_start" in tr:
+    trills = json.loads(corr.read_text(encoding="utf-8")).get("trills", []) if corr.exists() else []
+    # (a section chart takes the full chart's trills too, where it plays the trilled note itself -- same moment, same
+    # pitch class as the full chart's note; user, Dec 10, Ride's Upper Winds: "trills seem to be gone?")
+    if os.environ.get("CM_SECTION") and "." in sp.stem:
+        base = Path(__file__).resolve().parents[1] / f"{sp.stem.split('.')[0].lower()}_corrections.json"
+        full = Path(__file__).resolve().parents[2] / "audio" / f"{sp.stem.split('.')[0].lower()}.cadenza.json"
+        if base.exists() and full.exists():
+            fm = json.loads(full.read_text(encoding="utf-8")).get("melodyNotes", [])
+            import re
+            import sections as _sections
+            for tr in json.loads(base.read_text(encoding="utf-8")).get("trills", []):
+                # (the trill's own instrument, named first in its note -- "Oboe's trilled G" -- must be this section's)
+                m_ = re.match(r"\s*([A-Za-z][A-Za-z0-9 ,]*?)'s\b", str(tr.get("why", "")))
+                if m_ and _sections.section_of(m_.group(1)) != os.environ.get("CM_SECTION"):
+                    continue
+                t0 = float(tr.get("time", -99))
+                fn = [r for r in fm if abs(float(r[0]) - t0) < 0.12 and len(r) > 9 and r[9] == 1]
+                if not fn:
+                    continue
+                pc = int(fn[0][2]) % 12
+                ks = [k for k in range(len(mo)) if abs(float(mo[k][0]) - float(fn[0][0])) < 0.12 and int(mo[k][2]) % 12 == pc]
+                if ks:
+                    trills.append(dict(tr, time=float(mo[ks[0]][0]), _k=ks[0]))
+    for tr in trills:
+        if "_k" in tr:
+            ks = [tr["_k"]]
+        elif "score_start" in tr and not tr.get("_k"):
             s0 = float(tr["score_start"])
             ks = [k for k in range(len(mo)) if abs(float(warped[k].get("score_start", -99)) - s0) < 0.03]
         else:

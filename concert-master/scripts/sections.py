@@ -898,6 +898,25 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
                         moved[mover][j] = True
                 last = (span[-1], mover)
 
+    # (nobody drops the tune: where moving one section off it leaves no section on it -- the one that stayed was only
+    # doubling it for part of the stretch -- that one takes a part of its own playing the tune there; user, Dec 10,
+    # Ride 0:50 m.40-41: the horns' held line took Upper Brass off the trumpets' tune while Upper Winds' clarinet had
+    # left it for a held G-flat, "what line am I following that plays J J J")
+    for j in range(M):
+        if not tune_by_m[j][0] or not any(moved[x][j] for x in secs):
+            continue
+        if any(choice[x][j][0] and (choice[x][j][1] == "melody" or holds_tune(choice[x][j], j)) for x in secs):
+            continue
+        for x in secs:
+            if moved[x][j]:
+                continue
+            cands = [st["name"] for st in parts[x] if info[st["name"]][j][1] == "melody"]
+            if cands:
+                prev = choice[x][j - 1][0] if j > 0 else None
+                q = prev if prev in cands else max(cands, key=lambda q: len(info[q][j][0]))
+                choice[x][j] = (q, "melody")
+                break
+
     dump("share")
     # (a flourish or countermelody finishes before the section rejoins the melody: while the part it was following
     # keeps playing into the next measure, the section stays with it to the figure's end -- user, Dec 9, Sevens 0:45:
@@ -925,7 +944,10 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
             # (held notes aren't playing the figure: Sevens m.71, the piccolo doubles the trumpets' answer while the
             # other woodwinds hold an F; user, Dec 9, 1:49: "in a call and answer section, the call and answer are
             # appropriately split if they're played across multiple charts")
-            playing = [st["name"] for st in parts[x] if info[st["name"]][j][1] not in ("rest", "held")]
+            # (and a figure moves: a part playing two long notes in the same rhythm as the held ones isn't one -- user,
+            # Dec 10, Ride 1:21 m.68: the oboes' B-flat C after the sax solo, "in the regular chart it's D S D")
+            playing = [st["name"] for st in parts[x] if info[st["name"]][j][1] not in ("rest", "held")
+                       and sum(1 for n in info[st["name"]][j][0] if not n.get("is_grace")) >= 3]
             holding = [st["name"] for st in parts[x] if info[st["name"]][j][1] == "held"]
             if not playing or len(playing) > max(2, 0.3 * len(parts[x])) or len(parts[x]) < 3:
                 continue
@@ -944,6 +966,11 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
                 # (but the brass never gives a figure up to woodwinds doubling it: a lone trumpet carries over them --
                 # user, Dec 9, Sevens 2:33: "I hear a trumpet scream hold at the K here")
                 if x == "upper-brass" and y == "upper-winds":
+                    continue
+                # (only if that section's own line plays the figure there -- else nobody would: user, Dec 10, Ride 0:50,
+                # the trumpets' tune while Upper Brass held the horns' line, "what line am I following that plays J J J")
+                py = choice[y][j][0]
+                if not py or len(pcs_onsets(info[py][j][0]) & mine) < 0.5 * len(pcs_onsets(info[py][j][0]) or {0}):
                     continue
                 theirs, their_n = set(), 0
                 for st in parts[y]:
@@ -1172,7 +1199,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
             return None
         sh = sorted(pairs)[len(pairs) // 2]
         return sh if sh % 12 == 0 else None
-    shift, prev_p = 0, None
+    shift, prev_p, ref_p = 0, None, None
     for j in range(M):
         p, r = choice[section][j]
         # (a hand-over inside a bar: the part that had the tune plays it up to where the new part comes in on it --
@@ -1194,6 +1221,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
             shift = shift + d if d is not None else 0
             if abs(shift) > 24:
                 shift = 0
+            ref_p = prev_p if d is not None else None
         elif p and not prev_p:
             shift = 0
         if p:
@@ -1204,7 +1232,24 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None):
                 lead += handover
             if j in pick_drop:
                 seg = [n for n in seg if not any((round(float(n["start"]) * 20) + d, int(n["midi"])) in pick_drop[j] for d in (-1, 0, 1))]
-            lead += [dict(n, staff=p, midi=int(n["midi"]) + shift) for n in seg]
+            # (the register shift is for the line both parts play: a note of this part's own that the part it took over
+            # from doesn't play -- its pickup, its run -- stays in its written octave; user, Dec 10, Ride 1:52 the alto
+            # saxes' and oboes' low pickups under the flute's held note, 2:55 the flutes' run)
+            if shift and ref_p:
+                rn = [m for jj in (j - 1, j, j + 1) if 0 <= jj < M for m in info[ref_p][jj][0]]
+
+                def own_note(n):
+                    # (the part it took over from is sounding something else right then: not the shared line)
+                    t = float(n["start"])
+                    # (and only quick notes under a note it holds: a pickup or run of its own)
+                    if float(n["end"]) - t >= 0.3:
+                        return False
+                    here = [m for m in rn if float(m["start"]) - 0.03 <= t < float(m["end"]) - 0.01]
+                    return bool(here) and all(float(m["end"]) - float(m["start"]) >= 0.4 and not (
+                        abs(float(m["start"]) - t) < 0.05 and int(m["midi"]) % 12 == int(n["midi"]) % 12) for m in here)
+                lead += [dict(n, staff=p, midi=int(n["midi"]) + (0 if own_note(n) else shift)) for n in seg]
+            else:
+                lead += [dict(n, staff=p, midi=int(n["midi"]) + shift) for n in seg]
             prev_p = p
         else:
             prev_p = None
