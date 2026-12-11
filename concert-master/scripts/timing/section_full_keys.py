@@ -47,6 +47,20 @@ def run(ns):
         return
     fk.sort()
     ts = [r[0] for r in fk]
+    # (a grace note the full chart leaves out -- its rip trimmed to end on its note -- goes from the section too, so the
+    # rip reads the same: Sevens' last chord, D F J K; user, Dec 10: "is the rip in the main chart FDFJK? I thought it
+    # skipped that note and was just DFJK")
+    gtimes = [float(t) for t in json.loads(full.read_text(encoding="utf-8")).get("graceTimes", [])]
+    warped = ns.get("warped")
+    if gtimes and isinstance(warped, list) and len(warped) == len(mo):
+        drop = [k for k, r in enumerate(mo)
+                if any(abs(float(r[0]) - g) < 0.03 for g in gtimes)
+                and not any(abs(f[0] - float(r[0])) < 0.03 for f in fk)]
+        for k in reversed(drop):
+            del mo[k]
+            del warped[k]
+        if drop:
+            print(f"    -> grace notes the full chart leaves out, dropped: {len(drop)}")
     import bisect
     # (only where the section comes in with the full chart: a stretch of shared notes is pinned when the full chart's
     # note just before it is the section's too, or there is a breath before it -- a section that joins a full-chart line
@@ -72,6 +86,27 @@ def run(ns):
         # or a leap of more than a 5th into it -- Ride Upper Winds 1:52, the jump down into the low climb)
         joins_with = q0 == 0 or (q0 - 1) in shared_idx or fk[q0][0] - fk[q0 - 1][0] >= 0.5 \
             or abs(int(fk[q0][2]) - int(fk[q0 - 1][2])) > 7
+        # (latching keeps the shape at its edges: the section's own note just before / after the stretch must still be
+        # able to move the way it moves -- a step one key that way, a leap two or more -- from the full chart's key;
+        # else the stretch isn't latched and the section lays it out itself. User, Dec 11: "latching to the chart moves
+        # jumps of 1 key to either 2+ keys or 0 keys")
+        def room(lane, iv, before):
+            # (iv: the interval from the earlier note to the later one; before: the section note comes before the stretch)
+            if iv == 0:
+                return True
+            need = 1 if abs(iv) <= 4 else 2
+            up = iv > 0
+            if before:  # (the outside note sits on the far side of the stretch's first key)
+                return lane - need >= 0 if up else lane + need <= 3
+            return lane + need <= 3 if up else lane - need >= 0
+        if joins_with and k > 0 and hits[k - 1] is None and float(mo[k][0]) - float(mo[k - 1][0]) < 0.6:
+            lane0 = int(fk[hits[k]][1])
+            if lane0 <= 3 and not room(lane0, int(mo[k][2]) - int(mo[k - 1][2]), True):
+                joins_with = False
+        if joins_with and e + 1 < len(mo) and hits[e + 1] is None and float(mo[e + 1][0]) - float(mo[e][0]) < 0.6:
+            lane1 = int(fk[hits[e]][1])
+            if lane1 <= 3 and not room(lane1, int(mo[e + 1][2]) - int(mo[e][2]), False):
+                joins_with = False
         if joins_with:
             for kk in range(k, e + 1):
                 r = mo[kk]
