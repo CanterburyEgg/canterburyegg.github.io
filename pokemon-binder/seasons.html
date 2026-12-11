@@ -33,18 +33,28 @@
       transition: background .8s var(--ease-out);
     }
     .season-pills { display: flex; justify-content: center; margin: 4px 0 clamp(26px, 4vw, 44px); }
-    .season-pills .seg { grid-template-columns: repeat(4, 1fr); width: min(92vw, 460px); margin: 0; }
-    .season-pills .seg__thumb { width: calc(25% - 1.5px); }
-    .season-pills .seg[data-pos="1"] .seg__thumb { transform: translateX(100%); }
-    .season-pills .seg[data-pos="2"] .seg__thumb { transform: translateX(200%); }
-    .season-pills .seg[data-pos="3"] .seg__thumb { transform: translateX(300%); }
+    .season-pills .seg { --count: 4; grid-template-columns: repeat(var(--count), 1fr); width: min(92vw, 460px); margin: 0; }
+    .season-pills .seg__thumb { width: calc((100% - 6px) / var(--count)); }
     .season-pills .seg__opt { letter-spacing: .04em; font-size: .9rem; padding: 10px 0; }
+    .season-pills .seg--months { width: min(96vw, 760px); }
+    .season-pills .seg--months .seg__opt { font-size: .82rem; letter-spacing: .02em; padding: 9px 0; }
+    @media (max-width: 560px) { .season-pills .seg--months .seg__opt { font-size: .68rem; letter-spacing: 0; } }
+    .mode-pills { display: flex; justify-content: center; margin: -6px 0 12px; }
+    .mode-pills .seg { width: 220px; margin: 0; background: hsl(32 14% 86% / .45); }
+    .mode-pills .seg__opt { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; padding: 6px 0; }
+    .section-head { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 8px 0 18px; font-weight: 400; }
+    .section-head__mark { font-size: .95rem; letter-spacing: .3em; padding-left: .3em; color: #b8322a; }
+    .count--sub { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 4px; }
+    .count--sub span { font-size: .9rem; letter-spacing: .16em; color: var(--ink); }
+    .count--sub em { font-style: normal; font-size: .7rem; }
+    .section-head__motif { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-style: italic; font-variation-settings: "SOFT" 100; color: var(--ink); }
+    .frame--hana .slot { --reveal: #b8322a; }
     .count { text-align: center; margin: 0 0 24px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 
     .gallery {
       display: grid; gap: clamp(14px, 2vw, 24px);
       grid-template-columns: repeat(auto-fill, minmax(min(46vw, 190px), 1fr));
-      max-width: 1320px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 48px) 96px;
+      max-width: 1320px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 48px) 72px;
     }
     .tile {
       position: relative; aspect-ratio: 63 / 88; padding: 0; border: 0; border-radius: 4.6% / 3.3%;
@@ -126,8 +136,7 @@
     .mat { position: relative; width: var(--w); aspect-ratio: 4.375 / 14.275; background: hsl(42 38% 95%);
       background-image: var(--grain); background-size: 220px; background-blend-mode: soft-light;
       box-shadow: inset 0 calc(var(--w) * .02) calc(var(--w) * .035) hsl(28 40% 10% / .28), inset 0 0 0 1px hsl(28 30% 20% / .2); }
-    .slot { --r: calc(var(--w) * .026); position: absolute; left: 22.857%; width: 54.286%; height: 23.643%;
-      top: calc(8.757% + var(--n) * 28.897%); overflow: hidden; touch-action: none; cursor: grab;
+    .slot { --r: calc(var(--w) * .026); position: absolute; left: 22.857%; width: 54.286%; overflow: hidden; touch-action: none; cursor: grab;
       background: hsl(40 22% 86%);
       box-shadow: 0 0 0 1.5px #fffaf1, 0 0 0 calc(var(--r) + 1.5px) var(--reveal), 0 0 0 calc(var(--r) + 3px) #fffaf1,
         inset 0 1px 4px hsl(28 40% 10% / .35);
@@ -231,37 +240,29 @@
     }
   </style>
 </head>
-<body data-season="spring">
+<body data-season="spring" data-mode="seasons">
   <header class="masthead">
     <h1 class="wordmark">Seasons of Pokémon</h1>
     <span class="wordmark__dots seasons-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </header>
 
-  <div class="season-pills">
-    <div class="seg" role="radiogroup" aria-label="Season" id="seasons">
-      <button type="button" class="seg__opt" role="radio" data-value="spring">Spring</button>
-      <button type="button" class="seg__opt" role="radio" data-value="summer">Summer</button>
-      <button type="button" class="seg__opt" role="radio" data-value="autumn">Autumn</button>
-      <button type="button" class="seg__opt" role="radio" data-value="winter">Winter</button>
+  <div class="mode-pills">
+    <div class="seg seg--mode" role="radiogroup" aria-label="Calendar" id="modes">
+      <button type="button" class="seg__opt" role="radio" data-value="seasons">Seasons</button>
+      <button type="button" class="seg__opt" role="radio" data-value="months">Months</button>
       <span class="seg__thumb" aria-hidden="true"></span>
     </div>
+  </div>
+
+  <div class="season-pills">
+    <div class="seg seg--period" role="radiogroup" aria-label="Period" id="periods"></div>
   </div>
 
   <div class="frames-toggle"><button type="button" id="frames-btn" aria-expanded="false" aria-controls="wall-wrap">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="13" rx=".6"/><rect x="9.5" y="1.5" width="5" height="13" rx=".6"/></svg>
     <span>Show frames</span></button></div>
   <div class="wall-wrap" id="wall-wrap">
-  <section class="wall" id="wall" aria-label="Frames">
-    <div class="frame"><div class="mat">
-      <div class="slot" style="--n:0" data-slot="0"></div><div class="slot" style="--n:1" data-slot="1"></div><div class="slot" style="--n:2" data-slot="2"></div>
-    </div></div>
-    <button type="button" class="zoom-btn" id="zoom-btn" aria-label="Enlarge frames">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg>
-    </button>
-    <div class="frame"><div class="mat">
-      <div class="slot" style="--n:0" data-slot="3"></div><div class="slot" style="--n:1" data-slot="4"></div><div class="slot" style="--n:2" data-slot="5"></div>
-    </div></div>
-  </section>
+    <section class="wall" id="wall" aria-label="Frames"></section>
   </div>
 
   <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Frames, enlarged" hidden><div class="zoom__stage" id="zoom-stage"></div></div>
@@ -269,9 +270,7 @@
     <button type="button" id="zoom-close" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   </div>
 
-  <p class="count" id="count"></p>
-
-  <main id="gallery" class="gallery" aria-live="polite"></main>
+  <main id="gallery" aria-live="polite"></main>
 
   <div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Card details" hidden>
     <button type="button" class="lb__close" id="lb-close" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
@@ -288,59 +287,129 @@
   </div>
 
   <script src="seasons-data.js"></script>
+  <script src="months-data.js"></script>
   <script>
   (() => {
-    const DATA = window.SEASONS || [];
     const CDN = 'https://tcgplayer-cdn.tcgplayer.com/product/';
     const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-    const order = ['spring', 'summer', 'autumn', 'winter'];
     const $ = id => document.getElementById(id);
-    const seg = $('seasons'), opts = [...seg.querySelectorAll('.seg__opt')];
-    const gallery = $('gallery'), lb = $('lb'), action = $('lb-action');
-    const slots = [...document.querySelectorAll('.slot')];
-    slots.forEach((s, i) => {
-      const x = document.createElement('button');
-      x.type = 'button'; x.className = 'slot__x'; x.setAttribute('aria-label', 'Remove from frame');
-      x.innerHTML = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2 2 8"/></svg>';
-      x.addEventListener('pointerdown', e => e.stopPropagation());
-      x.addEventListener('click', e => { e.stopPropagation(); removeAt(i); });
-      s.appendChild(x);
-    });
-    const keyOf = a => String(a.prints[0].id);
-    const byKey = new Map(DATA.map(a => [keyOf(a), a]));
     const img400 = pid => `${CDN}${pid}_400w.jpg`;
+    const keyOf = a => String(a.prints[0].id);
     const pick = a => (a.prints.find(p => p.lang === 'jp') || a.prints[0]).id;  // always lead with the Japanese print
-    let season = (location.hash.slice(1) in { spring: 1, summer: 1, autumn: 1, winter: 1 }) ? location.hash.slice(1) : 'spring';
 
-    /* ── frame state: six slots per season, persisted ── */
+    const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MONTH_SEASON = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
+    // traditional suit: [card name in Japanese, plant, creature or object]
+    const HANAFUDA = [
+      ['松に鶴', 'Pine', 'Crane & sun'], ['梅に鶯', 'Plum blossom', 'Bush warbler'], ['桜に幕', 'Cherry blossom', 'Viewing curtain'],
+      ['藤に不如帰', 'Wisteria', 'Cuckoo'], ['菖蒲に八橋', 'Iris', 'Plank bridge'], ['牡丹に蝶', 'Peony', 'Butterflies'],
+      ['萩に猪', 'Bush clover', 'Boar'], ['芒に月', 'Pampas grass', 'Full moon & geese'], ['菊に盃', 'Chrysanthemum', 'Sake cup'],
+      ['紅葉に鹿', 'Maple', 'Deer'], ['柳に燕', 'Willow', 'Swallow, rain & frog'], ['桐に鳳凰', 'Paulownia', 'Phoenix'],
+    ];
+    const SEASON_ART = window.SEASONS || [];
+    const MONTH_ART = (window.MONTHLY && window.MONTHLY.arts) || [];
+    const byKey = new Map();
+    [...SEASON_ART, ...MONTH_ART].forEach(a => { if (!byKey.has(keyOf(a))) byKey.set(keyOf(a), a); });
+
+    /* ── modes: periods, frame layouts, gallery sections ── */
+    const MODES = {
+      seasons: { periods: SEASONS.map(s => ({ id: s, label: s[0].toUpperCase() + s.slice(1), season: s })), layout: [3, 3] },
+      months: { periods: MONTHS.map((m, i) => ({ id: m.toLowerCase(), label: m.slice(0, 3), full: m, n: i + 1, season: MONTH_SEASON[i] })), layout: [3, 2] },
+    };
+    function sectionsFor(mode, p) {
+      if (mode === 'seasons') return [{ list: SEASON_ART.filter(a => a.season === p.id), frame: -1, cue: a => a.cue }];
+      const n = p.n, [jp, plant, creature] = HANAFUDA[n - 1];
+      const vibe = MONTH_ART.filter(a => (a.ms || [a.m]).includes(n));
+      const rank = h => ({ high: 0, medium: 1, low: 2 }[h.conf] ?? 3);
+      const role = r => MONTH_ART.map(a => [a, (a.h || []).find(h => h.mo === n && h.role === r)]).filter(x => x[1])
+        .sort((x, y) => rank(x[1]) - rank(y[1])).map(x => x[0]);
+      const hcue = r => a => { const h = (a.h || []).find(h => h.mo === n && h.role === r); return h ? `${h.motif[0].toUpperCase()}${h.motif.slice(1)} · ${h.note}` : a.cue; };
+      const [lo] = range(1);
+      return [
+        { list: vibe, frame: 0, cue: a => a.cue },
+        { list: role('plant'), frame: 1, prefer: lo, head: { jp, en: `${plant} · ${creature}` }, sub: plant, cue: hcue('plant') },
+        { list: role('creature'), frame: 1, prefer: lo + 1, sub: creature, cue: hcue('creature') },
+      ];
+    }
+
+    const hashId = location.hash.slice(1).toLowerCase();
+    let mode = MODES.months.periods.some(p => p.id === hashId) ? 'months' : (SEASONS.includes(hashId) ? 'seasons' : (localStorage.getItem('seasons-of-pokemon:mode') || 'seasons'));
+    if (!MODES[mode]) mode = 'seasons';
+    const lastPeriod = { seasons: 'spring', months: MONTHS[new Date().getMonth()].toLowerCase() };
+    if (MODES[mode].periods.some(p => p.id === hashId)) lastPeriod[mode] = hashId;
+    let period = MODES[mode].periods.find(p => p.id === lastPeriod[mode]);
+
+    /* ── frame state, persisted per period ── */
     const STORE = 'seasons-of-pokemon:frames';
     let frames = {};
     try { frames = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { frames = {}; }
-    const slotsFor = s => {
-      let arr = frames[s];
-      if (!Array.isArray(arr) || arr.length !== 6) arr = frames[s] = Array(6).fill(null);
-      return arr.map(e => (e && byKey.has(e.k)) ? e : null);
-    };
-    order.forEach(s => { frames[s] = slotsFor(s); });
+    const layout = () => MODES[mode].layout;
+    const total = () => layout().reduce((s, n) => s + n, 0);
+    const range = f => { const L = layout(); let a = 0; for (let i = 0; i < f; i++) a += L[i]; return [a, a + L[f]]; };
+    const frameOf = i => { const L = layout(); let a = 0; for (let f = 0; f < L.length; f++) { if (i < a + L[f]) return f; a += L[f]; } return -1; };
+    const storeKey = () => (mode === 'seasons' ? period.id : `m${period.n}`);
+    function cur() {
+      const k = storeKey(), n = total();
+      let arr = frames[k];
+      if (!Array.isArray(arr) || arr.length !== n) arr = frames[k] = (Array.isArray(arr) ? arr.slice(0, n) : []).concat(Array(n).fill(null)).slice(0, n);
+      for (let i = 0; i < n; i++) if (arr[i] && !byKey.has(arr[i].k)) arr[i] = null;
+      return arr;
+    }
     const save = () => { try { localStorage.setItem(STORE, JSON.stringify(frames)); } catch {} };
-    const cur = () => frames[season];
     const indexOfKey = k => cur().findIndex(e => e && e.k === k);
+    const freeIn = (f, prefer) => { const arr = cur(); if (prefer != null && !arr[prefer] && frameOf(prefer) === f) return prefer;
+      const [a, b] = f < 0 ? [0, arr.length] : range(f); for (let i = a; i < b; i++) if (!arr[i]) return i; return -1; };
 
     function place(k, pid, to) {
       const arr = cur(), from = indexOfKey(k);
-      if (from === to) { arr[to] = { k, pid }; }
-      else {
-        if (from >= 0) arr[from] = arr[to];
-        arr[to] = { k, pid };
-      }
+      if (from !== to && from >= 0) arr[from] = arr[to];
+      arr[to] = { k, pid };
       save(); renderWall([to, from]); markTiles();
     }
     function swap(a, b) { const arr = cur(); [arr[a], arr[b]] = [arr[b], arr[a]]; save(); renderWall([a, b]); }
     function removeAt(i) { cur()[i] = null; save(); renderWall(); markTiles(); }
 
+    /* ── wall ── */
+    const wall = $('wall');
+    let slots = [];
+    const XSVG = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2 2 8"/></svg>';
+    function buildWall() {
+      wall.textContent = ''; slots = [];
+      const L = layout();
+      L.forEach((n, f) => {
+        const H = 1.25 + n * 3.375 + (n - 1) * .75 + 1.4;  // inches: 1¼ top, ¾ gaps, 1⅜ bottom, 1" sides
+        const fr = document.createElement('div'); fr.className = 'frame'; fr.dataset.frame = f;
+        if (mode === 'months' && f === 1) fr.classList.add('frame--hana');
+        const mat = document.createElement('div'); mat.className = 'mat'; mat.style.aspectRatio = `4.375 / ${H}`;
+        for (let j = 0; j < n; j++) {
+          const i = slots.length;
+          const s = document.createElement('div'); s.className = 'slot is-empty'; s.dataset.slot = i;
+          s.style.top = `${(1.25 + j * 4.125) / H * 100}%`; s.style.height = `${3.375 / H * 100}%`;
+          const x = document.createElement('button'); x.type = 'button'; x.className = 'slot__x'; x.setAttribute('aria-label', 'Remove from frame'); x.innerHTML = XSVG;
+          x.addEventListener('pointerdown', e => e.stopPropagation());
+          x.addEventListener('click', e => { e.stopPropagation(); removeAt(i); });
+          s.appendChild(x);
+          s.addEventListener('pointerdown', e => {
+            const entry = cur()[i]; if (!entry) return;
+            e.preventDefault();
+            try { s.setPointerCapture(e.pointerId); } catch {}
+            startDrag(e, { src: 'slot', from: i, k: entry.k, pid: entry.pid, el: s });
+          });
+          mat.appendChild(s); slots.push(s);
+        }
+        fr.appendChild(mat); wall.appendChild(fr);
+        if (f === 0) {
+          const z = document.createElement('button'); z.type = 'button'; z.className = 'zoom-btn'; z.setAttribute('aria-label', 'Enlarge frames');
+          z.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17"/></svg>';
+          z.addEventListener('click', openZoom);
+          wall.appendChild(z);
+        }
+      });
+    }
     function renderWall(fresh = []) {
       cur().forEach((e, i) => {
-        const s = slots[i];
+        const s = slots[i]; if (!s) return;
         s.classList.remove('is-new', 'is-lifting', 'is-over');
         s.classList.toggle('is-empty', !e);
         const old = s.querySelector('img');
@@ -355,11 +424,15 @@
         if (fresh.includes(i)) { void s.offsetWidth; s.classList.add('is-new'); }
       });
     }
+
+    /* ── gallery ── */
+    const gallery = $('gallery');
+    let sections = [];
     function markTiles() {
       const inFrame = new Set(cur().filter(Boolean).map(e => e.k));
-      const full = cur().every(Boolean);
       gallery.querySelectorAll('.tile').forEach(t => {
         const isIn = inFrame.has(t.dataset.k);
+        const full = freeIn(+t.dataset.frame) < 0;
         t.classList.toggle('is-in', isIn);
         t.classList.toggle('is-locked', full && !isIn);
         const b = t.querySelector('.tile__add');
@@ -367,47 +440,98 @@
         b.disabled = full && !isIn;
       });
     }
-    function toggleTile(a) {
+    function toggleTile(a, f, prefer) {
       const k = keyOf(a), at = indexOfKey(k);
       if (at >= 0) { removeAt(at); return; }
-      const free = cur().findIndex(e => !e);
+      const free = freeIn(f, prefer);
       if (free >= 0) place(k, pick(a), free);
     }
-
-    /* ── gallery ── */
-    function render() {
-      document.body.dataset.season = season;
-      seg.dataset.pos = order.indexOf(season);
-      opts.forEach(b => b.setAttribute('aria-checked', String(b.dataset.value === season)));
-      const list = seasonList = DATA.filter(a => a.season === season);
-      $('count').textContent = `${list.length} artworks`;
+    function makeTile(a, i, sec) {
+      const t = document.createElement('div');
+      t.tabIndex = 0; t.setAttribute('role', 'button'); t.className = 'tile'; t.style.setProperty('--i', i);
+      t.dataset.k = keyOf(a); t.dataset.frame = sec.frame;
+      t.setAttribute('aria-label', `${a.prints[0].name}, ${sec.cue(a)}`);
+      const img = document.createElement('img');
+      img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; img.draggable = false;
+      img.src = img400(pick(a));
+      img.addEventListener('load', () => img.classList.add('is-ready'), { once: true });
+      t.appendChild(img);
+      if (a.prints.length > 1) { const n = document.createElement('span'); n.className = 'tile__n'; n.textContent = a.prints.length; t.appendChild(n); }
+      const add = document.createElement('button');
+      add.type = 'button'; add.className = 'tile__add';
+      add.innerHTML = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h8"/><path class="v" d="M6 2v8"/></svg>';
+      add.addEventListener('click', e => { e.stopPropagation(); toggleTile(a, sec.frame, sec.prefer); });
+      t.appendChild(add);
+      t.addEventListener('click', () => { if (suppressClick) return; open(a, null, sec); });
+      t.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === t) { e.preventDefault(); open(a, null, sec); } });
+      t.addEventListener('pointerdown', e => { if (!e.target.closest('.tile__add')) startDrag(e, { src: 'tile', a, pid: pick(a), el: t }); });
+      return t;
+    }
+    function renderGallery() {
       gallery.textContent = '';
-      list.forEach((a, i) => {
-        const t = document.createElement('div');
-        t.tabIndex = 0; t.setAttribute('role', 'button'); t.className = 'tile'; t.style.setProperty('--i', i); t.dataset.k = keyOf(a);
-        t.setAttribute('aria-label', `${a.prints[0].name}, ${a.cue}`);
-        const img = document.createElement('img');
-        img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; img.draggable = false;
-        img.src = img400(pick(a));
-        img.addEventListener('load', () => img.classList.add('is-ready'), { once: true });
-        t.appendChild(img);
-        if (a.prints.length > 1) { const n = document.createElement('span'); n.className = 'tile__n'; n.textContent = a.prints.length; t.appendChild(n); }
-        const add = document.createElement('button');
-        add.type = 'button'; add.className = 'tile__add';
-        add.innerHTML = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h8"/><path class="v" d="M6 2v8"/></svg>';
-        add.addEventListener('click', e => { e.stopPropagation(); toggleTile(a); });
-        t.appendChild(add);
-        t.addEventListener('click', () => { if (suppressClick) return; open(a); });
-        t.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === t) { e.preventDefault(); open(a); } });
-        t.addEventListener('pointerdown', e => { if (!e.target.closest('.tile__add')) startDrag(e, { src: 'tile', a, pid: pick(a), el: t }); });
-        gallery.appendChild(t);
+      sections = sectionsFor(mode, period);
+      sections.forEach((sec, si) => {
+        if (sec.head) {
+          const h = document.createElement('h2'); h.className = 'section-head';
+          h.innerHTML = `<span class="section-head__mark" lang="ja"></span><span class="section-head__motif"></span>`;
+          h.querySelector('.section-head__mark').textContent = sec.head.jp;
+          h.querySelector('.section-head__motif').textContent = sec.head.en;
+          gallery.appendChild(h);
+        }
+        const c = document.createElement('p'); c.className = 'count';
+        const n = sec.list.length ? `${sec.list.length} artwork${sec.list.length === 1 ? '' : 's'}` : 'None yet';
+        if (sec.sub) { c.classList.add('count--sub'); c.innerHTML = '<span></span><em></em>'; c.querySelector('span').textContent = sec.sub; c.querySelector('em').textContent = n; }
+        else c.textContent = n;
+        gallery.appendChild(c);
+        const g = document.createElement('div'); g.className = 'gallery';
+        sec.list.forEach((a, i) => g.appendChild(makeTile(a, i, sec)));
+        gallery.appendChild(g);
       });
-      renderWall(); markTiles();
-      history.replaceState(null, '', `#${season}`);
+      markTiles();
+    }
+
+    /* ── pills ── */
+    const modeSeg = $('modes'), modeOpts = [...modeSeg.querySelectorAll('.seg__opt')];
+    const periodSeg = $('periods');
+    function buildPeriods() {
+      const ps = MODES[mode].periods;
+      periodSeg.textContent = '';
+      periodSeg.style.setProperty('--count', ps.length);
+      periodSeg.classList.toggle('seg--months', mode === 'months');
+      ps.forEach(p => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'seg__opt'; b.setAttribute('role', 'radio');
+        b.dataset.value = p.id; b.textContent = p.label; if (p.full) b.setAttribute('aria-label', p.full);
+        b.addEventListener('click', () => { period = p; lastPeriod[mode] = p.id; render(); });
+        periodSeg.appendChild(b);
+      });
+      const th = document.createElement('span'); th.className = 'seg__thumb'; th.setAttribute('aria-hidden', 'true'); periodSeg.appendChild(th);
+    }
+    function syncPills() {
+      modeOpts.forEach(b => b.setAttribute('aria-checked', String(b.dataset.value === mode)));
+      modeSeg.querySelector('.seg__thumb').style.transform = `translateX(${mode === 'months' ? 100 : 0}%)`;
+      const ps = MODES[mode].periods, i = ps.indexOf(period);
+      [...periodSeg.querySelectorAll('.seg__opt')].forEach(b => b.setAttribute('aria-checked', String(b.dataset.value === period.id)));
+      periodSeg.querySelector('.seg__thumb').style.transform = `translateX(${i * 100}%)`;
+    }
+    modeOpts.forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.value === mode) return;
+      mode = b.dataset.value;
+      try { localStorage.setItem('seasons-of-pokemon:mode', mode); } catch {}
+      period = MODES[mode].periods.find(p => p.id === lastPeriod[mode]);
+      buildPeriods(); buildWall(); render();
+    }));
+
+    function render() {
+      document.body.dataset.season = period.season;
+      document.body.dataset.mode = mode;
+      syncPills();
+      renderWall(); renderGallery();
+      history.replaceState(null, '', `#${period.id}`);
     }
 
     /* ── lightbox ── */
-    let lbArt = null, lbPid = null, seasonList = [];
+    const lb = $('lb'), action = $('lb-action');
+    let lbArt = null, lbPid = null, lbSec = null;
     function showPrint(pid) {
       lbPid = pid;
       const el = $('lb-img');
@@ -419,16 +543,17 @@
       $('lb-prints').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.pid === pid)));
     }
     function syncAction() {
-      const k = keyOf(lbArt), at = indexOfKey(k);
+      const at = indexOfKey(keyOf(lbArt));
       action.disabled = false; action.classList.toggle('is-remove', at >= 0);
       if (at >= 0) action.textContent = 'Remove from frame';
-      else if (cur().every(Boolean)) { action.textContent = 'Frames are full'; action.disabled = true; }
+      else if (freeIn(lbSec ? lbSec.frame : -1, lbSec && lbSec.prefer) < 0) { action.textContent = 'Frame is full'; action.disabled = true; }
       else action.textContent = 'Add to frame';
     }
-    function open(a, pid) {
+    function open(a, pid, sec) {
       lbArt = a;
+      lbSec = sec || sections.find(s => s.list.includes(a)) || sections[0];
       const at = indexOfKey(keyOf(a));
-      $('lb-cue').textContent = a.cue;
+      $('lb-cue').textContent = lbSec.list.includes(a) ? lbSec.cue(a) : (a.cue || '');
       const ul = $('lb-prints'); ul.textContent = '';
       ul.classList.toggle('is-single', a.prints.length < 2);
       a.prints.forEach(p => {
@@ -450,17 +575,33 @@
     action.addEventListener('click', () => {
       const k = keyOf(lbArt), at = indexOfKey(k);
       if (at >= 0) removeAt(at);
-      else { const free = cur().findIndex(e => !e); if (free >= 0) place(k, lbPid, free); }
+      else { const free = freeIn(lbSec ? lbSec.frame : -1, lbSec && lbSec.prefer); if (free >= 0) place(k, lbPid, free); }
       syncAction(); markTiles();
     });
+    function step(dir) {
+      const list = lbSec ? lbSec.list : []; if (!list.length || !lbArt) return;
+      const j = list.indexOf(lbArt) + dir;
+      if (j >= 0 && j < list.length) open(list[j], null, lbSec);
+    }
+    function syncNav() {
+      const list = lbSec ? lbSec.list : [], i = list.indexOf(lbArt);
+      $('lb-prev').hidden = i <= 0;
+      $('lb-next').hidden = i < 0 || i >= list.length - 1;
+    }
+    $('lb-close').addEventListener('click', () => close());
+    $('lb-prev').addEventListener('click', () => step(-1));
+    $('lb-next').addEventListener('click', () => step(1));
+    function close() { lb.classList.remove('is-open'); setTimeout(() => { lb.hidden = true; }, 300); }
+    lb.addEventListener('click', e => { if (!e.target.closest('button')) close(); });
+
     /* ── show / hide frames, magnifier ── */
     const wrap = $('wall-wrap'), fbtn = $('frames-btn'), zoom = $('zoom');
     const SHOW = 'seasons-of-pokemon:showFrames';
-    function setFrames(on, save = true) {
+    function setFrames(on, store = true) {
       wrap.classList.toggle('is-open', on);
       fbtn.setAttribute('aria-expanded', String(on));
       fbtn.querySelector('span').textContent = on ? 'Hide frames' : 'Show frames';
-      if (save) try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch {}
+      if (store) try { localStorage.setItem(SHOW, on ? '1' : '0'); } catch {}
     }
     setFrames(localStorage.getItem(SHOW) === '1', false);
     fbtn.addEventListener('click', () => setFrames(!wrap.classList.contains('is-open')));
@@ -477,9 +618,9 @@
       zoom.scrollTop += r2.t + fy * r2.h - py;
     }
     zoom.addEventListener('click', e => setBig(!zoom.classList.contains('is-big'), e.clientX, e.clientY));
-    $('zoom-btn').addEventListener('click', () => {
+    function openZoom() {
       stage.textContent = '';
-      document.querySelectorAll('#wall .frame').forEach(f => {
+      wall.querySelectorAll('.frame').forEach(f => {
         const c = f.cloneNode(true);
         c.querySelectorAll('.slot').forEach(s => s.classList.remove('is-new', 'is-over', 'is-lifting'));
         c.querySelectorAll('img').forEach(im => { const hi = im.src.replace('_400w.jpg', '_in_1000x1000.jpg'); const pre = new Image(); pre.onload = () => { im.src = hi; }; pre.src = hi; });
@@ -489,29 +630,12 @@
       zoom.hidden = false; zbar.hidden = false; zoom.scrollTo(0, 0);
       document.documentElement.style.overflow = 'hidden';
       requestAnimationFrame(() => zoom.classList.add('is-open'));
-    });
+    }
     const closeZoom = () => {
       zoom.classList.remove('is-open'); zbar.hidden = true; document.documentElement.style.overflow = '';
       setTimeout(() => { zoom.hidden = true; }, 350);
     };
     $('zoom-close').addEventListener('click', closeZoom);
-
-    function step(dir) {
-      const n = seasonList.length; if (!n || !lbArt) return;
-      const j = seasonList.indexOf(lbArt) + dir;
-      if (j >= 0 && j < n) open(seasonList[j]);
-    }
-    function syncNav() {
-      const i = seasonList.indexOf(lbArt);
-      $('lb-prev').hidden = i <= 0;
-      $('lb-next').hidden = i < 0 || i >= seasonList.length - 1;
-    }
-    $('lb-close').addEventListener('click', () => close());
-    $('lb-prev').addEventListener('click', () => step(-1));
-    $('lb-next').addEventListener('click', () => step(1));
-
-    function close() { lb.classList.remove('is-open'); setTimeout(() => { lb.hidden = true; }, 300); }
-    lb.addEventListener('click', e => { if (!e.target.closest('button')) close(); });
     document.addEventListener('keydown', e => {
       if (!zoom.hidden && zbar.hidden === false) {
         if (e.key === 'Escape') closeZoom();
@@ -532,19 +656,13 @@
       if (info.src === 'tile' && e.pointerType !== 'mouse') return; // keep touch scrolling on the grid
       drag = { ...info, x0: e.clientX, y0: e.clientY, moved: false, ghost: null, over: null, id: e.pointerId };
     }
-    slots.forEach((s, i) => s.addEventListener('pointerdown', e => {
-      const entry = cur()[i]; if (!entry) return;
-      e.preventDefault();
-      try { s.setPointerCapture(e.pointerId); } catch {}
-      startDrag(e, { src: 'slot', from: i, k: entry.k, pid: entry.pid, el: s });
-    }));
     document.addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return;
       if (!drag.moved) {
         if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
         drag.moved = true;
         const g = document.createElement('div'); g.className = 'ghost';
-        const w = drag.src === 'slot' ? drag.el.getBoundingClientRect().width * 1.06 : Math.min(drag.el.getBoundingClientRect().width, slots[0].getBoundingClientRect().width * 1.15);
+        const w = drag.src === 'slot' ? drag.el.getBoundingClientRect().width * 1.06 : Math.min(drag.el.getBoundingClientRect().width, slots[0].getBoundingClientRect().width * 1.15 || 140);
         g.style.width = `${w}px`;
         g.innerHTML = `<img alt="" src="${img400(drag.pid)}">`;
         document.body.appendChild(g); drag.ghost = g;
@@ -552,7 +670,7 @@
         if (drag.src === 'slot') drag.el.classList.add('is-lifting');
       }
       drag.ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) rotate(-3deg)`;
-      const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot') || null;
+      const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('#wall .slot') || null;
       if (over !== drag.over) { drag.over?.classList.remove('is-over'); over?.classList.add('is-over'); drag.over = over; }
     });
     function endDrag(e, cancelled) {
@@ -570,17 +688,17 @@
       if (cancelled) { renderWall(); return; }
       if (d.src === 'slot') {
         if (to >= 0 && to !== d.from) swap(d.from, to);
-        else if (to < 0 && !e.target.closest?.('.frame') && !document.elementFromPoint(e.clientX, e.clientY)?.closest('.frame')) removeAt(d.from);
+        else if (to < 0 && !document.elementFromPoint(e.clientX, e.clientY)?.closest('#wall .frame')) removeAt(d.from);
         else renderWall();
       } else if (to >= 0) {
-        place(keyOf(d.a), indexOfKey(keyOf(d.a)) >= 0 ? cur()[indexOfKey(keyOf(d.a))].pid : d.pid, to);
+        const at = indexOfKey(keyOf(d.a));
+        place(keyOf(d.a), at >= 0 ? cur()[at].pid : d.pid, to);
       }
     }
     document.addEventListener('pointerup', e => endDrag(e, false));
     document.addEventListener('pointercancel', e => endDrag(e, true));
 
-    opts.forEach(b => b.addEventListener('click', () => { season = b.dataset.value; render(); }));
-    render();
+    buildPeriods(); buildWall(); render();
   })();
   </script>
 </body>

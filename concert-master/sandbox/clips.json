@@ -1,2 +1,6 @@
 [
+ {"song":"ride","label":"Ride 2:49-2:58 (changed): the walk down is K J F D, then the 2:55 run and walk","start":169.0,"end":178.5,"issue":"play: the walks after the runs"},
+ {"song":"ride","part":"upper-winds","label":"Ride Upper Winds 2:49-2:58 (changed): the same walk, K J F D","start":169.0,"end":178.5,"issue":"play: matches the full chart"},
+ {"song":"arabesque","label":"Arabesque 4:14-4:17 (question): the G A G F-sharp lick, back to F J F K D -- how should it go?","start":253.5,"end":257.0,"issue":"open: I'd suggest a correction"},
+ {"song":"sevens","label":"Sevens 2:49-2:54 (question): C (held), C-sharp (held), C, B-flat, then C = D K J D F; you hear K F J F D?","start":169.0,"end":174.0,"issue":"open: which line do you hear?"}
 ]
