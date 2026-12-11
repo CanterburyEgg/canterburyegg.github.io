@@ -35,5 +35,27 @@
    "time": 65.82,
    "why": "Alto Sax 1's trilled B-flat at 1:05.8 (score marks tr). User, Dec 8: trills are 'a hold plus rapid taps of another key'; 'you got the right one'."
   }
+ ],
+ "keys": [
+  {
+   "time": 176.2307,
+   "key": "K",
+   "why": "2:56.2-2:57.5: after the run's top E-flat on K, the walk down B-flat A F E-flat starts fresh from the top, K J F D, so the last E-flat lands on D instead of wrapping to K (user, Dec 10: 'the two notes back-to-back on K feel better to me. I'd like that to be the main chart')."
+  },
+  {
+   "time": 176.5893,
+   "key": "J",
+   "why": "2:56.2-2:57.5: after the run's top E-flat on K, the walk down B-flat A F E-flat starts fresh from the top, K J F D, so the last E-flat lands on D instead of wrapping to K (user, Dec 10: 'the two notes back-to-back on K feel better to me. I'd like that to be the main chart')."
+  },
+  {
+   "time": 177.0772,
+   "key": "F",
+   "why": "2:56.2-2:57.5: after the run's top E-flat on K, the walk down B-flat A F E-flat starts fresh from the top, K J F D, so the last E-flat lands on D instead of wrapping to K (user, Dec 10: 'the two notes back-to-back on K feel better to me. I'd like that to be the main chart')."
+  },
+  {
+   "time": 177.4996,
+   "key": "D",
+   "why": "2:56.2-2:57.5: after the run's top E-flat on K, the walk down B-flat A F E-flat starts fresh from the top, K J F D, so the last E-flat lands on D instead of wrapping to K (user, Dec 10: 'the two notes back-to-back on K feel better to me. I'd like that to be the main chart')."
+  }
  ]
 }
