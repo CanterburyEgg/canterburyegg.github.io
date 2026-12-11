@@ -1426,8 +1426,9 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
         lead_score_notes, _planned = _sections.apply_plan(section, score_path.stem.split(".")[0], lead_staves, lead_score_notes)
         _shared = []
         _from_parts = None
-        if not _planned and sec_staves is not staves:
-            # (band parts read separately: build the section from its parts, measure by measure)
+        if not _planned:
+            # (build the section from its parts, measure by measure -- the band parts read separately where a song has
+            # them (Sevens), else the score's own staves (Ride: a full score))
             import meter_grid as _mg
             _grid = [(g[0], g[1]) for g in _mg.grid()]
             # (the tune: the full chart's lead, picked the same way as the full build, after-pick rules included)

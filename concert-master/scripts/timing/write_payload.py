@@ -113,7 +113,10 @@ def run(ns):
         lay = lt[0] if lt is not None else [float(r[0]) for r in melody_out]
         # (score time, played time, layout time: the section charts lay their keys out on the full chart's layout clock)
         pairs = sorted({(round(float(w.get("score_start", 0.0)), 4), round(float(r[0]), 4), round(float(l_), 4))
-                        for w, r, l_ in zip(warped_, melody_out, lay) if not w.get("is_grace")})
+                        for w, r, l_ in zip(warped_, melody_out, lay) if not w.get("is_grace") and w.get("score_start") is not None})
+        # (a row with no real score time -- an inserted note left at score 0 -- would put a spike in the clock: a pair
+        # that lands far after the next one in the recording is left out; Ride's 1:52.7)
+        pairs = [p_ for i_, p_ in enumerate(pairs) if i_ + 1 >= len(pairs) or p_[1] <= pairs[i_ + 1][1] + 0.5]
         tm_path = Path(str(out_path).replace(".cadenza.json", ".timemap.json"))
         with open(tm_path, "w", encoding="utf-8") as f:
             json.dump(pairs, f, separators=(",", ":"))
