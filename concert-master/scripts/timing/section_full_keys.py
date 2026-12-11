@@ -101,7 +101,13 @@ def run(ns):
             return lane + need <= 3 if up else lane - need >= 0
         if joins_with and k > 0 and hits[k - 1] is None and float(mo[k][0]) - float(mo[k - 1][0]) < 0.6:
             lane0 = int(fk[hits[k]][1])
-            if lane0 <= 3 and not room(lane0, int(mo[k][2]) - int(mo[k - 1][2]), True):
+            # (except straight after a rip's top note: the next note may take the same far key -- user, Dec 10, Ride
+            # 2:55, "the two notes back-to-back on K feel better to me"; Dec 11, the first rip at 2:51 "same as the
+            # second one")
+            rip_top = k >= 3 and all(int(mo[i][2]) < int(mo[i + 1][2]) and float(mo[i + 1][0]) - float(mo[i][0]) < 0.15
+                                     for i in range(k - 3, k - 1)) and lane0 in (0, 3) \
+                and (lane0 == 3) == (int(mo[k - 1][2]) > int(mo[k - 2][2]))
+            if lane0 <= 3 and not rip_top and not room(lane0, int(mo[k][2]) - int(mo[k - 1][2]), True):
                 joins_with = False
         if joins_with and e + 1 < len(mo) and hits[e + 1] is None and float(mo[e + 1][0]) - float(mo[e][0]) < 0.6:
             lane1 = int(fk[hits[e]][1])

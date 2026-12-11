@@ -1168,6 +1168,51 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
             print("    -> low woodwinds doubling another chart in its octave: " + ", ".join(fired))
 
     dump("s6")
+    # 7. a figure the trumpets and the woodwinds both play belongs to the brass when the woodwinds have long notes or
+    # the tune to play instead -- user, Dec 11, Ride Upper Winds 2:20-2:22 (m.121-122), the C C C C figure in the
+    # flutes and the trumpets over the oboes' held F and their pickup into the tune: "yes [play the long notes] if the
+    # brass is playing the CCCCGF (I hear it in the trumpet), no if it's completely dropped by any chart"
+    if "upper-winds" in secs and "upper-brass" in secs:
+        X, Y = "upper-winds", "upper-brass"
+
+        def pco(notes):
+            return {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in notes if not n.get("is_grace")}
+
+        def same_fig(a, b):
+            return a and b and sum(1 for (t, m) in a if any((t + d, m) in b for d in (-1, 0, 1))) >= 0.7 * max(len(a), len(b))
+        fired7 = []
+        for j in range(M):
+            figs = {}
+            for st in parts[Y]:
+                q = st["name"]
+                o = pco(info[q][j][0])
+                # (a figure of its own: off the tune's rhythm, not a harmony moving with it)
+                on_tune = sum(1 for (t, _) in o if any(t + d in tune_by_m[j][1] for d in (-1, 0, 1)))
+                if "trumpet" in q.lower() and len(o) >= 4 and info[q][j][1] in ("accomp", "counter") and \
+                        on_tune <= 0.34 * len(o):
+                    w = [st2["name"] for st2 in parts[X] if same_fig(o, pco(info[st2["name"]][j][0]))]
+                    if len(w) >= 2:
+                        figs[q] = (o, w)
+            if not figs:
+                continue
+            q, (o, _) = next(iter(figs.items()))
+            px, py = choice[X][j][0], choice[Y][j][0]
+            ox = pco(info[px][j][0]) if px else set()
+            oy = pco(info[py][j][0]) if py else set()
+            a0, a1 = bounds[j]
+            if same_fig(o, ox) and same_fig(o, oy):
+                # (both charts on the figure: the woodwinds hold the long note that rings through the bar instead)
+                held = [st["name"] for st in parts[X] if j > 0 and any(
+                    float(n["start"]) < a0 - 0.01 and float(n["end"]) >= a0 + 0.5 * (a1 - a0) for n in info[st["name"]][j - 1][0])]
+                if held:
+                    choice[X][j] = (None, "rest")
+                    fired7.append(f"m.{j+1} woodwinds hold {held[0]}'s note")
+            elif not same_fig(o, ox) and not same_fig(o, oy) and choice[X][j][1] == "melody" and choice[Y][j][1] == "melody":
+                # (nobody on the figure, both on the tune: the trumpets take it)
+                choice[Y][j] = (q, info[q][j][1])
+                fired7.append(f"m.{j+1} brass takes {q}'s figure")
+        if fired7:
+            print("    -> trumpets' figure over the woodwinds' long notes: " + ", ".join(fired7))
     # (a pickup belongs with the bar it leads into: where a section takes a new part, that part's quick notes running
     # straight into the bar come with it -- Sevens 1:40, the horns' F G A-flat into their G F E-flat F lick; and a
     # section that drops out of a doubled lick drops its pickup too)

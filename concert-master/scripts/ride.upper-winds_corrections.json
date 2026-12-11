@@ -2,6 +2,11 @@
  "_about": "Ride, Upper Winds section chart: by-ear corrections (the section build reads this instead of ride_corrections.json).",
  "landings": [
   {
+   "measure": 147,
+   "part": "Flute 1",
+   "why": "2:51.8 (m.147): the flutes' first rip lands on their own E-flat like the second one at m.151, so it reads S D F J K (user, Dec 11: '2:49: this rip should be SDFJK. Same as the second one.')"
+  },
+  {
    "measure": 151,
    "part": "Flute 1",
    "why": "2:55.9 (m.151): the flutes' run lands on their own E-flat, then the oboes go on with the tune -- so the run reads S D F J K like the full chart (user, Dec 10: 'if this chart is using ghost notes, it should use them at 2:54.5')."
