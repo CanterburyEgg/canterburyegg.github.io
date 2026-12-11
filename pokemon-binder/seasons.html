@@ -312,19 +312,8 @@
       ['紅葉に鹿', 'Maple', 'Deer'], ['柳に燕', 'Willow', 'Swallow, or frog in rain'], ['桐に鳳凰', 'Paulownia', 'Phoenix'],
     ];
     const CN = window.CN || {};
-    // slot the Chinese exclusives in alphabetically (seasons) or by confidence (months), keeping the existing order
-    const nameOf = a => a.prints[0].name.toLowerCase();
-    const SEASON_ART = [...(window.SEASONS || [])];
-    (CN.seasons || []).forEach(c => {
-      const at = SEASON_ART.findIndex(a => a.season === c.season && nameOf(a) > nameOf(c));
-      SEASON_ART.splice(at < 0 ? SEASON_ART.length : at, 0, c);
-    });
-    const rankOf = a => ({ high: 0, medium: 1, low: 2 }[a.conf] ?? 3);
-    const MONTH_ART = [...((window.MONTHLY && window.MONTHLY.arts) || [])];
-    (CN.months || []).forEach(c => {
-      const at = MONTH_ART.findIndex(a => a.m > c.m || (a.m === c.m && rankOf(a) > rankOf(c)));
-      MONTH_ART.splice(at < 0 ? MONTH_ART.length : at, 0, c);
-    });
+    const SEASON_ART = [...(window.SEASONS || []), ...(CN.seasons || [])];
+    const MONTH_ART = [...((window.MONTHLY && window.MONTHLY.arts) || []), ...(CN.months || [])];
     const byKey = new Map();
     [...SEASON_ART, ...MONTH_ART].forEach(a => { if (!byKey.has(keyOf(a))) byKey.set(keyOf(a), a); });
 
@@ -333,13 +322,17 @@
       seasons: { periods: SEASONS.map(s => ({ id: s, label: s[0].toUpperCase() + s.slice(1), season: s })), layout: [3, 3] },
       months: { periods: MONTHS.map((m, i) => ({ id: m.toLowerCase(), label: m.slice(0, 3), full: m, n: i + 1, season: MONTH_SEASON[i] })), layout: [3, 2] },
     };
+    // every gallery: Pokémon name A–Z, then release date (earliest print first)
+    const monName = a => a.prints[0].name.split(' - ')[0].replace(/\s*\(.*?\)/g, '')
+      .replace(/\s+(ex|EX|GX|V|VMAX|VSTAR|V-UNION)$/, '').trim().toLowerCase();
+    const firstDate = a => a.prints.map(p => p.d).filter(Boolean).sort()[0] || '9999';
+    const byNameDate = (a, b) => monName(a).localeCompare(monName(b)) || firstDate(a).localeCompare(firstDate(b))
+      || a.prints[0].name.localeCompare(b.prints[0].name);
     function sectionsFor(mode, p) {
-      if (mode === 'seasons') return [{ list: SEASON_ART.filter(a => a.season === p.id), frame: -1, cue: a => a.cue }];
+      if (mode === 'seasons') return [{ list: SEASON_ART.filter(a => a.season === p.id).sort(byNameDate), frame: -1, cue: a => a.cue }];
       const n = p.n, [jp, plant, creature] = HANAFUDA[n - 1];
-      const vibe = MONTH_ART.filter(a => (a.ms || [a.m]).includes(n));
-      const rank = h => ({ high: 0, medium: 1, low: 2 }[h.conf] ?? 3);
-      const role = r => MONTH_ART.map(a => [a, (a.h || []).find(h => h.mo === n && h.role === r)]).filter(x => x[1])
-        .sort((x, y) => rank(x[1]) - rank(y[1])).map(x => x[0]);
+      const vibe = MONTH_ART.filter(a => (a.ms || [a.m]).includes(n)).sort(byNameDate);
+      const role = r => MONTH_ART.filter(a => (a.h || []).some(h => h.mo === n && h.role === r)).sort(byNameDate);
       const hcue = r => a => { const h = (a.h || []).find(h => h.mo === n && h.role === r); return h ? `${h.motif[0].toUpperCase()}${h.motif.slice(1)} · ${h.note}` : a.cue; };
       const [lo] = range(1);
       return [
