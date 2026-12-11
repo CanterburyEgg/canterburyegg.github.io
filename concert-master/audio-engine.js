@@ -1252,6 +1252,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
   if (isDense) addCounterLine(notes, features.counterNotes || [], lanes);
   fixGraceKeys(notes, lanes);
   addGraceRows(notes, graceRows, lanes, () => nextId++);
+  backHoldsOffGraces(notes, lanes);
   setupTrills(notes, lanes);
   setupRolls(notes, lanes);
 
@@ -1896,26 +1897,68 @@ function fixGraceKeys(notes, lanes) {
 function addGraceRows(notes, rows, lanes, newId) {
   if (!rows.length) return;
   const prim = notes.filter((n) => !n.isChordPartner && n.lane >= 0 && n.lane < lanes && !n.isPercussionSolo).sort((a, b) => a.time - b.time);
-  for (const r of rows) {
-    const t = r[0];
-    const i = prim.findIndex((n) => n.time > t + 0.005);
-    if (i < 0) continue;
-    const m = prim[i];
-    if (m.time - t > 0.12) continue;
-    const pv = i > 0 ? prim[i - 1] : null;
-    if (pv && pv.type === 'hold' && pv.endTime > t - 0.03) {
-      // (a hold running into the grace lets go just before it, if it stays a hold; else no grace)
-      if (t - 0.03 - pv.time < 0.3) continue;
-      pv.endTime = t - 0.03;
-      pv.duration = pv.endTime - pv.time;
+  // (graces leading into the same note make one group: a single grace, or a rip -- laid out as a run into the note,
+  // ending a key before it, or from the edge key when there's no room: Sevens' last chord, B-flat C D-flat E-flat into
+  // F = D F J K J; user, Dec 10: "isn't there a rip into this? I should do that instead")
+  const sorted = [...rows].sort((a, b) => a[0] - b[0]);
+  const groups = [];
+  for (const r of sorted) {
+    const i = prim.findIndex((n) => n.time > r[0] + 0.005);
+    if (i < 0 || prim[i].time - r[0] > 0.4) continue;
+    const g = groups[groups.length - 1];
+    if (g && g.main === prim[i]) g.rows.push(r);
+    else groups.push({ main: prim[i], pv: i > 0 ? prim[i - 1] : null, rows: [r] });
+  }
+  for (const { main: m, pv, rows: gr } of groups) {
+    const n = gr.length;
+    const dir = Math.sign(m.midi - gr[0][2]) || 1;
+    let gl;
+    if (n === 1) {
+      let lane = m.lane - dir;
+      if (lane < 0 || lane >= lanes) lane = pv && pv.lane !== m.lane ? pv.lane : m.lane;
+      gl = [lane];
+    } else {
+      let start = dir > 0 ? m.lane - n : m.lane + n;
+      if (dir > 0 && start < 0) start = 0;
+      if (dir < 0 && start > lanes - 1) start = lanes - 1;
+      gl = gr.map((_, q) => Math.max(0, Math.min(lanes - 1, start + dir * q)));
     }
-    const dir = Math.sign(m.midi - r[2]);
-    let lane = m.lane - dir;
-    if (!dir || lane < 0 || lane >= lanes) lane = pv && pv.lane !== m.lane ? pv.lane : m.lane;
-    notes.push({ id: newId(), type: 'tap', lane, midi: r[2], time: t, endTime: t, duration: 0, isGrace: true,
-                 hit: false, missed: false, holding: false, completed: false });
+    gr.forEach((r, q) => notes.push({ id: newId(), type: 'tap', lane: gl[q], midi: r[2], time: r[0], endTime: r[0], duration: 0,
+                                      isGrace: true, hit: false, missed: false, holding: false, completed: false }));
   }
   notes.sort((a, b) => a.time - b.time);
+}
+
+// A hold that runs into a grace note lets go GRACE_BACKOFF before it, so the grace reads as its own hit (user, Dec 10:
+// "the first grace note has a hold basically going through it. That should get a new rule that backs it off a tiny
+// bit ... basically anywhere a hold runs into a grace note"). Graces: the full chart's marked ones, and any quick note
+// leading a step into the next one (as fixGraceKeys sees them). A hold left under MIN_BACKED_HOLD becomes a tap.
+const GRACE_BACKOFF = 0.15;
+const MIN_BACKED_HOLD = 0.3;
+
+function backHoldsOffGraces(notes, lanes) {
+  const prim = notes.filter((n) => !n.isChordPartner && n.lane >= 0 && n.lane < lanes && !n.isPercussionSolo).sort((a, b) => a.time - b.time);
+  const graces = [];
+  for (let i = 0; i + 1 < prim.length; i++) {
+    const g = prim[i];
+    const m = prim[i + 1];
+    const quick = g.type === 'tap' && m.time - g.time <= 0.09 && Math.abs(m.midi - g.midi) <= 2 && m.midi !== g.midi;
+    if (g.isGrace || quick) graces.push(g);
+  }
+  for (const g of graces) {
+    for (const h of notes) {
+      if (h.type !== 'hold' || h === g || h.time >= g.time || h.endTime <= g.time - GRACE_BACKOFF) continue;
+      const end = g.time - GRACE_BACKOFF;
+      if (end - h.time >= MIN_BACKED_HOLD) {
+        h.endTime = end;
+        h.duration = end - h.time;
+      } else if (!h.isChordPartner && h.endTime <= g.time + 0.05) {
+        h.type = 'tap';
+        h.endTime = h.time;
+        h.duration = 0;
+      }
+    }
+  }
 }
 
 export const TRILL_DELAY = 0.15; // (the tr sits halfway, 0.075s after the note and 0.075s before the band)
