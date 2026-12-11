@@ -4935,7 +4935,10 @@ function applyWalksKeepDirection(notes, lanes) {
       a = b - 1;
       continue;
     }
-    if (run.every((x, j) => j === 0 || x.lane - run[j - 1].lane === dir)) {
+    // (only a walk whose keys go the wrong way or stand still somewhere -- a doubled-back or wrapped walk; one that
+    // just skips a key still moves the right way and is left alone: user, Dec 11, Arabesque 3:15 / 5:13, Ride 0:07,
+    // "this just creates a new large gap")
+    if (run.every((x, j) => j === 0 || Math.sign(x.lane - run[j - 1].lane) === dir)) {
       a = b - 1;
       continue;
     }
@@ -4948,9 +4951,15 @@ function applyWalksKeepDirection(notes, lanes) {
     // behind its first key, a repeat on it; a note going on the same way after it has a key beyond its last. If no
     // start fits, the walk keeps its keys: Sevens 0:30, F then the B-flat C E-flat F climb, D | D F J K was worse)
     const nx = b + 1 < n ? prim[b + 1] : null;
+    // (same note, same key: a pitch the line played just before the walk keeps the key it had there -- user, Dec
+    // 11, Arabesque 4:28 / Ride 0:09: "the same note now jumps keys", "same exact notes on different keys")
+    // (looking back 1.5s: a note coming back after the walk can follow it -- Ride 2:52, the walk lands on D and the next
+    // phrase's E-flat moves on)
+    const near = prim.filter((x, q) => q < a && run[0].time - x.time < 1.5);
     const fits = (st) => {
       const en = st + dir * (len - 1);
       if (st < 0 || st >= lanes || en < 0 || en >= lanes) return false;
+      if (run.some((x, j) => near.some((y) => y.midi === x.midi && y.lane !== st + dir * j))) return false;
       if (pv && run[0].time - pv.time < 0.8) {
         const rel = Math.sign(run[0].midi - pv.midi);
         if (rel === 0 && st !== pv.lane) return false;

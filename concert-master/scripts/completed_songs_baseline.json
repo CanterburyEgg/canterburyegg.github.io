@@ -16638,7 +16638,7 @@
   },
   "ride": {
     "title": "Ride (Samuel R. Hazo)",
-    "sidecar_sha256": "cf4e2f9e0994bc7f1f13ef6c92647ad4796e8c2a9699698bd688b1943ce6b452",
+    "sidecar_sha256": "0909d4d1bf6fb6c15399a5a42a7776b8715268fe60183a1d9ab59f538e6648a6",
     "mode": "4k:more",
     "notes": [
       {
@@ -21847,7 +21847,7 @@
         "time": 172.1644,
         "endTime": 172.1644,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 82,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -21856,7 +21856,7 @@
         "time": 172.501,
         "endTime": 172.501,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 81,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -21865,7 +21865,7 @@
         "time": 173.0351,
         "endTime": 173.0351,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 77,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -21874,7 +21874,7 @@
         "time": 173.395,
         "endTime": 173.741,
         "type": "hold",
-        "lane": 2,
+        "lane": 0,
         "midi": 75,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -21964,7 +21964,7 @@
         "time": 176.2278,
         "endTime": 176.2278,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 82,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -21973,7 +21973,7 @@
         "time": 176.5878,
         "endTime": 176.5878,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 81,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -21982,7 +21982,7 @@
         "time": 177.0754,
         "endTime": 177.0754,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 77,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -21991,7 +21991,7 @@
         "time": 177.5049,
         "endTime": 177.8626,
         "type": "hold",
-        "lane": 3,
+        "lane": 0,
         "midi": 75,
         "isPercussionSolo": false,
         "isChordPartner": false
