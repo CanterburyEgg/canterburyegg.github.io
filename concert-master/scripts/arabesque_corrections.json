@@ -362,6 +362,31 @@
    "key": "F",
    "why": "2:27.6-2:29.0: the same figure's next statement, kept on its locked keys J J K J F F F (user, Dec 10: 'let's just pin it for now'). Once 2:18 is pinned this statement no longer copies it, and it slips a key lower the same way.",
    "votes": true
+  },
+  {
+   "time": 255.5356,
+   "key": "J",
+   "why": "4:15.5-4:16.1: the G A G F-sharp lick into E-flat reads J K J F D -- the two G's on one key, the F-sharp a step below them (user, Dec 11: 'probably JKJF D')."
+  },
+  {
+   "time": 255.6169,
+   "key": "K",
+   "why": "4:15.5-4:16.1: the G A G F-sharp lick into E-flat reads J K J F D -- the two G's on one key, the F-sharp a step below them (user, Dec 11: 'probably JKJF D')."
+  },
+  {
+   "time": 255.733,
+   "key": "J",
+   "why": "4:15.5-4:16.1: the G A G F-sharp lick into E-flat reads J K J F D -- the two G's on one key, the F-sharp a step below them (user, Dec 11: 'probably JKJF D')."
+  },
+  {
+   "time": 255.8026,
+   "key": "F",
+   "why": "4:15.5-4:16.1: the G A G F-sharp lick into E-flat reads J K J F D -- the two G's on one key, the F-sharp a step below them (user, Dec 11: 'probably JKJF D')."
+  },
+  {
+   "time": 256.1045,
+   "key": "D",
+   "why": "4:15.5-4:16.1: the G A G F-sharp lick into E-flat reads J K J F D -- the two G's on one key, the F-sharp a step below them (user, Dec 11: 'probably JKJF D')."
   }
  ]
 }

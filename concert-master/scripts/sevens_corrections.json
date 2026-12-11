@@ -177,5 +177,37 @@
    "to": 148.76,
    "why": "2:21-2:29: tapped by ear, three takes, the median of each note (user, Dec 10: 'I can't hear the percussion, should I tap the shared chart?' -- checking m.88-89, where the Percussion chart felt off; the snare figure follows this clock)."
   }
+ ],
+ "keys": [
+  {
+   "time": 169.6334,
+   "key": "K",
+   "why": "2:49.6-2:51.5: Trombone 1's F, C, C-sharp, C, B-flat reads K F J F D -- down to C, up a half step, back, down to B-flat (user, Dec 11: 'to my ear this should be K F J F D' ... 'yep, Trombone 1').",
+   "votes": true
+  },
+  {
+   "time": 170.1326,
+   "key": "F",
+   "why": "2:49.6-2:51.5: Trombone 1's F, C, C-sharp, C, B-flat reads K F J F D -- down to C, up a half step, back, down to B-flat (user, Dec 11: 'to my ear this should be K F J F D' ... 'yep, Trombone 1').",
+   "votes": true
+  },
+  {
+   "time": 170.597,
+   "key": "J",
+   "why": "2:49.6-2:51.5: Trombone 1's F, C, C-sharp, C, B-flat reads K F J F D -- down to C, up a half step, back, down to B-flat (user, Dec 11: 'to my ear this should be K F J F D' ... 'yep, Trombone 1').",
+   "votes": true
+  },
+  {
+   "time": 171.0962,
+   "key": "F",
+   "why": "2:49.6-2:51.5: Trombone 1's F, C, C-sharp, C, B-flat reads K F J F D -- down to C, up a half step, back, down to B-flat (user, Dec 11: 'to my ear this should be K F J F D' ... 'yep, Trombone 1').",
+   "votes": true
+  },
+  {
+   "time": 171.4678,
+   "key": "D",
+   "why": "2:49.6-2:51.5: Trombone 1's F, C, C-sharp, C, B-flat reads K F J F D -- down to C, up a half step, back, down to B-flat (user, Dec 11: 'to my ear this should be K F J F D' ... 'yep, Trombone 1').",
+   "votes": true
+  }
  ]
 }
