@@ -25,7 +25,8 @@
     "Kamala Harris",
     "Elon Musk",
     "Volodymyr Zelenskyy",
-    "Taylor Swift"
+    "Taylor Swift",
+    "Dario Amodei"
   ],
   "aliases": {
     "George H.W. Bush": [
@@ -148,14 +149,15 @@
     },
     {
       "name": "2020s Winners",
-      "count": 6,
+      "count": 7,
       "items": [
         "Donald Trump",
         "Elon Musk",
         "Joe Biden",
         "Kamala Harris",
         "Taylor Swift",
-        "Volodymyr Zelenskyy"
+        "Volodymyr Zelenskyy",
+        "Dario Amodei"
       ]
     },
     {
@@ -201,7 +203,17 @@
         "Greta Thunberg",
         "Volodymyr Zelenskyy"
       ]
+    },
+    {
+      "name": "Tech Leaders",
+      "count": 5,
+      "items": [
+        "Andrew Grove",
+        "Jeff Bezos",
+        "Mark Zuckerberg",
+        "Elon Musk",
+        "Dario Amodei"
+      ]
     }
-  ],
-  "note": "TIME's 2026 Person of the Year is announced December 10, 2026; add the pick once it is revealed. List currently runs through the 2025 pick."
+  ]
 }
