@@ -1,2 +1,7 @@
 [
+ {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11.cadenza.json","label":"Ride 0:54-0:58: the woodwinds' written F / F-sharp trill is now a trill","start":54.0,"end":58.5,"issue":"left: before · right: now"},
+ {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11.cadenza.json","label":"Ride 1:24-1:28: the tune comes back here too (same rule: only one brass part doubled it)","start":83.5,"end":88.5,"issue":"left: before · right: now"},
+ {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11.cadenza.json","label":"Ride 2:17-2:29: the tune stays in the woodwinds (m.119-120, 123, 127). Open: the flutes' second C C C C G F (2:21.4) still isn't charted","start":136.5,"end":149.5,"issue":"left: before · right: now"},
+ {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11.cadenza.json","label":"Ride 2:49-2:57: the first rip (2:51.5) is charted, from the flutes","start":169.0,"end":177.5,"issue":"left: before · right: now"},
+ {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11.cadenza.json","label":"Ride 3:10-3:19: the third A, and the last chord held to the final hit","start":189.5,"end":199.5,"issue":"left: before · right: now"}
 ]

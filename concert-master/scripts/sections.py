@@ -1122,6 +1122,15 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                     doubled = True
             if not doubled:
                 continue
+            n_ww = sum(1 for st in parts[x] if mine and near(mine, keyset(st["name"], j)) >= 0.7 * len(mine))
+            n_ot = sum(1 for y in secs if y != x for st in parts[y]
+                       if mine and near(mine, keyset(st["name"], j)) >= 0.7 * len(mine))
+            # (but the tune stays where several woodwinds carry it and only one part elsewhere doubles it: one trumpet
+            # can't cover the woodwind section -- user, Dec 11, Ride Upper Winds 2:26, the oboes, clarinet and saxes'
+            # G B-flat over Trumpet 3 alone, "are these really the only notes the WWs play?"; Sevens 1:40's horns,
+            # both horn parts on the lick, still take it)
+            if r == "melody" and n_ww >= 2 and n_ot <= 1:
+                continue
             mine_pc = keyset(p, j, False)
             other = []
             for st in parts[x]:
@@ -1131,6 +1140,22 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                 qs = keyset(q, j)
                 if near(keyset(q, j, False), mine_pc) >= 0.7 * len(mine_pc) and near(qs, mine) < 0.3 * len(mine):
                     other.append(q)
+            if not other:
+                # (else a high woodwind moving in the same rhythm, its own notes -- user, Dec 11, Ride Upper Winds 2:51:
+                # the flutes' rip A-flat B-flat C D a fourth above the saxes' E-flat F G A-flat, "do the WWs really only
+                # play this the second time?")
+                mine_on = {t for (t, _) in mine}
+                for st in parts[x]:
+                    q = st["name"]
+                    if q == p or info[q][j][1] == "rest":
+                        continue
+                    qn = [n for n in info[q][j][0] if not n.get("is_grace")]
+                    qm = sorted(int(n["midi"]) for n in qn)
+                    q_on = {round(float(n["start"]) * 20) for n in qn}
+                    hit = sum(1 for t in mine_on if any(t + d in q_on for d in (-1, 0, 1)))
+                    if qm and qm[len(qm) // 2] >= LOW_WW and len(q_on) >= 2 and hit >= 0.7 * len(mine_on) and \
+                            len(q_on) <= len(mine_on) + 1:
+                        other.append(q)
             if other:
                 q = max(other, key=lambda q: sorted(int(n["midi"]) for n in info[q][j][0])[len(info[q][j][0]) // 2])
                 choice[x][j] = (q, info[q][j][1])

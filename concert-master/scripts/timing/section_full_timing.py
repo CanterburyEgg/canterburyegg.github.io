@@ -143,6 +143,15 @@ def run(ns):
             if abs(le0 - float(r[1])) > 1e-4:
                 w["pre_rhythm_e"], w["rhythm_end"] = le0, float(r[1])
     print(f"    -> section timing from the full chart: {same} shared notes, {beat} on its beats")
+    # (a section's last held note rings until the song's last hit in the full chart -- user, Dec 11, Ride Upper Winds
+    # 3:19: "the chord should hold all the way to the last hit in the chart")
+    if mo and full and float(mo[-1][1]) - float(mo[-1][0]) >= 0.5:
+        last_hit = max(float(f[0]) for f in full)
+        if float(mo[-1][1]) < last_hit:
+            print(f"    -> last held note rings to the last hit: {float(mo[-1][1]):.2f} -> {last_hit:.2f}")
+            mo[-1][1] = round(last_hit, 4)
+            if isinstance(warped, list) and len(warped) == len(mo) and "rhythm_end" in warped[-1]:
+                warped[-1]["rhythm_end"] = mo[-1][1]
     # (a section chart's key pins, <song>.<section>_restore.json 'pins' [audio time, lane], are matched on these final
     # times: restore_pins runs before the notes move onto the full chart's clock, so its times don't line up yet)
     sp = ns.get("score_path")

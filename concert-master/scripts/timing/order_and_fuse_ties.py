@@ -2,6 +2,10 @@
 
 (Moved verbatim from sync_score.process_pair: a post-warp timing rule; runs on the shared namespace.)
 """
+import bisect
+import json
+import os
+
 from timing import MISSING
 
 
@@ -32,6 +36,32 @@ def run(ns):
         hit = [st["name"] for st in _stv if any(abs(float(m["start"]) - t) <= 0.02 for m in st["notes"])]
         return len(hit) >= 6 and any("timp" in h.lower() for h in hit)
 
+    # (a section build re-strikes a note wherever the approved full chart strikes that note at that moment -- user,
+    # Dec 11, Ride Upper Winds 3:13: the saxes' A on three downbeats in a row, the third fused into the second's hold,
+    # "do the WWs not hit this chord the third time?")
+    _full_strike = lambda wn: False  # noqa: E731
+    _ap = ns.get("audio_path")
+    if os.environ.get("CM_SECTION") and _ap is not None:
+        _fp, _tp = _ap.with_suffix(".cadenza.json"), _ap.with_suffix(".timemap.json")
+        if _fp.exists() and _tp.exists():
+            _fm = json.loads(_fp.read_text(encoding="utf-8")).get("melodyNotes", [])
+            _tm = json.loads(_tp.read_text(encoding="utf-8"))
+            _xs, _ys = [], []
+            for _p in _tm:
+                if (not _xs or _p[0] > _xs[-1] + 1e-4) and (not _ys or _p[1] >= _ys[-1]):
+                    _xs.append(_p[0])
+                    _ys.append(_p[1])
+
+            def _clock(sc):
+                i = max(1, min(len(_xs) - 1, bisect.bisect_left(_xs, sc)))
+                return _ys[i - 1] + (_ys[i] - _ys[i - 1]) * (sc - _xs[i - 1]) / ((_xs[i] - _xs[i - 1]) or 1)
+
+            def _full_strike(wn):
+                if len(_xs) < 2 or wn.get("score_start") is None:
+                    return False
+                t = _clock(float(wn["score_start"]))
+                return any(abs(float(f[0]) - t) < 0.08 and int(f[2]) == int(wn["midi"]) for f in _fm)
+
     fused_ties = []
     for wn in warped:
         if fused_ties and wn["start"] - fused_ties[-1]["start"] < 0.048:
@@ -60,6 +90,7 @@ def run(ns):
             # this chord")
             and not (_exact and _tutti_restrike(float(wn["score_start"])))
             and wn["midi"] == fused_ties[-1]["midi"]
+            and not _full_strike(wn)
             and fused_ties[-1]["score_dur"] >= 0.68
             and wn["score_dur"] >= 0.35
             and ((wn["start"] - fused_ties[-1]["end"]) <= 0.085 or (wn["score_gap_prev"] <= 0.03 and wn["staff"] == fused_ties[-1]["staff"]))

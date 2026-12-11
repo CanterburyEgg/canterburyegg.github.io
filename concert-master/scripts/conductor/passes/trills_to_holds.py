@@ -20,7 +20,7 @@ def run(ctx):
             ):
                 j += 1
             if j - i + 1 >= 6 and float(ns[j]["end"]) - float(ns[j]["start"]) <= 0.16:
-                out.append(dict(ns[i], end=float(ns[j]["end"])))
+                out.append(dict(ns[i], end=float(ns[j]["end"]), written_trill=True))
                 n_tr += 1
                 i = j + 1
             else:

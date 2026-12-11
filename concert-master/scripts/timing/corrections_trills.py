@@ -40,6 +40,12 @@ def run(ns):
                 ks = [k for k in range(len(mo)) if abs(float(mo[k][0]) - float(fn[0][0])) < 0.12 and int(mo[k][2]) % 12 == pc]
                 if ks:
                     trills.append(dict(tr, time=float(mo[ks[0]][0]), _k=ks[0]))
+    # (a trill the score writes out note by note -- a quick alternation between two notes a step apart, held as one
+    # note by the conductor's trills_to_holds -- plays as a trill too, when the lead is on it; user, Dec 11, Ride Upper
+    # Winds 0:56, every woodwind's written F / F-sharp: "I think this held note is a trill")
+    for k, w in enumerate(warped):
+        if w.get("written_trill") and float(mo[k][1]) - float(mo[k][0]) >= 0.6:
+            trills.append({"time": float(mo[k][0]), "_k": k, "why": "written-out trill"})
     for tr in trills:
         if "_k" in tr:
             ks = [tr["_k"]]

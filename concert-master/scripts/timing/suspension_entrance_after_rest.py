@@ -175,6 +175,7 @@ def run(ns):
                     "chord_lanes": n.get("chord_lanes"),  # (percussion: several drums struck with it, their keys)
                     "roll_lane": n.get("roll_lane"),  # (percussion: a roll's other key)
                     "drum": n.get("drum"),  # (percussion: which drum, from the transcribed parts)
+                    "written_trill": bool(n.get("written_trill") or n.get("trill")),  # (trills_to_holds; the score reader's trill collapse)
                     "roll_hold": bool(n.get("roll_hold", False)),  # (percussion: a roll played as a hold)
                     "score_start": float(n.get("score_start", n["start"])),
                 }
