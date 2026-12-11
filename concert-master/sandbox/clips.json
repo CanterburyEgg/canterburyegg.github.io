@@ -1,5 +1,2 @@
 [
- {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11b.cadenza.json","label":"Ride 2:18-2:24: the trumpets take both C C C C figures; the woodwinds hold the oboes' F, then the pickup into the tune","start":138.0,"end":144.5,"issue":"left: before · right: now"},
- {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11b.cadenza.json","label":"Ride 2:49-2:58: first rip is S D F J K, then K J F D like the second (the held note before it moved from K to D)","start":169.0,"end":178.5,"issue":"left: before · right: now"},
- {"song":"ride","part":"upper-winds","baseSidecar":"./sandbox/parts-base/ride.upper-winds.dec11b.cadenza.json","label":"Ride 0:00-0:05 (side effect, unwanted?): the opening figure's E-flat moved from J to K, and the G at 0:03.5 from K to J","start":0.0,"end":5.0,"issue":"left: before · right: now"}
 ]
