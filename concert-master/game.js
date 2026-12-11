@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm352';
-import { StageRenderer } from './stage-renderer.js?v=cm352';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm352';
+} from './audio-engine.js?v=cm353';
+import { StageRenderer } from './stage-renderer.js?v=cm353';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm353';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -957,7 +957,23 @@ class ConcertMasterApp {
           }
         }
 
+        // (a local copy of a streamed recording -- ./audio/<id>.mp3 or .ogg, the file the charts are built from -- is
+        // decoded whole instead, so the music can't stall mid-song waiting on the network: user, Dec 11, "a hitch in
+        // the stream sometimes, where it freezes and picks back up")
+        let localCopy = null;
         if (/^https?:\/\//i.test(t.url) && sidecarJson) {
+          for (const ext of ['mp3', 'ogg']) {
+            const r = await fetch(`./audio/${t.id}.${ext}`, { cache: 'force-cache' }).catch(() => null);
+            if (r && r.ok && (r.headers.get('content-type') || '').startsWith('audio')) {
+              localCopy = r;
+              break;
+            }
+          }
+        }
+        if (localCopy) {
+          updateProgress(0.2, `Loading ${t.title} (local recording)...`);
+          arrayBuffer = await localCopy.arrayBuffer();
+        } else if (/^https?:\/\//i.test(t.url) && sidecarJson) {
           isExternalStream = true;
           streamUrl = t.url;
         } else {
@@ -1260,7 +1276,11 @@ class ConcertMasterApp {
     if (laneIdx === -1) return;
     e.preventDefault();
 
-    const judgedTime = this._getJudgedSongTime();
+    // (judge the press at the moment the key went down, not when the page got round to it: a frame that hitches holds
+    // key events back, and judging them late turned good hits into misses -- user, Dec 11: "it freezes and picks back
+    // up ... It's causing me to miss notes because it's dropping inputs")
+    const lag = Math.max(0, Math.min(0.25, (performance.now() - e.timeStamp) / 1000)) || 0;
+    const judgedTime = this._getJudgedSongTime() - lag;
     const curIntensity = this._getIntensityAt(judgedTime);
 
     this.pressedLanes[laneIdx] = true;
@@ -1481,6 +1501,15 @@ class ConcertMasterApp {
   }
 
   _loop(ts) {
+    // (a long frame while playing: log what the audio was doing, so a hitch can be told apart -- the recording stalling
+    // to buffer, or the page itself busy)
+    if (this.screenState === 'playing' && ts - this._lastFrameTs > 150 && this.audio) {
+      const m = this.audio.mediaEl;
+      const info = { at: +this._getJudgedSongTime().toFixed(2), frameMs: Math.round(ts - this._lastFrameTs),
+                     audio: m && this.audio.usingMediaElement ? (m.readyState < 3 ? 'buffering' : m.paused ? 'paused' : 'playing') : 'decoded' };
+      (window.__cmHitches = window.__cmHitches || []).push(info);
+      console.warn('[concert-master] hitch', info);
+    }
     const dt = Math.min(0.05, Math.max(0.001, (ts - this._lastFrameTs) / 1000));
     this._lastFrameTs = ts;
 
