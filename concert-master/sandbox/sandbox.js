@@ -56,17 +56,24 @@ const prefs = (() => {
     return {};
   }
 })();
-let AUDIO_OFFSET = (Number(prefs.audioOffsetMs) || 0) / 1000; // adjustable here; saved back to the game's settings
+// (the sandbox keeps its own offset, apart from the game's: user, Dec 11, "my sandbox is like +15ms but the main game is
+// like +200"; first visit starts at +15)
+const SANDBOX_OFFSET_KEY = 'cm_sandbox_offset_ms_v1';
+let AUDIO_OFFSET = (() => {
+  try {
+    const v = localStorage.getItem(SANDBOX_OFFSET_KEY);
+    return (v === null ? 15 : Number(v) || 0) / 1000;
+  } catch (_e) {
+    return 0.015;
+  }
+})();
 const hitErrorsMs = []; // signed timing error of recent hits (+ = you tapped late)
 
 function setOffsetMs(ms) {
   const clamped = Math.max(-200, Math.min(350, Math.round(ms)));
   AUDIO_OFFSET = clamped / 1000;
   try {
-    const key = 'concertmaster_prefs_v1';
-    const p = JSON.parse(localStorage.getItem(key) || '{}');
-    p.audioOffsetMs = clamped;
-    localStorage.setItem(key, JSON.stringify(p));
+    localStorage.setItem(SANDBOX_OFFSET_KEY, String(clamped));
   } catch (_e) {
     /* storage unavailable: still applies for this session */
   }
