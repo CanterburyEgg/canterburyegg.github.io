@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm353';
-import { StageRenderer } from './stage-renderer.js?v=cm353';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm353';
+} from './audio-engine.js?v=cm354';
+import { StageRenderer } from './stage-renderer.js?v=cm354';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm354';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -957,23 +957,7 @@ class ConcertMasterApp {
           }
         }
 
-        // (a local copy of a streamed recording -- ./audio/<id>.mp3 or .ogg, the file the charts are built from -- is
-        // decoded whole instead, so the music can't stall mid-song waiting on the network: user, Dec 11, "a hitch in
-        // the stream sometimes, where it freezes and picks back up")
-        let localCopy = null;
         if (/^https?:\/\//i.test(t.url) && sidecarJson) {
-          for (const ext of ['mp3', 'ogg']) {
-            const r = await fetch(`./audio/${t.id}.${ext}`, { cache: 'force-cache' }).catch(() => null);
-            if (r && r.ok && (r.headers.get('content-type') || '').startsWith('audio')) {
-              localCopy = r;
-              break;
-            }
-          }
-        }
-        if (localCopy) {
-          updateProgress(0.2, `Loading ${t.title} (local recording)...`);
-          arrayBuffer = await localCopy.arrayBuffer();
-        } else if (/^https?:\/\//i.test(t.url) && sidecarJson) {
           isExternalStream = true;
           streamUrl = t.url;
         } else {
