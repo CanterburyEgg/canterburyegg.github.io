@@ -1481,6 +1481,7 @@ const LAYOUT_RULES = [
   ['fourWalkDown', (n, l) => applyFourWalkDown(n, l)],
   ['figureIntoHoldRepeats', (n, l) => applyFigureIntoHoldRepeats(n, l)],
   ['threeNoBacktrack', (n, l) => applyThreeNoBacktrack(n, l)],
+  ['walksKeepDirection', (n, l) => applyWalksKeepDirection(n, l)],
   ['linesKeepDirection', (n, l, c) => { if (c.exactScore) applyLinesKeepDirection(n, l, c.ghosts); }],
   ['slowEntryClimbRises', (n, l, c) => { if (c.exactScore) applySlowEntryClimbRises(n, l); }],
   ['quickBurstsLandHome', (n, l, c) => { if (c.exactScore) applyQuickBurstsLandHome(n, l); }],
@@ -4900,6 +4901,74 @@ function applyFourWalkDown(notes, lanes) {
     if (pv && pv.time - run[0].time > -0.6 && pv.lane === 3 && pv.midi !== run[0].midi) continue;
     run.forEach((x, j) => (x.lane = 3 - j));
     a += 3;
+  }
+}
+
+/**
+ * Walks move with their direction (user, Dec 11: "sections where walks in a direction don't naturally move up or down
+ * the keys"; Ride 2:50, the walk down B-flat A F E-flat after the run "should just be KJFD"). A walk of 3 or 4 notes
+ * going one way -- steps of a major 3rd or less, under 0.6s apart, not carried on by the notes either side -- whose
+ * keys double back or wrap partway (a held note ends a walk) is laid out moving the same way, one key per note: from the key it started on if
+ * the walk fits from there, else from the edge it has room from (K J F D down, D F J K up). Longer runs and quick
+ * flurries keep their own rules.
+ */
+function applyWalksKeepDirection(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const n = prim.length;
+  const ok = (p, q) => q.time - p.time < 0.6 && Math.abs(q.midi - p.midi) >= 1 && Math.abs(q.midi - p.midi) <= 4;
+  for (let a = 0; a + 2 < n; a++) {
+    const dir = Math.sign(prim[a + 1].midi - prim[a].midi);
+    if (!dir || !ok(prim[a], prim[a + 1])) continue;
+    let b = a + 1;
+    // (a held note ends a walk: the line breathes there -- Ride 2:53.4, the held E-flat before the next phrase)
+    while (b + 1 < n && prim[b].type !== 'hold' && Math.sign(prim[b + 1].midi - prim[b].midi) === dir && ok(prim[b], prim[b + 1])) b++;
+    const len = b - a + 1;
+    // (the walk stands alone: the note before doesn't step into it the same way)
+    const pv = a > 0 ? prim[a - 1] : null;
+    if (len < 3 || len > 4 || (pv && Math.sign(prim[a].midi - pv.midi) === dir && ok(pv, prim[a]))) {
+      a = b - 1;
+      continue;
+    }
+    const run = prim.slice(a, b + 1);
+    if (run.some((x) => x.fixedLane || x.altRun || x.localPin || x.ghost)) {
+      a = b - 1;
+      continue;
+    }
+    if (run.every((x, j) => j === 0 || x.lane - run[j - 1].lane === dir)) {
+      a = b - 1;
+      continue;
+    }
+    // (the quickest walks belong to the run rules: a quick flurry, all steps under 0.15s, is left alone)
+    if (run.every((x, j) => j === 0 || x.time - run[j - 1].time < 0.15)) {
+      a = b - 1;
+      continue;
+    }
+    // (and it still reads right from the notes either side: a note leading in the same way -- by a leap -- sits
+    // behind its first key, a repeat on it; a note going on the same way after it has a key beyond its last. If no
+    // start fits, the walk keeps its keys: Sevens 0:30, F then the B-flat C E-flat F climb, D | D F J K was worse)
+    const nx = b + 1 < n ? prim[b + 1] : null;
+    const fits = (st) => {
+      const en = st + dir * (len - 1);
+      if (st < 0 || st >= lanes || en < 0 || en >= lanes) return false;
+      if (pv && run[0].time - pv.time < 0.8) {
+        const rel = Math.sign(run[0].midi - pv.midi);
+        if (rel === 0 && st !== pv.lane) return false;
+        if (rel === dir && (pv.lane < 0 || pv.lane >= lanes || Math.sign(st - pv.lane) !== dir)) return false;
+      }
+      if (nx && nx.time - run[len - 1].time < 0.8 && !nx.partEntry && run[len - 1].type !== 'hold') {
+        const rel = Math.sign(nx.midi - run[len - 1].midi);
+        if (rel === dir && (en + dir < 0 || en + dir >= lanes)) return false;
+      }
+      return true;
+    };
+    const s0 = run[0].lane;
+    const cands = [...Array(lanes).keys()].filter(fits).sort((x, y) => Math.abs(x - s0) - Math.abs(y - s0) || (dir > 0 ? x - y : y - x));
+    if (cands.length) {
+      const start = cands[0];
+      run.forEach((x, j) => (x.lane = start + dir * j));
+    }
+    a = b - 1;
   }
 }
 
