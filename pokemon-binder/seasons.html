@@ -181,7 +181,11 @@
     .tile.is-locked .tile__add { display: none; }
 
     /* frames toggle + reveal */
-    .frames-toggle { display: flex; justify-content: center; margin: -14px 0 30px; }
+    .frames-toggle { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -14px 0 30px; padding: 0 16px; }
+    /* the two gallery switches only exist in Months mode */
+    body:not([data-mode="months"]) .gallery-toggle { display: none; }
+    .frames-toggle .gallery-toggle[aria-pressed="false"] { color: hsl(24 10% 45% / .75); background: hsl(0 0% 100% / .2); box-shadow: inset 0 0 0 1px hsl(24 14% 13% / .07); }
+    .gallery-note { text-align: center; margin: 8px 0 72px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
     .frames-toggle button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
       font: inherit; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: hsl(0 0% 100% / .45);
       box-shadow: inset 0 0 0 1px hsl(24 14% 13% / .1); transition: background .3s, color .3s; }
@@ -266,7 +270,13 @@
 
   <div class="frames-toggle"><button type="button" id="frames-btn" aria-expanded="false" aria-controls="wall-wrap">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="13" rx=".6"/><rect x="9.5" y="1.5" width="5" height="13" rx=".6"/></svg>
-    <span>Show frames</span></button></div>
+    <span>Show frames</span></button>
+    <button type="button" class="gallery-toggle" id="vibe-btn" aria-pressed="true" aria-controls="gallery" title="Show or hide the month's mood gallery below">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="1" width="7" height="3.8" rx=".6"/><rect x="4.5" y="6.1" width="7" height="3.8" rx=".6"/><rect x="4.5" y="11.2" width="7" height="3.8" rx=".6"/></svg>
+    <span>Hide monthly cards</span></button>
+    <button type="button" class="gallery-toggle" id="hana-btn" aria-pressed="true" aria-controls="gallery" title="Show or hide the hanafuda plant and creature cards below">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3.5" width="5.6" height="9" rx=".6"/><rect x="8.9" y="3.5" width="5.6" height="9" rx=".6"/></svg>
+    <span>Hide hanafuda cards</span></button></div>
   <div class="wall-wrap" id="wall-wrap">
     <section class="wall" id="wall" aria-label="Frames"></section>
   </div>
@@ -365,6 +375,10 @@
 
     const hashId = location.hash.slice(1).toLowerCase();
     let mode = MODES.months.periods.some(p => p.id === hashId) ? 'months' : (SEASONS.includes(hashId) ? 'seasons' : (localStorage.getItem('seasons-of-pokemon:mode') || 'seasons'));
+    // Months mode gallery switches (both on by default)
+    const GSHOW = 'seasons-of-pokemon:showGalleries';
+    let showVibe = true, showHana = true;
+    try { const g = JSON.parse(localStorage.getItem(GSHOW)) || {}; showVibe = g.vibe !== false; showHana = g.hana !== false; } catch {}
     if (!MODES[mode]) mode = 'seasons';
     const lastPeriod = { seasons: 'spring', months: MONTHS[new Date().getMonth()].toLowerCase() };
     if (MODES[mode].periods.some(p => p.id === hashId)) lastPeriod[mode] = hashId;
@@ -507,7 +521,14 @@
     function renderGallery() {
       gallery.textContent = '';
       sections = sectionsFor(mode, period);
-      sections.forEach((sec, si) => {
+      // Months mode: the "monthly cards" and "hanafuda cards" switches hide the mood gallery (frame 0) or the hanafuda rows (frame 1)
+      const shown = sections.filter(sec => mode !== 'months' || (sec.frame === 0 ? showVibe : showHana));
+      if (!shown.length) {
+        const p = document.createElement('p'); p.className = 'gallery-note';
+        p.textContent = 'Monthly and hanafuda cards are both hidden';
+        gallery.appendChild(p);
+      }
+      shown.forEach((sec, si) => {
         if (sec.head) {
           const h = document.createElement('h2'); h.className = 'section-head';
           h.innerHTML = `<span class="section-head__mark" lang="ja"></span><span class="section-head__motif"></span>`;
@@ -647,6 +668,15 @@
     }
     setFrames(localStorage.getItem(SHOW) === '1', false);
     fbtn.addEventListener('click', () => setFrames(!wrap.classList.contains('is-open')));
+    const vbtn = $('vibe-btn'), hbtn = $('hana-btn');
+    const syncGalleryBtns = () => {
+      vbtn.setAttribute('aria-pressed', String(showVibe)); vbtn.querySelector('span').textContent = showVibe ? 'Hide monthly cards' : 'Show monthly cards';
+      hbtn.setAttribute('aria-pressed', String(showHana)); hbtn.querySelector('span').textContent = showHana ? 'Hide hanafuda cards' : 'Show hanafuda cards';
+    };
+    const saveGalleryBtns = () => { try { localStorage.setItem(GSHOW, JSON.stringify({ vibe: showVibe, hana: showHana })); } catch {} };
+    vbtn.addEventListener('click', () => { showVibe = !showVibe; syncGalleryBtns(); saveGalleryBtns(); renderGallery(); });
+    hbtn.addEventListener('click', () => { showHana = !showHana; syncGalleryBtns(); saveGalleryBtns(); renderGallery(); });
+    syncGalleryBtns();
     const stage = $('zoom-stage'), zbar = $('zoom-bar');
     function setBig(big, px = zoom.clientWidth / 2, py = zoom.clientHeight / 2) {
       if (zoom.classList.contains('is-big') === big) return;
