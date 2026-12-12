@@ -334,6 +334,8 @@
     const MONTH_ART = [...((window.MONTHLY && window.MONTHLY.arts) || []), ...(CN.months || [])];
     const byKey = new Map();
     [...SEASON_ART, ...MONTH_ART].forEach(a => { if (!byKey.has(keyOf(a))) byKey.set(keyOf(a), a); });
+    // byKey prefers the Seasons copy of an artwork; hanafuda tags live only on the Months copy
+    const MONTH_BY_KEY = new Map(MONTH_ART.map(a => [keyOf(a), a]));
 
     /* ── modes: periods, frame layouts, gallery sections ── */
     const MODES = {
@@ -417,7 +419,7 @@
     /* ── hanafuda pair rules (Months mode): left slot takes a plant card, right slot a creature card ── */
     const isHana = i => mode === 'months' && frameOf(i) === 1;
     const roleAt = i => (i === range(1)[0] ? 'plant' : 'creature');
-    const hasRole = (a, r) => (a.h || []).some(h => h.mo === period.n && h.role === r);
+    const hasRole = (a, r) => ((MONTH_BY_KEY.get(keyOf(a)) || a).h || []).some(h => h.mo === period.n && h.role === r);
     // can art `a` sit in slot i? (cards tagged with both roles, like Dustox's pampas under the moon, fit either)
     const fits = (a, i) => !a || !isHana(i) || hasRole(a, roleAt(i));
     const artAt = i => { const e = cur()[i]; return e ? byKey.get(e.k) : null; };
