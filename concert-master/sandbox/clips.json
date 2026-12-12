@@ -1,27 +1,2 @@
 [
- {
-  "song": "ride",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/ride.upper-brass.dec11b.cadenza.json",
-  "label": "Ride 0:22-0:25 (new): the five eighths after the accented C-sharp moved ~0.09s later to the recording's attacks; the horns' B-flat before the quick B-flats now F, so F D F D F",
-  "start": 21.5,
-  "end": 25.2,
-  "issue": "left: before \u00b7 right: now"
- },
- {
-  "song": "ride",
-  "label": "Ride main chart 0:22-0:25: the same timing fix, and the B-flat at 0:23.85 J to F",
-  "start": 21.5,
-  "end": 25.2,
-  "issue": "left: locked \u00b7 right: now"
- },
- {
-  "song": "ride",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/ride.upper-winds.dec11d.cadenza.json",
-  "label": "Ride Upper Winds 0:22-0:25 (locked chart): the same timing fix and the B-flat on F",
-  "start": 21.5,
-  "end": 25.2,
-  "issue": "left: before \u00b7 right: now"
- }
 ]

@@ -16638,7 +16638,7 @@
   },
   "ride": {
     "title": "Ride (Samuel R. Hazo)",
-    "sidecar_sha256": "0909d4d1bf6fb6c15399a5a42a7776b8715268fe60183a1d9ab59f538e6648a6",
+    "sidecar_sha256": "a69cd0979f5b3266e9e5fbc8475ace663ab215a8e8479468fb4b32d370f130ad",
     "mode": "4k:more",
     "notes": [
       {
@@ -17542,8 +17542,8 @@
         "isChordPartner": false
       },
       {
-        "time": 22.9065,
-        "endTime": 22.9065,
+        "time": 23,
+        "endTime": 23,
         "type": "tap",
         "lane": 2,
         "midi": 72,
@@ -17551,8 +17551,8 @@
         "isChordPartner": false
       },
       {
-        "time": 23.0922,
-        "endTime": 23.0922,
+        "time": 23.18,
+        "endTime": 23.18,
         "type": "tap",
         "lane": 1,
         "midi": 70,
@@ -17560,8 +17560,8 @@
         "isChordPartner": false
       },
       {
-        "time": 23.2664,
-        "endTime": 23.2664,
+        "time": 23.37,
+        "endTime": 23.37,
         "type": "tap",
         "lane": 2,
         "midi": 72,
@@ -17569,8 +17569,8 @@
         "isChordPartner": false
       },
       {
-        "time": 23.4522,
-        "endTime": 23.4522,
+        "time": 23.53,
+        "endTime": 23.53,
         "type": "tap",
         "lane": 1,
         "midi": 70,
@@ -17578,8 +17578,8 @@
         "isChordPartner": false
       },
       {
-        "time": 23.6379,
-        "endTime": 23.6379,
+        "time": 23.69,
+        "endTime": 23.69,
         "type": "tap",
         "lane": 0,
         "midi": 68,
@@ -17590,7 +17590,7 @@
         "time": 23.8469,
         "endTime": 23.8469,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 70,
         "isPercussionSolo": false,
         "isChordPartner": false
