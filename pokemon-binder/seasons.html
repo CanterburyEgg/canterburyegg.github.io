@@ -414,6 +414,29 @@
     function swap(a, b) { const arr = cur(); [arr[a], arr[b]] = [arr[b], arr[a]]; save(); renderWall([a, b]); }
     function removeAt(i) { cur()[i] = null; save(); renderWall(); markTiles(); }
 
+    /* ── hanafuda pair rules (Months mode): left slot takes a plant card, right slot a creature card ── */
+    const isHana = i => mode === 'months' && frameOf(i) === 1;
+    const roleAt = i => (i === range(1)[0] ? 'plant' : 'creature');
+    const hasRole = (a, r) => (a.h || []).some(h => h.mo === period.n && h.role === r);
+    // can art `a` sit in slot i? (cards tagged with both roles, like Dustox's pampas under the moon, fit either)
+    const fits = (a, i) => !a || !isHana(i) || hasRole(a, roleAt(i));
+    const artAt = i => { const e = cur()[i]; return e ? byKey.get(e.k) : null; };
+    // which hanafuda slot "+" should use: the row's own slot, or the card's other empty slot, else replace the row's slot
+    function hanaTarget(a, prefer) {
+      const [lo] = range(1), arr = cur();
+      const ok = [lo, lo + 1].filter(i => fits(a, i));
+      if (!ok.length) return -1;
+      const p = ok.includes(prefer) ? prefer : ok[0];
+      return !arr[p] ? p : (ok.find(i => !arr[i]) ?? p);
+    }
+    // may a drag land on slot `to`? both cards in a swap must fit where they end up
+    function canDrop(d, to) {
+      const a = d.a || byKey.get(d.k);
+      if (!fits(a, to)) return false;
+      const from = d.src === 'slot' ? d.from : indexOfKey(keyOf(a));
+      return from < 0 || from === to || fits(artAt(to), from);
+    }
+
     /* ── wall ── */
     const wall = $('wall');
     let slots = [];
@@ -483,24 +506,27 @@
       const inFrame = new Set(cur().filter(Boolean).map(e => e.k));
       gallery.querySelectorAll('.tile').forEach(t => {
         const isIn = inFrame.has(t.dataset.k);
-        const full = freeIn(+t.dataset.frame) < 0;
+        const hana = mode === 'months' && +t.dataset.frame === 1;
+        // hanafuda cards never lock: "+" swaps out whatever holds their slot
+        const target = hana ? hanaTarget(byKey.get(t.dataset.k), +t.dataset.prefer) : -1;
+        const full = hana ? target < 0 : freeIn(+t.dataset.frame) < 0;
         t.classList.toggle('is-in', isIn);
         t.classList.toggle('is-locked', full && !isIn);
         const b = t.querySelector('.tile__add');
-        b.setAttribute('aria-label', isIn ? 'Remove from frame' : 'Add to frame');
+        b.setAttribute('aria-label', isIn ? 'Remove from frame' : (hana && cur()[target] ? 'Replace the card in this slot' : 'Add to frame'));
         b.disabled = full && !isIn;
       });
     }
     function toggleTile(a, f, prefer) {
       const k = keyOf(a), at = indexOfKey(k);
       if (at >= 0) { removeAt(at); return; }
-      const free = freeIn(f, prefer);
+      const free = mode === 'months' && f === 1 ? hanaTarget(a, prefer) : freeIn(f, prefer);
       if (free >= 0) place(k, pick(a), free);
     }
     function makeTile(a, i, sec) {
       const t = document.createElement('div');
       t.tabIndex = 0; t.setAttribute('role', 'button'); t.className = 'tile'; t.style.setProperty('--i', i);
-      t.dataset.k = keyOf(a); t.dataset.frame = sec.frame;
+      t.dataset.k = keyOf(a); t.dataset.frame = sec.frame; if (sec.prefer != null) t.dataset.prefer = sec.prefer;
       t.setAttribute('aria-label', `${a.prints[0].name}, ${sec.cue(a)}`);
       const img = document.createElement('img');
       img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; img.draggable = false;
@@ -605,12 +631,13 @@
       const full = new Image(); full.onload = () => { if (lbPid === pid) $('lb-img').src = full.src; }; full.src = imgFull(pid);
       $('lb-prints').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pid === String(pid))));
     }
+    const lbTarget = () => (mode === 'months' && lbSec && lbSec.frame === 1 ? hanaTarget(lbArt, lbSec.prefer) : freeIn(lbSec ? lbSec.frame : -1, lbSec && lbSec.prefer));
     function syncAction() {
       const at = indexOfKey(keyOf(lbArt));
       action.disabled = false; action.classList.toggle('is-remove', at >= 0);
       if (at >= 0) action.textContent = 'Remove from frame';
-      else if (freeIn(lbSec ? lbSec.frame : -1, lbSec && lbSec.prefer) < 0) { action.textContent = 'Frame is full'; action.disabled = true; }
-      else action.textContent = 'Add to frame';
+      else if (lbTarget() < 0) { action.textContent = 'Frame is full'; action.disabled = true; }
+      else action.textContent = cur()[lbTarget()] ? 'Replace in frame' : 'Add to frame';
     }
     function open(a, pid, sec) {
       lbArt = a;
@@ -638,7 +665,7 @@
     action.addEventListener('click', () => {
       const k = keyOf(lbArt), at = indexOfKey(k);
       if (at >= 0) removeAt(at);
-      else { const free = freeIn(lbSec ? lbSec.frame : -1, lbSec && lbSec.prefer); if (free >= 0) place(k, lbPid, free); }
+      else { const free = lbTarget(); if (free >= 0) place(k, lbPid, free); }
       syncAction(); markTiles();
     });
     function step(dir) {
@@ -742,7 +769,8 @@
         if (drag.src === 'slot') drag.el.classList.add('is-lifting');
       }
       drag.ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) rotate(-3deg)`;
-      const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('#wall .slot') || null;
+      const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('#wall .slot') || null;
+      const over = hit && canDrop(drag, +hit.dataset.slot) ? hit : null;   // only light up slots the card may go in
       if (over !== drag.over) { drag.over?.classList.remove('is-over'); over?.classList.add('is-over'); drag.over = over; }
     });
     function endDrag(e, cancelled) {
@@ -759,10 +787,10 @@
       const to = d.over ? +d.over.dataset.slot : -1;
       if (cancelled) { renderWall(); return; }
       if (d.src === 'slot') {
-        if (to >= 0 && to !== d.from) swap(d.from, to);
+        if (to >= 0 && to !== d.from && canDrop(d, to)) swap(d.from, to);
         else if (to < 0 && !document.elementFromPoint(e.clientX, e.clientY)?.closest('#wall .frame')) removeAt(d.from);
         else renderWall();
-      } else if (to >= 0) {
+      } else if (to >= 0 && canDrop(d, to)) {
         const at = indexOfKey(keyOf(d.a));
         place(keyOf(d.a), at >= 0 ? cur()[at].pid : d.pid, to);
       }
