@@ -54,6 +54,9 @@
     .count--theme em { font-style: normal; font-size: .68rem; }
     .section-head__motif { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-style: italic; font-variation-settings: "SOFT" 100; color: var(--ink); }
     .frame--hana .slot { --reveal: #b8322a; }
+    /* the hanafuda pair sits on the desk: a landscape frame resting at the scroll's foot */
+    .frame--hana { align-self: flex-end; }
+    body[data-mode="months"] .zoom:not(.is-big) { --zw: min(calc((100dvh - 64px) / 3.41), calc((100vw - 48px) / 3.4)); }
     .count { text-align: center; margin: 0 0 24px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 
     .gallery {
@@ -407,14 +410,21 @@
       wall.textContent = ''; slots = [];
       const L = layout();
       L.forEach((n, f) => {
-        const H = 1.25 + n * 3.375 + (n - 1) * .75 + 1.4;  // inches: 1¼ top, ¾ gaps, 1⅜ bottom, 1" sides
+        // the hanafuda pair (Months, second frame) is a horizontal desk frame; everything else hangs vertically like a scroll
+        const across = mode === 'months' && f === 1;
+        const H = across ? 1.25 + 3.375 + 1.4 : 1.25 + n * 3.375 + (n - 1) * .75 + 1.4;  // inches: 1¼ top, ¾ gaps, 1⅜ bottom, 1" sides
+        const W = across ? 1 + n * 2.375 + (n - 1) * .75 + 1 : 4.375;
         const fr = document.createElement('div'); fr.className = 'frame'; fr.dataset.frame = f;
         if (mode === 'months' && f === 1) fr.classList.add('frame--hana');
-        const mat = document.createElement('div'); mat.className = 'mat'; mat.style.aspectRatio = `4.375 / ${H}`;
+        const mat = document.createElement('div'); mat.className = 'mat'; mat.style.aspectRatio = `${W} / ${H}`;
+        if (across) mat.style.width = `calc(var(--w) * ${W / 4.375})`;
         for (let j = 0; j < n; j++) {
           const i = slots.length;
           const s = document.createElement('div'); s.className = 'slot is-empty'; s.dataset.slot = i;
-          s.style.top = `${(1.25 + j * 4.125) / H * 100}%`; s.style.height = `${3.375 / H * 100}%`;
+          if (across) {
+            s.style.left = `${(1 + j * 3.125) / W * 100}%`; s.style.width = `${2.375 / W * 100}%`;
+            s.style.top = `${1.25 / H * 100}%`; s.style.height = `${3.375 / H * 100}%`;
+          } else { s.style.top = `${(1.25 + j * 4.125) / H * 100}%`; s.style.height = `${3.375 / H * 100}%`; }
           const x = document.createElement('button'); x.type = 'button'; x.className = 'slot__x'; x.setAttribute('aria-label', 'Remove from frame'); x.innerHTML = XSVG;
           x.addEventListener('pointerdown', e => e.stopPropagation());
           x.addEventListener('click', e => { e.stopPropagation(); removeAt(i); });
