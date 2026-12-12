@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm358';
-import { StageRenderer } from './stage-renderer.js?v=cm358';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm358';
+} from './audio-engine.js?v=cm359';
+import { StageRenderer } from './stage-renderer.js?v=cm359';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm359';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -908,9 +908,11 @@ class ConcertMasterApp {
     this.elErrorBanner.classList.add('hidden');
     this.audio.ensureContext();
 
+    // (the part is in the key: each section chart is its own chart -- user, Dec 11: "When I use song select to switch
+    // parts, it doesn't seem to be switching tracks")
     const cacheKey =
       this.selectedSource.type === 'builtin'
-        ? `builtin:${this.selectedSource.track.id}`
+        ? `builtin:${this.selectedSource.track.id}:${(this.selectedSource.track.parts || []).includes(this.part) ? this.part : 'full'}`
         : `file:${this.selectedSource.file.name}:${this.selectedSource.file.size}:${this.selectedSource.file.lastModified}`;
     this.activeSongId = this.selectedSource.type === 'builtin' ? this.selectedSource.track.id : null;
 
