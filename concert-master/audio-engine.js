@@ -1503,6 +1503,7 @@ const LAYOUT_RULES = [
   ['repeatFourFigure', (n, l) => applyRepeatFourFigure(n, l)],
   ['heldNotesKeepRunKey', (n, l) => applyHeldNotesKeepRunKey(n, l)],
   ['runsIntoLanding', (n, l, c) => applyRunsIntoLanding(n, l, c.ghosts)],
+  ['heldPhrasesKeepKeys', (n, l) => applyHeldPhrasesKeepKeys(n, l)],
   // (a one-off pin onto the S ghost key: Mercury 0:23.3, the violins' run starts S D F after the bassoons' 47; user,
   // Nov 24: "I thought the run should start SDF and it seems to just go FJ")
   ['pinnedGhosts', (n, l, c) => { if (c.ghosts && l === 4) n.forEach((x) => { if (x.pinGhost && !x.isChordPartner) { x.lane = x.pinGhost === 'L' ? l + 1 : l; x.ghost = x.pinGhost; } }); }, 'ghosts'],
@@ -5078,6 +5079,50 @@ function applyRunsIntoLanding(notes, lanes, ghosts) {
       run.forEach((x, k) => { x.lane = cyc[(r - 1 - k) % 4]; x.ghost = null; });
     }
     a = b + 1;
+  }
+}
+
+/**
+ * In a passage of held notes, a pitch keeps the key it had in the passage's previous phrase (up to 4s back), as long as
+ * the line still reads right from the note before it (up a key for a rise, down for a fall, the same key for a repeat).
+ * A passage: the notes between the two are mostly holds, with no quick notes. User, Dec 11, Ride Upper Brass 1:29: the
+ * horns' B-flat A again after B-flat A G (J F D), keyed F D; "LGTM".
+ */
+function applyHeldPhrasesKeepKeys(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const n = prim.length;
+  const reads = (p, q, lp, lq) => (p.midi === q.midi ? lp === lq : lp !== lq && Math.sign(lq - lp) === Math.sign(q.midi - p.midi));
+  for (let i = 1; i < n; i++) {
+    const x = prim[i];
+    if (x.fixedLane || x.localPin || x.ghost) continue;
+    // (x is held, or a pickup straight into a held note)
+    const nx = i + 1 < n ? prim[i + 1] : null;
+    if (x.type !== 'hold' && !(nx && nx.type === 'hold' && nx.time - x.time < 0.35)) continue;
+    let ref = -1;
+    for (let j = i - 1; j >= 0 && x.time - prim[j].time < 4; j--) {
+      if (prim[j].midi === x.midi) { ref = j; break; }
+    }
+    if (ref < 0 || prim[ref].lane === x.lane) continue;
+    const between = prim.slice(ref, i + 1);
+    const holds = between.filter((y) => y.type === 'hold').length;
+    if (holds < 0.6 * between.length || between.some((y, k) => k > 0 && y.time - between[k - 1].time < 0.15)) continue;
+    // (it doesn't repeat the note just before it: that's the phrase going on, not coming back)
+    if (ref === i - 1) continue;
+    const want = prim[ref].lane;
+    // (and the borrowed key keeps the pitch order with every note in between, and with the same pitch coming up next:
+    // Jupiter 1:27 / 6:26 stay as they were)
+    if (between.slice(1, -1).some((y) => (y.midi < x.midi && y.lane >= want) || (y.midi > x.midi && y.lane <= want))) continue;
+    const ahead = prim.slice(i + 1).find((y) => y.midi === x.midi && y.time - x.time < 1.5);
+    if (ahead && ahead.lane !== want && (ahead.fixedLane || ahead.localPin || !prim.slice(i + 1, prim.indexOf(ahead)).length)) continue;
+    if (ahead && ahead.lane !== want) continue;
+    const pv = prim[i - 1];
+    if (!reads(pv, x, pv.lane, want)) continue;
+    if (nx && nx.time - x.time < 1.2 && !reads(x, nx, want, nx.lane)) {
+      // (the next note may follow too, if it also played earlier in the passage with a key that reads right)
+      continue;
+    }
+    x.lane = want;
   }
 }
 

@@ -1213,6 +1213,33 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                 fired7.append(f"m.{j+1} brass takes {q}'s figure")
         if fired7:
             print("    -> trumpets' figure over the woodwinds' long notes: " + ", ".join(fired7))
+    # 8. no short hops: a section doesn't switch to another part for one or two bars while the part it was following
+    # keeps playing straight through them -- user, Dec 11, Ride Upper Brass 1:31 (m.77-78, Trumpet 2's long C and
+    # B-flat while the horns go on A F | G) and 1:51 (m.96, Trumpet 3's two G's inside Trumpet 1, 2's B-flat C | D E-flat
+    # D): "LGTM"
+    ov_bars = {jj for m0, m1, _ in (overrides or []) for jj in range(m0 - 1, m1)}
+    for x in secs:
+        j = 1
+        while j < M:
+            p = choice[x][j - 1][0]
+            q = choice[x][j][0]
+            if not p or not q or q == p:
+                j += 1
+                continue
+            L = 1
+            while L < 3 and j + L < M and choice[x][j + L][0] == q:
+                L += 1
+            hop = list(range(j, j + L))
+            # (Upper Brass, and only off a busier line: the part it was following has more hits in every bar of the
+            # hop than the one it hopped to -- the horns' A F against Trumpet 2's one long C)
+            nh = lambda pp, jj: sum(1 for n in info[pp][jj][0] if not n.get("is_grace"))  # noqa: E731
+            if x == "upper-brass" and L <= 2 and not any(jj in ov_bars or jj in fired_rest for jj in hop) and all(
+                    info[p][jj][1] != "rest" and nh(p, jj) > nh(q, jj) for jj in hop) \
+                    and (j + L >= M or choice[x][j + L][0] != q):
+                for jj in hop:
+                    choice[x][jj] = (p, info[p][jj][1])
+                print(f"    -> no short hop: m.{j+1}{'-' + str(j + L) if L > 1 else ''} stays with {p} (not {q})")
+            j += L
     # (a pickup belongs with the bar it leads into: where a section takes a new part, that part's quick notes running
     # straight into the bar come with it -- Sevens 1:40, the horns' F G A-flat into their G F E-flat F lick; and a
     # section that drops out of a doubled lick drops its pickup too)
