@@ -12,6 +12,7 @@ Everything here regenerates `pokemon-binder/months-data.js` and `pokemon-binder/
   - `no_second`: `[idx, month]` pairs that remove a second month.
   - `reject_m`: idx list that takes cards out of Months mode entirely.
   - `cue`: `"idx": "text"` rewrites a card's description.
+  - `theme`: `"idx": {"month": "Theme label"}` pins a card to one of that month's themes, overriding the keyword match in `month-themes.js`.
   - `add_h` / `reject_h`: hanafuda tags (`[idx, month, role, motif, note, confidence]` / `"idx:month"`).
   - `merge`: `[keep, drop]` pairs that fold an English print into its Japanese twin.
 

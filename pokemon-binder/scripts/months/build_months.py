@@ -112,6 +112,9 @@ for root, e in out.items():
     r = {'prints': e['prints'], 'cue': e['cue'], 'm': e['m'], 'ms': e['ms'], 'ev': e['ev'], 'conf': e['conf']}
     if e['h']:
         r['h'] = e['h']
+    # "theme": {"idx": {"month": "Theme label"}} pins a card to a mood-gallery theme for that month (overrides month-themes.js)
+    if DEC.get('theme', {}).get(str(root)):
+        r['t'] = DEC['theme'][str(root)]
     r['_idx'] = root
     res.append(r)
 res.sort(key=lambda r: (r['m'] or 13, RANK[r['conf']], base(r['prints'][0]['name'])))

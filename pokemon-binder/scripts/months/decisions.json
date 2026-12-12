@@ -1183,8 +1183,14 @@
    "Eevees piled in a warm cozy living room, snug indoor comfort"
   ],
   "530": [
-   12,
-   "Cats by a window over glittering night city lights, cozy cold evening"
+   [
+    12,
+    "Cats by a window over glittering night city lights, cozy cold evening"
+   ],
+   [
+    2,
+    "Two cats side by side at a night window, like a quiet date"
+   ]
   ],
   "1183": [
    12,
@@ -1201,9 +1207,98 @@
   "551": [
    11,
    "Big lattice-top apple pie and baked treats, a harvest-table dessert"
+  ],
+  "76": [
+   2,
+   "Flareon pressing its cheek against Blue's face in an affectionate snuggle"
+  ],
+  "162": [
+   2,
+   "A smiling trainer hugging Pikachu cheek to cheek"
+  ],
+  "167": [
+   2,
+   "Enamorus, the love Pokémon, among pink and crimson blossoms"
+  ],
+  "602": [
+   2,
+   "Sylveon's ribbons and flowers in a soft, romantic pink"
+  ],
+  "630": [
+   2,
+   "N tenderly cradling a happy, sleepy Zorua"
+  ],
+  "779": [
+   2,
+   "Alomomola, the heart-shaped fish, drifting through soft water"
+  ],
+  "922": [
+   2,
+   "Mega Diancie in a lace-like pink gown on an ornate pink background"
+  ],
+  "1028": [
+   2,
+   "Sylveon in dense pink and red flowers, a romantic floral palette"
+  ],
+  "1061": [
+   2,
+   "Sylveon reaching out to friends with its ribbon feelers in soft pink"
+  ],
+  "1255": [
+   2,
+   "Lillie hugging a big pink Clefairy"
+  ],
+  "1260": [
+   2,
+   "Enamorus, the love Pokémon, floating through pastel pink clouds"
+  ],
+  "1137": [
+   2,
+   "Pink Flamigo pairs on red, their curved necks forming hearts"
   ]
  },
  "cue": {
   "1060": "Leafeon in a golden harvested field of rolled hay bales"
+ },
+ "theme": {
+  "76": {
+   "2": "Hearts and affection"
+  },
+  "162": {
+   "2": "Hearts and affection"
+  },
+  "167": {
+   "2": "Hearts and affection"
+  },
+  "602": {
+   "2": "Hearts and affection"
+  },
+  "630": {
+   "2": "Hearts and affection"
+  },
+  "530": {
+   "2": "Hearts and affection"
+  },
+  "779": {
+   "2": "Hearts and affection"
+  },
+  "922": {
+   "2": "Hearts and affection"
+  },
+  "1028": {
+   "2": "Hearts and affection"
+  },
+  "1061": {
+   "2": "Hearts and affection"
+  },
+  "1255": {
+   "2": "Hearts and affection"
+  },
+  "1260": {
+   "2": "Hearts and affection"
+  },
+  "1137": {
+   "2": "Hearts and affection"
+  }
  }
 }

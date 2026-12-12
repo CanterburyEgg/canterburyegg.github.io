@@ -366,7 +366,10 @@
       // split the mood gallery into the month's themes (month-themes.js): first matching pattern wins, leftovers go under "Other"
       const themes = ((window.MONTH_THEMES || {})[n] || []).map(([label, pat]) => ({ label, re: new RegExp(pat, 'i'), list: [] }));
       const other = { label: 'Other', list: [] };
-      vibe.forEach(a => (themes.find(t => t.re.test(a.cue)) || other).list.push(a));
+      vibe.forEach(a => {
+        const pinned = a.t && a.t[n] && themes.find(t => t.label === a.t[n]);   // a card pinned to a theme for this month
+        (pinned || themes.find(t => t.re.test(a.cue)) || other).list.push(a);
+      });
       const groups = themes.length ? [...themes, other].filter(t => t.list.length) : [{ label: null, list: vibe }];
       return [
         ...groups.map((t, i) => ({ list: t.list, frame: 0, cue: a => a.cue, sub: t.label, theme: !!t.label, total: i === 0 && t.label ? vibe.length : null })),
