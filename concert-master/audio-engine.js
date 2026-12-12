@@ -5018,6 +5018,10 @@ function applyRepeatFourFigure(notes, lanes) {
     else if (f[5].midi > f[4].midi) last = Math.min(3, top + 1);
     else last = 0;
     [0, 1, 0, 1, top, last].forEach((l, k) => (f[k].lane = l));
+    // (the same note just before the repeats takes F, so the alternation carries on into them -- user, Dec 11, Ride
+    // Upper Brass 0:23.8, the horns' held B-flat then the four quick B-flats: "is this really a doubled D?")
+    const pv = i > 0 ? prim[i - 1] : null;
+    if (pv && pv.midi === m0 && f[0].time - pv.time < 0.8 && !pv.fixedLane && !pv.localPin && !pv.ghost) pv.lane = 1;
     // (going straight on above the leap, the line takes K and walks down from it: the third statement's G F-sharp
     // E-flat after its C, "DFDFJ F K J F")
     let j = i + 6;

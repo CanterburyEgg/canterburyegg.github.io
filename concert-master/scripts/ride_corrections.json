@@ -13,6 +13,41 @@
    "midi": 70,
    "to": 108.68,
    "why": "1:48.7: the four quarters 79 69 70 72 (clarinet, then oboes) are even in the recording (attacks ~0.58s apart); the oboes' 70 came out 0.12s early at 1:48.56 (user, Dec 7: 'can you check the spacing on the four quarters at 1:46?')."
+  },
+  {
+   "score_start": 22.3214,
+   "midi": 72,
+   "to": 23.0,
+   "keep_length": true,
+   "why": "0:22.9-0:23.7 (m.22): the trumpets' even eighths after the accented C-sharp land about a sixteenth late in the recording (attacks at 23.01, 23.19, 23.38); the chart had them 0.09s early, so K to J looked short (user, Dec 11: 'the spacing is clearly different from K to J and J to F'; 'yes')."
+  },
+  {
+   "score_start": 22.5,
+   "midi": 70,
+   "to": 23.18,
+   "keep_length": true,
+   "why": "0:22.9-0:23.7 (m.22): the trumpets' even eighths after the accented C-sharp land about a sixteenth late in the recording (attacks at 23.01, 23.19, 23.38); the chart had them 0.09s early, so K to J looked short (user, Dec 11: 'the spacing is clearly different from K to J and J to F'; 'yes')."
+  },
+  {
+   "score_start": 22.6786,
+   "midi": 72,
+   "to": 23.37,
+   "keep_length": true,
+   "why": "0:22.9-0:23.7 (m.22): the trumpets' even eighths after the accented C-sharp land about a sixteenth late in the recording (attacks at 23.01, 23.19, 23.38); the chart had them 0.09s early, so K to J looked short (user, Dec 11: 'the spacing is clearly different from K to J and J to F'; 'yes')."
+  },
+  {
+   "score_start": 22.8571,
+   "midi": 70,
+   "to": 23.53,
+   "keep_length": true,
+   "why": "0:22.9-0:23.7 (m.22): the trumpets' even eighths after the accented C-sharp land about a sixteenth late in the recording (attacks at 23.01, 23.19, 23.38); the chart had them 0.09s early, so K to J looked short (user, Dec 11: 'the spacing is clearly different from K to J and J to F'; 'yes')."
+  },
+  {
+   "score_start": 23.0357,
+   "midi": 68,
+   "to": 23.69,
+   "keep_length": true,
+   "why": "0:22.9-0:23.7 (m.22): the trumpets' even eighths after the accented C-sharp land about a sixteenth late in the recording (attacks at 23.01, 23.19, 23.38); the chart had them 0.09s early, so K to J looked short (user, Dec 11: 'the spacing is clearly different from K to J and J to F'; 'yes')."
   }
  ],
  "insert_notes": [
