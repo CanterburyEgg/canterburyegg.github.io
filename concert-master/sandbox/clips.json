@@ -61,8 +61,8 @@
   "part": "upper-brass",
   "baseSidecar": "./sandbox/parts-base/sevens.upper-brass.dec11e.cadenza.json",
   "label": "Sevens Upper Brass 2:10 / 2:17.7 (locked chart): the held C-sharp after the E-flat takes D, the key it had earlier (rule 2)",
-  "start": 208.0,
-  "end": 219.0,
+  "start": 128.5,
+  "end": 139.0,
   "issue": "left: before \u00b7 right: now",
   "baseSkipRules": [
    "heldPhrasesKeepKeys"
@@ -85,8 +85,8 @@
   "part": "low-winds",
   "baseSidecar": "./sandbox/parts-base/sevens.low-winds.dec11e.cadenza.json",
   "label": "Sevens Low Winds 3:15-3:22 (locked chart): the held E-flats take F, the key they had earlier (rule 2)",
-  "start": 214.0,
-  "end": 223.0,
+  "start": 194.0,
+  "end": 203.0,
   "issue": "left: before \u00b7 right: now",
   "baseSkipRules": [
    "heldPhrasesKeepKeys"
