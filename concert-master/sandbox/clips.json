@@ -82,12 +82,5 @@
   "baseSkipRules": [
    "heldPhrasesKeepKeys"
   ]
- },
- {
-  "song": "ride",
-  "label": "QUESTION (no change yet), main chart 1:51.1-1:52.6: the trumpets climb B-flat C D E-flat, then back to D. Keys: F J F J F, a zigzag instead of a climb. Want it to climb (e.g. D F J K J)?",
-  "start": 110.9,
-  "end": 112.9,
-  "issue": "left: locked \u00b7 right: now (same)"
  }
 ]
