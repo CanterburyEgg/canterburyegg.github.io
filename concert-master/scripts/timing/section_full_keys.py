@@ -72,6 +72,11 @@ def run(ns):
         i = bisect.bisect_left(ts, t - 0.03)
         hits.append(next((q for q in range(i, min(i + 6, len(fk))) if abs(fk[q][0] - t) <= 0.03 and int(fk[q][2]) == int(r[2])), None))
     shared_idx = {h for h in hits if h is not None}
+    try:
+        import meter_grid
+        _downbeats = [float(g[0]) for g in meter_grid.grid()]
+    except Exception:
+        _downbeats = []
     n = 0
     k = 0
     while k < len(mo):
@@ -81,11 +86,20 @@ def run(ns):
         e = k
         while e + 1 < len(mo) and hits[e + 1] is not None and hits[e + 1] == hits[e] + 1:
             e += 1
+        e_next = e + 1  # (where the next stretch starts, even if this one's tail goes unpinned)
         q0 = hits[k]
         # (the full chart's note before is the section's too, or the run starts a new line there: a breath before it,
         # or a leap of more than a 5th into it -- Ride Upper Winds 1:52, the jump down into the low climb)
         joins_with = q0 == 0 or (q0 - 1) in shared_idx or fk[q0][0] - fk[q0 - 1][0] >= 0.5 \
             or abs(int(fk[q0][2]) - int(fk[q0 - 1][2])) > 7
+        # (or the section takes up the line at a bar line, from another part of its own -- its own figure just ended:
+        # user, Dec 11, Ride Upper Brass 2:23, the trumpets' C C C C G F then Trumpet 3's tune G B-flat C A, keyed J K K J
+        # where the full chart has F J K F; "LGTM")
+        if not joins_with and k > 0 and isinstance(warped, list) and len(warped) == len(mo) and _downbeats:
+            w0, wp = warped[k], warped[k - 1]
+            if w0.get("staff") and wp.get("staff") and w0["staff"] != wp["staff"] and \
+                    any(abs(float(w0.get("score_start", -9)) - g) < 0.03 for g in _downbeats):
+                joins_with = True
         # (latching keeps the shape at its edges: the section's own note just before / after the stretch must still be
         # able to move the way it moves -- a step one key that way, a leap two or more -- from the full chart's key;
         # else the stretch isn't latched and the section lays it out itself. User, Dec 11: "latching to the chart moves
@@ -109,10 +123,34 @@ def run(ns):
                 and (lane0 == 3) == (int(mo[k - 1][2]) > int(mo[k - 2][2]))
             if lane0 <= 3 and not rip_top and not room(lane0, int(mo[k][2]) - int(mo[k - 1][2]), True):
                 joins_with = False
-        if joins_with and e + 1 < len(mo) and hits[e + 1] is None and float(mo[e + 1][0]) - float(mo[e][0]) < 0.6:
+        # (a leap of more than a 5th out of the stretch starts a new line, like one into it: no room needed -- Ride Upper
+        # Brass 0:23.8, the horns come in an octave under the trumpets' falling eighths)
+        if joins_with and e + 1 < len(mo) and hits[e + 1] is None and float(mo[e + 1][0]) - float(mo[e][0]) < 0.6 \
+                and abs(int(mo[e + 1][2]) - int(mo[e][2])) <= 7:
             lane1 = int(fk[hits[e]][1])
             if lane1 <= 3 and not room(lane1, int(mo[e + 1][2]) - int(mo[e][2]), False):
-                joins_with = False
+                # (only the stretch's last notes lose the full chart's keys, back to where the note after it has room
+                # -- not the whole stretch: user, Dec 11, Ride Upper Brass 0:22, the trumpets' falling eighths before the
+                # horns come in low)
+                e0 = e
+
+                def tail_fits(ee):
+                    # (from the last pinned key, every note after it to the one past the stretch moves the way it moves:
+                    # a step one key, a leap two, a repeat none)
+                    pos = int(fk[hits[ee]][1])
+                    if pos > 3:
+                        return False
+                    for q in range(ee, e0 + 1):
+                        iv = int(mo[q + 1][2]) - int(mo[q][2])
+                        pos += (0 if iv == 0 else (1 if abs(iv) <= 4 else 2)) * (1 if iv > 0 else -1)
+                        if pos < 0 or pos > 3:
+                            return False
+                    return True
+                while e > k and not tail_fits(e):
+                    e -= 1
+                if (e == k and not tail_fits(e)) or e - k < 2:
+                    joins_with = False
+                    e = e0
         if joins_with:
             for kk in range(k, e + 1):
                 r = mo[kk]
@@ -122,5 +160,5 @@ def run(ns):
                     r.append(0)
                 r[6] = 20 + int(fk[hits[kk]][1])
                 n += 1
-        k = e + 1
+        k = e_next
     print(f"    -> keys from the full chart: {n} shared notes pinned")

@@ -1288,6 +1288,28 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                     handover = [dict(n, staff=prev_p, midi=int(n["midi"]) + shift, end=min(float(n["end"]), e0)) for n in qn]
         if p and prev_p and p != prev_p:
             d = doubled_shift(prev_p, p, (j - 1, j))
+            # (a part moves octave as a whole or not at all: only if it really doubles the part it took over from, for
+            # most of its stretch -- user, Dec 11, Ride Upper Brass 0:07 / 0:29 / 1:25, the trumpets' and horns' lines
+            # split across two octaves where the part only doubled the other for a bar or two; "LGTM")
+            # (Upper Brass only: horns and trumpets sit an octave apart and double each other only briefly; the
+            # woodwinds' octave hand-overs keep their register -- Sevens 1:38, Flute 1 to Clarinet 1, "go with A")
+            if d is not None and section == "upper-brass":
+                js_ = [j]
+                while js_[-1] + 1 < M and choice[section][js_[-1] + 1][0] == p:
+                    js_.append(js_[-1] + 1)
+                tot = dbl = 0
+                for jj in js_:
+                    qi = {(round(float(n["start"]) * 20), int(n["midi"])) for n in info[prev_p][jj][0] if not n.get("is_grace")}
+                    for n in info[p][jj][0]:
+                        if n.get("is_grace"):
+                            continue
+                        tot += 1
+                        k_ = (round(float(n["start"]) * 20), int(n["midi"]) + d)
+                        if any((k_[0] + dd, k_[1]) in qi for dd in (-1, 0, 1)):
+                            dbl += 1
+                if tot and dbl < 0.5 * tot:
+                    print(f"    -> no register shift at m.{j+1}: {p} doubles {prev_p} on {dbl}/{tot} notes")
+                    d = None
             shift = shift + d if d is not None else 0
             if abs(shift) > 24:
                 shift = 0

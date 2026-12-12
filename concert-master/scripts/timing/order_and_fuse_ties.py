@@ -62,8 +62,16 @@ def run(ns):
                 t = _clock(float(wn["score_start"]))
                 return any(abs(float(f[0]) - t) < 0.08 and int(f[2]) == int(wn["midi"]) for f in _fm)
 
+    # (a repeat of a long held note that starts a moving figure is struck: the part goes straight on to another note --
+    # user, Dec 11, Ride Upper Brass 0:59 / 1:04 / 1:08, the horns' two-bar E-flat then E-flat F-sharp E-flat F; "LGTM")
+    def _starts_figure(i, wn, held):
+        nx = warped[i + 1] if i + 1 < len(warped) else None
+        return (os.environ.get("CM_SECTION") is not None and nx is not None and held["score_dur"] >= 1.5
+                and wn["score_dur"] <= 0.75 and int(nx["midi"]) != int(wn["midi"])
+                and float(nx["start"]) - float(wn["start"]) <= float(wn["end"]) - float(wn["start"]) + 0.08)
+
     fused_ties = []
-    for wn in warped:
+    for _i, wn in enumerate(warped):
         if fused_ties and wn["start"] - fused_ties[-1]["start"] < 0.048:
             if wn["score_dur"] > fused_ties[-1]["score_dur"] * 1.5 and wn["end"] > fused_ties[-1]["end"] + 0.20:
                 if fused_ties[-1]["score_dur"] >= 0.25 and wn["end"] > fused_ties[-1]["start"] + 0.35:
@@ -91,6 +99,7 @@ def run(ns):
             and not (_exact and _tutti_restrike(float(wn["score_start"])))
             and wn["midi"] == fused_ties[-1]["midi"]
             and not _full_strike(wn)
+            and not _starts_figure(_i, wn, fused_ties[-1])
             and fused_ties[-1]["score_dur"] >= 0.68
             and wn["score_dur"] >= 0.35
             and ((wn["start"] - fused_ties[-1]["end"]) <= 0.085 or (wn["score_gap_prev"] <= 0.03 and wn["staff"] == fused_ties[-1]["staff"]))

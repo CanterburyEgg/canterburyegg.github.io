@@ -1502,9 +1502,13 @@ const LAYOUT_RULES = [
   ['quickCellsInPitchOrder', (n, l, c) => { if (c.exactScore) applyQuickCellsInPitchOrder(n, l); }],
   ['repeatFourFigure', (n, l) => applyRepeatFourFigure(n, l)],
   ['heldNotesKeepRunKey', (n, l) => applyHeldNotesKeepRunKey(n, l)],
+  ['runsIntoLanding', (n, l, c) => applyRunsIntoLanding(n, l, c.ghosts)],
   // (a one-off pin onto the S ghost key: Mercury 0:23.3, the violins' run starts S D F after the bassoons' 47; user,
   // Nov 24: "I thought the run should start SDF and it seems to just go FJ")
   ['pinnedGhosts', (n, l, c) => { if (c.ghosts && l === 4) n.forEach((x) => { if (x.pinGhost && !x.isChordPartner) { x.lane = x.pinGhost === 'L' ? l + 1 : l; x.ghost = x.pinGhost; } }); }, 'ghosts'],
+  // (no hold ever sits on a ghost key -- user, Dec 11, Ride Upper Brass 0:40: "hold notes on ghost keys should be
+  // banned"): a held note on S goes to D, on L to K
+  ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
   ['easyRoomToClimb', (n, l, c) => { if (!c.isDense) applyEasyRoomToClimb(n, l); }],
   ['ensembleChordHits', (n, l, c) => addEnsembleChordHits(n, c.chordHits, l), 'hard'],
@@ -5027,6 +5031,49 @@ function applyRepeatFourFigure(notes, lanes) {
       }
     }
     i += 5;
+  }
+}
+
+/**
+ * A quick run into a landing note -- four or more quick steps one way, straight into a note held or twice as long, on
+ * past the run's last note -- puts the landing on the edge key (K going up, D going down) and counts the run back from
+ * it: up, the run ends J F D K J ... read backwards, so a six-note run is F J K D F J into K; a four-note run starts on
+ * the ghost key instead of wrapping (S D F J, K). Down is the mirror (F J K into D; L K J F, D). User, Dec 11, Ride
+ * Upper Brass 0:14 / 0:38-0:43: "a quick run up into a held top note"; "runs DOWN ... should end on D".
+ */
+function applyRunsIntoLanding(notes, lanes, ghosts) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && !x.isPercussionSolo);
+  const n = prim.length;
+  const free = (x) => !x.fixedLane && !x.localPin && !x.localHint;
+  for (let a = 0; a + 4 < n; a++) {
+    const dir = Math.sign(prim[a + 1].midi - prim[a].midi);
+    const step = (p, q) => Math.sign(q.midi - p.midi) === dir && Math.abs(q.midi - p.midi) <= 3 && q.time - p.time < 0.15;
+    if (!dir || !step(prim[a], prim[a + 1])) continue;
+    if (a > 0 && step(prim[a - 1], prim[a])) continue; // (from the run's own start)
+    let b = a + 1;
+    while (b + 1 < n && step(prim[b], prim[b + 1])) b++;
+    const r = b - a + 1; // (the run, up to its last quick note)
+    const land = b + 1 < n ? prim[b + 1] : null;
+    if (r < 4 || !land || Math.sign(land.midi - prim[b].midi) !== dir || land.time - prim[b].time > 0.25) { a = b; continue; }
+    const after = b + 2 < n ? prim[b + 2].time - land.time : 9;
+    const stepT = (prim[b].time - prim[a].time) / (r - 1);
+    if (land.type !== 'hold' && after < 2.5 * stepT) { a = b; continue; } // (a landing, not one more step)
+    const run = prim.slice(a, b + 1);
+    // (not a trilled landing: the trill keeps a key above its held note -- Arabesque 3:58.6)
+    if (![...run, land].every(free) || run.some((x) => x.ghost) || land.wantTrill || land.wantRoll != null) { a = b; continue; }
+    const edge = dir > 0 ? 3 : 0;
+    const cyc = dir > 0 ? [2, 1, 0, 3] : [1, 2, 3, 0]; // (back from the landing: J F D K up; F J K D down)
+    land.lane = edge;
+    land.ghost = null;
+    if (r === 4 && ghosts) {
+      // (four notes: the first on the ghost key past the far edge, no wrap)
+      const keys = dir > 0 ? [lanes, 0, 1, 2] : [lanes + 1, 3, 2, 1];
+      run.forEach((x, k) => { x.lane = keys[k]; x.ghost = k === 0 ? (dir > 0 ? 'S' : 'L') : null; });
+    } else {
+      run.forEach((x, k) => { x.lane = cyc[(r - 1 - k) % 4]; x.ghost = null; });
+    }
+    a = b + 1;
   }
 }
 
