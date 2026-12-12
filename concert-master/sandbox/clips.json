@@ -1,11 +1,2 @@
 [
- {
-  "song": "ride",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/ride.upper-brass.dec11g.cadenza.json",
-  "label": "Ride Upper Brass 2:32-2:37: no more woodwind walk-down (the trumpets' G A-flat G, held); pin removed, so E-flat F F-held is D F F",
-  "start": 151.8,
-  "end": 157.2,
-  "issue": "left: before \u00b7 right: now"
- }
 ]
