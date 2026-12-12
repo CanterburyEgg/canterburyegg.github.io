@@ -430,14 +430,18 @@
       const p = prefer === lo || prefer === lo + 1 ? prefer : [lo, lo + 1].find(i => fits(a, i));
       return p != null && fits(a, p) && !cur()[p] ? p : -1;
     }
-    // may a drag land on slot `to`? both cards in a swap must fit where they end up; a gallery card can't knock out a hanafuda card
+    // may a drag land on slot `to`? cards never move into, out of or within the hanafuda pair (each card belongs to its own slot);
+    // a gallery card can't knock out a hanafuda card; elsewhere both cards in a swap must fit where they end up
     function canDrop(d, to) {
       const a = d.a || byKey.get(d.k);
       if (!fits(a, to)) return false;
       const from = d.src === 'slot' ? d.from : indexOfKey(keyOf(a));
+      if (from >= 0 && from !== to && (isHana(from) || isHana(to))) return false;
       if (from < 0 && isHana(to) && cur()[to]) return false;
       return from < 0 || from === to || fits(artAt(to), from);
     }
+    // does slot `at` count as "this tile's" placement? hanafuda rows own one slot each; other galleries own their frame
+    const ownsSlot = (at, f, prefer) => at >= 0 && (mode === 'months' && f === 1 ? at === prefer : (f < 0 || frameOf(at) === f));
 
     /* ── wall ── */
     const wall = $('wall');
@@ -505,21 +509,23 @@
     const gallery = $('gallery');
     let sections = [];
     function markTiles() {
-      const inFrame = new Set(cur().filter(Boolean).map(e => e.k));
       gallery.querySelectorAll('.tile').forEach(t => {
-        const isIn = inFrame.has(t.dataset.k);
-        const hana = mode === 'months' && +t.dataset.frame === 1;
-        const full = hana ? hanaTarget(byKey.get(t.dataset.k), +t.dataset.prefer) < 0 : freeIn(+t.dataset.frame) < 0;
-        t.classList.toggle('is-in', isIn);
-        t.classList.toggle('is-locked', full && !isIn);
+        const f = +t.dataset.frame, prefer = t.dataset.prefer != null ? +t.dataset.prefer : null;
+        const at = indexOfKey(t.dataset.k);
+        // the same artwork can sit in several galleries (mood + plant + creature): it only counts as "in" for the one it was added from
+        const here = ownsSlot(at, f, prefer), elsewhere = at >= 0 && !here;
+        const hana = mode === 'months' && f === 1;
+        const full = elsewhere || (hana ? hanaTarget(byKey.get(t.dataset.k), prefer) < 0 : freeIn(f) < 0);
+        t.classList.toggle('is-in', here);
+        t.classList.toggle('is-locked', full && !here);
         const b = t.querySelector('.tile__add');
-        b.setAttribute('aria-label', isIn ? 'Remove from frame' : (hana && full ? 'Slot taken: remove its card first' : 'Add to frame'));
-        b.disabled = full && !isIn;
+        b.setAttribute('aria-label', here ? 'Remove from frame' : elsewhere ? 'Already in the frames from another section' : (hana && full ? 'Slot taken: remove its card first' : 'Add to frame'));
+        b.disabled = full && !here;
       });
     }
     function toggleTile(a, f, prefer) {
       const k = keyOf(a), at = indexOfKey(k);
-      if (at >= 0) { removeAt(at); return; }
+      if (at >= 0) { if (ownsSlot(at, f, prefer)) removeAt(at); return; }
       const free = mode === 'months' && f === 1 ? hanaTarget(a, prefer) : freeIn(f, prefer);
       if (free >= 0) place(k, pick(a), free);
     }
@@ -632,15 +638,19 @@
       $('lb-prints').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pid === String(pid))));
     }
     const lbTarget = () => (mode === 'months' && lbSec && lbSec.frame === 1 ? hanaTarget(lbArt, lbSec.prefer) : freeIn(lbSec ? lbSec.frame : -1, lbSec && lbSec.prefer));
+    // opened from a frame slot: it can always come out; opened from a gallery: only if it was added from that gallery
+    let lbFromGallery = false;
+    const lbOwns = at => at >= 0 && (!lbFromGallery || ownsSlot(at, lbSec.frame, lbSec.prefer));
     function syncAction() {
       const at = indexOfKey(keyOf(lbArt));
-      action.disabled = false; action.classList.toggle('is-remove', at >= 0);
-      if (at >= 0) action.textContent = 'Remove from frame';
+      action.disabled = false; action.classList.toggle('is-remove', lbOwns(at));
+      if (lbOwns(at)) action.textContent = 'Remove from frame';
+      else if (at >= 0) { action.textContent = 'Already in the frames'; action.disabled = true; }
       else if (lbTarget() < 0) { action.textContent = mode === 'months' && lbSec && lbSec.frame === 1 ? 'Slot is taken' : 'Frame is full'; action.disabled = true; }
       else action.textContent = 'Add to frame';
     }
     function open(a, pid, sec) {
-      lbArt = a;
+      lbArt = a; lbFromGallery = !!sec;
       lbSec = sec || sections.find(s => s.list.includes(a)) || sections[0];
       const at = indexOfKey(keyOf(a));
       $('lb-cue').textContent = lbSec.list.includes(a) ? lbSec.cue(a) : (a.cue || '');
@@ -664,8 +674,8 @@
     }
     action.addEventListener('click', () => {
       const k = keyOf(lbArt), at = indexOfKey(k);
-      if (at >= 0) removeAt(at);
-      else { const free = lbTarget(); if (free >= 0) place(k, lbPid, free); }
+      if (lbOwns(at)) removeAt(at);
+      else if (at < 0) { const free = lbTarget(); if (free >= 0) place(k, lbPid, free); }
       syncAction(); markTiles();
     });
     function step(dir) {
