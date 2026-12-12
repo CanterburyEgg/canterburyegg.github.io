@@ -1,3 +1,4 @@
 [
- {"song":"ride","part":"upper-brass","baseSidecar":"./sandbox/parts-base/ride.upper-brass.dec11f.cadenza.json","label":"Ride Upper Brass 2:34-2:36: E-flat F, then the held F: F J, K held (your keys)","start":153.5,"end":157.0,"issue":"left: before · right: now"}
+ {"song":"ride","part":"upper-brass","baseSidecar":"./sandbox/parts-base/ride.upper-brass.dec11g.cadenza.json","label":"Ride Upper Brass 2:32-2:37: no more woodwind walk-down (the trumpets' G A-flat G, held); pin removed, so E-flat F F-held is D F F","start":151.8,"end":157.2,"issue":"left: before · right: now"},
+ {"song":"sevens","part":"low-winds","baseSidecar":"./audio/sevens.low-winds.cadenza.json","sidecar":"./sandbox/parts-base/sevens.low-winds.candidate.cadenza.json","label":"QUESTION, Sevens Low Winds 3:42 (locked, NOT installed): the same fix splits the held F into a strike plus a hold. Keep the old hold, or take the new strike?","start":220.5,"end":226.5,"issue":"left: locked · right: candidate"}
 ]

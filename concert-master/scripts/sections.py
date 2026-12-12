@@ -585,7 +585,11 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
     # read as held notes while every other part doubling it plays F F F F G F E-flat)
     def sig(seg):
         return tuple(sorted((round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in seg if not n.get("is_grace")))
+    # (within a section: another section's figure isn't a misreading -- user, Dec 11, Ride Upper Brass 2:34, m.133: the
+    # horns' held G took the woodwinds' G A-flat G E-flat C walk down, "I don't see any of the brass instruments that
+    # play the three-note walkdown")
     for j in range(M):
+      for xs in [None]:
         groups = {}
         for x in secs:
             for st in parts[x]:
@@ -604,6 +608,15 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                     seg = info[p][j][0]
                     own = groups.get(sig(seg), [])
                     if p in members or len(seg) < 2 or len(own) >= len(members):
+                        continue
+                    # (from another section's parts only if the part has three notes or more of its own: a couple of
+                    # long notes under a moving line is its own part, not a misreading -- user, Dec 11, Ride Upper Brass
+                    # 2:34, m.133: the horns' held G took the woodwinds' walk down, "I don't see any of the brass
+                    # instruments that play the three-note walkdown")
+                    # (nor if another part of its own section plays it the same way: two trumpets agreeing on G A-flat
+                    # G aren't both misread)
+                    if not any(section_of(m) == x for m in members) and (
+                            len(seg) < 3 or any(section_of(o) == x and o != p for o in own)):
                         continue
                     mine = set(sig(seg))
                     if len(mine & set(key)) >= 0.6 * min(len(mine), len(key)) and len(mine ^ set(key)) <= 3:
