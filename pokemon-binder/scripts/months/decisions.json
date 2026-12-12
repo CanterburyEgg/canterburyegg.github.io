@@ -1,0 +1,1213 @@
+{
+ "move_m": {
+  "389": 2,
+  "628": 2,
+  "893": 2,
+  "253": 2,
+  "59": 2,
+  "1153": 2,
+  "859": 2,
+  "1068": 3,
+  "375": 7,
+  "1140": 7,
+  "193": 12,
+  "759": 3,
+  "870": 3,
+  "1220": 3,
+  "743": 3,
+  "1185": 7,
+  "1060": 9
+ },
+ "reject_m": [
+  6,
+  36,
+  120,
+  21,
+  252,
+  485,
+  5,
+  16,
+  12,
+  15,
+  3,
+  40,
+  700,
+  991,
+  751,
+  1109
+ ],
+ "reject_h": [
+  "291:4",
+  "36:3",
+  "453:3",
+  "452:3",
+  "80:6",
+  "445:6",
+  "867:6",
+  "561:10",
+  "5:11",
+  "774:11",
+  "14:12",
+  "118:12",
+  "1042:12",
+  "297:7"
+ ],
+ "merge": [
+  [
+   155,
+   1081
+  ],
+  [
+   231,
+   1108
+  ],
+  [
+   270,
+   1125
+  ],
+  [
+   277,
+   1115
+  ],
+  [
+   305,
+   1134
+  ],
+  [
+   312,
+   1129
+  ],
+  [
+   345,
+   1144
+  ],
+  [
+   346,
+   1145
+  ],
+  [
+   349,
+   1143
+  ],
+  [
+   358,
+   1147
+  ],
+  [
+   375,
+   1140
+  ],
+  [
+   389,
+   1153
+  ],
+  [
+   409,
+   1155
+  ],
+  [
+   415,
+   1158
+  ],
+  [
+   452,
+   1163
+  ],
+  [
+   495,
+   1174
+  ],
+  [
+   503,
+   1170
+  ],
+  [
+   506,
+   1172
+  ],
+  [
+   537,
+   1185
+  ],
+  [
+   541,
+   1188
+  ],
+  [
+   642,
+   1196
+  ],
+  [
+   649,
+   1197
+  ],
+  [
+   668,
+   1199
+  ],
+  [
+   687,
+   1200
+  ],
+  [
+   695,
+   1202
+  ],
+  [
+   696,
+   1203
+  ],
+  [
+   730,
+   1210
+  ],
+  [
+   743,
+   1212
+  ],
+  [
+   759,
+   1215
+  ],
+  [
+   780,
+   1216
+  ],
+  [
+   782,
+   1217
+  ],
+  [
+   824,
+   1223
+  ],
+  [
+   870,
+   1227
+  ],
+  [
+   954,
+   1257
+  ],
+  [
+   955,
+   1258
+  ],
+  [
+   997,
+   1263
+  ],
+  [
+   998,
+   1264
+  ]
+ ],
+ "move_only": [
+  193,
+  375,
+  1140,
+  1185,
+  1060
+ ],
+ "no_second": [
+  [
+   453,
+   3
+  ],
+  [
+   452,
+   3
+  ],
+  [
+   155,
+   3
+  ],
+  [
+   167,
+   3
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   36,
+   4
+  ],
+  [
+   40,
+   10
+  ],
+  [
+   16,
+   7
+  ],
+  [
+   193,
+   7
+  ],
+  [
+   201,
+   2
+  ],
+  [
+   345,
+   6
+  ],
+  [
+   1144,
+   6
+  ],
+  [
+   700,
+   6
+  ],
+  [
+   979,
+   9
+  ],
+  [
+   295,
+   6
+  ],
+  [
+   758,
+   6
+  ],
+  [
+   155,
+   6
+  ],
+  [
+   1081,
+   6
+  ]
+ ],
+ "add_h": [
+  [
+   270,
+   1,
+   "creature_or_object",
+   "crane",
+   "Bombirdier, the closest thing Pokémon has to a crane: long beak, long legs, white and black plumage",
+   "high"
+  ],
+  [
+   288,
+   2,
+   "plant",
+   "plum blossom",
+   "Starly flock among red blossoms on leafy branches, the classic bird-on-blossom composition",
+   "high"
+  ],
+  [
+   326,
+   2,
+   "creature_or_object",
+   "bush warbler",
+   "Small birds perched on dark, twisting snow-dusted branches outside Grusha's window",
+   "high"
+  ],
+  [
+   201,
+   2,
+   "plant",
+   "plum blossom",
+   "Round red five-petal blossoms on a dark twisting branch",
+   "medium"
+  ],
+  [
+   507,
+   2,
+   "plant",
+   "plum blossom",
+   "Pale blossoms on dark, twisty branches at night",
+   "low"
+  ],
+  [
+   325,
+   2,
+   "creature_or_object",
+   "bush warbler",
+   "Squawkabilly, a green songbird, with a flock of small birds",
+   "low"
+  ],
+  [
+   1136,
+   2,
+   "creature_or_object",
+   "bush warbler",
+   "Rookidee, small birds among flowering foliage",
+   "low"
+  ],
+  [
+   503,
+   3,
+   "creature_or_object",
+   "viewing curtain",
+   "Festival stall hung with a striped cloth banner",
+   "medium"
+  ],
+  [
+   370,
+   3,
+   "creature_or_object",
+   "viewing curtain",
+   "Strings of festive bunting flags",
+   "low"
+  ],
+  [
+   1013,
+   3,
+   "creature_or_object",
+   "viewing curtain",
+   "Striped festival tent and bunting",
+   "low"
+  ],
+  [
+   1024,
+   3,
+   "creature_or_object",
+   "viewing curtain",
+   "Festival bunting strung overhead",
+   "low"
+  ],
+  [
+   718,
+   4,
+   "plant",
+   "wisteria",
+   "Cascading pale hanging flower clusters",
+   "low"
+  ],
+  [
+   758,
+   4,
+   "plant",
+   "wisteria",
+   "Trellis draped with hanging blossoms",
+   "low"
+  ],
+  [
+   216,
+   4,
+   "creature_or_object",
+   "cuckoo",
+   "Swablu, a small bird in flight over pines",
+   "low"
+  ],
+  [
+   1135,
+   4,
+   "creature_or_object",
+   "cuckoo",
+   "Silhouetted birds flying across a glowing sky",
+   "low"
+  ],
+  [
+   386,
+   4,
+   "creature_or_object",
+   "cuckoo",
+   "Pidgeot in flight across the sky",
+   "low"
+  ],
+  [
+   157,
+   5,
+   "plant",
+   "iris",
+   "Purple flower clusters on a cliffside",
+   "low"
+  ],
+  [
+   295,
+   5,
+   "plant",
+   "iris",
+   "Tall purple flower spikes in a garden",
+   "low"
+  ],
+  [
+   731,
+   5,
+   "creature_or_object",
+   "plank bridge",
+   "Wooden plank walkway",
+   "medium"
+  ],
+  [
+   1146,
+   5,
+   "creature_or_object",
+   "plank bridge",
+   "Bridge over water",
+   "low"
+  ],
+  [
+   1263,
+   5,
+   "creature_or_object",
+   "plank bridge",
+   "Wooden plank pilings beside iris-like purple spikes",
+   "medium"
+  ],
+  [
+   888,
+   6,
+   "creature_or_object",
+   "butterflies",
+   "Dustox, a moth, under a full moon",
+   "low"
+  ],
+  [
+   988,
+   6,
+   "creature_or_object",
+   "butterflies",
+   "Mothim, a moth Pokémon",
+   "low"
+  ],
+  [
+   337,
+   7,
+   "plant",
+   "bush clover",
+   "Masses of tiny purple blossoms on sprays",
+   "low"
+  ],
+  [
+   203,
+   7,
+   "plant",
+   "bush clover",
+   "Bushes covered in small blossoms",
+   "low"
+  ],
+  [
+   979,
+   9,
+   "plant",
+   "chrysanthemum",
+   "Field of round white daisy-like flowers",
+   "low"
+  ],
+  [
+   1230,
+   9,
+   "plant",
+   "chrysanthemum",
+   "Dense round many-petaled flowers around Erika's Tangela",
+   "low"
+  ],
+  [
+   707,
+   11,
+   "plant",
+   "willow",
+   "Forest of weeping, willow-like hanging fronds",
+   "low"
+  ],
+  [
+   961,
+   11,
+   "plant",
+   "willow",
+   "Curtains of hanging vines over a rain-rippled pond",
+   "low"
+  ],
+  [
+   645,
+   12,
+   "plant",
+   "paulownia",
+   "Tall upright purple flower spikes, closest to paulownia panicles",
+   "low"
+  ],
+  [
+   157,
+   12,
+   "plant",
+   "paulownia",
+   "Purple flower clusters on a tree-lined cliff",
+   "low"
+  ],
+  [
+   507,
+   12,
+   "plant",
+   "paulownia",
+   "Purple-tinged blossoms on a dark tree at night",
+   "low"
+  ],
+  [
+   821,
+   8,
+   "creature_or_object",
+   "geese",
+   "Tranquill flying over tall grass under a night sky, the bird-over-pampas composition of the geese card",
+   "high"
+  ],
+  [
+   695,
+   8,
+   "creature_or_object",
+   "geese",
+   "A pair of white Swanna flying low in formation over water, the closest Pokémon gets to migrating geese",
+   "high"
+  ],
+  [
+   1135,
+   8,
+   "creature_or_object",
+   "geese",
+   "Silhouetted birds flying in a line across an orange and purple dusk sky behind Tyranitar",
+   "medium"
+  ],
+  [
+   843,
+   8,
+   "creature_or_object",
+   "geese",
+   "Spearow flock among dry golden grasses",
+   "medium"
+  ],
+  [
+   545,
+   11,
+   "creature_or_object",
+   "swallow",
+   "A small dark bird darting between hanging willow-like vines, the swallow-through-willow composition",
+   "high"
+  ],
+  [
+   1190,
+   11,
+   "creature_or_object",
+   "swallow",
+   "A small dark bird darting between hanging willow-like vines, the swallow-through-willow composition",
+   "high"
+  ],
+  [
+   505,
+   11,
+   "creature_or_object",
+   "swallow",
+   "Wattrel, a dark swallow-like seabird, swooping through a stormy wet blue scene",
+   "medium"
+  ],
+  [
+   788,
+   4,
+   "creature_or_object",
+   "moon",
+   "Crescent moon in a pink night sky over Munna, close to the thin moon on the cuckoo card",
+   "high"
+  ],
+  [
+   1219,
+   4,
+   "creature_or_object",
+   "moon",
+   "Crescent moon in a pink night sky over Munna, close to the thin moon on the cuckoo card",
+   "high"
+  ],
+  [
+   48,
+   4,
+   "creature_or_object",
+   "moon",
+   "A bird spread against a huge pale moon, the cuckoo-and-moon composition",
+   "medium"
+  ],
+  [
+   728,
+   4,
+   "creature_or_object",
+   "moon",
+   "Zorua on a branch before a huge full moon",
+   "medium"
+  ],
+  [
+   1022,
+   4,
+   "creature_or_object",
+   "moon",
+   "Hisuian Zorua in front of a huge round moon",
+   "medium"
+  ],
+  [
+   767,
+   4,
+   "creature_or_object",
+   "moon",
+   "Moon glowing over Litwick on an ivy stone wall",
+   "medium"
+  ],
+  [
+   988,
+   6,
+   "creature_or_object",
+   "butterflies",
+   "Masquerain, a winged bug with butterfly-like eyespot wings, fluttering among leaves",
+   "medium"
+  ],
+  [
+   1180,
+   8,
+   "creature_or_object",
+   "full moon",
+   "Cresselia, the crescent-moon Pokémon, gliding through pale moonlit sky",
+   "medium"
+  ]
+ ],
+ "add_m": {
+  "303": [
+   10,
+   "Mismagius haunting a gothic window framed by bare, twisted branches; spooky Halloween purple"
+  ],
+  "63": [
+   10,
+   "Umbreon on dark gothic rooftops at night, looming shadowy town silhouettes"
+  ],
+  "163": [
+   10,
+   "Grinning Gengar and ghost-type trainers, purple haunted gloom, playful frights"
+  ],
+  "472": [
+   10,
+   "Shadowy ghost among bare twisted black branches under blood-red gloom"
+  ],
+  "476": [
+   10,
+   "Gang of grinning Gastly and Haunter in spooky purple haze"
+  ],
+  "525": [
+   10,
+   "Purple Dusknoir looming in dark spooky ghost-light, pure haunted gloom"
+  ],
+  "708": [
+   10,
+   "Ghostly Cofagrigus with tomb shadows and rust-red decay, haunted gloom"
+  ],
+  "710": [
+   10,
+   "Gothic lace Gothorita in a purple, frilly, witchy, spooky setting"
+  ],
+  "711": [
+   10,
+   "Gothitelle under a glowing orange moon in deep black gloom"
+  ],
+  "768": [
+   10,
+   "Ghost lanterns haunting gothic arched mansion at night, candlelight gloom"
+  ],
+  "769": [
+   10,
+   "Purple ghost-fire chandelier in spooky violet haunted glow"
+  ],
+  "840": [
+   10,
+   "Ghostly Spiritomb glowing purple in a dark, gloomy haunted cave"
+  ],
+  "857": [
+   10,
+   "Acerola amid candlelit purple gloom and playful ghostly mischief"
+  ],
+  "865": [
+   10,
+   "Ghost dog with pale candle head among spooky purple-pink mist"
+  ],
+  "924": [
+   10,
+   "Grinning Gengar in swirling purple and toxic green ghostly gloom"
+  ],
+  "1084": [
+   10,
+   "Masked ghost boy with swirling purple spirit, haunted spooky mood"
+  ],
+  "1091": [
+   10,
+   "Chandelure ghostly candle flames in purple haze, candlelit haunting"
+  ],
+  "1166": [
+   10,
+   "crowd of grinning purple ghosts, playful haunted gloom"
+  ],
+  "1179": [
+   10,
+   "Dusknoir looming in spooky purple night"
+  ],
+  "1237": [
+   10,
+   "Banette amid purple shadows and cursed, haunted gloom"
+  ],
+  "38": [
+   10,
+   "Dusknoir in dim purple haunted forest, eerie ghostly atmosphere"
+  ],
+  "217": [
+   10,
+   "Duskull floating in a dim, misty dark forest, ghostly hush"
+  ],
+  "234": [
+   10,
+   "Purple night with twisted bare branches, eerie spooky glow"
+  ],
+  "317": [
+   10,
+   "Gothita in dark gothic red-and-black interior, candlelit spooky elegance"
+  ],
+  "318": [
+   10,
+   "Glowing red orb in purple-black night gloom, eerie haunted atmosphere"
+  ],
+  "399": [
+   10,
+   "Haunted sword in a dusty gothic stone hall, eerie light"
+  ],
+  "407": [
+   10,
+   "Creeping fungal figures in a dark purple-tinged haunted forest"
+  ],
+  "443": [
+   10,
+   "Mimikyu in dusty abandoned attic with eerie warm candlelike light"
+  ],
+  "470": [
+   10,
+   "Bronzor in dim antique room with old mirrors and gothic gloom"
+  ],
+  "535": [
+   10,
+   "Pecharunt amid purple chains and dark violet haze, sinister spooky mood"
+  ],
+  "664": [
+   10,
+   "Murkrow with a villainess on a purple night city backdrop, witchy mood"
+  ],
+  "709": [
+   10,
+   "Gothita at a dark window with a crescent moon and lace curtains"
+  ],
+  "729": [
+   10,
+   "Zoroark in murky purple gloom, eerie twisted shadows, illusion frights"
+  ],
+  "898": [
+   10,
+   "Mimikyu disguise with a shadowy trainer in dim spooky light"
+  ],
+  "901": [
+   10,
+   "Spiritomb's eerie green face glowing beside a gothic trainer in purple dark"
+  ],
+  "927": [
+   10,
+   "Grimmsnarl and Marnie in dark purple gothic witchy night mood"
+  ],
+  "944": [
+   10,
+   "Aegislash in a candlelit gothic armory hall, haunted castle atmosphere"
+  ],
+  "976": [
+   10,
+   "Ghostly anchor Pokémon drifting through a dim, cluttered haunted library interior"
+  ],
+  "1058": [
+   10,
+   "Spectral black horse in a dark blue night forest, ghostly hush"
+  ],
+  "1062": [
+   10,
+   "Umbreon prowling gothic rooftops at dusk, shadowy old-town mystery"
+  ],
+  "1065": [
+   10,
+   "Noivern swooping past a dark gothic tower at night"
+  ],
+  "1075": [
+   10,
+   "Ghost-type Acerola in purple tones lounging in a dim old mansion"
+  ],
+  "1178": [
+   10,
+   "Duskull drifting through a dark eerie night town"
+  ],
+  "1206": [
+   10,
+   "Gothita in grey gothic gloom under a crescent night moon"
+  ],
+  "1261": [
+   10,
+   "Zorua prowling purple night town, mischievous spooky mood"
+  ],
+  "497": [
+   10,
+   "Shadowy old tea room in gloomy candlelit browns, haunted tea ghost"
+  ],
+  "871": [
+   10,
+   "Candle-headed Charcadet glowing on a dark purple night balcony"
+  ],
+  "1037": [
+   10,
+   "Witchy figure in a glowing night forest of mushrooms and purple light"
+  ],
+  "193": [
+   1,
+   "Keldeo under aurora over frozen water, crisp clear deep-winter night"
+  ],
+  "559": [
+   1,
+   "Icy white Cetitan on frozen crystal, crisp clear deep-winter cold"
+  ],
+  "575": [
+   1,
+   "Spheal on drifting ice floes under crisp pale winter sky"
+  ],
+  "698": [
+   1,
+   "Snow falling on a hushed town at night, deep winter stillness"
+  ],
+  "827": [
+   1,
+   "Kyurem in icy blue crystals, crisp deep-winter cold"
+  ],
+  "1047": [
+   1,
+   "Icy crystal cavern in cold blues, crisp and still deep winter"
+  ],
+  "1057": [
+   1,
+   "White steed over snowy village in crisp clear winter light"
+  ],
+  "1086": [
+   1,
+   "Melony in white furs amid snowflakes and ice, deep winter"
+  ],
+  "1192": [
+   1,
+   "crisp icy floe under clear cold blue sky"
+  ],
+  "46": [
+   1,
+   "Galarian Articuno in icy bubble with drifting snow, crisp cold stillness"
+  ],
+  "216": [
+   1,
+   "Snowcapped Fuji-like peak and pines under clear crisp sky"
+  ],
+  "326": [
+   1,
+   "Hushed snowy stillness, frost-dusted branches, deep winter quiet"
+  ],
+  "504": [
+   1,
+   "Pale Froslass in a dim, hushed Japanese room, cold winter stillness"
+  ],
+  "816": [
+   1,
+   "Blue legend on snow-dusted ridge under cold aurora night"
+  ],
+  "62": [
+   2,
+   "Sylveon in a pink sweets shop of cakes, Valentine cozy sweetness"
+  ],
+  "142": [
+   2,
+   "Pink Blissey with sweet cake treat, cozy Valentine sweetness"
+  ],
+  "204": [
+   2,
+   "Red wings forming a heart shape against blue sky, Valentine sweetness"
+  ],
+  "579": [
+   2,
+   "Cozy pastel cafe with sweets, gentle Valentine-like sweetness"
+  ],
+  "879": [
+   2,
+   "Pink hearts-and-sweetness Wigglytuff, Valentine coziness"
+  ],
+  "951": [
+   2,
+   "Trainer amid golden sweets and pink treats, Valentine sweetness"
+  ],
+  "1122": [
+   4,
+   "Ralts helping unpack moving boxes, new home, fresh beginnings"
+  ],
+  "147": [
+   5,
+   "Vivid fresh green garden with roses, flourishing growth"
+  ],
+  "155": [
+   5,
+   "Bees over vibrant flower field on breezy clear day"
+  ],
+  "296": [
+   5,
+   "Lush fresh green garden wall and leafy courtyard, vivid spring growth"
+  ],
+  "357": [
+   5,
+   "Bright fresh green trees and breezy clear sky outdoors"
+  ],
+  "447": [
+   5,
+   "Crowd picnicking under vivid fresh green trees on a sunny outing"
+  ],
+  "468": [
+   5,
+   "Grotle in a breezy bright green grassy field, growth and energy"
+  ],
+  "755": [
+   5,
+   "Lush vivid fresh green leaves and growth, early-summer vitality"
+  ],
+  "756": [
+   5,
+   "Sunbeams through fresh green forest, playful outing energy"
+  ],
+  "797": [
+   5,
+   "Rolling bright green hills under clear sky, breezy outing"
+  ],
+  "1150": [
+   5,
+   "sunny breezy forest, vivid fresh greens, clear sky"
+  ],
+  "1162": [
+   5,
+   "wide fresh green meadow and winding path"
+  ],
+  "1262": [
+   5,
+   "Eevee with map and backpack, ready for an outing"
+  ],
+  "224": [
+   5,
+   "Leafeon resting in lush fresh-green forest light"
+  ],
+  "415": [
+   5,
+   "pink flowering shrubs and birds on a clear day"
+  ],
+  "220": [
+   6,
+   "Turtwig on a damp mossy cliff in grey-green misty drizzle"
+  ],
+  "323": [
+   6,
+   "Mossy, damp green forest tunnel with misty overcast calm"
+  ],
+  "354": [
+   6,
+   "Wet stone steps through dim green woods, rainy-season damp"
+  ],
+  "398": [
+   6,
+   "Mossy ruins overgrown with lush damp greenery"
+  ],
+  "681": [
+   6,
+   "Damp, overgrown green garden with grey stone walls, overcast feel"
+  ],
+  "733": [
+   6,
+   "Tall misty forest in soft grey-green damp light"
+  ],
+  "791": [
+   6,
+   "Rippling green stream water, wet mossy rainy-season feel"
+  ],
+  "1181": [
+   6,
+   "rainbow over wet marsh after rain"
+  ],
+  "690": [
+   [
+    7,
+    "First beach day feel: striped umbrella, bright clear sky"
+   ],
+   [
+    8,
+    "Oshawott napping under a beach umbrella in sparkling summer sun"
+   ]
+  ],
+  "958": [
+   7,
+   "Claydol floating beneath a deep starry Milky Way night sky"
+  ],
+  "1256": [
+   7,
+   "Sparkling starry blue sky like a Tanabata Milky Way night"
+  ],
+  "789": [
+   7,
+   "Sleepy dream mist with floating firefly lights on summer night"
+  ],
+  "889": [
+   7,
+   "Small Pokémon under a sparkling green-blue starry night, wishful"
+  ],
+  "1074": [
+   7,
+   "Cafe owner offering a soft-serve ice cream, early summer treat"
+  ],
+  "506": [
+   8,
+   "Chimecho as a glass furin wind chime, the sound of high summer"
+  ],
+  "349": [
+   8,
+   "Deep blue sea surf on a bright summer beach"
+  ],
+  "461": [
+   8,
+   "Shaved ice and summer snacks on a table, festival-heat comfort"
+  ],
+  "648": [
+   8,
+   "Lapras and Misty at a sunlit beach, deep blue summer sea"
+  ],
+  "486": [
+   8,
+   "Boy in striped tee in a warm wooden room, nostalgic summer-vacation feel"
+  ],
+  "906": [
+   8,
+   "Fan Rotom over a lush green summer landscape, breezy heat"
+  ],
+  "526": [
+   9,
+   "Cresselia gliding through pale silvery moonlight, quiet moon-viewing serenity"
+  ],
+  "560": [
+   9,
+   "Latios soaring through blazing golden-orange dusk sky, wistful late-summer sunset"
+  ],
+  "821": [
+   9,
+   "Bird flying under moonlit night sky over tall swaying grasses"
+  ],
+  "947": [
+   9,
+   "Clefable's Shooting Moon, soft moonlit dreamy moon-viewing mood"
+  ],
+  "358": [
+   11,
+   "Showering red and gold leaves in a sunlit autumn grove"
+  ],
+  "213": [
+   11,
+   "Red and gold autumn foliage around a cozy harvest feast"
+  ],
+  "218": [
+   11,
+   "Falling orange leaves drifting through a cool autumn wood"
+  ],
+  "223": [
+   11,
+   "Orange leaves falling around Mareep in a turning forest"
+  ],
+  "297": [
+   11,
+   "Fiery orange and red leaves swirling around Emboar, blazing autumn color"
+  ],
+  "329": [
+   11,
+   "Campfire and lantern glow on a crisp cozy autumn evening"
+  ],
+  "372": [
+   11,
+   "Golden foliage glow surrounding Ninetales, deep autumn warmth"
+  ],
+  "451": [
+   11,
+   "Shiftry in swirling brown and gold whirlwind of fallen leaves"
+  ],
+  "499": [
+   11,
+   "Blazing red-gold autumn foliage around Bloodmoon Ursaluna, deep autumn warmth"
+  ],
+  "655": [
+   11,
+   "Warm orange and gold fallen leaves surround the scene"
+  ],
+  "687": [
+   11,
+   "Pansear among dense crimson ivy and red foliage, deep autumn color"
+  ],
+  "754": [
+   11,
+   "Glowing golden-orange foliage surrounding Snivy, autumn woodland color"
+  ],
+  "818": [
+   11,
+   "Fraxure amid glowing golden-yellow foliage like ginkgo"
+  ],
+  "1209": [
+   11,
+   "Liepard lounging in a tree among golden-brown autumn foliage"
+  ],
+  "59": [
+   12,
+   "Glaceon on a snowy park bench, first snow early winter hush"
+  ],
+  "73": [
+   12,
+   "Abomasnow and old man in falling snow, cold early winter"
+  ],
+  "628": [
+   12,
+   "Swinub in fresh snow among bare branches, early winter hush"
+  ],
+  "696": [
+   12,
+   "First snowfall on pine trees, early winter hush"
+  ],
+  "271": [
+   12,
+   "Lechonk napping on sofa by warm glowing window, cozy indoor hush"
+  ],
+  "289": [
+   [
+    12,
+    "Warm cozy living room tea time with family, snug indoor warmth"
+   ],
+   [
+    11,
+    "Family gathered at a table of food and tea in a warm home, a harvest-table meal"
+   ]
+  ],
+  "496": [
+   12,
+   "Eevees piled in a warm cozy living room, snug indoor comfort"
+  ],
+  "530": [
+   12,
+   "Cats by a window over glittering night city lights, cozy cold evening"
+  ],
+  "1183": [
+   12,
+   "cats watching city lights at night, cold glittering windows"
+  ],
+  "832": [
+   12,
+   "N before glowing ferris wheel lights, illumination night nostalgia"
+  ],
+  "1069": [
+   12,
+   "Coiled beside a radiator indoors, warming up on a cold day"
+  ],
+  "551": [
+   11,
+   "Big lattice-top apple pie and baked treats, a harvest-table dessert"
+  ]
+ },
+ "cue": {
+  "1060": "Leafeon in a golden harvested field of rolled hay bales"
+ }
+}

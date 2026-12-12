@@ -1,0 +1,1986 @@
+{
+ "months": {
+  "12": {
+   "confidence": "medium",
+   "cue": "Raichus on a sunny beach, summer seaside",
+   "idx": 12,
+   "month": 7
+  },
+  "15": {
+   "confidence": "low",
+   "cue": "Alolan Exeggutor palm, tropical beach sky",
+   "idx": 15,
+   "month": 7
+  },
+  "23": {
+   "confidence": "medium",
+   "cue": "Red spider-lily-like flowers in a field",
+   "idx": 23,
+   "month": 9
+  },
+  "48": {
+   "confidence": "medium",
+   "cue": "Huge full moon, moon-viewing night",
+   "idx": 48,
+   "month": 9
+  },
+  "59": {
+   "confidence": "medium",
+   "cue": "Snowy park, bare trees, lingering winter snow",
+   "idx": 59,
+   "month": 2
+  },
+  "73": {
+   "confidence": "low",
+   "cue": "Abomasnow and an old man in drifting snow",
+   "idx": 73,
+   "month": 2
+  },
+  "50": {
+   "confidence": "low",
+   "cue": "Snowy mountains, icy lake, cold late winter",
+   "idx": 50,
+   "month": 2
+  },
+  "46": {
+   "confidence": "low",
+   "cue": "Falling snowflakes around Galarian Articuno",
+   "idx": 46,
+   "month": 2
+  },
+  "5": {
+   "confidence": "low",
+   "cue": "Frog Pokémon Greninja in lush greens",
+   "idx": 5,
+   "month": 6
+  },
+  "77": {
+   "confidence": "low",
+   "cue": "Vaporeon by a wet green forest stream",
+   "idx": 77,
+   "month": 6
+  },
+  "16": {
+   "confidence": "low",
+   "cue": "Slowpoke and Psyduck splashing water, wet greens",
+   "idx": 16,
+   "month": 6
+  },
+  "36": {
+   "confidence": "low",
+   "cue": "Pastel spring blossoms, soft light",
+   "idx": 36,
+   "month": 3
+  },
+  "6": {
+   "confidence": "low",
+   "cue": "Pale pastel flowers, gentle early spring feel",
+   "idx": 6,
+   "month": 3
+  },
+  "40": {
+   "confidence": "low",
+   "cue": "Pink sweets and hearts, Valentine-like candy",
+   "idx": 40,
+   "month": 2
+  },
+  "99": {
+   "confidence": "low",
+   "cue": "Castform weather forecast, newspaper, rainy-weather theme",
+   "idx": 99,
+   "month": 6
+  },
+  "153": {
+   "confidence": "medium",
+   "cue": "Misty and Starmie, bright beach and pool summer",
+   "idx": 153,
+   "month": 7
+  },
+  "91": {
+   "confidence": "low",
+   "cue": "Pangoro in lush green bamboo-like forest",
+   "idx": 91,
+   "month": 7
+  },
+  "155": {
+   "confidence": "low",
+   "cue": "Beedrill swarm over blooming spring flower field",
+   "idx": 155,
+   "month": 3
+  },
+  "89": {
+   "confidence": "low",
+   "cue": "Alcremie sweets and cream, Valentine treat feel",
+   "idx": 89,
+   "month": 2
+  },
+  "80": {
+   "confidence": "low",
+   "cue": "Frosmoth with Melony, lingering snow and cold light",
+   "idx": 80,
+   "month": 2
+  },
+  "108": {
+   "confidence": "low",
+   "cue": "Ice Rider Calyrex on late-winter snowy mountains",
+   "idx": 108,
+   "month": 2
+  },
+  "219": {
+   "confidence": "medium",
+   "cue": "Pikachu sheltering under a leaf umbrella, wet greens",
+   "idx": 219,
+   "month": 6
+  },
+  "205": {
+   "confidence": "low",
+   "cue": "Absol in misty, overcast green meadow",
+   "idx": 205,
+   "month": 6
+  },
+  "198": {
+   "confidence": "medium",
+   "cue": "Lunatone moon-viewing under a big glowing orb",
+   "idx": 198,
+   "month": 9
+  },
+  "188": {
+   "confidence": "low",
+   "cue": "Kricketune cricket concert on an autumn night",
+   "idx": 188,
+   "month": 9
+  },
+  "213": {
+   "confidence": "low",
+   "cue": "Miltank harvest, golden autumn leaves",
+   "idx": 213,
+   "month": 9
+  },
+  "177": {
+   "confidence": "low",
+   "cue": "Golden late-summer forest light",
+   "idx": 177,
+   "month": 9
+  },
+  "193": {
+   "confidence": "low",
+   "cue": "Keldeo under starry sky and aurora",
+   "idx": 193,
+   "month": 7
+  },
+  "191": {
+   "confidence": "low",
+   "cue": "Lapras in bright summer sea",
+   "idx": 191,
+   "month": 7
+  },
+  "172": {
+   "confidence": "low",
+   "cue": "Aerodactyl over a tropical island beach",
+   "idx": 172,
+   "month": 7
+  },
+  "201": {
+   "confidence": "low",
+   "cue": "Plum-like blossoms on dark late-winter branches",
+   "idx": 201,
+   "month": 2
+  },
+  "167": {
+   "confidence": "low",
+   "cue": "Pink cherry blossom sprays around Enamorus",
+   "idx": 167,
+   "month": 3
+  },
+  "253": {
+   "confidence": "low",
+   "cue": "bare snowy trees, late snow beginning to thaw",
+   "idx": 253,
+   "month": 2
+  },
+  "288": {
+   "confidence": "low",
+   "cue": "small birds among red blossoms on branches",
+   "idx": 288,
+   "month": 2
+  },
+  "305": {
+   "confidence": "low",
+   "cue": "Wooper in muddy puddle with ripples",
+   "idx": 305,
+   "month": 6
+  },
+  "295": {
+   "confidence": "low",
+   "cue": "lush hydrangea-like blooms, damp greens",
+   "idx": 295,
+   "month": 6
+  },
+  "257": {
+   "confidence": "low",
+   "cue": "dense rainy-season flower garden greens",
+   "idx": 257,
+   "month": 6
+  },
+  "355": {
+   "confidence": "high",
+   "cue": "Poliwhirl in heavy rain, puddle reflections",
+   "idx": 355,
+   "month": 6
+  },
+  "346": {
+   "confidence": "medium",
+   "cue": "Ivysaur in lush green pond with ripples",
+   "idx": 346,
+   "month": 6
+  },
+  "345": {
+   "confidence": "low",
+   "cue": "Bulbasaur in damp, overcast lush greens",
+   "idx": 345,
+   "month": 6
+  },
+  "375": {
+   "confidence": "medium",
+   "cue": "starry night sky with shooting star, Tanabata",
+   "idx": 375,
+   "month": 7
+  },
+  "396": {
+   "confidence": "low",
+   "cue": "Minior streaking as shooting stars at night",
+   "idx": 396,
+   "month": 7
+  },
+  "326": {
+   "confidence": "medium",
+   "cue": "snow on bare twisted branches, late winter",
+   "idx": 326,
+   "month": 2
+  },
+  "389": {
+   "confidence": "medium",
+   "cue": "Snom in snowfield with footprints, late snow",
+   "idx": 389,
+   "month": 2
+  },
+  "324": {
+   "confidence": "low",
+   "cue": "icy blizzard swirl, deep winter cold",
+   "idx": 324,
+   "month": 2
+  },
+  "372": {
+   "confidence": "low",
+   "cue": "golden late-summer glow around Ninetales",
+   "idx": 372,
+   "month": 9
+  },
+  "339": {
+   "confidence": "low",
+   "cue": "golden grass field resembling susuki",
+   "idx": 339,
+   "month": 9
+  },
+  "349": {
+   "confidence": "medium",
+   "cue": "Squirtle on beach shoreline, start of summer",
+   "idx": 349,
+   "month": 7
+  },
+  "405": {
+   "confidence": "medium",
+   "cue": "Parasol Lady, rainbow, wet green rainy-season leaves",
+   "idx": 405,
+   "month": 6
+  },
+  "423": {
+   "confidence": "medium",
+   "cue": "heavy rain streaks, mossy dark greens",
+   "idx": 423,
+   "month": 6
+  },
+  "445": {
+   "confidence": "low",
+   "cue": "blue hydrangea-like blooms in damp forest",
+   "idx": 445,
+   "month": 6
+  },
+  "457": {
+   "confidence": "low",
+   "cue": "tiny bee among water droplets",
+   "idx": 457,
+   "month": 6
+  },
+  "402": {
+   "confidence": "low",
+   "cue": "summer sunset over beach and sea",
+   "idx": 402,
+   "month": 7
+  },
+  "420": {
+   "confidence": "low",
+   "cue": "bright coastline, clear summer sky",
+   "idx": 420,
+   "month": 7
+  },
+  "455": {
+   "confidence": "low",
+   "cue": "summer night camping with lantern",
+   "idx": 455,
+   "month": 7
+  },
+  "474": {
+   "confidence": "low",
+   "cue": "golden harvest haystack field",
+   "idx": 474,
+   "month": 9
+  },
+  "464": {
+   "confidence": "low",
+   "cue": "large glowing moon-like orb",
+   "idx": 464,
+   "month": 9
+  },
+  "459": {
+   "confidence": "low",
+   "cue": "snowy landscape with snowmen, late winter",
+   "idx": 459,
+   "month": 2
+  },
+  "432": {
+   "confidence": "low",
+   "cue": "candy and chocolate sweets world, Valentine feel",
+   "idx": 432,
+   "month": 2
+  },
+  "453": {
+   "confidence": "low",
+   "cue": "pink blossom trees in background",
+   "idx": 453,
+   "month": 3
+  },
+  "502": {
+   "confidence": "medium",
+   "cue": "Sunflora lineup like a sunflower row, watermelon",
+   "idx": 502,
+   "month": 7
+  },
+  "506": {
+   "confidence": "medium",
+   "cue": "Chimecho as summer wind chime (furin)",
+   "idx": 506,
+   "month": 7
+  },
+  "503": {
+   "confidence": "low",
+   "cue": "Summer festival stall with Applin, banners",
+   "idx": 503,
+   "month": 7
+  },
+  "519": {
+   "confidence": "low",
+   "cue": "Carmine with candy apple, festival night lights",
+   "idx": 519,
+   "month": 7
+  },
+  "518": {
+   "confidence": "low",
+   "cue": "Festival stalls with Ogerpon, candy apples",
+   "idx": 518,
+   "month": 7
+  },
+  "509": {
+   "confidence": "low",
+   "cue": "Festival lanterns strung over carpenters' yard",
+   "idx": 509,
+   "month": 7
+  },
+  "537": {
+   "confidence": "low",
+   "cue": "Ledian under starry night, glowing field",
+   "idx": 537,
+   "month": 7
+  },
+  "528": {
+   "confidence": "low",
+   "cue": "Wet marsh, water spray and rainbow",
+   "idx": 528,
+   "month": 6
+  },
+  "501": {
+   "confidence": "low",
+   "cue": "Cool river play on a summer day",
+   "idx": 501,
+   "month": 7
+  },
+  "544": {
+   "confidence": "low",
+   "cue": "Milcery among sweets, Valentine confectionery feel",
+   "idx": 544,
+   "month": 2
+  },
+  "628": {
+   "confidence": "medium",
+   "cue": "late snow melting off a forest floor",
+   "idx": 628,
+   "month": 2
+  },
+  "586": {
+   "confidence": "medium",
+   "cue": "tropical beach, hibiscus, big summer clouds",
+   "idx": 586,
+   "month": 7
+  },
+  "607": {
+   "confidence": "low",
+   "cue": "night scene with big glowing moon",
+   "idx": 607,
+   "month": 9
+  },
+  "577": {
+   "confidence": "low",
+   "cue": "golden grass, warm late-summer sunset",
+   "idx": 577,
+   "month": 9
+  },
+  "574": {
+   "confidence": "low",
+   "cue": "wet green reeds, water, rainbow",
+   "idx": 574,
+   "month": 6
+  },
+  "590": {
+   "confidence": "low",
+   "cue": "white blossoming shrubs, fresh spring greens",
+   "idx": 590,
+   "month": 3
+  },
+  "640": {
+   "confidence": "medium",
+   "cue": "Yanma dragonfly hovering over a dark pond",
+   "idx": 640,
+   "month": 9
+  },
+  "676": {
+   "confidence": "medium",
+   "cue": "pink morning glories around Sewaddle in a forest",
+   "idx": 676,
+   "month": 7
+  },
+  "648": {
+   "confidence": "low",
+   "cue": "Lapras and Misty on a sunny beach",
+   "idx": 648,
+   "month": 7
+  },
+  "647": {
+   "confidence": "low",
+   "cue": "Psyduck and Misty splashing in summer water",
+   "idx": 647,
+   "month": 7
+  },
+  "649": {
+   "confidence": "low",
+   "cue": "Tynamo in tall golden late-summer grass",
+   "idx": 649,
+   "month": 9
+  },
+  "703": {
+   "confidence": "low",
+   "cue": "Stunfisk lying in a muddy puddle",
+   "idx": 703,
+   "month": 6
+  },
+  "700": {
+   "confidence": "low",
+   "cue": "Zebstrika running through a stormy downpour",
+   "idx": 700,
+   "month": 6
+  },
+  "694": {
+   "confidence": "low",
+   "cue": "Ducklett in wet blue splashing, rainy feel",
+   "idx": 694,
+   "month": 6
+  },
+  "728": {
+   "confidence": "medium",
+   "cue": "Full moon viewing, Zorua on branch",
+   "idx": 728,
+   "month": 9
+  },
+  "767": {
+   "confidence": "low",
+   "cue": "Quiet moonlit night, round moon",
+   "idx": 767,
+   "month": 9
+  },
+  "751": {
+   "confidence": "low",
+   "cue": "Stormy dark rain, typhoon feel",
+   "idx": 751,
+   "month": 9
+  },
+  "775": {
+   "confidence": "medium",
+   "cue": "Frog Pokemon with splashing droplets, rainy feel",
+   "idx": 775,
+   "month": 6
+  },
+  "776": {
+   "confidence": "medium",
+   "cue": "Toad in lush wet greenery",
+   "idx": 776,
+   "month": 6
+  },
+  "774": {
+   "confidence": "low",
+   "cue": "Tadpole in pond with lotus, damp greens",
+   "idx": 774,
+   "month": 6
+  },
+  "758": {
+   "confidence": "low",
+   "cue": "Petilil among clustered blossoms, soft rainy greens",
+   "idx": 758,
+   "month": 6
+  },
+  "759": {
+   "confidence": "low",
+   "cue": "Pink petals drifting, early spring night",
+   "idx": 759,
+   "month": 3
+  },
+  "739": {
+   "confidence": "low",
+   "cue": "Starry sparkling night sky over summer hills",
+   "idx": 739,
+   "month": 7
+  },
+  "802": {
+   "confidence": "medium",
+   "cue": "sunny beach, sailboat, message bottle, start of summer",
+   "idx": 802,
+   "month": 7
+  },
+  "873": {
+   "confidence": "medium",
+   "cue": "snow with yellow early-spring flowers (fukujuso), thaw",
+   "idx": 873,
+   "month": 2
+  },
+  "859": {
+   "confidence": "low",
+   "cue": "Snover in lingering snow by a stump",
+   "idx": 859,
+   "month": 2
+  },
+  "864": {
+   "confidence": "low",
+   "cue": "starry night sky, Milky Way feel",
+   "idx": 864,
+   "month": 7
+  },
+  "811": {
+   "confidence": "low",
+   "cue": "golden sunset glow over cliffs, late summer",
+   "idx": 811,
+   "month": 9
+  },
+  "855": {
+   "confidence": "low",
+   "cue": "cool blue-purple foliage like hydrangeas, damp",
+   "idx": 855,
+   "month": 6
+  },
+  "849": {
+   "confidence": "low",
+   "cue": "bright summer flowers, sun hat, sunny",
+   "idx": 849,
+   "month": 7
+  },
+  "823": {
+   "confidence": "low",
+   "cue": "fresh spring meadow, small flowers, stream",
+   "idx": 823,
+   "month": 3
+  },
+  "829": {
+   "confidence": "low",
+   "cue": "golden late-season foliage",
+   "idx": 829,
+   "month": 9
+  },
+  "888": {
+   "confidence": "medium",
+   "cue": "moon over tall grass, autumn moon viewing",
+   "idx": 888,
+   "month": 9
+  },
+  "954": {
+   "confidence": "medium",
+   "cue": "frog, water spray, lush wet greens",
+   "idx": 954,
+   "month": 6
+  },
+  "955": {
+   "confidence": "low",
+   "cue": "frog splashing through rainy-looking water",
+   "idx": 955,
+   "month": 6
+  },
+  "956": {
+   "confidence": "low",
+   "cue": "Ampharos under dark stormy rain clouds",
+   "idx": 956,
+   "month": 6
+  },
+  "933": {
+   "confidence": "medium",
+   "cue": "surfer riding stylized waves, start of beach season",
+   "idx": 933,
+   "month": 7
+  },
+  "892": {
+   "confidence": "low",
+   "cue": "Psyduck floating in bright summer sea",
+   "idx": 892,
+   "month": 7
+  },
+  "893": {
+   "confidence": "low",
+   "cue": "Snorunt in snow, bare tree, late winter",
+   "idx": 893,
+   "month": 2
+  },
+  "928": {
+   "confidence": "low",
+   "cue": "pink spring blossoms filling the scene",
+   "idx": 928,
+   "month": 3
+  },
+  "961": {
+   "confidence": "medium",
+   "cue": "Goomy (a slug) in a rippling pond, lush rainy greens",
+   "idx": 961,
+   "month": 6
+  },
+  "1029": {
+   "confidence": "medium",
+   "cue": "Jirachi, the wish star, in a starry sky: Tanabata",
+   "idx": 1029,
+   "month": 7
+  },
+  "1038": {
+   "confidence": "medium",
+   "cue": "Blastoise on a sunny beach, start of summer",
+   "idx": 1038,
+   "month": 7
+  },
+  "1022": {
+   "confidence": "medium",
+   "cue": "Full moon behind Zorua, moon-viewing night",
+   "idx": 1022,
+   "month": 9
+  },
+  "979": {
+   "confidence": "low",
+   "cue": "Fomantis among daisies and cosmos-like pink flowers",
+   "idx": 979,
+   "month": 9
+  },
+  "981": {
+   "confidence": "low",
+   "cue": "Goldeen in bright summer water",
+   "idx": 981,
+   "month": 7
+  },
+  "1009": {
+   "confidence": "low",
+   "cue": "Articuno with snowflakes, late winter chill",
+   "idx": 1009,
+   "month": 2
+  },
+  "1019": {
+   "confidence": "low",
+   "cue": "Parasol on the balcony, soft pastel overcast tones",
+   "idx": 1019,
+   "month": 6
+  },
+  "1063": {
+   "confidence": "medium",
+   "cue": "big full moon, moon-viewing night",
+   "idx": 1063,
+   "month": 9
+  },
+  "1068": {
+   "confidence": "low",
+   "cue": "soft blossoming trees, early spring light",
+   "idx": 1068,
+   "month": 3
+  },
+  "1109": {
+   "confidence": "low",
+   "cue": "stormy lightning sky, typhoon feel",
+   "idx": 1109,
+   "month": 9
+  },
+  "1081": {
+   "confidence": "low",
+   "cue": "lush flower field with bees, early summer",
+   "idx": 1081,
+   "month": 6
+  },
+  "1172": {
+   "confidence": "medium",
+   "cue": "Chimecho as summer wind chime (furin)",
+   "idx": 1172,
+   "month": 7
+  },
+  "1129": {
+   "confidence": "medium",
+   "cue": "Marill at sunny beach, half underwater",
+   "idx": 1129,
+   "month": 7
+  },
+  "1143": {
+   "confidence": "medium",
+   "cue": "Squirtle in beach surf",
+   "idx": 1143,
+   "month": 7
+  },
+  "1187": {
+   "confidence": "medium",
+   "cue": "Squirtle in balcony paddling pool, summer",
+   "idx": 1187,
+   "month": 7
+  },
+  "1170": {
+   "confidence": "low",
+   "cue": "Summer festival candy-apple stall, Dipplin",
+   "idx": 1170,
+   "month": 7
+  },
+  "1140": {
+   "confidence": "low",
+   "cue": "Cleffa under starry sky, shooting star",
+   "idx": 1140,
+   "month": 7
+  },
+  "1155": {
+   "confidence": "low",
+   "cue": "Ice cream shop, summer treat",
+   "idx": 1155,
+   "month": 7
+  },
+  "1185": {
+   "confidence": "medium",
+   "cue": "Ledian over night meadow with firefly lights",
+   "idx": 1185,
+   "month": 6
+  },
+  "1145": {
+   "confidence": "low",
+   "cue": "Ivysaur at rippling pond, lush greens",
+   "idx": 1145,
+   "month": 6
+  },
+  "1134": {
+   "confidence": "low",
+   "cue": "Wooper in muddy puddle",
+   "idx": 1134,
+   "month": 6
+  },
+  "1144": {
+   "confidence": "low",
+   "cue": "Bulbasaur in dense wet green foliage",
+   "idx": 1144,
+   "month": 6
+  },
+  "1199": {
+   "confidence": "low",
+   "cue": "Overcast rural road, bus stop, greens",
+   "idx": 1199,
+   "month": 6
+  },
+  "1153": {
+   "confidence": "low",
+   "cue": "Snowfield with footprints and green sprouts",
+   "idx": 1153,
+   "month": 2
+  },
+  "1196": {
+   "confidence": "low",
+   "cue": "Shaymin with pink blossoms, spring flowers",
+   "idx": 1196,
+   "month": 3
+  },
+  "1195": {
+   "confidence": "low",
+   "cue": "Breezy grassy hill, mild spring light",
+   "idx": 1195,
+   "month": 3
+  },
+  "1197": {
+   "confidence": "low",
+   "cue": "Golden tall grass, late summer",
+   "idx": 1197,
+   "month": 9
+  },
+  "1257": {
+   "confidence": "low",
+   "cue": "Frog in a lush, wet green stream",
+   "idx": 1257,
+   "month": 6
+  },
+  "1263": {
+   "confidence": "low",
+   "cue": "Waterside greens, wooden posts, purple spikes",
+   "idx": 1263,
+   "month": 6
+  },
+  "1258": {
+   "confidence": "low",
+   "cue": "Frog splashing through water and rain-like spray",
+   "idx": 1258,
+   "month": 6
+  },
+  "1227": {
+   "confidence": "low",
+   "cue": "Dandelions and fresh spring grass",
+   "idx": 1227,
+   "month": 3
+  },
+  "1219": {
+   "confidence": "low",
+   "cue": "Moon-viewing night sky with Munna",
+   "idx": 1219,
+   "month": 9
+  },
+  "1203": {
+   "confidence": "low",
+   "cue": "Snowy pines and icy stream, late winter",
+   "idx": 1203,
+   "month": 2
+  }
+ },
+ "hanafuda": [
+  {
+   "confidence": "high",
+   "idx": 14,
+   "month": 12,
+   "motif": "phoenix (Moltres)",
+   "note": "Stained-glass legendary birds; Moltres's fiery long tail is prominent",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 48,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Galarian Moltres framed against a huge pale full moon",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 48,
+   "month": 12,
+   "motif": "phoenix (Galarian Moltres)",
+   "note": "Long-tailed, flame-winged bird shaped like a phoenix",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 5,
+   "month": 11,
+   "motif": "frog (Greninja)",
+   "note": "Greninja (Froakie line) with Zoroark",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 56,
+   "month": 10,
+   "motif": "autumn/maple leaves",
+   "note": "Leafeon in a swirl of red and orange autumn leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 36,
+   "month": 3,
+   "motif": "pink blossoms",
+   "note": "Pastel pink flower blossoms behind Lopunny and Jigglypuff",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 65,
+   "month": 10,
+   "motif": "falling leaves",
+   "note": "Dragonite flying among drifting leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 149,
+   "month": 10,
+   "motif": "deer",
+   "note": "Wyrdeer, a large antlered deer Pokémon, with a trainer",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 118,
+   "month": 12,
+   "motif": "phoenix",
+   "note": "Galarian Moltres V, a long-tailed legendary bird soaring",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 130,
+   "month": 12,
+   "motif": "phoenix",
+   "note": "Galarian Moltres V with wings spread and a long fiery tail",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 80,
+   "month": 6,
+   "motif": "butterfly (moth)",
+   "note": "Frosmoth, a moth Pokémon, in a snowy scene",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 124,
+   "month": 8,
+   "motif": "full moon",
+   "note": "big pale glowing disk behind Shadow Rider Calyrex in a night sky",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 152,
+   "month": 1,
+   "motif": "pine",
+   "note": "Hoothoot and an elder on a cliff, with gnarled trees in the misty mountains",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 145,
+   "month": 1,
+   "motif": "pine",
+   "note": "Honchkrow perched on a gnarled tree branch above Hisui mountains",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 167,
+   "month": 3,
+   "motif": "cherry blossoms",
+   "note": "Enamorus V with pink blossom sprays around it",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 203,
+   "month": 1,
+   "motif": "rising sun (Solrock)",
+   "note": "Solrock, a sun disk, over a flower field",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 198,
+   "month": 8,
+   "motif": "full moon (Lunatone)",
+   "note": "Lunatone below a big round glowing orb in the sky",
+   "role": "creature_or_object",
+   "via": "both"
+  },
+  {
+   "confidence": "medium",
+   "idx": 204,
+   "month": 12,
+   "motif": "phoenix (Galarian Moltres)",
+   "note": "Long-tailed dark fiery bird with spread wings",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 196,
+   "month": 12,
+   "motif": "phoenix-like fiery bird",
+   "note": "Long-tailed bird silhouette against orange fire",
+   "role": "creature_or_object",
+   "via": "both"
+  },
+  {
+   "confidence": "low",
+   "idx": 201,
+   "month": 2,
+   "motif": "plum-like 5-petal blossoms on dark twigs",
+   "note": "Comfey with red/orange round 5-petal flowers on a dark branchy background",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 216,
+   "month": 1,
+   "motif": "pine trees",
+   "note": "Swablu flying over a mountain with conifers in front",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 222,
+   "month": 10,
+   "motif": "falling red/orange leaves",
+   "note": "Poochyena running through drifting orange leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 184,
+   "month": 10,
+   "motif": "autumn foliage",
+   "note": "Skuntank below a canopy of red/orange leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 177,
+   "month": 10,
+   "motif": "autumn foliage",
+   "note": "Jynx in a golden-orange autumn forest",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 219,
+   "month": 11,
+   "motif": "umbrella (leaf held overhead)",
+   "note": "Pikachu holding a big leaf overhead like an umbrella",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 243,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "red/orange autumn foliage trees beside lake behind Hisuian Samurott",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 257,
+   "month": 6,
+   "motif": "peonies",
+   "note": "large ruffled pink/red blooms filling the scene",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 270,
+   "month": 1,
+   "motif": "crane",
+   "note": "large white long-necked bird in flight over flowers",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 288,
+   "month": 2,
+   "motif": "bush warbler / plum",
+   "note": "small birds among branches with round red blossoms or berries",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 291,
+   "month": 4,
+   "motif": "wisteria",
+   "note": "hanging purple flower clusters at left edge of jungle",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 289,
+   "month": 9,
+   "motif": "ceremonial cup",
+   "note": "tea set with cups on table beside Gardevoir",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 297,
+   "month": 7,
+   "motif": "wild boar",
+   "note": "fire pig Pokemon (Pignite/Emboar line) in orange scene",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 382,
+   "month": 7,
+   "motif": "wild boar",
+   "note": "Lechonk (pig) in a sunny garden with hanging grapes",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 355,
+   "month": 11,
+   "motif": "frog / rain",
+   "note": "Poliwhirl standing in pouring rain, reflected in a puddle",
+   "role": "creature_or_object",
+   "via": "both"
+  },
+  {
+   "confidence": "low",
+   "idx": 337,
+   "month": 4,
+   "motif": "wisteria",
+   "note": "Maushold among purple hanging flower clusters that could be wisteria",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 326,
+   "month": 2,
+   "motif": "plum-like bare twisty branches",
+   "note": "dark gnarled bare branches with snow around a window, but no blossoms",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 358,
+   "month": 10,
+   "motif": "autumn leaves",
+   "note": "Mr. Mime pair in warm orange autumn foliage",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 372,
+   "month": 10,
+   "motif": "autumn foliage",
+   "note": "Ninetales glowing in golden autumn forest",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 339,
+   "month": 8,
+   "motif": "pampas-like grass",
+   "note": "Farigiraf herd in tall golden grass field",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 361,
+   "month": 6,
+   "motif": "peony-like red flowers",
+   "note": "Venusaur ex with big red blossom amid a dense flower garden",
+   "role": "plant",
+   "via": "both"
+  },
+  {
+   "confidence": "low",
+   "idx": 366,
+   "month": 9,
+   "motif": "kimono florals",
+   "note": "Erika in yellow kimono in a flower greenhouse; floral pattern may read as mums",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 452,
+   "month": 10,
+   "motif": "deer",
+   "note": "Deerling leaping through red/orange autumn trees",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 453,
+   "month": 10,
+   "motif": "deer",
+   "note": "Sawsbuck amid red autumn foliage",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 453,
+   "month": 3,
+   "motif": "cherry blossoms",
+   "note": "pink blossom-like trees in background beside autumn reds",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 452,
+   "month": 3,
+   "motif": "cherry blossoms",
+   "note": "pink flowering trees on right side",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 406,
+   "month": 10,
+   "motif": "maple leaves / autumn foliage",
+   "note": "Pineco/Forretress in orange-red autumn woods",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 451,
+   "month": 10,
+   "motif": "autumn leaves",
+   "note": "Shiftry swirling in brown/orange leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 405,
+   "month": 11,
+   "motif": "person with umbrella",
+   "note": "Parasol Lady trainer with umbrella handle, rainbow after rain",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 423,
+   "month": 11,
+   "motif": "rain",
+   "note": "heavy diagonal rain streaks over rocky creature",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 402,
+   "month": 1,
+   "motif": "red rising sun",
+   "note": "large striped sun setting over sea behind Tapu Koko",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 437,
+   "month": 1,
+   "motif": "red sun disk",
+   "note": "big red circle behind Roaring Moon",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 464,
+   "month": 8,
+   "motif": "full moon",
+   "note": "large glowing yellow orb behind Iron Crown",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 415,
+   "month": 7,
+   "motif": "bush clover",
+   "note": "arching pink blossom sprays at lower right, tall grasses",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 445,
+   "month": 6,
+   "motif": "peony-like blooms",
+   "note": "many round blue blossoms (hydrangea-like) around Gardevoir",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 486,
+   "month": 9,
+   "motif": "tea bowl (Poltchageist)",
+   "note": "Boy holding Poltchageist matcha caddy",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 497,
+   "month": 9,
+   "motif": "tea bowl (Sinistcha)",
+   "note": "Sinistcha ex in a dim tea room",
+   "role": "creature_or_object",
+   "via": "both"
+  },
+  {
+   "confidence": "high",
+   "idx": 498,
+   "month": 11,
+   "motif": "frog (Greninja)",
+   "note": "Greninja ex mid-attack",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 507,
+   "month": 4,
+   "motif": "wisteria-like purple hanging blossoms",
+   "note": "Munkidori in a tree with drooping purple blossoms at dusk",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 508,
+   "month": 12,
+   "motif": "fiery long-tailed bird",
+   "note": "Fezandipiti pheasant against red-orange flame sky",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 499,
+   "month": 10,
+   "motif": "autumn foliage",
+   "note": "Bloodmoon Ursaluna in orange/yellow autumn woods",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 545,
+   "month": 11,
+   "motif": "drooping willow-like vines with flying bird",
+   "note": "Hanging vines from tree, small blue bird flying",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 501,
+   "month": 5,
+   "motif": "footbridge over stream",
+   "note": "Bridge in background over river where Lana tends Magikarp",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 572,
+   "month": 6,
+   "motif": "butterfly",
+   "note": "Vivillon (butterfly) among sunlit leaves",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 628,
+   "month": 7,
+   "motif": "wild boar",
+   "note": "Swinub in a snowy, thawing forest",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 607,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Umbreon ex set against a large glowing round moon disk",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 577,
+   "month": 8,
+   "motif": "pampas grass",
+   "note": "Phanpy in tall golden grass at sunset; reads somewhat like susuki",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 653,
+   "month": 12,
+   "motif": "phoenix (Ho-Oh)",
+   "note": "Ho-Oh in flight with rainbow wings beside a trainer",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 680,
+   "month": 10,
+   "motif": "deer (Sawsbuck)",
+   "note": "Sawsbuck lying in a grassy meadow with flowers",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 679,
+   "month": 10,
+   "motif": "deer (Deerling)",
+   "note": "Deerling by a waterfall and river",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 684,
+   "month": 10,
+   "motif": "autumn leaves (maple-like)",
+   "note": "Tepig tumbling through a pile of red and orange fallen leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 687,
+   "month": 6,
+   "motif": "big red ruffled flowers (peony-like)",
+   "note": "Pansear among big red blooms and leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 728,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Zorua on branch before huge full moon",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 767,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Litwick by stone wall under round moon at night",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 749,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "Keldeo amid red/orange autumn foliage and falling leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 748,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "Reshiram with red autumn foliage swirling around",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 773,
+   "month": 11,
+   "motif": "willow",
+   "note": "Simipour under long drooping green branches over water",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 774,
+   "month": 11,
+   "motif": "frog",
+   "note": "Tympole (tadpole, frog line) by lotus pond",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 775,
+   "month": 11,
+   "motif": "frog",
+   "note": "Palpitoad, frog line, splashing in wet scene",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 776,
+   "month": 11,
+   "motif": "frog",
+   "note": "Seismitoad, big toad",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 759,
+   "month": 3,
+   "motif": "cherry blossoms",
+   "note": "Lilligant with pink petals drifting in night sky",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 834,
+   "month": 6,
+   "motif": "peony",
+   "note": "Ivysaur's big pink ruffled bloom and pink flowers swirling around it, peony-like",
+   "role": "plant",
+   "via": "both"
+  },
+  {
+   "confidence": "low",
+   "idx": 867,
+   "month": 6,
+   "motif": "peony",
+   "note": "big red ruffled flowers in a dense flower bed under Meloetta",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 817,
+   "month": 5,
+   "motif": "iris",
+   "note": "small blue-purple flowers beside Axew; may be bellflowers",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 829,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "field of golden autumn foliage behind Meloetta ex",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 824,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "reddish autumn leaves and flowers around park bench with Minccino",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 821,
+   "month": 4,
+   "motif": "lesser cuckoo",
+   "note": "grey bird Pokemon in flight over grass at night-ish blue sky",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 887,
+   "month": 6,
+   "motif": "butterfly",
+   "note": "Beautifly fluttering over a meadow",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 888,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Dustox in front of a pale round moon",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 888,
+   "month": 8,
+   "motif": "pampas grass",
+   "note": "tall dry grass and reed plumes under the night sky",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 882,
+   "month": 12,
+   "motif": "phoenix",
+   "note": "fiery red bird inside a ring of flame (flame-wing attack)",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 936,
+   "month": 12,
+   "motif": "phoenix",
+   "note": "Talonflame, a red fire bird spreading its wings over a sunset town",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 938,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "Dedenne on a branch among falling orange autumn leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 954,
+   "month": 11,
+   "motif": "frog",
+   "note": "Froakie leaping over water and greenery",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 955,
+   "month": 11,
+   "motif": "frog",
+   "note": "Frogadier splashing through water",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 957,
+   "month": 10,
+   "motif": "deer",
+   "note": "Xerneas, the deer legendary",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 928,
+   "month": 3,
+   "motif": "cherry blossoms",
+   "note": "Fezandipiti framed by masses of pink blossoms",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 894,
+   "month": 1,
+   "motif": "red sun",
+   "note": "Heliolisk with a big orange sun disk behind it on a rooftop",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 964,
+   "month": 11,
+   "motif": "frog",
+   "note": "Greninja ex, the frog Pokémon",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 1025,
+   "month": 11,
+   "motif": "frog",
+   "note": "Greninja ex mid-leap, a frog",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "medium",
+   "idx": 1007,
+   "month": 12,
+   "motif": "phoenix",
+   "note": "Moltres, a fiery bird with a long tail",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 1022,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Hisuian Zorua in front of a huge round moon",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1019,
+   "month": 11,
+   "motif": "umbrella",
+   "note": "small red parasol on a balcony near Meowth",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 997,
+   "month": 7,
+   "motif": "bush clover",
+   "note": "pink/purple flower spikes behind Azurill on wooden posts",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1033,
+   "month": 3,
+   "motif": "cherry blossoms",
+   "note": "pale blossoming branches around Mew",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1028,
+   "month": 6,
+   "motif": "peonies",
+   "note": "big ruffled pink/red flowers around Sylveon",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "medium",
+   "idx": 1042,
+   "month": 12,
+   "motif": "phoenix",
+   "note": "fiery long-tailed bird blazing in flames, Ho-Oh/Moltres-like",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 1063,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Umbreon VMAX before a huge glowing full moon over the night town",
+   "role": "creature_or_object",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1068,
+   "month": 3,
+   "motif": "cherry blossoms",
+   "note": "Celebi in a forest of pale pink and lavender blossoming trees by stone steps",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 1163,
+   "month": 10,
+   "motif": "deer",
+   "note": "Deerling leaping through autumn-colored stylized foliage",
+   "role": "creature_or_object",
+   "via": "both"
+  },
+  {
+   "confidence": "low",
+   "idx": 1180,
+   "month": 8,
+   "motif": "full moon",
+   "note": "Cresselia (lunar Pokémon) in pale sky; no moon disk visible",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 1125,
+   "month": 1,
+   "motif": "crane",
+   "note": "Bombirdier, a white stork-like bird in flight",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 1137,
+   "month": 1,
+   "motif": "crane",
+   "note": "Flock of Flamigo, wading birds (pink, not white)",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 1197,
+   "month": 8,
+   "motif": "pampas grass",
+   "note": "Electrike in tall golden grass plumes",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1147,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "Mr. Mime trio under red-orange autumn trees",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1158,
+   "month": 7,
+   "motif": "bush clover",
+   "note": "Swablu on ledge with arching pink blossom sprays",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "high",
+   "idx": 1257,
+   "month": 11,
+   "motif": "frog",
+   "note": "Froakie leaping over a green stream",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "high",
+   "idx": 1258,
+   "month": 11,
+   "motif": "frog",
+   "note": "Frogadier in a splashing water scene",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 1203,
+   "month": 1,
+   "motif": "pine",
+   "note": "Snowy conifers behind Vanillite",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1202,
+   "month": 1,
+   "motif": "crane",
+   "note": "White Swanna flying low over water, crane-like",
+   "role": "creature_or_object",
+   "via": "pokemon"
+  },
+  {
+   "confidence": "low",
+   "idx": 1200,
+   "month": 6,
+   "motif": "peony",
+   "note": "Big ruffled red flowers around Pansear",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1263,
+   "month": 5,
+   "motif": "iris",
+   "note": "Tall purple flower spikes by water with wooden pilings, Azurill",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1232,
+   "month": 10,
+   "motif": "maple leaves",
+   "note": "Scorbunny lounging in a pile of yellow-orange autumn leaves",
+   "role": "plant",
+   "via": "scene"
+  },
+  {
+   "confidence": "low",
+   "idx": 1219,
+   "month": 8,
+   "motif": "moon",
+   "note": "Crescent moon and round pink Munna in a night sky",
+   "role": "creature_or_object",
+   "via": "both"
+  },
+  {
+   "confidence": "low",
+   "idx": 1259,
+   "month": 9,
+   "motif": "chrysanthemum",
+   "note": "Round orange many-petaled flowers like marigolds/mums around Sprigatito",
+   "role": "plant",
+   "via": "scene"
+  }
+ ]
+}
