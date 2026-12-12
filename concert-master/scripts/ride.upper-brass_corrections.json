@@ -1,0 +1,15 @@
+{
+ "_about": "Ride, Upper Brass section chart: by-ear corrections (the section build reads this instead of ride_corrections.json).",
+ "keys": [
+  {
+   "time": 155.0512,
+   "key": "J",
+   "why": "2:35.0-2:35.5 (m.134-135): the trumpets' E-flat F, then the held F: F J, K held (user, Dec 11: 'why does this note jump to K before the hold? to my eye it should go J Kh')."
+  },
+  {
+   "time": 155.4808,
+   "key": "K",
+   "why": "2:35.0-2:35.5 (m.134-135): the trumpets' E-flat F, then the held F: F J, K held (user, Dec 11: 'why does this note jump to K before the hold? to my eye it should go J Kh')."
+  }
+ ]
+}
