@@ -48,15 +48,6 @@
   "issue": "left: before \u00b7 right: now"
  },
  {
-  "song": "ride",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/ride.upper-winds.dec11e.cadenza.json",
-  "label": "Ride Upper Winds 1:18.5 (locked chart): the F holds (rule 1)",
-  "start": 76.0,
-  "end": 80.0,
-  "issue": "left: before \u00b7 right: now"
- },
- {
   "song": "sevens",
   "part": "upper-brass",
   "baseSidecar": "./sandbox/parts-base/sevens.upper-brass.dec11e.cadenza.json",
@@ -94,9 +85,9 @@
  },
  {
   "song": "ride",
-  "label": "QUESTION (no change yet), Ride main chart 1:51.5: the C goes on J, then the higher D goes on F (a key lower). Upper Brass copies this. Fix it in the main chart?",
-  "start": 110.0,
-  "end": 113.5,
+  "label": "QUESTION (no change yet), main chart 1:51.1-1:52.6: the trumpets climb B-flat C D E-flat, then back to D. Keys: F J F J F, a zigzag instead of a climb. Want it to climb (e.g. D F J K J)?",
+  "start": 110.9,
+  "end": 112.9,
   "issue": "left: locked \u00b7 right: now (same)"
  }
 ]
