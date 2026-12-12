@@ -289,6 +289,7 @@
   <script src="seasons-data.js"></script>
   <script src="months-data.js"></script>
   <script src="cn-data.js"></script>
+  <script src="species.js"></script>
   <script>
   (() => {
     const CDN = 'https://tcgplayer-cdn.tcgplayer.com/product/';
@@ -322,9 +323,17 @@
       seasons: { periods: SEASONS.map(s => ({ id: s, label: s[0].toUpperCase() + s.slice(1), season: s })), layout: [3, 3] },
       months: { periods: MONTHS.map((m, i) => ({ id: m.toLowerCase(), label: m.slice(0, 3), full: m, n: i + 1, season: MONTH_SEASON[i] })), layout: [3, 2] },
     };
-    // every gallery: Pokémon name A–Z, then release date (earliest print first)
-    const monName = a => a.prints[0].name.split(' - ')[0].replace(/\s*\(.*?\)/g, '')
-      .replace(/\s+(ex|EX|GX|V|VMAX|VSTAR|V-UNION)$/, '').trim().toLowerCase();
+    // every gallery: Pokémon name A–Z, then release date (earliest print first).
+    // A trainer's Pokémon ("Misty's Psyduck") sorts under the Pokémon; trainer cards ("Lana's Aid") stay under the trainer
+    const SPECIES = window.SPECIES || new Set();
+    const slug = s => s.toLowerCase().replace(/\.\s*/g, '-').replace(/\s+/g, '-').replace(/['’]/g, '').replace(/é/g, 'e');
+    const monName = a => {
+      let n = a.prints[0].name.split(' - ')[0].replace(/\s*\(.*?\)/g, '')
+        .replace(/\s+(ex|EX|GX|V|VMAX|VSTAR|V-UNION)$/, '').trim();
+      const own = n.match(/^.+?['’]s (.+)$/);
+      if (own && SPECIES.has(slug(own[1]))) n = own[1];
+      return n.toLowerCase();
+    };
     const firstDate = a => a.prints.map(p => p.d).filter(Boolean).sort()[0] || '9999';
     const byNameDate = (a, b) => monName(a).localeCompare(monName(b)) || firstDate(a).localeCompare(firstDate(b))
       || a.prints[0].name.localeCompare(b.prints[0].name);
