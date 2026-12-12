@@ -423,19 +423,19 @@
     // can art `a` sit in slot i? (cards tagged with both roles, like Dustox's pampas under the moon, fit either)
     const fits = (a, i) => !a || !isHana(i) || hasRole(a, roleAt(i));
     const artAt = i => { const e = cur()[i]; return e ? byKey.get(e.k) : null; };
-    // which hanafuda slot "+" should use: the row's own slot, or the card's other empty slot, else replace the row's slot
+    // which hanafuda slot "+" should use: the slot for the row the card was picked from, and only while it's empty
+    // (once a plant is in, the other plant cards grey out until it's removed; same for creatures)
     function hanaTarget(a, prefer) {
-      const [lo] = range(1), arr = cur();
-      const ok = [lo, lo + 1].filter(i => fits(a, i));
-      if (!ok.length) return -1;
-      const p = ok.includes(prefer) ? prefer : ok[0];
-      return !arr[p] ? p : (ok.find(i => !arr[i]) ?? p);
+      const [lo] = range(1);
+      const p = prefer === lo || prefer === lo + 1 ? prefer : [lo, lo + 1].find(i => fits(a, i));
+      return p != null && fits(a, p) && !cur()[p] ? p : -1;
     }
-    // may a drag land on slot `to`? both cards in a swap must fit where they end up
+    // may a drag land on slot `to`? both cards in a swap must fit where they end up; a gallery card can't knock out a hanafuda card
     function canDrop(d, to) {
       const a = d.a || byKey.get(d.k);
       if (!fits(a, to)) return false;
       const from = d.src === 'slot' ? d.from : indexOfKey(keyOf(a));
+      if (from < 0 && isHana(to) && cur()[to]) return false;
       return from < 0 || from === to || fits(artAt(to), from);
     }
 
@@ -509,13 +509,11 @@
       gallery.querySelectorAll('.tile').forEach(t => {
         const isIn = inFrame.has(t.dataset.k);
         const hana = mode === 'months' && +t.dataset.frame === 1;
-        // hanafuda cards never lock: "+" swaps out whatever holds their slot
-        const target = hana ? hanaTarget(byKey.get(t.dataset.k), +t.dataset.prefer) : -1;
-        const full = hana ? target < 0 : freeIn(+t.dataset.frame) < 0;
+        const full = hana ? hanaTarget(byKey.get(t.dataset.k), +t.dataset.prefer) < 0 : freeIn(+t.dataset.frame) < 0;
         t.classList.toggle('is-in', isIn);
         t.classList.toggle('is-locked', full && !isIn);
         const b = t.querySelector('.tile__add');
-        b.setAttribute('aria-label', isIn ? 'Remove from frame' : (hana && cur()[target] ? 'Replace the card in this slot' : 'Add to frame'));
+        b.setAttribute('aria-label', isIn ? 'Remove from frame' : (hana && full ? 'Slot taken: remove its card first' : 'Add to frame'));
         b.disabled = full && !isIn;
       });
     }
@@ -638,8 +636,8 @@
       const at = indexOfKey(keyOf(lbArt));
       action.disabled = false; action.classList.toggle('is-remove', at >= 0);
       if (at >= 0) action.textContent = 'Remove from frame';
-      else if (lbTarget() < 0) { action.textContent = 'Frame is full'; action.disabled = true; }
-      else action.textContent = cur()[lbTarget()] ? 'Replace in frame' : 'Add to frame';
+      else if (lbTarget() < 0) { action.textContent = mode === 'months' && lbSec && lbSec.frame === 1 ? 'Slot is taken' : 'Frame is full'; action.disabled = true; }
+      else action.textContent = 'Add to frame';
     }
     function open(a, pid, sec) {
       lbArt = a;
