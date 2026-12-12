@@ -15,7 +15,10 @@
   "label": "Ride 1:24-1:34: B-flat A keep J F (rule 2); the horns' A F at 1:31 is back, no hop to Trumpet 2 (rule 3)",
   "start": 83.5,
   "end": 95.0,
-  "issue": "left: before \u00b7 right: now"
+  "issue": "left: before \u00b7 right: now",
+  "baseSkipRules": [
+   "heldPhrasesKeepKeys"
+  ]
  },
  {
   "song": "ride",
@@ -60,7 +63,10 @@
   "label": "Sevens Upper Brass 2:10 / 2:17.7 (locked chart): the held C-sharp after the E-flat takes D, the key it had earlier (rule 2)",
   "start": 208.0,
   "end": 219.0,
-  "issue": "left: before \u00b7 right: now"
+  "issue": "left: before \u00b7 right: now",
+  "baseSkipRules": [
+   "heldPhrasesKeepKeys"
+  ]
  },
  {
   "song": "sevens",
@@ -69,7 +75,10 @@
   "label": "Sevens Low Winds 0:41.7 (locked chart): the held F takes D, the key it had earlier (rule 2)",
   "start": 40.0,
   "end": 43.5,
-  "issue": "left: before \u00b7 right: now"
+  "issue": "left: before \u00b7 right: now",
+  "baseSkipRules": [
+   "heldPhrasesKeepKeys"
+  ]
  },
  {
   "song": "sevens",
@@ -78,6 +87,16 @@
   "label": "Sevens Low Winds 3:15-3:22 (locked chart): the held E-flats take F, the key they had earlier (rule 2)",
   "start": 214.0,
   "end": 223.0,
-  "issue": "left: before \u00b7 right: now"
+  "issue": "left: before \u00b7 right: now",
+  "baseSkipRules": [
+   "heldPhrasesKeepKeys"
+  ]
+ },
+ {
+  "song": "ride",
+  "label": "QUESTION (no change yet), Ride main chart 1:51.5: the C goes on J, then the higher D goes on F (a key lower). Upper Brass copies this. Fix it in the main chart?",
+  "start": 110.0,
+  "end": 113.5,
+  "issue": "left: locked \u00b7 right: now (same)"
  }
 ]

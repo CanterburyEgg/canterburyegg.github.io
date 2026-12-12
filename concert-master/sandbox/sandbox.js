@@ -160,8 +160,10 @@ let enginePromise = null;
 const engine = () => (enginePromise ||= import(`../audio-engine.js?t=${Date.now()}`));
 
 // src: optional sidecar path (a section part's chart, or a saved earlier build of one) instead of the song's own
-async function currentChart(songId, rv, tryRules, src) {
-  const cacheKey = `${rv ? `${songId}@v${rv}` : songId}|${(tryRules || []).join(',')}|${state.easy ? 'easy' : 'hard'}|${src || ''}`;
+// skipRules: engine layout rules to leave out (a clip's "baseSkipRules", for the left side: an engine rule's change shows
+// as before / after even though both sides are drawn by the same engine)
+async function currentChart(songId, rv, tryRules, src, skipRules) {
+  const cacheKey = `${rv ? `${songId}@v${rv}` : songId}|${(tryRules || []).join(',')}|${state.easy ? 'easy' : 'hard'}|${src || ''}|${(skipRules || []).join(',')}`;
   if (state.charts.has(cacheKey)) return state.charts.get(cacheKey);
   const track = trackFor(songId);
   const resp = await fetch(`${resolveUrl((src || track.sidecarUrl).split('?')[0])}?t=${Date.now()}`, { cache: 'no-store' });
@@ -174,7 +176,14 @@ async function currentChart(songId, rv, tryRules, src) {
   if (rv) sidecar.rulesVersion = rv;
   if (tryRules) sidecar.tryRules = tryRules; // (a clip can preview layout rules not yet on for its song)
   const { hydrateSidecarFeatures, buildChart } = await engine();
-  const chart = buildChart(hydrateSidecarFeatures(sidecar, null), { keyMode: '4k', density: state.easy ? 'fewer' : 'more' });
+  const prevLayout = globalThis.CM_LAYOUT;
+  if (skipRules && skipRules.length) globalThis.CM_LAYOUT = { skip: skipRules };
+  let chart;
+  try {
+    chart = buildChart(hydrateSidecarFeatures(sidecar, null), { keyMode: '4k', density: state.easy ? 'fewer' : 'more' });
+  } finally {
+    globalThis.CM_LAYOUT = prevLayout;
+  }
   const notes = chart.notes.map((n) => ({
     time: n.time,
     endTime: n.endTime,
@@ -198,7 +207,7 @@ function partSrc(clip) {
 }
 
 async function leftNotes(clip) {
-  if (clip.baseSidecar) return clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, clip.baseSidecar), clip);
+  if (clip.baseSidecar) return clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, clip.baseSidecar, clip.baseSkipRules), clip);
   if (clip.part) return [];
   const base = refSnapshot()[clip.song];
   return base ? clipNotes(base.notes, clip) : [];
