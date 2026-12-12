@@ -613,11 +613,20 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                     # long notes under a moving line is its own part, not a misreading -- user, Dec 11, Ride Upper Brass
                     # 2:34, m.133: the horns' held G took the woodwinds' walk down, "I don't see any of the brass
                     # instruments that play the three-note walkdown")
-                    # (nor if another part of its own section plays it the same way: two trumpets agreeing on G A-flat
-                    # G aren't both misread)
-                    if not any(section_of(m) == x for m in members) and (
-                            len(seg) < 3 or any(section_of(o) == x and o != p for o in own)):
-                        continue
+                    # (nor where the other section's extra notes all fall inside a long note of the part's own: a held
+                    # note under a moving figure -- the trumpets' G A-flat G-held against the woodwinds' G A-flat G E-flat
+                    # C. Two parts misread the same way are still corrected: Sevens Low Winds' last bars; user, Dec 11:
+                    # "I think we had a double-misread in a different part in Sevens")
+                    mine = set(sig(seg))
+                    if not any(section_of(m) == x for m in members):
+                        if len(seg) < 3:
+                            continue
+                        src0 = info[members[0]][j][0]
+                        extra = [n for n in src0 if not n.get("is_grace") and
+                                 (round(float(n["start"]) * 20), int(n["midi"]) % 12) not in mine]
+                        if extra and all(any(float(m_["start"]) + 0.01 < float(n["start"]) < float(m_["end"]) - 0.01
+                                             and float(m_["end"]) - float(m_["start"]) >= 0.3 for m_ in seg) for n in extra):
+                            continue
                     mine = set(sig(seg))
                     if len(mine & set(key)) >= 0.6 * min(len(mine), len(key)) and len(mine ^ set(key)) <= 3:
                         src = info[members[0]][j][0]
