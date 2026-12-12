@@ -47,6 +47,11 @@
     .count--sub { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 4px; }
     .count--sub span { font-size: .9rem; letter-spacing: .16em; color: var(--ink); }
     .count--sub em { font-style: normal; font-size: .7rem; }
+    /* theme subheads inside a month's mood gallery: small, left-aligned, with a hairline */
+    .count.count--theme { --gut: clamp(14px, 4vw, 48px); display: flex; align-items: baseline; gap: 10px; text-align: left; margin: 8px max(var(--gut), calc((100% - 1320px) / 2 + var(--gut))) 14px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 25%, transparent); }
+    .gallery--theme { padding-bottom: 36px; }
+    .count--theme span { font-size: .78rem; letter-spacing: .14em; color: var(--ink); }
+    .count--theme em { font-style: normal; font-size: .68rem; }
     .section-head__motif { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-style: italic; font-variation-settings: "SOFT" 100; color: var(--ink); }
     .frame--hana .slot { --reveal: #b8322a; }
     .count { text-align: center; margin: 0 0 24px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
@@ -290,6 +295,7 @@
   <script src="months-data.js"></script>
   <script src="cn-data.js"></script>
   <script src="species.js"></script>
+  <script src="month-themes.js"></script>
   <script>
   (() => {
     const CDN = 'https://tcgplayer-cdn.tcgplayer.com/product/';
@@ -344,8 +350,13 @@
       const role = r => MONTH_ART.filter(a => (a.h || []).some(h => h.mo === n && h.role === r)).sort(byNameDate);
       const hcue = r => a => { const h = (a.h || []).find(h => h.mo === n && h.role === r); return h ? `${h.motif[0].toUpperCase()}${h.motif.slice(1)} · ${h.note}` : a.cue; };
       const [lo] = range(1);
+      // split the mood gallery into the month's themes (month-themes.js): first matching pattern wins, leftovers go under "Other"
+      const themes = ((window.MONTH_THEMES || {})[n] || []).map(([label, pat]) => ({ label, re: new RegExp(pat, 'i'), list: [] }));
+      const other = { label: 'Other', list: [] };
+      vibe.forEach(a => (themes.find(t => t.re.test(a.cue)) || other).list.push(a));
+      const groups = themes.length ? [...themes, other].filter(t => t.list.length) : [{ label: null, list: vibe }];
       return [
-        { list: vibe, frame: 0, cue: a => a.cue },
+        ...groups.map((t, i) => ({ list: t.list, frame: 0, cue: a => a.cue, sub: t.label, theme: !!t.label, total: i === 0 && t.label ? vibe.length : null })),
         { list: role('plant'), frame: 1, prefer: lo, head: { jp, en: `${plant} · ${creature}` }, sub: plant, cue: hcue('plant') },
         { list: role('creature'), frame: 1, prefer: lo + 1, sub: creature, cue: hcue('creature') },
       ];
@@ -496,12 +507,17 @@
           h.querySelector('.section-head__motif').textContent = sec.head.en;
           gallery.appendChild(h);
         }
+        if (sec.total != null) {
+          const t = document.createElement('p'); t.className = 'count';
+          t.textContent = `${sec.total} artwork${sec.total === 1 ? '' : 's'}`;
+          gallery.appendChild(t);
+        }
         const c = document.createElement('p'); c.className = 'count';
         const n = sec.list.length ? `${sec.list.length} artwork${sec.list.length === 1 ? '' : 's'}` : 'None yet';
-        if (sec.sub) { c.classList.add('count--sub'); c.innerHTML = '<span></span><em></em>'; c.querySelector('span').textContent = sec.sub; c.querySelector('em').textContent = n; }
+        if (sec.sub) { c.classList.add(sec.theme ? 'count--theme' : 'count--sub'); c.innerHTML = '<span></span><em></em>'; c.querySelector('span').textContent = sec.sub; c.querySelector('em').textContent = n; }
         else c.textContent = n;
         gallery.appendChild(c);
-        const g = document.createElement('div'); g.className = 'gallery';
+        const g = document.createElement('div'); g.className = sec.theme ? 'gallery gallery--theme' : 'gallery';
         sec.list.forEach((a, i) => g.appendChild(makeTile(a, i, sec)));
         gallery.appendChild(g);
       });
