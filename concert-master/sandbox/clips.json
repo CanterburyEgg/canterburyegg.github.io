@@ -1,2 +1,4 @@
 [
+ {"song":"ride","part":"low-winds","baseSidecar":"./sandbox/parts-base/ride.low-winds.dec14b.cadenza.json","label":"Ride Low Winds 0:23-0:29: the F-sharp figures stay in one octave, D F D F K J (no more F F F)","start":22.8,"end":29.3,"issue":"left: before · right: now"},
+ {"song":"ride","part":"low-winds","baseSidecar":"./sandbox/parts-base/ride.low-winds.dec14b.cadenza.json","label":"Ride Low Winds 2:08-2:11: same fix, the repeated D's stay in one octave","start":128.0,"end":131.0,"issue":"left: before · right: now"}
 ]

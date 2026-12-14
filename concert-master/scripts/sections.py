@@ -1537,8 +1537,29 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
             if lower:
                 lo = min(lower)
                 if sum(1 for m in lower if m == lo) >= 2:
+                    n["_oct_from"] = int(n["midi"])
                     n["midi"] = lo
                     moved_o += 1
+        # (a note moves only with its repeats: the same note struck again right before or after it, left in its octave,
+        # takes it back -- user, Dec 14, Ride Low Winds 0:26: the baritone sax's F-sharp F-sharp F-sharp F-sharp with only
+        # the first under the tuba's low F-sharp, "WOAH where did this FFF come from?")
+        changed = True
+        while changed:
+            changed = False
+            for i, n in enumerate(lead):
+                if "_oct_from" not in n:
+                    continue
+                for q in (i - 1, i + 1):
+                    if 0 <= q < len(lead):
+                        o = lead[q]
+                        if abs(float(o["start"]) - float(n["start"])) < 0.4 and int(o["midi"]) % 12 == int(n["midi"]) % 12 \
+                                and int(o["midi"]) != int(n["midi"]) and "_oct_from" not in o:
+                            n["midi"] = n.pop("_oct_from")
+                            moved_o -= 1
+                            changed = True
+                            break
+        for n in lead:
+            n.pop("_oct_from", None)
         for i in range(len(lead) - 2):
             a, b, c = lead[i], lead[i + 1], lead[i + 2]
             if float(b["start"]) - float(a["start"]) > 0.25 or float(c["start"]) - float(b["start"]) > 0.25:
