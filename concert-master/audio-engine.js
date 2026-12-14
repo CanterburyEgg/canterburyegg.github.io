@@ -5213,7 +5213,18 @@ function applyHeldClimbsFit(notes, lanes) {
     const dur = (x) => (x.endTime || x.time) - x.time;
     const others = run.slice(0, -1).map(dur).sort((p, q) => p - q);
     const longLast = run.length === 5 && dur(run[4]) >= 1.5 * others[others.length >> 1];
-    if (run.length === 5 && !longLast) run.forEach((x, k) => (x.lane = [1, 0, 1, 2, 3][k]));
+    if (run.length === 5 && !longLast) {
+      run.forEach((x, k) => (x.lane = [1, 0, 1, 2, 3][k]));
+      // (up to two notes stepping down into its first note lead in from above, K J into the F -- user, Dec 14, What We Do
+      // 4:31: G F-sharp into the held E, "the first two notes are KF and then another Fh ... make that KJ and then the Fh")
+      let lk = 2;
+      for (let q = a - 1; q >= Math.max(0, a - 2); q--) {
+        const nx_ = prim[q + 1];
+        const x = prim[q];
+        if (x.fixedLane || x.localPin || x.ghost || x.midi <= nx_.midi || x.midi - nx_.midi > 3 || nx_.time - x.time > 1.2) break;
+        x.lane = lk++;
+      }
+    }
     else run.forEach((x, k) => (x.lane = dir > 0 ? k % 4 : 3 - (k % 4)));
     a = b;
   }
