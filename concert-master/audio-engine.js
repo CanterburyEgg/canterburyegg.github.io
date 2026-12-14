@@ -1504,11 +1504,17 @@ const LAYOUT_RULES = [
   ['heldNotesKeepRunKey', (n, l) => applyHeldNotesKeepRunKey(n, l)],
   ['runsIntoLanding', (n, l, c) => applyRunsIntoLanding(n, l, c.ghosts)],
   ['heldPhrasesKeepKeys', (n, l) => applyHeldPhrasesKeepKeys(n, l)],
+  ['sixRunWaves', (n, l) => applySixRunWaves(n, l)],
+  ['heldClimbsFit', (n, l) => applyHeldClimbsFit(n, l)],
   // (a one-off pin onto the S ghost key: Mercury 0:23.3, the violins' run starts S D F after the bassoons' 47; user,
   // Nov 24: "I thought the run should start SDF and it seems to just go FJ")
   ['pinnedGhosts', (n, l, c) => { if (c.ghosts && l === 4) n.forEach((x) => { if (x.pinGhost && !x.isChordPartner) { x.lane = x.pinGhost === 'L' ? l + 1 : l; x.ghost = x.pinGhost; } }); }, 'ghosts'],
   // (no hold ever sits on a ghost key -- user, Dec 11, Ride Upper Brass 0:40: "hold notes on ghost keys should be
   // banned"): a held note on S goes to D, on L to K
+  // (a rip's landing never goes on a ghost key: the note straight after a rip up that ends on K takes K again, after a
+  // rip down that ends on D, D again -- user, Dec 12, Ride Low Winds 3:03: "I have cut out this top L so many times.
+  // Why does it keep coming back?"; Ride 2:55, "the two notes back-to-back on K feel better")
+  ['ghostLandingsTakeEdge', (n, l) => applyGhostLandingsTakeEdge(n, l)],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
   ['easyRoomToClimb', (n, l, c) => { if (!c.isDense) applyEasyRoomToClimb(n, l); }],
@@ -5123,6 +5129,87 @@ function applyHeldPhrasesKeepKeys(notes, lanes) {
       continue;
     }
     x.lane = want;
+  }
+}
+
+/**
+ * Runs of exactly six: a quick run of six notes one way, not carried on by the notes either side and not going straight
+ * on into a landing note (runsIntoLanding takes those), plays as a wave: D F J F J K up, K J F J F D down. User, Nov 24
+ * (Mercury: "the user likes D F J F J K waves") and Dec 12, Ride Low Winds 0:14: "during Mercury, I believe I formalized
+ * I wanted DFJFJK for runs of exactly six up".
+ */
+function applySixRunWaves(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && !x.isPercussionSolo);
+  const n = prim.length;
+  const free = (x) => !x.fixedLane && !x.localPin && !x.localHint;
+  for (let a = 0; a + 5 < n; a++) {
+    const dir = Math.sign(prim[a + 1].midi - prim[a].midi);
+    const step = (p, q) => Math.sign(q.midi - p.midi) === dir && Math.abs(q.midi - p.midi) <= 3 && q.time - p.time < 0.15;
+    if (!dir || !step(prim[a], prim[a + 1])) continue;
+    if (a > 0 && step(prim[a - 1], prim[a])) continue;
+    let b = a + 1;
+    while (b + 1 < n && step(prim[b], prim[b + 1])) b++;
+    if (b - a + 1 !== 6) { a = b; continue; }
+    const nx = b + 1 < n ? prim[b + 1] : null;
+    // (not into a landing: the note after doesn't go on the same way straight away)
+    if (nx && Math.sign(nx.midi - prim[b].midi) === dir && nx.time - prim[b].time <= 0.25) { a = b; continue; }
+    const run = prim.slice(a, b + 1);
+    if (!run.every(free) || run.some((x) => x.type === 'hold')) { a = b; continue; }
+    const wave = dir > 0 ? [0, 1, 2, 1, 2, 3] : [3, 2, 1, 2, 1, 0];
+    run.forEach((x, k) => { x.lane = wave[k]; x.ghost = null; });
+    a = b;
+  }
+}
+
+/**
+ * Held climbs fit: four or more held notes in a row, each a step up from the last, whose keys double back, are laid
+ * out moving one key per note from D -- D F J K (a fifth starts a new phrase on D).
+ * User, Dec 12, Ride Low Winds 1:22: "same notes on the climb up, I'm surprised this didn't fit into D F J K even if the
+ * leading note is another D"; "could it not just double up on D as a new phrase".
+ */
+function applyHeldClimbsFit(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const n = prim.length;
+  for (let a = 0; a + 2 < n; a++) {
+    if (prim[a].type !== 'hold') continue;
+    // (climbs only: a falling held line keeps its keys -- Arabesque 5:16, Jupiter 3:56)
+    const dir = 1;
+    const step = (p, q) => q.type === 'hold' && Math.sign(q.midi - p.midi) === dir && Math.abs(q.midi - p.midi) <= 4 && q.time - p.time < 1.2;
+    if (!step(prim[a], prim[a + 1])) continue;
+    if (a > 0 && prim[a - 1].type === 'hold' && step(prim[a - 1], prim[a])) continue;
+    let b = a + 1;
+    while (b + 1 < n && step(prim[b], prim[b + 1])) b++;
+    const run = prim.slice(a, b + 1);
+    if (run.length < 4 || run.some((x) => x.fixedLane || x.localPin || x.ghost)) { a = b; continue; }
+    if (run.every((x, k) => k === 0 || Math.sign(x.lane - run[k - 1].lane) === dir)) { a = b; continue; }
+    run.forEach((x, k) => (x.lane = dir > 0 ? k % 4 : 3 - (k % 4)));
+    a = b;
+  }
+}
+
+function applyGhostLandingsTakeEdge(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && !x.isPercussionSolo);
+  for (let i = 1; i < prim.length; i++) {
+    const x = prim[i];
+    const pv = prim[i - 1];
+    const nx = prim[i + 1];
+    if (x.fixedLane || x.localPin) continue;
+    const isL = x.ghost === 'L' || x.lane === lanes + 1;
+    const isS = x.ghost === 'S' || x.lane === lanes;
+    // (straight after a rip: three or more quick notes one way, the last on the edge key)
+    const rip = (d) => i >= 3 && [i - 3, i - 2].every((k) => Math.sign(prim[k + 1].midi - prim[k].midi) === d && prim[k + 1].time - prim[k].time < 0.15);
+    if (!(isL && rip(1)) && !(isS && rip(-1))) continue;
+    // (a landing comes later than the rip's own steps -- a ghost key that is the run's last quick note stays: Ride 1:13,
+    // S D F J K J F D S)
+    if (x.time - pv.time < 1.5 * Math.max(0.05, pv.time - prim[i - 2].time)) continue;
+    if (isL && pv.lane === 3 && x.midi > pv.midi && !(nx && nx.midi > x.midi && nx.time - x.time < 0.15)) {
+      x.lane = 3; x.ghost = null;
+    } else if (isS && pv.lane === 0 && x.midi < pv.midi && !(nx && nx.midi < x.midi && nx.time - x.time < 0.15)) {
+      x.lane = 0; x.ghost = null;
+    }
   }
 }
 

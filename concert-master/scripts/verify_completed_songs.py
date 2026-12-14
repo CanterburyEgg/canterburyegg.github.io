@@ -14,6 +14,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -57,6 +58,7 @@ def build_chart_via_jsc(sidecar_path: Path, key_mode: str = "4k-space", density:
 
     runner_js = f"""
 {clean_js}
+globalThis.CM_LAYOUT = {json.dumps({"skip": [x for x in os.environ.get("CM_LAYOUT_SKIP", "").split(",") if x]})};
 const sidecar = JSON.parse(readFile({json.dumps(str(sidecar_path))}));
 const features = hydrateSidecarFeatures(sidecar, null);
 const chart = buildChart(features, {{ keyMode: {json.dumps(key_mode)}, density: {json.dumps(density)} }});

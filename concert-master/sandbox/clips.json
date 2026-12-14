@@ -1,2 +1,96 @@
 [
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
+  "label": "Ride Low Winds 0:06-0:12: bass octave throughout (rule 1); every E-flat E-flat E-flat-held is D D D (rule 5 falls out of it). The quick turn is now a four-note run down into the E-flat: L K J F, then D (mirror of S D F J K)",
+  "start": 5.5,
+  "end": 13.0,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
+  "label": "Ride Low Winds 0:14: the falling run (rule 7). It lands on the E-flat, so it follows the run-into-landing rule: J F D K J F, then D. QUESTION: OK, or the K J F J F D wave (then D D)?",
+  "start": 14.3,
+  "end": 16.3,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
+  "label": "Ride Low Winds 1:22: the held climb D F J K, then the E-flat on D as a new phrase (rule 3)",
+  "start": 80.8,
+  "end": 85.0,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
+  "label": "Ride Low Winds 2:11-2:15: S D F J, K held (rule 1 fixes the first note); 2:15's figure falls (no jump up)",
+  "start": 130.5,
+  "end": 136.0,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
+  "label": "Ride Low Winds 2:53: no gap, the bass clarinet's E-flat (rule 4). QUESTION: the A-flat after the held E-flats goes up to J though it's lower. Start a new phrase on D instead?",
+  "start": 172.5,
+  "end": 176.5,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
+  "label": "Ride Low Winds 3:03: the rip's landing B-flat is K, not L (rule 2)",
+  "start": 181.8,
+  "end": 186.2,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "label": "Ride main chart 0:27.4 (locked): the run of six up is now D F J F J K (rule 6)",
+  "start": 26.8,
+  "end": 28.6,
+  "issue": "left: locked \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.upper-winds.dec14.cadenza.json",
+  "baseSkipRules": [
+   "sixRunWaves"
+  ],
+  "label": "Ride Upper Winds 0:27.4 (locked): same run, D F J F J K (rule 6)",
+  "start": 26.8,
+  "end": 28.6,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "arabesque",
+  "label": "QUESTION, Arabesque 0:40 (locked): a falling run of six now K J F J F D (rule 6). You'd approved its own layout before; keep that instead?",
+  "start": 39.3,
+  "end": 41.0,
+  "issue": "left: locked \u00b7 right: now"
+ },
+ {
+  "song": "arabesque",
+  "label": "Arabesque 5:23 / 5:26.5 (locked): held climbs start on D (rule 3)",
+  "start": 322.5,
+  "end": 327.5,
+  "issue": "left: locked \u00b7 right: now"
+ },
+ {
+  "song": "what-we-do",
+  "label": "What We Do 4:35.6 (locked): held climb starts on D (rule 3)",
+  "start": 274.5,
+  "end": 277.5,
+  "issue": "left: locked \u00b7 right: now"
+ }
 ]

@@ -1262,6 +1262,84 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                     choice[x][jj] = (p, info[p][jj][1])
                 print(f"    -> no short hop: m.{j+1}{'-' + str(j + L) if L > 1 else ''} stays with {p} (not {q})")
             j += L
+    # 9. no silent gaps (Low Winds): where the part being followed rests through the first part of a bar while another
+    # part plays its notes too, plus the start of the bar, the section follows that part -- user, Dec 12, Ride Low Winds
+    # 2:53 (m.149): the baritone sax rests while the bass clarinet holds its E-flat on into the bar, "does the chart
+    # actually drop out here"; "SGTM"
+    if "low-winds" in secs:
+        x = "low-winds"
+        for j in range(M):
+            p = choice[x][j][0]
+            if not p or j in ov_bars:
+                continue
+            a0, a1 = bounds[j]
+            pn = [n for n in info[p][j][0] if not n.get("is_grace")]
+            if not pn:
+                continue
+            f0 = min(float(n["start"]) for n in pn)
+            if f0 - a0 < 0.4 * (a1 - a0):
+                continue
+            # (only a real silence: the section's note from the bar before isn't still ringing into the gap)
+            pp = choice[x][j - 1][0] if j else None
+            last_end = max((float(n["end"]) for n in (info[pp][j - 1][0] if pp else []) if not n.get("is_grace")), default=-9)
+            if last_end >= a0 + 0.5 * (f0 - a0):
+                continue
+            pset = {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in pn}
+            best = None
+            for st in parts[x]:
+                q = st["name"]
+                if q == p:
+                    continue
+                qn = [n for n in info[q][j][0] if not n.get("is_grace")]
+                if not qn or min(float(n["start"]) for n in qn) > a0 + 0.02:
+                    continue
+                qset = {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in qn}
+                if sum(1 for k_ in pset if any((k_[0] + d, k_[1]) in qset for d in (-1, 0, 1))) >= 0.8 * len(pset):
+                    best = q
+                    break
+            if best:
+                choice[x][j] = (best, info[best][j][1])
+                print(f"    -> no silent gap: m.{j+1} follows {best} ({p} rests into the bar)")
+
+    # 10. Low Winds takes its own line over a doubled one: it doesn't follow a part that only doubles another section's
+    # line when most of Low Winds plays a line of its own -- user, Dec 12, Ride Low Winds 0:14 (m.14): the euphonium's
+    # run up doubles the brass, while the bassoons, bass clarinet, baritone sax and tuba run down; "SGTM"
+    if "low-winds" in secs:
+        x = "low-winds"
+        for j in range(M):
+            p = choice[x][j][0]
+            if not p or j in ov_bars:
+                continue
+            mine = {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in info[p][j][0] if not n.get("is_grace")}
+            if len(mine) < 3:
+                continue
+            dbl = False
+            for y in secs:
+                if y == x:
+                    continue
+                for st in parts[y]:
+                    o = {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in info[st["name"]][j][0]}
+                    if o and sum(1 for k_ in mine if k_ in o) >= 0.8 * len(mine):
+                        dbl = True
+            if not dbl:
+                continue
+            groups = {}
+            for st in parts[x]:
+                q = st["name"]
+                sg = tuple(sorted({(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in info[q][j][0]
+                                   if not n.get("is_grace")}))
+                if len(sg) >= 3 and sum(1 for k_ in sg if k_ in mine) < 0.5 * len(sg):
+                    groups.setdefault(sg, []).append(q)
+            playing = [st["name"] for st in parts[x] if info[st["name"]][j][1] != "rest"]
+            own = max(groups.values(), key=len, default=[])
+            if len(own) >= 3 and len(own) >= 0.5 * len(playing):
+                prev = choice[x][j - 1][0] if j else None
+                nxt = choice[x][j + 1][0] if j + 1 < M else None
+                q = prev if prev in own else nxt if nxt in own else next(
+                    (o for o in own if any(w in o.lower() for w in BASS_WORDS)), own[0])
+                choice[x][j] = (q, info[q][j][1])
+                print(f"    -> own line over a doubled one: m.{j+1} follows {q} (not {p}, which doubles another section)")
+
     # (a pickup belongs with the bar it leads into: where a section takes a new part, that part's quick notes running
     # straight into the bar come with it -- Sevens 1:40, the horns' F G A-flat into their G F E-flat F lick; and a
     # section that drops out of a doubled lick drops its pickup too)
@@ -1412,6 +1490,42 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
             lead = [dict(n, end=t0) if float(n["start"]) < t0 < float(n["end"]) else n for n in lead]
             lead += [dict(n, staff=choice[section][j + 1][0]) for n in pick_add[j + 1]]
     lead.sort(key=lambda n: float(n["start"]))
+    # 11. the octave rule (Low Winds): a note of a bass part that other low parts play an octave lower (two or more of
+    # them, the same note at the same moment) takes the low octave, the bass line's; and a quick run's first note an
+    # octave off from where the run goes on moves to it -- user, Dec 12, Ride Low Winds 0:06 / 2:11 / 2:15: the
+    # baritone sax jumping up an octave at the ends of figures while the others stay down; "SGTM"
+    if section == "low-winds":
+        idx = {}
+        for st in sec_staves:
+            if section_of(st["name"]) != "low-winds":
+                continue
+            for n in st["notes"]:
+                if not n.get("is_grace"):
+                    idx.setdefault((round(float(n["start"]) * 20), int(n["midi"]) % 12), []).append((st["name"], int(n["midi"])))
+        moved_o = 0
+        for n in lead:
+            stf = str(n.get("staff", ""))
+            if not any(w in stf.lower() for w in BASS_WORDS) and "bass" not in stf.lower():
+                continue
+            k_ = (round(float(n["start"]) * 20), int(n["midi"]) % 12)
+            lower = [m for q, m in idx.get(k_, []) if q != stf and m < int(n["midi"]) and (int(n["midi"]) - m) % 12 == 0]
+            if lower:
+                lo = min(lower)
+                if sum(1 for m in lower if m == lo) >= 2:
+                    n["midi"] = lo
+                    moved_o += 1
+        for i in range(len(lead) - 2):
+            a, b, c = lead[i], lead[i + 1], lead[i + 2]
+            if float(b["start"]) - float(a["start"]) > 0.25 or float(c["start"]) - float(b["start"]) > 0.25:
+                continue
+            d1, d2 = int(b["midi"]) - int(a["midi"]), int(c["midi"]) - int(b["midi"])
+            if 0 < abs(d2) <= 3 and abs(d1) >= 10:
+                alt = int(a["midi"]) + 12 * round(d1 / 12)
+                if 0 < abs(int(b["midi"]) - alt) <= 3 and (int(b["midi"]) - alt) * d2 > 0:
+                    a["midi"] = alt
+                    moved_o += 1
+        if moved_o:
+            print(f"    -> octave rule: {moved_o} bass note(s) to the bass line's octave")
     # (a held note that another part's figure cuts off within half a second is dropped, so the chart goes straight into
     # the figure -- user, Dec 9, Sevens 1:45: the horns' held G swallowed the trumpets' entrance on the same G, "jumping
     # weirdly from a single hold into a different figure")
