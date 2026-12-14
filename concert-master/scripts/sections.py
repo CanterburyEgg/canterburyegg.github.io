@@ -1561,6 +1561,19 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                             moved_o += 1
                         last_t = float(o["start"])
                     q += dirn
+        # (and the notes inside such a group -- between two of its moved repeats -- move with it, so the figure keeps its
+        # shape: the B-flat in F-sharp F-sharp F-sharp F-sharp B-flat F-sharp; user, Dec 14: "why is the DFDF JF figure
+        # different?")
+        mv = [i for i, n in enumerate(lead) if "_oct_from" in n]
+        for a_, b_ in zip(mv, mv[1:]):
+            if b_ - a_ > 1 and float(lead[b_]["start"]) - float(lead[a_]["start"]) < 0.6:
+                sh = int(lead[a_]["midi"]) - int(lead[a_]["_oct_from"])
+                if sh == int(lead[b_]["midi"]) - int(lead[b_]["_oct_from"]):
+                    for q in range(a_ + 1, b_):
+                        if "_oct_from" not in lead[q]:
+                            lead[q]["_oct_from"] = int(lead[q]["midi"])
+                            lead[q]["midi"] = int(lead[q]["midi"]) + sh
+                            moved_o += 1
         for n in lead:
             n.pop("_oct_from", None)
         for i in range(len(lead) - 2):

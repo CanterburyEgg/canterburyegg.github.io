@@ -3,7 +3,7 @@
   "song": "ride",
   "part": "low-winds",
   "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14b.cadenza.json",
-  "label": "Ride Low Winds 0:21-0:29: walk-up F A-flat F-sharp keeps D F J, then F; the F-sharp figures move down to the bass octave together: D F D F K F, then D F D F K J",
+  "label": "Ride Low Winds 0:21-0:29: walk-up F A-flat F-sharp keeps D F J, then F; the F-sharp figures move down to the bass octave whole: D F D F J F, then D F D F K J (the same keys as everywhere else)",
   "start": 20.8,
   "end": 29.3,
   "issue": "left: before \u00b7 right: now"
