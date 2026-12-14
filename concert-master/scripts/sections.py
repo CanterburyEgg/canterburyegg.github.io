@@ -1311,7 +1311,7 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
             if not p or j in ov_bars:
                 continue
             mine = {(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in info[p][j][0] if not n.get("is_grace")}
-            if len(mine) < 3:
+            if len(mine) < 2:
                 continue
             dbl = False
             for y in secs:
@@ -1331,6 +1331,31 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                 if len(sg) >= 3 and sum(1 for k_ in sg if k_ in mine) < 0.5 * len(sg):
                     groups.setdefault(sg, []).append(q)
             playing = [st["name"] for st in parts[x] if info[st["name"]][j][1] != "rest"]
+            # (or most of Low Winds holds a note through the bar -- struck here or ringing on from the bar before: the
+            # section holds with them -- user, Dec 14, Ride Low Winds 1:22-1:28, the tenor sax doubling the horns' B-flat
+            # A G while everyone else holds E-flat, then F: "follow the rest of the low winds")
+            a0, a1 = bounds[j]
+
+            def holding(q):
+                if info[q][j][1] == "held":
+                    return True
+                if j and info[q][j][1] == "rest":
+                    return any(float(n["end"]) >= a1 - 0.05 * (a1 - a0) for n in info[q][j - 1][0])
+                return False
+            hold_parts = [st["name"] for st in parts[x] if st["name"] != p and holding(st["name"])]
+            sounding = [st["name"] for st in parts[x] if st["name"] in playing or holding(st["name"])]
+            if len(hold_parts) >= 3 and len(hold_parts) >= 0.5 * len(sounding):
+                struck = [q for q in hold_parts if info[q][j][1] == "held"]
+                if struck:
+                    prev = choice[x][j - 1][0] if j else None
+                    q = prev if prev in struck else next((o for o in struck if any(w in o.lower() for w in BASS_WORDS)), struck[0])
+                    choice[x][j] = (q, "held")
+                else:
+                    choice[x][j] = (None, "rest")
+                print(f"    -> own line over a doubled one: m.{j+1} holds with Low Winds (not {p}, which doubles another section)")
+                continue
+            if len(mine) < 3:
+                continue
             own = max(groups.values(), key=len, default=[])
             if len(own) >= 3 and len(own) >= 0.5 * len(playing):
                 prev = choice[x][j - 1][0] if j else None

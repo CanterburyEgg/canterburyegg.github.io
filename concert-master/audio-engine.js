@@ -5077,7 +5077,12 @@ function applyRunsIntoLanding(notes, lanes, ghosts) {
     const cyc = dir > 0 ? [2, 1, 0, 3] : [1, 2, 3, 0]; // (back from the landing: J F D K up; F J K D down)
     land.lane = edge;
     land.ghost = null;
-    if (r === 4 && ghosts) {
+    if (r === 5) {
+      // (five quick notes and the landing make a run of six: it plays as a wave, D F J F J K up, K J F J F D down --
+      // user, Dec 14, Arabesque 0:40: "if it's two separate falling six-note pieces why isn't it KJFJFD KJFJFD?")
+      const wave = dir > 0 ? [0, 1, 2, 1, 2] : [3, 2, 1, 2, 1];
+      run.forEach((x, k) => { x.lane = wave[k]; x.ghost = null; });
+    } else if (r === 4 && ghosts) {
       // (four notes: the first on the ghost key past the far edge, no wrap)
       const keys = dir > 0 ? [lanes, 0, 1, 2] : [lanes + 1, 3, 2, 1];
       run.forEach((x, k) => { x.lane = keys[k]; x.ghost = k === 0 ? (dir > 0 ? 'S' : 'L') : null; });
@@ -5155,7 +5160,8 @@ function applySixRunWaves(notes, lanes) {
     // (not into a landing: the note after doesn't go on the same way straight away)
     if (nx && Math.sign(nx.midi - prim[b].midi) === dir && nx.time - prim[b].time <= 0.25) { a = b; continue; }
     const run = prim.slice(a, b + 1);
-    if (!run.every(free) || run.some((x) => x.type === 'hold')) { a = b; continue; }
+    // (the last note may be held: the run lands on it -- Arabesque 0:41, F E-flat C-sharp B A-flat into the held G)
+    if (!run.every(free) || run.slice(0, -1).some((x) => x.type === 'hold')) { a = b; continue; }
     const wave = dir > 0 ? [0, 1, 2, 1, 2, 3] : [3, 2, 1, 2, 1, 0];
     run.forEach((x, k) => { x.lane = wave[k]; x.ghost = null; });
     a = b;
@@ -5176,7 +5182,10 @@ function applyHeldClimbsFit(notes, lanes) {
     if (prim[a].type !== 'hold') continue;
     // (climbs only: a falling held line keeps its keys -- Arabesque 5:16, Jupiter 3:56)
     const dir = 1;
-    const step = (p, q) => q.type === 'hold' && Math.sign(q.midi - p.midi) === dir && Math.abs(q.midi - p.midi) <= 4 && q.time - p.time < 1.2;
+    // (the next held note comes within 1.2s, or straight as this one lets go -- Ride Low Winds 1:23.5, the E-flat held two
+    // bars, then the F)
+    const step = (p, q) => q.type === 'hold' && Math.sign(q.midi - p.midi) === dir && Math.abs(q.midi - p.midi) <= 4 &&
+      (q.time - p.time < 1.2 || q.time - (p.endTime || p.time) < 0.3);
     if (!step(prim[a], prim[a + 1])) continue;
     if (a > 0 && prim[a - 1].type === 'hold' && step(prim[a - 1], prim[a])) continue;
     let b = a + 1;

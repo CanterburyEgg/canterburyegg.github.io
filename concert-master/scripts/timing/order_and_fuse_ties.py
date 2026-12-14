@@ -70,8 +70,28 @@ def run(ns):
                 and wn["score_dur"] <= 0.75 and int(nx["midi"]) != int(wn["midi"])
                 and float(nx["start"]) - float(wn["start"]) <= float(wn["end"]) - float(wn["start"]) + 0.08)
 
+    # (a section build ties a note over the bar line to the same note in the same part, written straight on: the PDF
+    # can't show the tie -- user, Dec 14, Ride Low Winds 2:53, the bass clarinet's E-flat into m.149 struck twice on D:
+    # "my problem is the back-to-back Ds")
+    try:
+        import meter_grid as _mg
+        _downs = [float(g[0]) for g in _mg.grid()]
+    except Exception:
+        _downs = []
+
+    def _bar_tie(wn, held):
+        return (os.environ.get("CM_SECTION") == "low-winds" and _downs and wn["staff"] == held["staff"]
+                and wn["midi"] == held["midi"] and wn["score_gap_prev"] <= 0.02 and held["score_dur"] >= 0.3
+                and wn["score_dur"] > held["score_dur"] + 0.01
+                and any(abs(float(wn.get("score_start", -9)) - g) < 0.02 for g in _downs))
+
     fused_ties = []
     for _i, wn in enumerate(warped):
+        if fused_ties and _bar_tie(wn, fused_ties[-1]) and not _full_strike(wn) and not _starts_figure(_i, wn, fused_ties[-1]):
+            fused_ties[-1]["end"] = max(fused_ties[-1]["end"], wn["end"])
+            fused_ties[-1]["dur"] = fused_ties[-1]["end"] - fused_ties[-1]["start"]
+            fused_ties[-1]["score_dur"] += wn["score_dur"]
+            continue
         if fused_ties and wn["start"] - fused_ties[-1]["start"] < 0.048:
             if wn["score_dur"] > fused_ties[-1]["score_dur"] * 1.5 and wn["end"] > fused_ties[-1]["end"] + 0.20:
                 if fused_ties[-1]["score_dur"] >= 0.25 and wn["end"] > fused_ties[-1]["start"] + 0.35:
