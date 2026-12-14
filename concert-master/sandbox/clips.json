@@ -29,8 +29,8 @@
  },
  {
   "song": "arabesque",
-  "label": "Arabesque 0:40 (locked, your answer 3): both falling six-note pieces are K J F J F D (the second lands on the held G)",
-  "start": 38.8,
+  "label": "Arabesque 0:39-0:41 (locked): rule, not a correction. The turn's three falling notes lead in J F D, then both falling six-note pieces are K J F J F D (B-flat stays on F in the turn)",
+  "start": 38.6,
   "end": 41.6,
   "issue": "left: locked \u00b7 right: now"
  },

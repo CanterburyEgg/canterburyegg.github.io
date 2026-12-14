@@ -5164,6 +5164,20 @@ function applySixRunWaves(notes, lanes) {
     if (!run.every(free) || run.slice(0, -1).some((x) => x.type === 'hold')) { a = b; continue; }
     const wave = dir > 0 ? [0, 1, 2, 1, 2, 3] : [3, 2, 1, 2, 1, 0];
     run.forEach((x, k) => { x.lane = wave[k]; x.ghost = null; });
+    // (three notes going the same way into the wave, at its pace, lead in from the far side: J F D before a falling wave,
+    // F J K before a rising one, so the wave starts afresh as a new group -- user, Dec 14, Arabesque 0:39.7: the turn's
+    // B-flat on J, then the wave's B-flat on K, "the jump feels slightly random"; earlier, "like JFDKJFJFD")
+    if (a >= 3) {
+      const lead = prim.slice(a - 3, a);
+      const pace = (prim[b].time - prim[a].time) / 5;
+      const intoIt = lead.every((x, k) => (k === 0 || (Math.sign(x.midi - lead[k - 1].midi) === dir && Math.abs(x.midi - lead[k - 1].midi) <= 3))
+        && (k === 2 ? prim[a].time : lead[k + 1].time) - x.time < 1.6 * pace + 0.02);
+      const back = Math.sign(prim[a].midi - lead[2].midi) === -dir; // (the wave starts back up a step, a new group)
+      if (intoIt && back && lead.every(free) && !lead.some((x) => x.type === 'hold' || x.ghost)) {
+        const lk = dir > 0 ? [1, 2, 3] : [2, 1, 0];
+        lead.forEach((x, k) => (x.lane = lk[k]));
+      }
+    }
     a = b;
   }
 }
