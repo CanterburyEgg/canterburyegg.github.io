@@ -2,11 +2,46 @@
  {
   "song": "ride",
   "part": "low-winds",
+  "label": "QUESTION 1 (Ride Low Winds 1:22-1:28): after the climb, the chart follows the tenor sax's B-flat A G (J F D), which just doubles the horns' tune. Everyone else in Low Winds holds E-flat, then F. Follow the held E-flat / F instead? (yes/no)",
+  "start": 80.8,
+  "end": 89.0,
+  "issue": "question: watch the right side",
   "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
-  "label": "Ride Low Winds 0:06-0:12: bass octave throughout (rule 1); every E-flat E-flat E-flat-held is D D D (rule 5 falls out of it). The quick turn is now a four-note run down into the E-flat: L K J F, then D (mirror of S D F J K)",
-  "start": 5.5,
-  "end": 13.0,
-  "issue": "left: before \u00b7 right: now",
+  "baseSkipRules": [
+   "sixRunWaves",
+   "heldClimbsFit",
+   "ghostLandingsTakeEdge"
+  ]
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "label": "QUESTION 2 (Ride Low Winds 2:53): E-flat held on D, then a LOWER A-flat that the chart puts on J (looks like it goes up). Put the A-flat on D instead, as a new phrase? (yes/no)",
+  "start": 172.5,
+  "end": 176.5,
+  "issue": "question: watch the right side",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
+  "baseSkipRules": [
+   "sixRunWaves",
+   "heldClimbsFit",
+   "ghostLandingsTakeEdge"
+  ]
+ },
+ {
+  "song": "arabesque",
+  "label": "QUESTION 3 (Arabesque 0:40): the falling sequence B-flat A F-sharp F E C-sharp F E-flat C-sharp. Pin it as J F D K J F J F D? (yes/no)",
+  "start": 38.8,
+  "end": 41.6,
+  "issue": "question: left = locked, right = now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "label": "QUESTION 4 (Ride Low Winds 0:14): the falling run lands on the E-flat, so it plays J F D K J F, then D. Keep that, or use the K J F J F D wave (then the E-flat lands on D right after D)?",
+  "start": 14.3,
+  "end": 16.3,
+  "issue": "question: watch the right side",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
   "baseSkipRules": [
    "sixRunWaves",
    "heldClimbsFit",
@@ -17,9 +52,9 @@
   "song": "ride",
   "part": "low-winds",
   "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
-  "label": "Ride Low Winds 0:14: the falling run (rule 7). It lands on the E-flat, so it follows the run-into-landing rule: J F D K J F, then D. QUESTION: OK, or the K J F J F D wave (then D D)?",
-  "start": 14.3,
-  "end": 16.3,
+  "label": "Ride Low Winds 0:06-0:12: bass octave throughout (rule 1); every E-flat E-flat E-flat-held is D D D (rule 5 falls out of it). The quick turn is now a four-note run down into the E-flat: L K J F, then D (mirror of S D F J K)",
+  "start": 5.5,
+  "end": 13.0,
   "issue": "left: before \u00b7 right: now",
   "baseSkipRules": [
    "sixRunWaves",
@@ -59,20 +94,6 @@
   "song": "ride",
   "part": "low-winds",
   "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
-  "label": "Ride Low Winds 2:53: no gap, the bass clarinet's E-flat (rule 4). QUESTION in chat: the A-flat after it",
-  "start": 172.5,
-  "end": 176.5,
-  "issue": "left: before \u00b7 right: now",
-  "baseSkipRules": [
-   "sixRunWaves",
-   "heldClimbsFit",
-   "ghostLandingsTakeEdge"
-  ]
- },
- {
-  "song": "ride",
-  "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14.cadenza.json",
   "label": "Ride Low Winds 3:03: the B-flat after the rip steps back to J, like the full chart and Upper Brass (rule 2)",
   "start": 181.8,
   "end": 186.2,
@@ -101,13 +122,6 @@
   "start": 26.8,
   "end": 28.6,
   "issue": "left: before \u00b7 right: now"
- },
- {
-  "song": "arabesque",
-  "label": "QUESTION, Arabesque 0:40 (locked): a falling run of six now K J F J F D (rule 6). You'd approved its own layout before; keep that instead?",
-  "start": 39.3,
-  "end": 41.0,
-  "issue": "left: locked \u00b7 right: now"
  },
  {
   "song": "arabesque",
