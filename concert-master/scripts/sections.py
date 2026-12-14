@@ -1540,24 +1540,27 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                     n["_oct_from"] = int(n["midi"])
                     n["midi"] = lo
                     moved_o += 1
-        # (a note moves only with its repeats: the same note struck again right before or after it, left in its octave,
-        # takes it back -- user, Dec 14, Ride Low Winds 0:26: the baritone sax's F-sharp F-sharp F-sharp F-sharp with only
-        # the first under the tuba's low F-sharp, "WOAH where did this FFF come from?")
-        changed = True
-        while changed:
-            changed = False
-            for i, n in enumerate(lead):
-                if "_oct_from" not in n:
-                    continue
-                for q in (i - 1, i + 1):
-                    if 0 <= q < len(lead):
-                        o = lead[q]
-                        if abs(float(o["start"]) - float(n["start"])) < 0.4 and int(o["midi"]) % 12 == int(n["midi"]) % 12 \
-                                and int(o["midi"]) != int(n["midi"]) and "_oct_from" not in o:
-                            n["midi"] = n.pop("_oct_from")
-                            moved_o -= 1
-                            changed = True
-                            break
+        # (a note moves with its repeats: the same note struck again within 0.4s of it -- and of each other -- moves down
+        # the same octave, so a figure never splits -- user, Dec 14, Ride Low Winds 0:26: the baritone sax's F-sharp
+        # F-sharp F-sharp F-sharp with only the first under the tuba's low F-sharp, "WOAH where did this FFF come from?";
+        # and the walk-up into it keeps D F J, "I liked the DFJ walkup though")
+        for i, n in enumerate(lead):
+            if "_oct_from" not in n:
+                continue
+            sh = int(n["midi"]) - int(n["_oct_from"])
+            pc = int(n["midi"]) % 12
+            for dirn in (1, -1):
+                last_t = float(n["start"])
+                q = i + dirn
+                while 0 <= q < len(lead) and abs(float(lead[q]["start"]) - last_t) < 0.4:
+                    o = lead[q]
+                    if int(o["midi"]) % 12 == pc:
+                        if "_oct_from" not in o and int(o["midi"]) != int(n["midi"]):
+                            o["_oct_from"] = int(o["midi"])
+                            o["midi"] = int(o["midi"]) + sh
+                            moved_o += 1
+                        last_t = float(o["start"])
+                    q += dirn
         for n in lead:
             n.pop("_oct_from", None)
         for i in range(len(lead) - 2):
