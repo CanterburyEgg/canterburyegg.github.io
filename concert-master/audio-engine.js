@@ -5184,7 +5184,14 @@ function applyHeldClimbsFit(notes, lanes) {
     const run = prim.slice(a, b + 1);
     if (run.length < 4 || run.some((x) => x.fixedLane || x.localPin || x.ghost)) { a = b; continue; }
     if (run.every((x, k) => k === 0 || Math.sign(x.lane - run[k - 1].lane) === dir)) { a = b; continue; }
-    run.forEach((x, k) => (x.lane = dir > 0 ? k % 4 : 3 - (k % 4)));
+    // (exactly five, the last no longer than the rest: the walk-up of five steps back once at the start, F D F J K, so the
+    // top note lands on K -- user, Dec 14, Arabesque 5:23: "to my ear this should actually follow the FDFJK pattern for
+    // slower runs"; a long last note starts a new phrase on D instead: Ride Low Winds 1:22)
+    const dur = (x) => (x.endTime || x.time) - x.time;
+    const others = run.slice(0, -1).map(dur).sort((p, q) => p - q);
+    const longLast = run.length === 5 && dur(run[4]) >= 1.5 * others[others.length >> 1];
+    if (run.length === 5 && !longLast) run.forEach((x, k) => (x.lane = [1, 0, 1, 2, 3][k]));
+    else run.forEach((x, k) => (x.lane = dir > 0 ? k % 4 : 3 - (k % 4)));
     a = b;
   }
 }
@@ -5205,10 +5212,12 @@ function applyGhostLandingsTakeEdge(notes, lanes) {
     // (a landing comes later than the rip's own steps -- a ghost key that is the run's last quick note stays: Ride 1:13,
     // S D F J K J F D S)
     if (x.time - pv.time < 1.5 * Math.max(0.05, pv.time - prim[i - 2].time)) continue;
+    // (it steps back one key: K J, as the full chart and Upper Brass land at Ride 3:03 -- user, Dec 14: "I'm pretty sure
+    // we codified this should be J, not K. check the horn chart"; going down, D F)
     if (isL && pv.lane === 3 && x.midi > pv.midi && !(nx && nx.midi > x.midi && nx.time - x.time < 0.15)) {
-      x.lane = 3; x.ghost = null;
+      x.lane = 2; x.ghost = null;
     } else if (isS && pv.lane === 0 && x.midi < pv.midi && !(nx && nx.midi < x.midi && nx.time - x.time < 0.15)) {
-      x.lane = 0; x.ghost = null;
+      x.lane = 1; x.ghost = null;
     }
   }
 }
