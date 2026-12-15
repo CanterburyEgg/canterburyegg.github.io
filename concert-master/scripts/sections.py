@@ -205,10 +205,13 @@ def percussion_lead(lead_staves, band_staves, grid):
                 if os.environ.get("CM_FL_DEBUG"):
                     print("    [flourish]", round(float(fl[0]["start"]), 2), [int(n["midi"]) for n in fl],
                           [sorted({q for d in (-1, 0, 1) for q in band_count.get((round(float(n["start"]) * 20) + d, int(n["midi"]) % 12), set())}) for n in fl])
-                if sum(1 for n in fl if doubled_by_band(n)) >= len(fl) / 2:
-                    continue
                 t0, t1 = float(fl[0]["start"]), float(fl[-1]["end"])
                 under = [n for n in notes if t0 - 0.02 <= float(n["start"]) <= t1]
+                # (but a doubled flourish still plays where the drums have nothing at all -- the alternative is no notes:
+                # user, Dec 15, Sevens 2:17: "removing this flourish leaves the chart empty")
+                before = [n for n in under if float(n["start"]) < float(fl[-1]["start"]) - 0.02]  # (a hit on its landing doesn't count)
+                if before and sum(1 for n in fl if doubled_by_band(n)) >= len(fl) / 2:
+                    continue
                 if len(under) <= 2:
                     notes = [n for n in notes if n not in under] + fl
                     what = "drums + mallet flourish"

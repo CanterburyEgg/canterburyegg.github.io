@@ -278,8 +278,11 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
         # (no chord on the key of the line's note right before or right after, within an eighth -- user, Dec 15, Ride
         # 0:21: "chords where the next note or previous note repeats a chord note ... VERY difficult to follow"; "lgtm")
         eighth = 2 * sixteenth(st)
-        if ch is not None and ((mi > 0 and st - merged[mi - 1][0] <= eighth + 0.01 and m_lanes[mi - 1] == lane_of(ch)) or
-                               (mi + 1 < len(merged) and merged[mi + 1][0] - st <= eighth + 0.01 and m_lanes[mi + 1] == lane_of(ch))):
+        # (unless the chord is two keys on one hand -- J then J K plays, J then D J doesn't: user, Dec 15, Sevens 2:32)
+        same_hand = ch is not None and (lane < 2) == (lane_of(ch) < 2)
+        if ch is not None and not same_hand and (
+                (mi > 0 and st - merged[mi - 1][0] <= eighth + 0.01 and m_lanes[mi - 1] == lane_of(ch)) or
+                (mi + 1 < len(merged) and merged[mi + 1][0] - st <= eighth + 0.01 and m_lanes[mi + 1] == lane_of(ch))):
             CHORD_DROPS.append(round(st, 2))
             ch = None
         n = {"start": round(st, 4), "end": round(max(en, st + 0.05), 4), "midi": 60 + 3 * lane, "vel": 90,
