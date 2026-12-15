@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm372';
-import { StageRenderer } from './stage-renderer.js?v=cm372';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm372';
+} from './audio-engine.js?v=cm373';
+import { StageRenderer } from './stage-renderer.js?v=cm373';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm373';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };

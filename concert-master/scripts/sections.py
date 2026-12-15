@@ -1328,7 +1328,10 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                 q = st["name"]
                 sg = tuple(sorted({(round(float(n["start"]) * 20), int(n["midi"]) % 12) for n in info[q][j][0]
                                    if not n.get("is_grace")}))
-                if len(sg) >= 3 and sum(1 for k_ in sg if k_ in mine) < 0.5 * len(sg):
+                # (a moving line of its own -- four notes or more; a few long notes under the figure aren't one: Ride
+                # Low Winds 0:34.6, the tenor and baritone saxes' F-sharp figure stays; user, Dec 14: "why is the DFDF JF
+                # figure different?")
+                if len(sg) >= 4 and sum(1 for k_ in sg if k_ in mine) < 0.5 * len(sg):
                     groups.setdefault(sg, []).append(q)
             playing = [st["name"] for st in parts[x] if info[st["name"]][j][1] != "rest"]
             # (or most of Low Winds holds a note through the bar -- struck here or ringing on from the bar before: the
@@ -1344,7 +1347,11 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
                 return False
             hold_parts = [st["name"] for st in parts[x] if st["name"] != p and holding(st["name"])]
             sounding = [st["name"] for st in parts[x] if st["name"] in playing or holding(st["name"])]
-            if len(hold_parts) >= 3 and len(hold_parts) >= 0.5 * len(sounding):
+            # (only off a slow line -- three notes at most, none quicker than 0.3s: a rip or figure is worth playing,
+            # Ride Low Winds 3:03)
+            p_on = sorted(float(n["start"]) for n in info[p][j][0] if not n.get("is_grace"))
+            slow = len(p_on) <= 3 and all(b_ - a_ >= 0.3 for a_, b_ in zip(p_on, p_on[1:]))
+            if slow and len(hold_parts) >= 3 and len(hold_parts) >= 0.5 * len(sounding):
                 struck = [q for q in hold_parts if info[q][j][1] == "held"]
                 if struck:
                     prev = choice[x][j - 1][0] if j else None
