@@ -41,3 +41,6 @@ experiments/rpg/tools/anim_check/vendor_three/
 # Movie Ranker: TMDB key and response cache stay local
 scripts/movie-ranker/tmdb-creds.json
 scripts/movie-ranker/.cache/
+
+# Draft Zero script download cache
+scripts/draft_zero/.cache/
