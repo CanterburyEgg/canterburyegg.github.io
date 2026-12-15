@@ -679,6 +679,48 @@ def consolidate_and_harmonize_staves(raw_staves: list[dict]) -> tuple[list[dict]
     return cleaned_staves, drum_notes
 
 
+def _percussion_from_score(full_score_path, lead_staves):
+    """The Percussion chart's staves from a score whose drum parts name their instruments (a Flat.io export): drum hits
+    coded by instrument (percussion_build.code_for), toms spread by pitch, the timpani by pitch, the mallets as they are;
+    built by percussion_build.build with the song's percussion corrections. None if the score has no such drums."""
+    import meter_grid as _mg
+    import percussion_build as _pb
+    from parse_finale_pdf import FLAT_DRUM_HITS
+    raw = FLAT_DRUM_HITS.get(str(full_score_path.with_suffix(".flat.json"))) or []
+    if not raw:
+        return None
+    hits, timp, toms = [], [], []
+    for h in raw:
+        code = _pb.code_for(h["inst"], h["part"])
+        if code is None:
+            continue
+        if code == "TIMP":
+            timp.append({"start": h["start"], "end": h["end"], "midi": h["pos"] or 53, "_roll": h["roll"]})
+        elif code == "TOM":
+            toms.append(h)
+        else:
+            hits.append((h["start"], h["end"], code, h["roll"]))
+    # (toms by pitch: the low third F, the middle J, the top K)
+    tp = sorted({h["pos"] for h in toms if h["pos"] is not None})
+    for h in toms:
+        k = tp.index(h["pos"]) if h["pos"] in tp else 0
+        code = "T2" if k < len(tp) / 3 else "TL" if k < 2 * len(tp) / 3 else "T1"
+        hits.append((h["start"], h["end"], code, h["roll"]))
+    hits.sort(key=lambda h: h[0])
+    mallets = {}
+    for st in lead_staves:
+        if st.get("is_drum") or "timp" in st["name"].lower() or st["name"] == "Drums":
+            continue
+        mallets[st["name"]] = [dict(n, start=float(n["start"]), end=float(n["end"]), midi=int(n["midi"]),
+                                    **({"_roll": True} if n.get("trill") else {})) for n in st["notes"]]
+    grid = [(j + 1, float(g[0]), float(g[1]), int(g[2]), int(g[3])) for j, g in enumerate(_mg.grid())]
+    cf = Path(__file__).resolve().parent / f"{full_score_path.stem.lower()}.percussion_corrections.json"
+    corr = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
+    print(f"    -> percussion from the score's drum parts: {len(hits)} drum hits, {len(timp)} timpani, "
+          f"mallets {', '.join(mallets) or '-'}")
+    return _pb.build(hits, mallets, grid, corr=corr, late_hits=_pb.timpani_hits(timp))
+
+
 from types import SimpleNamespace as _SimpleNamespace  # noqa: E402
 
 from conductor import conduct as _conduct  # noqa: E402
@@ -1458,6 +1500,12 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
                 _pstaves = json.loads(_pp.read_text(encoding="utf-8"))["staves"] if _pp.exists() else lead_staves
                 if _pp.exists():
                     print(f"    -> percussion from {_pp.name}: {', '.join(st['name'] for st in _pstaves)}")
+                else:
+                    # (else the score's own drum parts, each hit keyed by its instrument, through the shared builder --
+                    # the rules worked out for Sevens; user, Dec 14: "bring those over obviously")
+                    _pb_staves = _percussion_from_score(full_score_path, lead_staves)
+                    if _pb_staves:
+                        _pstaves = _pb_staves
                 _from_parts, _rep = _sections.percussion_lead(
                     _pstaves, [st for st in sec_staves if _sections.section_of(st["name"]) != "percussion"], _grid)
                 _runs = []

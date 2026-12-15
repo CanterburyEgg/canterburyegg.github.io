@@ -490,6 +490,9 @@ def _extract_fitz_opus_pages(pdf_path: Path) -> list[tuple[list, list, list, lis
     return logical_pages
 
 
+FLAT_DRUM_HITS: dict[str, list[dict]] = {}  # (flat score path -> its drum hits, with instrument names)
+
+
 def _parse_flat_json_score(flat_json_path: Path) -> list[dict]:
     """
     Parses a Flat.io Adagio MusicXML-in-JSON score (.flat.json) into standard Cadenza staves.
@@ -499,6 +502,12 @@ def _parse_flat_json_score(flat_json_path: Path) -> list[dict]:
     raw = json.loads(flat_json_path.read_text(encoding="utf-8"))
     sp = raw["score-partwise"]
     parts_meta = {p["$id"]: p.get("part-name", "").strip() for p in sp["part-list"]["score-part"]}
+    _part_instruments = {}
+    for _p in sp["part-list"]["score-part"]:
+        _si = _p.get("score-instrument") or []
+        _si = _si if isinstance(_si, list) else [_si]
+        _part_instruments[_p["$id"]] = {x.get("$id"): x.get("instrument-name", "") for x in _si if isinstance(x, dict)}
+    FLAT_DRUM_HITS[str(flat_json_path)] = []
     parts = sp["part"]
     if not parts:
         return []
@@ -626,6 +635,17 @@ def _parse_flat_json_score(flat_json_path: Path) -> list[dict]:
 
                 if is_drum or "unpitched" in n:
                     midi_val = 53 if sname == "Timpani" else 45
+                    # (each drum hit with its instrument, for the Percussion chart's builder: percussion_build)
+                    _si = _part_instruments.get(pid, {})
+                    _u = n.get("unpitched") or {}
+                    _pos = (int(_u.get("display-octave", 4)) + 1) * 12 + step_to_pc.get(_u.get("display-step", "C"), 0) if _u else None
+                    _nt = n.get("notations", {})
+                    _nt = (_nt[0] if _nt else {}) if isinstance(_nt, list) else _nt
+                    _orn = _nt.get("ornaments", {}) if isinstance(_nt, dict) else {}
+                    FLAT_DRUM_HITS.setdefault(str(flat_json_path), []).append({
+                        "start": t0, "end": t1, "part": raw_pname,
+                        "inst": _si.get((n.get("instrument") or {}).get("$id"), ""), "pos": _pos,
+                        "roll": isinstance(_orn, dict) and ("tremolo" in _orn or "$adagio-buzz" in _orn)})
                 elif "pitch" in n:
                     pt = n["pitch"]
                     step = pt.get("step", "C")
