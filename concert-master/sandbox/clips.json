@@ -2,19 +2,37 @@
  {
   "song": "ride",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14b.cadenza.json",
-  "label": "Ride Low Winds 0:21-0:29: walk-up F A-flat F-sharp keeps D F J, then F; the F-sharp figures move down to the bass octave whole: D F D F J F, then D F D F K J (the same keys as everywhere else)",
-  "start": 20.8,
-  "end": 29.3,
-  "issue": "left: before \u00b7 right: now"
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.playthrough.cadenza.json",
+  "label": "Ride Low Winds 0:23-0:27: your F F F fix (the F-sharp figure in one octave, D F D F J F / D F D F K J)",
+  "start": 22.8,
+  "end": 27.5,
+  "issue": "left: your playthrough \u00b7 right: now"
  },
  {
   "song": "ride",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/ride.low-winds.dec14b.cadenza.json",
-  "label": "Ride Low Winds 2:07-2:11: the repeated D's move down together (all D2 on D), then the D3 on J",
-  "start": 128.0,
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.playthrough.cadenza.json",
+  "label": "Ride Low Winds 0:34-0:38: the same F-sharp figures. In your playthrough Low Winds held long notes here instead (a rule mistake); now it plays the figures. Which do you want?",
+  "start": 33.3,
+  "end": 38.6,
+  "issue": "left: your playthrough \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.playthrough.cadenza.json",
+  "label": "Ride Low Winds 2:07-2:11: the repeated D's in one octave",
+  "start": 127.5,
   "end": 131.0,
-  "issue": "left: before \u00b7 right: now"
+  "issue": "left: your playthrough \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/ride.low-winds.playthrough.cadenza.json",
+  "label": "Ride Low Winds 3:00-3:11: the euphonium rips. In your playthrough they were missing (held notes instead, a rule mistake); now they're back, S D F J K then J. Which do you want?",
+  "start": 179.5,
+  "end": 191.5,
+  "issue": "left: your playthrough \u00b7 right: now"
  }
 ]
