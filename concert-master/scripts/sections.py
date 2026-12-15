@@ -174,6 +174,7 @@ def percussion_lead(lead_staves, band_staves, grid):
         return out
 
     lead, report = [], []
+    bars_ = []
     prev_m = None
     for a, b in bounds:
         dr = in_bar(drums, a, b) or in_bar(timp, a, b)
@@ -191,6 +192,10 @@ def percussion_lead(lead_staves, band_staves, grid):
             prev_m = pick
         what = "drums" if dr else "rest"
         if not dr and ml:
+            notes, what = ml, "mallets (drums resting)"
+        elif len(dr) <= 1 and len(ml) >= 3 and len({int(n["midi"]) for n in ml}) >= 2:
+            # (a bar where the drums strike once at most and the mallets play a line: the mallets -- user, Dec 15,
+            # Ride 1:47, a lone ride bell under the bells' line: "what's this one F"; "LGTM")
             notes, what = ml, "mallets (drums resting)"
         elif ml and len(ml) >= 3 and len({int(n["midi"]) for n in ml}) >= 3 and sum(1 for n in ml if doubled(n)) < len(ml) / 3 and \
                 bisect.bisect_left(band_starts, b) - bisect.bisect_left(band_starts, a) >= 3:
@@ -216,6 +221,28 @@ def percussion_lead(lead_staves, band_staves, grid):
                     notes = [n for n in notes if n not in under] + fl
                     what = "drums + mallet flourish"
             notes.sort(key=lambda n: float(n["start"]))
+        bars_.append([dr, ml, notes, what])
+    # (the mallets' own tune holds its stretch: one or two drum bars between bars of it stay with the mallets, if they
+    # play there; a lone bar of it among drum bars goes back to the drums -- user, Dec 15, Ride 1:23: "it should be more
+    # consistent about when it does and doesn't fill"; "the drum hits in this section are pretty important")
+    TUNE = "mallets (their own tune)"
+    W = [r[3] for r in bars_]
+    i = 1
+    while i < len(bars_):
+        if W[i] != TUNE and W[i - 1] == TUNE:
+            j = i
+            while j < len(bars_) and W[j] != TUNE:
+                j += 1
+            if j < len(bars_) and j - i <= 2 and all(len(bars_[k][1]) >= 3 for k in range(i, j)):
+                for k in range(i, j):
+                    bars_[k][2], bars_[k][3] = list(bars_[k][1]), TUNE + ", holding its stretch"
+            i = j
+        i += 1
+    W = [r[3] for r in bars_]
+    for i in range(1, len(bars_) - 1):
+        if W[i] == TUNE and not W[i - 1].startswith(TUNE) and not W[i + 1].startswith(TUNE) and bars_[i][0]:
+            bars_[i][2], bars_[i][3] = list(bars_[i][0]), "drums (bells' lone bar)"
+    for dr, ml, notes, what in bars_:
         lead += notes
         report.append(what)
     return lead, report

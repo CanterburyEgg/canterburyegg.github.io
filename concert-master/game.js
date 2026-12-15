@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm379';
-import { StageRenderer } from './stage-renderer.js?v=cm379';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm379';
+} from './audio-engine.js?v=cm380';
+import { StageRenderer } from './stage-renderer.js?v=cm380';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm380';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -1537,7 +1537,9 @@ class ConcertMasterApp {
     for (let i = Math.max(0, this.scanCursor - 4); i < notes.length; i++) {
       const n = notes[i];
       if (n.lane < 0) continue;
-      if (n.time <= judgedTime) { lastEnd = Math.max(lastEnd, n.endTime || n.time); continue; }
+      // (a roll is a tap that lasts to its roll's end: no Rest marker over it -- user, Dec 15, Ride Percussion 2:47:
+      // "this shows REST over my roll")
+      if (n.time <= judgedTime) { lastEnd = Math.max(lastEnd, (n.roll && n.roll.end) || n.endTime || n.time); continue; }
       next = n.time;
       break;
     }

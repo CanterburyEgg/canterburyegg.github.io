@@ -710,7 +710,14 @@ def _percussion_from_score(full_score_path, lead_staves):
         k = tp.index(h["pos"]) if h["pos"] in tp else 0
         code = "T2" if k < len(tp) / 3 else "TL" if k < 2 * len(tp) / 3 else "T1"
         hits.append((h["start"], h["end"], code, h["roll"]))
-    hits.sort(key=lambda h: h[0])
+    # (hits on one drum at the same moment are one hit, the longest -- a roll marked in only one of the parts stays a roll:
+    # Ride 2:47, the four bass drums into m.143)
+    best = {}
+    for h in hits:
+        k = (round(h[0], 2), h[2])
+        if k not in best or (h[1] - h[0], h[3]) > (best[k][1] - best[k][0], best[k][3]):
+            best[k] = h
+    hits = sorted(best.values(), key=lambda h: h[0])
     mallets = {}
     for st in lead_staves:
         if st.get("is_drum") or "timp" in st["name"].lower() or st["name"] == "Drums":
