@@ -243,17 +243,48 @@ def percussion_lead(lead_staves, band_staves, grid):
             i = j
         i += 1
     W = [r[3] for r in bars_]
+    # (once the drums take back over for longer than the bells can hold -- three bars or more -- the bells' tune doesn't
+    # come straight back: a stretch of it starting within four bars of the last one stays with the drums, where they
+    # play a figure -- user, Dec 15, Ride 1:20: "once it becomes drums for a longer period, it should stay drums")
+    last_end, i = None, 0
+    while i < len(bars_):
+        if W[i].startswith(TUNE):
+            j = i
+            while j < len(bars_) and W[j].startswith(TUNE):
+                j += 1
+            if last_end is not None and 3 <= i - last_end <= 4 and all(len(bars_[k][0]) >= 3 for k in range(i, j)):
+                for k in range(i, j):
+                    bars_[k][2], bars_[k][3] = list(bars_[k][0]), "drums (they took over)"
+            else:
+                last_end = j
+            i = j
+        else:
+            i += 1
+    W = [r[3] for r in bars_]
     for i in range(1, len(bars_) - 1):
         if W[i] == TUNE and not W[i - 1].startswith(TUNE) and not W[i + 1].startswith(TUNE) and len(bars_[i][0]) >= 3:
             bars_[i][2], bars_[i][3] = list(bars_[i][0]), "drums (bells' lone bar)"
     # (in a mallet bar, a lone drum hit -- no other drum within 0.3s -- takes over its moment from the mallets: the drum
     # interjections are part of the line -- user, Dec 15, Ride 1:21: "Can we have the one-note interjects supercede the
     # bell part on just that note?")
+    line_starts = sorted(float(m["start"]) for r in bars_ for m in r[2])
     for r in bars_:
         dr, ml, notes, what = r
         if not what.startswith("mallets") or not dr:
             continue
         lone = [n for n in dr if not any(o is not n and abs(float(o["start"]) - float(n["start"])) < 0.3 for o in dr)]
+        # (but not a lone cymbal or ride bell tap inside a quick bells figure -- a line note other than the one it
+        # replaces within 0.12s, either side, this bar or the next: user, Dec 15, Ride 1:44, the ride bell's F
+        # jackhammering the bells' F: "This line looks awful now")
+        def crowds(n):
+            s = float(n["start"])
+            k = bisect.bisect_left(line_starts, s - 0.12)
+            return any(0.06 <= abs(x - s) < 0.12 for x in line_starts[k:k + 8])
+        lone = [n for n in lone if not (n.get("drum") in ("RC", "CC", "GG") and n.get("chord_drum") in (None, "RC", "CC", "GG")
+                                        and crowds(n))]
+        if os.environ.get("CM_FL_DEBUG"):
+            for n in lone:
+                print("    [interject]", round(float(n["start"]), 2), n.get("drum"), n.get("chord_drum"))
         if lone:
             keep = [n for n in notes if not any(abs(float(n["start"]) - float(d["start"])) < 0.06 for d in lone)]
             r[2] = sorted(keep + lone, key=lambda n: float(n["start"]))
