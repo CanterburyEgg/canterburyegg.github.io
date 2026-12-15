@@ -1,5 +1,51 @@
 [
  {
+  "song": "sevens",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
+  "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
+  "label": "Sevens Percussion (locked) 2:18.7 and 2:22.1: the xylophone flourishes go (each doubled by the band: 12 parts, then clarinet 3, flute 2 and oboe); the drums play instead",
+  "start": 137.5,
+  "end": 144.0,
+  "issue": "left: locked \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "ride",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15.cadenza.json",
+  "label": "Ride Percussion 0:02: the doubled xylophone climb is gone (flourish rule)",
+  "start": 1.5,
+  "end": 4.0,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15.cadenza.json",
+  "label": "Ride Percussion 0:06: the climb is gone; the snare roll and drums play (flourish rule)",
+  "start": 5.5,
+  "end": 7.6,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15.cadenza.json",
+  "label": "Ride Percussion 1:43: the doubled flourish is gone",
+  "start": 102.8,
+  "end": 105.2,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "ride",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15.cadenza.json",
+  "label": "Ride Percussion 2:11: the doubled flourish is gone",
+  "start": 130.3,
+  "end": 132.5,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
   "song": "ride",
   "part": "percussion",
   "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15.cadenza.json",

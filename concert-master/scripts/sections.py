@@ -8,6 +8,7 @@ Sections (user, Dec 8: "Upper Winds, Upper Brass, Low Winds, Percussion, Strings
 celesta with Percussion, organ left out). A song only offers the sections its score has parts for.
 """
 import bisect
+import os
 import re
 
 SECTIONS = {
@@ -145,6 +146,20 @@ def percussion_lead(lead_staves, band_staves, grid):
         k = round(float(n["start"]) * 20)
         return any((k + d, int(n["midi"]) % 12) in band_keys for d in (-1, 0, 1))
 
+    band_count = {}
+    for st in band_staves:
+        for n in st["notes"]:
+            kk = (round(float(n["start"]) * 20), int(n["midi"]) % 12)
+            band_count.setdefault(kk, set()).add(st["name"])
+
+    def doubled_by_band(n):
+        # (two or more band parts on it: one part alongside the mallets isn't the band's rip -- Sevens 2:22.1)
+        k = round(float(n["start"]) * 20)
+        who = set()
+        for d in (-1, 0, 1):
+            who |= band_count.get((k + d, int(n["midi"]) % 12), set())
+        return len(who) >= 2
+
     def flourishes(ns):
         out, i = [], 0
         while i < len(ns):
@@ -184,6 +199,14 @@ def percussion_lead(lead_staves, band_staves, grid):
         else:
             notes = list(dr)
             for fl in flourishes(ml):
+                # (only a flourish of the mallets' own: most of its notes not doubled by the band -- a band-wide rip
+                # with the mallets on it isn't a mallet lick; user, Dec 15: "are these mallet flourishes doubling an
+                # existing part?", "let's do that flourish rule")
+                if os.environ.get("CM_FL_DEBUG"):
+                    print("    [flourish]", round(float(fl[0]["start"]), 2), [int(n["midi"]) for n in fl],
+                          [sorted({q for d in (-1, 0, 1) for q in band_count.get((round(float(n["start"]) * 20) + d, int(n["midi"]) % 12), set())}) for n in fl])
+                if sum(1 for n in fl if doubled_by_band(n)) >= len(fl) / 2:
+                    continue
                 t0, t1 = float(fl[0]["start"]), float(fl[-1]["end"])
                 under = [n for n in notes if t0 - 0.02 <= float(n["start"]) <= t1]
                 if len(under) <= 2:
