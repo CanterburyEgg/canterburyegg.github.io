@@ -16,7 +16,8 @@ def _snap(ns, win):
     mo = ns.get("melody_out")
     if not isinstance(mo, list) or win is None:
         return None
-    return " ".join(f"{float(r[0]):.2f}:{r[2]}" for r in mo if win[0] <= float(r[0]) <= win[1])
+    return " ".join(f"{float(r[0]):.2f}:{r[2]}" + (f"-{float(r[1]):.2f}" if os.environ.get("CM_TIMING_TRACE_ENDS") else "")
+                    for r in mo if win[0] <= float(r[0]) <= win[1])
 
 
 def run_all(ns: dict) -> None:

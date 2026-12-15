@@ -11,6 +11,12 @@ import os
 from pathlib import Path
 
 
+def _is_drum(r):
+    # (a Percussion chart's drum note: its pitch is only a stand-in for its key -- 60 / 63 / 66 / 69 with a key hint)
+    return os.environ.get("CM_SECTION") == "percussion" and len(r) > 6 and 20 <= int(r[6] or 0) < 30 and \
+        int(r[2]) in (60, 63, 66, 69)
+
+
 def _place(mo, warped, tm_pairs, full):
     """Puts the section's notes on the full chart's clock (tm_pairs: (score, audio)) and its note times (full)."""
     if tm_pairs and isinstance(warped, list) and len(warped) == len(mo):
@@ -56,6 +62,10 @@ def _place(mo, warped, tm_pairs, full):
         if not near:
             continue
         match = [f for f in near if int(f[2]) % 12 == int(r[2]) % 12]
+        # (a drum hit on the band's long held note rings with it, whatever key it's on -- a drum note's pitch is only a
+        # stand-in for its key: user, Dec 15, Ride Percussion 3:15, the hit lost its hold when the crash moved to K)
+        if not match and _is_drum(r):
+            match = [f for f in near if abs(float(f[0]) - t) < 0.05 and float(f[1]) - float(f[0]) >= 1.0]
         if match:
             f = min(match, key=lambda f: abs(float(f[0]) - t))
             to = float(f[0])
