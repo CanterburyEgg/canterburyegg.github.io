@@ -4,417 +4,1574 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Draft Zero</title>
+    <meta name="description" content="A daily screenplay guessing game. Identify the movie or TV show from its opening page.">
     <link rel="icon" type="image/x-icon" href="/img/favicon.png">
+    <script>(function(){try{if(localStorage.getItem('dz-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
     <style>
-        :root {
-            --bg-color: #f4f4f4;
-            --paper-color: #ffffff;
-            --text-color: #2d2d2d;
-            --hidden-color: #2a2a2a; 
-            --red-alert: #b33939;
-        }
+    @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
-        body {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    /* --- DESIGN TOKENS (shared with Hollywood Connections and People, Places, Things) --- */
+    :root {
+        color-scheme: light;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-script: 'Courier Prime', 'Courier New', Courier, monospace;
 
-        header {
-            width: 100%;
-            background: #e8e8e8;
-            padding: 15px 0;
-            position: fixed;
-            top: 0;
-            z-index: 100;
-            border-bottom: 2px solid #ddd;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
+        --bg-canvas: #f5f3ee;
+        --bg-canvas-accent: rgba(24, 24, 27, 0.035);
+        --bg-surface: #ffffff;
+        --bg-elevated: #ffffff;
+        --bg-subtle: #efede7;
+        --bg-slot: #faf9f6;
+        --bg-hover: #e7e4dc;
+        --bg-paper: #fcfbf7;
+        --paper-border: #e5e1d6;
 
-        .header-top {
-            width: 90%;
-            max-width: 1100px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        --border-subtle: #e2dfd6;
+        --border-default: #d2cec3;
+        --border-strong: #18181b;
+        --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+        --shadow-card: 0 10px 30px -10px rgba(24, 24, 27, 0.08), 0 2px 6px rgba(24, 24, 27, 0.04);
+        --shadow-dropdown: 0 14px 32px -6px rgba(24, 24, 27, 0.16), 0 4px 10px rgba(24, 24, 27, 0.07);
 
-        .controls {
-            display: flex; gap: 10px; align-items: center;
-            width: 95%; max-width: 1100px; position: relative;
-        }
+        --text-primary: #18181b;
+        --text-secondary: #5c5c66;
+        --text-muted: #8c8c96;
 
-        #calendar-btn { cursor: pointer; width: 32px; height: 32px; }
-        .input-wrapper { flex: 1; position: relative; }
+        --accent: #18181b;
+        --accent-hover: #2d2d33;
+        --accent-fg: #ffffff;
+        --accent-soft: rgba(24, 24, 27, 0.07);
 
-        input {
-            width: 100%; padding: 10px; border: 1px solid #ccc;
-            border-radius: 4px; font-family: 'Courier New', monospace;
-            font-size: 14px; box-sizing: border-box;
-        }
+        --redact-bar: #18181b;
 
-        #autocomplete-results {
-            position: absolute; top: 42px; left: 0; right: 0;
-            background: white; border: 1px solid #ccc; border-radius: 4px;
-            max-height: 250px; overflow-y: auto; display: none;
-            z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+        --err-fg: #dc2626; --err-bg: #fef2f2; --err-border: #fecaca;
+        --win-bg: #bfe2b0; --win-fg: #1f4a17; --win-border: #9bd087;
+        --loss-bg: #f3c9c4; --loss-fg: #6b1d16; --loss-border: #e5a9a2;
+        --tv-bg: #e7e4dc; --tv-fg: #3f3f46;
 
-        .autocomplete-item { padding: 10px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 13px; }
-        .autocomplete-item:hover { background: #f0f0f0; }
+        --radius-md: 12px;
+        --radius-lg: 18px;
+    }
 
-        button {
-            padding: 10px 15px; cursor: pointer; font-family: 'Courier New', monospace;
-            font-weight: bold; border: 1px solid #aaa; background: #fff; white-space: nowrap;
-        }
+    [data-theme="dark"] {
+        color-scheme: dark;
+        --bg-canvas: #111317;
+        --bg-canvas-accent: rgba(255, 255, 255, 0.03);
+        --bg-surface: #191c22;
+        --bg-elevated: #20242c;
+        --bg-subtle: #232730;
+        --bg-slot: #1d2027;
+        --bg-hover: #2c313c;
+        --bg-paper: #15181e;
+        --paper-border: #2a2f3a;
 
-        button:hover { background: #f0f0f0; }
-        .btn-giveup { color: var(--red-alert); font-size: 11px; border-color: #fcc; }
+        --border-subtle: #2b303b;
+        --border-default: #383e4c;
+        --border-strong: #f2efe9;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-card: 0 16px 38px -10px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+        --shadow-dropdown: 0 18px 38px -6px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.45);
 
-        #score-display { font-weight: bold; font-size: 1.3rem; min-width: 150px; text-align: right; }
+        --text-primary: #f3f1ec;
+        --text-secondary: #a0a5b5;
+        --text-muted: #6b7182;
 
-        #victory-title {
-            display: none; text-align: center; font-size: 2rem; color: var(--red-alert);
-            margin-bottom: 50px; border: 3px solid var(--red-alert); padding: 10px;
-            transform: rotate(-2deg); width: fit-content; align-self: center;
-        }
+        --accent: #f3f1ec;
+        --accent-hover: #dcd8cf;
+        --accent-fg: #111317;
+        --accent-soft: rgba(243, 241, 236, 0.11);
 
-        #main-content {
-            margin-top: 180px; margin-bottom: 50px; width: 90%; max-width: 850px;
-            background: var(--paper-color); padding: 60px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            min-height: 100vh; line-height: 1.7; font-size: 1.15rem; white-space: pre-wrap;
-            display: flex; flex-direction: column;
-        }
+        --redact-bar: #d8d5ce;
 
-        /* Anti-Cheat Styling */
-        .hidden { 
-            background-color: var(--hidden-color); 
-            color: var(--hidden-color); 
-            border-radius: 1px; 
-            user-select: none; /* Prevents selection */
-            content-visibility: hidden; /* Makes it invisible to browser Find (Ctrl+F) */
-        }
-        
-        .revealed { 
-            background-color: transparent; 
-            color: inherit; 
-            content-visibility: visible;
-        }
+        --err-fg: #f87171; --err-bg: rgba(239, 68, 68, 0.13); --err-border: rgba(248, 113, 113, 0.32);
+        --win-bg: #2f5130; --win-fg: #cdeec0; --win-border: #3f6d41;
+        --loss-bg: #5a2a27; --loss-fg: #f7d4cf; --loss-border: #7a3b37;
+        --tv-bg: #2c313c; --tv-fg: #c7cbd6;
+    }
 
-        .modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); }
-        .modal-content { background-color: white; margin: 5% auto; padding: 40px 20px; width: 80%; max-width: 600px; border-radius: 8px; position: relative; }
-        #close-archive { position: absolute; top: 10px; left: 10px; cursor: pointer; background: none; border: none; font-size: 24px; color: #888; }
-        #game-list-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-height: 500px; overflow-y: auto; padding: 10px; }
-        .game-link { padding: 15px; background: #f8f8f8; border: 1px solid #eee; text-align: center; text-decoration: none; color: #333; border-radius: 4px; }
-        
-        #toast {
-            visibility: hidden; min-width: 300px; background-color: #333; color: #fff;
-            text-align: center; border-radius: 0 0 8px 8px; padding: 16px; position: fixed;
-            z-index: 300; left: 50%; top: 0; transform: translateX(-50%); font-size: 14px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
+    *, *::before, *::after { box-sizing: border-box; }
 
-        #toast.show { visibility: visible; animation: slideDown 0.4s forwards, slideUp 0.4s 2.6s forwards; }
-        @keyframes slideDown { from { top: -100px; } to { top: 0; } }
-        @keyframes slideUp { from { top: 0; } to { top: -100px; } }
+    /* Theme switches snap instantly: no transitions while swapping */
+    html.theme-snap,
+    html.theme-snap *,
+    html.theme-snap *::before,
+    html.theme-snap *::after {
+        transition: none !important;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: var(--text-primary);
+        background-color: var(--bg-canvas);
+        background-image: radial-gradient(ellipse 80% 50% at 50% -10%, var(--bg-canvas-accent), transparent);
+        margin: 0;
+        min-height: 100vh;
+        padding: 20px;
+        display: flex;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    .app {
+        width: 860px;
+        max-width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: relative;
+    }
+
+    .surface {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+    }
+
+    .hidden { display: none !important; }
+
+    /* --- HEADER --- */
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+    }
+    header h1 { grid-column: 2; text-align: center; }
+    h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+    .puzzle-number { color: var(--text-muted); font-weight: 700; margin-left: 6px; }
+    .header-actions { grid-column: 3; justify-self: end; display: flex; gap: 6px; }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        padding: 0;
+        border-radius: 10px;
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .icon-btn:hover { background: var(--bg-hover); border-color: var(--border-default); }
+    .icon-btn:active { transform: translateY(1px); }
+    .icon-btn svg { width: 17px; height: 17px; }
+
+    /* --- GAME CARD --- */
+    .game {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* --- RESULT BANNER (shown after round ends) --- */
+    .result-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-slot);
+        animation: pop 0.22s ease;
+    }
+    .result-banner.won {
+        background: var(--win-bg);
+        color: var(--win-fg);
+        border-color: var(--win-border);
+    }
+    .result-banner.lost {
+        background: var(--loss-bg);
+        color: var(--loss-fg);
+        border-color: var(--loss-border);
+    }
+    .result-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+    .result-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.85;
+    }
+    .result-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .result-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+    }
+    .result-year {
+        font-weight: 600;
+        opacity: 0.8;
+    }
+    .result-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .result-squares {
+        font-size: 16px;
+        letter-spacing: 2px;
+        margin-top: 2px;
+    }
+
+    .tv-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--tv-bg);
+        color: var(--tv-fg);
+        flex-shrink: 0;
+    }
+    .result-banner .tv-tag {
+        background: rgba(0, 0, 0, 0.14);
+        color: inherit;
+    }
+
+    /* --- VIEW TABS (1-6, like Framed) --- */
+    .view-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .view-tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .view-tab {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-slot);
+        color: var(--text-primary);
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .view-tab:hover:not(:disabled) {
+        background: var(--bg-hover);
+        border-color: var(--border-default);
+    }
+    .view-tab:active:not(:disabled) { transform: translateY(1px); }
+    .view-tab.active {
+        background: var(--accent);
+        color: var(--accent-fg);
+        border-color: var(--accent);
+    }
+    .view-tab:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+    .view-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--text-muted);
+    }
+
+    /* --- SCREENPLAY PAPER CARD --- */
+    .script-paper {
+        background: var(--bg-paper);
+        border: 1px solid var(--paper-border);
+        border-radius: var(--radius-md);
+        padding: 36px 48px;
+        min-height: 220px;
+        max-height: 540px;
+        overflow-y: auto;
+        font-family: var(--font-script);
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--text-primary);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    [data-theme="dark"] .script-paper {
+        box-shadow: none;
+    }
+    .script-paper.compact {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .script-block { margin-bottom: 16px; }
+    .script-block:last-child { margin-bottom: 0; }
+
+    .script-heading {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-top: 22px;
+        margin-bottom: 12px;
+    }
+    .script-heading:first-child { margin-top: 0; }
+
+    .script-action {
+        white-space: pre-wrap;
+    }
+
+    .script-dialogue {
+        max-width: 44ch;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .script-speaker {
+        text-align: center;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 2px;
+    }
+    .script-parenthetical {
+        text-align: center;
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 2px;
+    }
+    .script-speech {
+        text-align: left;
+        white-space: pre-wrap;
+    }
+
+    .redacted {
+        display: inline-block;
+        width: 5.5ch;
+        height: 1.05em;
+        background: var(--redact-bar);
+        border-radius: 2px;
+        vertical-align: -0.16em;
+        margin: 0 1px;
+        user-select: none;
+    }
+
+    /* --- GUESSING CONTROLS --- */
+    .guess-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .autocomplete-wrap {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+    }
+    #guess-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 18px;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        border-radius: 999px;
+        border: 1px solid var(--border-default);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #guess-input::placeholder { color: var(--text-muted); }
+    #guess-input:focus {
+        border-color: var(--text-primary);
+        box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    #guess-input.shake {
+        animation: shake 0.35s;
+        border-color: var(--err-fg);
+    }
+
+    #autocomplete-list {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-dropdown);
+        max-height: 290px;
+        overflow-y: auto;
+        z-index: 500;
+        padding: 4px;
+    }
+    .ac-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--text-primary);
+    }
+    .ac-item:hover,
+    .ac-item.active {
+        background: var(--bg-hover);
+    }
+    .ac-title {
+        font-weight: 600;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .ac-year {
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-left: 5px;
+    }
+
+    .btn {
+        font-family: var(--font-display);
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        height: 44px;
+        padding: 0 20px;
+        border-radius: 999px;
+        border: 1px solid var(--border-default);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--bg-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+        background: var(--accent);
+        color: var(--accent-fg);
+        border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { height: 36px; padding: 0 15px; font-size: 13px; }
+    .result-banner .btn {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        border-color: transparent;
+    }
+    .result-banner .btn:hover { background: var(--bg-hover); }
+    .result-banner .btn-primary {
+        background: var(--accent);
+        color: var(--accent-fg);
+    }
+    .result-banner .btn-primary:hover { background: var(--accent-hover); }
+
+    /* --- GUESS CHIPS --- */
+    .guess-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .guess-chips:empty { display: none; }
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+    }
+    .chip.wrong {
+        background: var(--err-bg);
+        border-color: var(--err-border);
+        color: var(--err-fg);
+    }
+    .chip.correct {
+        background: var(--win-bg);
+        border-color: var(--win-border);
+        color: var(--win-fg);
+    }
+    .chip-num {
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 800;
+        opacity: 0.7;
+    }
+
+    /* --- TOAST --- */
+    #toast {
+        position: fixed;
+        top: 14%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent);
+        color: var(--accent-fg);
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        box-shadow: var(--shadow-dropdown);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2000;
+    }
+    #toast.show { animation: toastLife 2.2s ease forwards; }
+    @keyframes toastLife {
+        0%   { opacity: 0; transform: translate(-50%, 10px); }
+        10%  { opacity: 1; transform: translate(-50%, 0); }
+        82%  { opacity: 1; transform: translate(-50%, 0); }
+        100% { opacity: 0; transform: translate(-50%, -14px); }
+    }
+
+    /* --- ARCHIVE MODAL --- */
+    #archive-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 19, 23, 0.45);
+        backdrop-filter: blur(4px);
+        z-index: 1500;
+        padding: 20px;
+        overflow-y: auto;
+    }
+    #archive-overlay.open { display: block; }
+    .archive-panel {
+        width: 540px;
+        max-width: 100%;
+        margin: 8vh auto 0;
+        padding: 20px 22px 22px;
+        animation: pop 0.2s ease;
+    }
+    .archive-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+    }
+    .archive-head h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    #archive-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 8px;
+        max-height: 60vh;
+        overflow-y: auto;
+        padding-right: 2px;
+    }
+    .archive-day {
+        padding: 8px 6px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-slot);
+        color: var(--text-primary);
+        font-family: var(--font-display);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .archive-day:hover { background: var(--bg-hover); border-color: var(--border-default); }
+    .archive-day.won { background: var(--win-bg); color: var(--win-fg); border-color: var(--win-border); }
+    .archive-day.lost { background: var(--loss-bg); color: var(--loss-fg); border-color: var(--loss-border); }
+    .archive-day.current {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+    }
+    .archive-day-num { font-size: 14px; font-weight: 800; line-height: 1.1; }
+    .archive-day-date { font-size: 11px; font-weight: 600; opacity: 0.72; font-family: var(--font-sans); }
+
+    .load-error {
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        background: var(--err-bg);
+        border: 1px solid var(--err-border);
+        color: var(--err-fg);
+        font-size: 14px;
+        text-align: center;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    @keyframes pop {
+        from { transform: scale(0.96); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+        body { padding: 12px; }
+        .game { padding: 14px; }
+        h1 { font-size: 19px; }
+        .script-paper { padding: 22px 18px; font-size: 14px; }
+        .guess-row { flex-wrap: wrap; }
+        .autocomplete-wrap { flex: 1 1 100%; }
+        .guess-row .btn { flex: 1; }
+    }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-top">
-            <img src="img/calendar.png" id="calendar-btn" onclick="openModal()" alt="Archive">
-            <h1 id="game-title">Draft Zero #--</h1>
-            <div id="score-display">Score: 100.0</div>
-        </div>
-        
-        <div class="controls">
-            <div class="input-wrapper">
-                <input type="text" id="word-input" placeholder="Enter word..." autocomplete="off">
-            </div>
-            <button onclick="submitWord()">SUBMIT WORD</button>
-            <button id="hint-btn" onclick="getHint()">HINT</button>
-            <div class="input-wrapper">
-                <input type="text" id="guess-input" placeholder="Guess Title..." autocomplete="off">
-                <div id="autocomplete-results"></div>
-            </div>
-            <button onclick="submitGuess()">GUESS TITLE</button>
-            <button class="btn-giveup" onclick="giveUp()">GIVE UP</button>
+<div class="app">
+    <header class="surface">
+        <h1 id="puzzle-title">Draft Zero</h1>
+        <div class="header-actions">
+            <button id="calendar-btn" class="icon-btn" onclick="toggleArchive()" aria-label="Archive" title="Archive">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </button>
+            <button id="btn-theme" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
         </div>
     </header>
 
-    <div id="main-content">
-        <div id="victory-title"></div>
-        <div id="script-display">Loading...</div>
-    </div>
-
-    <div id="toast"></div>
-
-    <div id="calendar-modal" class="modal">
-        <div class="modal-content">
-            <button id="close-archive" onclick="closeModal()">✕</button>
-            <h3 style="text-align: center;">Script Archive</h3>
-            <div id="game-list-container"></div>
+    <main class="game surface" id="game-surface">
+        <div id="result-banner" class="result-banner hidden">
+            <div class="result-info">
+                <span class="result-kicker" id="result-kicker"></span>
+                <div class="result-title-row">
+                    <span class="result-title" id="result-title"></span>
+                    <span class="tv-tag hidden" id="result-tv-tag">TV</span>
+                </div>
+                <div class="result-squares" id="result-squares"></div>
+            </div>
+            <div class="result-actions">
+                <a id="source-link" class="btn btn-sm hidden" target="_blank" rel="noopener noreferrer">Read Script</a>
+                <button id="share-btn" class="btn btn-sm btn-primary" onclick="copyShare()">Share</button>
+            </div>
         </div>
+
+        <div class="view-bar">
+            <div class="view-tabs" id="view-tabs" role="tablist" aria-label="Script views"></div>
+            <div class="view-label" id="view-label"></div>
+        </div>
+
+        <div id="script-paper" class="script-paper" aria-live="polite"></div>
+
+        <div class="guess-row" id="guess-row">
+            <div class="autocomplete-wrap">
+                <input id="guess-input" type="text" autocomplete="off" spellcheck="false" placeholder="Guess the movie or TV show..." aria-label="Guess the movie or TV show" aria-autocomplete="list" aria-controls="autocomplete-list">
+                <div id="autocomplete-list" class="hidden" role="listbox"></div>
+            </div>
+            <button id="guess-btn" class="btn btn-primary" onclick="submitGuess()">Guess</button>
+            <button id="skip-btn" class="btn" onclick="skipTurn()">Skip</button>
+        </div>
+
+        <div class="guess-chips" id="guess-chips"></div>
+    </main>
+</div>
+
+<div id="archive-overlay" onclick="if (event.target === this) toggleArchive()">
+    <div class="archive-panel surface" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+        <div class="archive-head">
+            <h2 id="archive-title">Archive</h2>
+            <button class="icon-btn" onclick="toggleArchive()" aria-label="Close archive">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div id="archive-list"></div>
     </div>
+</div>
 
-    <script>
-        let gameState = {
-            scripts: [], commonWords: new Set(), titles: [],
-            currentScript: null, gameNumber: 0,
-            revealedWords: new Set(), wrongGuesses: new Set(),
-            score: 100.0, isGameOver: false, toastTimer: null
-        };
+<div id="toast" role="status" aria-live="polite"></div>
 
-        const EPOCH = new Date('2026-01-01');
+<script>
+    // Puzzle #1 is Dec 1, 2026; days roll over at midnight Pacific.
+    const START_DATE_PT = { y: 2026, m: 12, d: 1 };
+    const STORAGE_KEY = 'dz-state-v1';
+    const MAX_VIEWS = 6;
 
-        async function init() {
-            try {
-                const [scriptsRes, commonRes, csvRes] = await Promise.all([
-                    fetch('jsons/redacted_scripts.json'),
-                    fetch('lists/common_words.txt'),
-                    fetch('lists/redactle_source_list.csv')
-                ]);
-                gameState.scripts = await scriptsRes.json();
-                const commonText = await commonRes.text();
-                commonText.split(/\r?\n/).forEach(w => { if(w.trim()) gameState.commonWords.add(w.trim().toLowerCase()); });
-                const csvText = await csvRes.text();
-                gameState.titles = parseCSV(csvText);
-                calculateCurrentGame();
-                loadGame();
-                setupEventListeners();
-            } catch (e) {
-                console.error(e);
-                document.getElementById('script-display').innerText = "Load Failure.";
-            }
-        }
+    const VIEW_LABELS = [
+        'View 1 of 6 · First Line',
+        'View 2 of 6 · Two Lines',
+        'View 3 of 6 · First Paragraph',
+        'View 4 of 6 · Two Paragraphs',
+        'View 5 of 6 · Full Page',
+        'View 6 of 6 · Unredacted'
+    ];
 
-        function getStem(word) {
-            word = word.toLowerCase();
-            if (word.endsWith('ies') && word.length > 5) return word.slice(0, -3) + 'y';
-            if (word.endsWith('ing') && word.length > 5) return word.slice(0, -3);
-            if (word.endsWith('ed') && word.length > 4) return word.slice(0, -2);
-            if (word.endsWith('es') && word.length > 4) return word.slice(0, -2);
-            if (word.endsWith('s') && word.length > 3 && !word.endsWith('ss')) return word.slice(0, -1);
-            return word;
-        }
+    const ABBR = new Set([
+        'mr', 'mrs', 'ms', 'dr', 'st', 'jr', 'sr', 'sgt', 'lt', 'capt', 'col',
+        'gen', 'prof', 'rev', 'vs', 'etc', 'no', 'fig', 'vol', 'inc', 'ltd',
+        'co', 'u.s', 'l.a', 'a.m', 'p.m', 'v.o', 'o.s', 'o.c', 'int', 'ext'
+    ]);
 
-        function showToast(message) {
-            const x = document.getElementById("toast");
-            if (gameState.toastTimer) { clearTimeout(gameState.toastTimer); x.classList.remove("show"); void x.offsetWidth; }
-            x.innerText = message;
-            x.classList.add("show");
-            gameState.toastTimer = setTimeout(() => { x.classList.remove("show"); }, 3000);
-        }
+    let pagesByKey = new Map();
+    let schedule = [];
+    let catalog = [];
+    let savedStates = {};
 
-        function setupEventListeners() {
-            const wordIn = document.getElementById('word-input');
-            const guessIn = document.getElementById('guess-input');
-            const resultsDiv = document.getElementById('autocomplete-results');
+    let currentDayIdx = 0;
+    let currentPuzzle = null;
+    let currentState = null; // { attempts: [{type:'guess'|'skip', title?, year?, tmdb_id?, media_type?, correct?}], status: 'playing'|'won'|'lost' }
+    let activeView = 0; // 0-indexed (0..5)
 
-            wordIn.addEventListener('keypress', (e) => { if (e.key === 'Enter') submitWord(); });
-            guessIn.addEventListener('input', (e) => {
-                const val = e.target.value.toLowerCase();
-                resultsDiv.innerHTML = '';
-                if (val.length < 2) { resultsDiv.style.display = 'none'; return; }
-                const matches = gameState.titles.filter(t => t.toLowerCase().includes(val)).slice(0, 10);
-                if (matches.length > 0) {
-                    matches.forEach(m => {
-                        const div = document.createElement('div');
-                        div.className = 'autocomplete-item'; div.innerText = m;
-                        div.onclick = () => { guessIn.value = m; resultsDiv.style.display = 'none'; };
-                        resultsDiv.appendChild(div);
-                    });
-                    resultsDiv.style.display = 'block';
-                } else { resultsDiv.style.display = 'none'; }
-            });
-            guessIn.addEventListener('keypress', (e) => { if (e.key === 'Enter') { resultsDiv.style.display = 'none'; submitGuess(); } });
-            document.addEventListener('click', (e) => { if (e.target !== guessIn) resultsDiv.style.display = 'none'; });
-        }
+    let dropdownMatches = [];
+    let highlightIdx = -1;
+    let selectedCandidate = null;
+    let toastTimer = null;
 
-        function parseCSV(text) {
-            const lines = text.split(/\r?\n/);
-            const titles = [];
-            for (let i = 0; i < lines.length; i++) {
-                let line = lines[i].trim();
-                if (!line) continue;
-                let title = line.startsWith('"') ? line.substring(1, line.indexOf('",')) : line.split(',')[0];
-                if (title) titles.push(title.replace(/^"|"$/g, '').trim());
-            }
-            return [...new Set(titles)].sort();
-        }
+    function todayIdx() {
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(new Date());
+        const p = {};
+        for (const x of parts) p[x.type] = parseInt(x.value, 10);
+        const today = Date.UTC(p.year, p.month - 1, p.day);
+        const start = Date.UTC(START_DATE_PT.y, START_DATE_PT.m - 1, START_DATE_PT.d);
+        return Math.max(0, Math.floor((today - start) / 86400000));
+    }
 
-        function calculateCurrentGame() {
-            const now = new Date();
-            const diffDays = Math.floor(Math.abs(now - EPOCH) / (1000 * 60 * 60 * 24));
-            const urlParams = new URLSearchParams(window.location.search);
-            const gParam = urlParams.get('g');
-            gameState.gameNumber = gParam ? parseInt(gParam) : diffDays + 1;
-            document.getElementById('game-title').innerText = `Draft Zero #${gameState.gameNumber}`;
-        }
+    function formatDayDate(idx) {
+        const dt = new Date(Date.UTC(START_DATE_PT.y, START_DATE_PT.m - 1, START_DATE_PT.d + idx));
+        return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    }
 
-        function loadGame() {
-            const index = (gameState.gameNumber * 13) % gameState.scripts.length;
-            gameState.currentScript = gameState.scripts[index];
-            renderScript();
-        }
+    function normalizeTitle(str) {
+        return String(str || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[-–—]/g, ' ')
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .replace(/^the\s+/, '');
+    }
 
-        function renderScript() {
-            const container = document.getElementById('script-display');
-            const tokens = gameState.currentScript.snippet.split(/(\s+)/);
-            container.innerHTML = '';
-            
-            if (gameState.isGameOver) {
-                const vTitle = document.getElementById('victory-title');
-                vTitle.innerText = gameState.currentScript.title.toUpperCase();
-                vTitle.style.display = 'block';
-            }
-
-            tokens.forEach(token => {
-                if (/\s+/.test(token)) {
-                    container.appendChild(document.createTextNode(token));
+    function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            if (inQuotes) {
+                if (ch === '"') {
+                    if (text[i + 1] === '"') {
+                        field += '"';
+                        i++;
+                    } else {
+                        inQuotes = false;
+                    }
                 } else {
-                    const subTokens = token.split(/(-)/);
-                    subTokens.forEach(sub => {
-                        if (sub === '-') {
-                            container.appendChild(document.createTextNode(sub));
-                        } else {
-                            const clean = sub.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\_`~()]/g,"");
-                            const stem = getStem(clean);
-                            const isJustPunctuation = !/[a-z0-9]/i.test(sub);
-
-                            const span = document.createElement('span');
-                            
-                            const isRevealed = isJustPunctuation || 
-                                             gameState.commonWords.has(clean) || 
-                                             gameState.revealedWords.has(clean) || 
-                                             gameState.revealedWords.has(stem) ||
-                                             gameState.isGameOver;
-
-                            if (isRevealed) {
-                                span.innerText = sub;
-                                span.className = 'revealed';
-                            } else {
-                                // ANTI-CHEAT: Replace text with blocks of the same length
-                                // This makes Ctrl+F impossible because the word isn't in the DOM
-                                span.innerText = "█".repeat(sub.length);
-                                span.className = 'hidden';
-                            }
-                            container.appendChild(span);
-                        }
-                    });
+                    field += ch;
                 }
-            });
-        }
-
-        function updateScore(points) {
-            if (gameState.isGameOver) return;
-            gameState.score += points;
-            if (gameState.score < 1) gameState.score = 1;
-            document.getElementById('score-display').innerText = `Score: ${gameState.score.toFixed(1)}`;
-        }
-
-        function submitWord() {
-            if (gameState.isGameOver) return;
-            const input = document.getElementById('word-input');
-            const word = input.value.trim().toLowerCase();
-            if (!word) return;
-
-            const cleanInput = word.replace(/[.,\/#!$%\^&\*;:{}=\_`~()]/g,"");
-            const stemInput = getStem(cleanInput);
-
-            if (gameState.revealedWords.has(cleanInput) || gameState.revealedWords.has(stemInput)) {
-                showToast("Already revealed."); input.value = ''; return;
-            }
-            if (gameState.wrongGuesses.has(cleanInput)) {
-                showToast("Already guessed."); input.value = ''; return;
-            }
-
-            // Logic to find matches in snippet (including hyphenated parts)
-            const rawWords = gameState.currentScript.snippet.toLowerCase().split(/[\s,.;:!?()"-]+/).filter(w => w !== "");
-            
-            let foundCount = 0;
-            rawWords.forEach(w => {
-                if (w === cleanInput || getStem(w) === stemInput || getStem(w) === cleanInput || getStem(cleanInput) === w) {
-                    foundCount++;
+            } else {
+                if (ch === '"') {
+                    inQuotes = true;
+                } else if (ch === ',') {
+                    row.push(field);
+                    field = '';
+                } else if (ch === '\n' || ch === '\r') {
+                    if (ch === '\r' && text[i + 1] === '\n') i++;
+                    row.push(field);
+                    if (row.length > 1 || row[0] !== '') rows.push(row);
+                    row = [];
+                    field = '';
+                } else {
+                    field += ch;
                 }
+            }
+        }
+        if (field !== '' || row.length > 0) {
+            row.push(field);
+            rows.push(row);
+        }
+        if (!rows.length) return [];
+        const headers = rows[0].map(h => h.trim());
+        const out = [];
+        for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            if (r.length < headers.length) continue;
+            const obj = {};
+            for (let j = 0; j < headers.length; j++) obj[headers[j]] = (r[j] || '').trim();
+            out.push({
+                title: obj.title,
+                year: obj.year,
+                media_type: obj.media_type,
+                tmdb_id: parseInt(obj.tmdb_id, 10),
+                norm: normalizeTitle(obj.title),
+                lower: obj.title.toLowerCase(),
+                rank: i
             });
+        }
+        return out;
+    }
 
-            if (foundCount > 0) {
-                showToast(`Hit! Found ${foundCount} instance(s).`);
-                gameState.revealedWords.add(cleanInput);
-                gameState.revealedWords.add(stemInput);
-                renderScript();
-            } else {
-                showToast(`Miss. "${word}" not found.`);
-                gameState.wrongGuesses.add(cleanInput);
-                updateScore(-0.5);
+    function loadSavedStates() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            savedStates = raw ? JSON.parse(raw) : {};
+        } catch (e) {
+            savedStates = {};
+        }
+    }
+
+    function persistState() {
+        savedStates['day-' + currentDayIdx] = currentState;
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStates));
+        } catch (e) {}
+    }
+
+    function splitSentences(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) return [];
+        const out = [];
+        let start = 0;
+        const re = /([.!?]+["'\u201d\u2019)\]]*)(?:\s+|$)/g;
+        let m;
+        while ((m = re.exec(trimmed)) !== null) {
+            const punct = m[1];
+            const end = m.index + m[0].length;
+            const before = trimmed.slice(start, m.index);
+            if (!before.trim()) continue;
+            const wordMatch = before.match(/[A-Za-z.]+$/);
+            const lw = wordMatch ? wordMatch[0].toLowerCase().replace(/\.+$/, '') : '';
+            if (punct === '.' && (ABBR.has(lw) || (lw.length === 1 && /[a-z]/.test(lw)))) {
+                continue;
             }
-            input.value = '';
+            if (punct.startsWith('...') && end < trimmed.length && /[a-z]/.test(trimmed[end])) {
+                continue;
+            }
+            const seg = trimmed.slice(start, m.index + punct.length).trim();
+            if (seg) out.push(seg);
+            start = end;
+        }
+        const rem = trimmed.slice(start).trim();
+        if (rem) out.push(rem);
+        return out;
+    }
+
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function buildRedactRegex(redactList) {
+        if (!redactList || !redactList.length) return null;
+        const cleaned = [...new Set(redactList.map(s => String(s || '').trim()).filter(Boolean))];
+        if (!cleaned.length) return null;
+        cleaned.sort((a, b) => b.length - a.length);
+        const body = cleaned.map(escapeRegex).join('|');
+        return new RegExp(`(?<![A-Za-z0-9_])(?:${body})(?=(?:['\u2019]s)?(?![A-Za-z0-9_]))`, 'gi');
+    }
+
+    function appendFormattedText(container, text, redactRe) {
+        const str = String(text || '');
+        if (!redactRe) {
+            container.appendChild(document.createTextNode(str));
+            return;
+        }
+        redactRe.lastIndex = 0;
+        let lastIdx = 0;
+        let m;
+        while ((m = redactRe.exec(str)) !== null) {
+            if (m.index > lastIdx) {
+                container.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+            }
+            const bar = document.createElement('span');
+            bar.className = 'redacted';
+            bar.setAttribute('aria-label', 'redacted');
+            container.appendChild(bar);
+            lastIdx = m.index + m[0].length;
+            if (m[0].length === 0) redactRe.lastIndex++;
+        }
+        if (lastIdx < str.length) {
+            container.appendChild(document.createTextNode(str.slice(lastIdx)));
+        }
+    }
+
+    function cloneBlockWithText(block, text) {
+        const copy = { type: block.type, text };
+        if (block.speaker) copy.speaker = block.speaker;
+        if (block.parenthetical) copy.parenthetical = block.parenthetical;
+        return copy;
+    }
+
+    function getBlocksForView(puzzle, viewIdx) {
+        const all = puzzle.blocks || [];
+        if (viewIdx >= 4) return all;
+
+        const nh = all.filter(b => b.type !== 'heading');
+        if (!nh.length) return all;
+
+        const s0 = splitSentences(nh[0].text);
+        if (viewIdx === 0) {
+            return [cloneBlockWithText(nh[0], s0[0] || nh[0].text)];
         }
 
-        function getHint() {
-            const rawWords = gameState.currentScript.snippet.toLowerCase().split(/[\s,.;:!?()"-]+/).filter(w => w !== "");
-            const freqMap = {};
-            rawWords.forEach(w => {
-                if (gameState.commonWords.has(w)) return;
-                freqMap[w] = (freqMap[w] || 0) + 1;
+        if (viewIdx === 1) {
+            if (s0.length >= 2) {
+                return [cloneBlockWithText(nh[0], s0.slice(0, 2).join(' '))];
+            }
+            const res = [cloneBlockWithText(nh[0], nh[0].text)];
+            if (nh[1]) {
+                const s1 = splitSentences(nh[1].text);
+                res.push(cloneBlockWithText(nh[1], s1[0] || nh[1].text));
+            }
+            return res;
+        }
+
+        if (viewIdx === 2) {
+            if (s0.length >= 2) {
+                return [nh[0]];
+            }
+            // First block only had 1 sentence (already shown in view 2 with 1st sentence of block 2),
+            // so expand into block 2 rather than shrinking.
+            const res = [nh[0]];
+            if (nh[1]) {
+                const s1 = splitSentences(nh[1].text);
+                res.push(cloneBlockWithText(nh[1], s1.length >= 2 ? s1.slice(0, 2).join(' ') : nh[1].text));
+            }
+            return res;
+        }
+
+        // viewIdx === 3: first two non-heading blocks (or include a third if view 3 already showed all of blocks 1-2)
+        const base = nh.slice(0, 2);
+        if (s0.length <= 1 && nh[1] && splitSentences(nh[1].text).length <= 2 && nh[2]) {
+            base.push(nh[2]);
+        }
+        return base;
+    }
+
+    function renderScript() {
+        const paper = document.getElementById('script-paper');
+        paper.innerHTML = '';
+        paper.classList.toggle('compact', activeView < 3);
+
+        const blocks = getBlocksForView(currentPuzzle, activeView);
+        const redactRe = activeView < 5 ? buildRedactRegex(currentPuzzle.redact) : null;
+
+        for (const block of blocks) {
+            const el = document.createElement('div');
+            el.className = 'script-block';
+
+            if (block.type === 'heading') {
+                el.classList.add('script-heading');
+                appendFormattedText(el, block.text, redactRe);
+            } else if (block.type === 'dialogue') {
+                el.classList.add('script-dialogue');
+                if (block.speaker) {
+                    const sp = document.createElement('div');
+                    sp.className = 'script-speaker';
+                    appendFormattedText(sp, block.speaker, redactRe);
+                    el.appendChild(sp);
+                }
+                if (block.parenthetical) {
+                    const par = document.createElement('div');
+                    par.className = 'script-parenthetical';
+                    appendFormattedText(par, block.parenthetical, redactRe);
+                    el.appendChild(par);
+                }
+                const speech = document.createElement('div');
+                speech.className = 'script-speech';
+                appendFormattedText(speech, block.text, redactRe);
+                el.appendChild(speech);
+            } else {
+                el.classList.add('script-action');
+                appendFormattedText(el, block.text, redactRe);
+            }
+
+            paper.appendChild(el);
+        }
+        paper.scrollTop = 0;
+    }
+
+    function maxUnlockedView() {
+        if (currentState.status !== 'playing') return MAX_VIEWS - 1;
+        return Math.min(MAX_VIEWS - 1, currentState.attempts.length);
+    }
+
+    function renderTabs() {
+        const tabsEl = document.getElementById('view-tabs');
+        const unlocked = maxUnlockedView();
+        tabsEl.innerHTML = '';
+        for (let i = 0; i < MAX_VIEWS; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'view-tab' + (i === activeView ? ' active' : '');
+            btn.type = 'button';
+            btn.textContent = String(i + 1);
+            btn.disabled = i > unlocked;
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(i === activeView));
+            btn.title = VIEW_LABELS[i];
+            btn.onclick = () => {
+                if (i <= maxUnlockedView()) {
+                    activeView = i;
+                    renderTabs();
+                    renderScript();
+                }
+            };
+            tabsEl.appendChild(btn);
+        }
+        document.getElementById('view-label').textContent = VIEW_LABELS[activeView];
+    }
+
+    function renderChips() {
+        const chipsEl = document.getElementById('guess-chips');
+        chipsEl.innerHTML = '';
+        currentState.attempts.forEach((a, idx) => {
+            const chip = document.createElement('span');
+            chip.className = 'chip' + (a.type === 'guess' ? (a.correct ? ' correct' : ' wrong') : '');
+            const num = document.createElement('span');
+            num.className = 'chip-num';
+            num.textContent = '#' + (idx + 1);
+            chip.appendChild(num);
+
+            const label = document.createElement('span');
+            if (a.type === 'skip') {
+                label.textContent = 'Skipped';
+            } else {
+                label.textContent = a.year ? `${a.title} (${a.year})` : a.title;
+            }
+            chip.appendChild(label);
+            chipsEl.appendChild(chip);
+        });
+    }
+
+    function buildSquares() {
+        const squares = [];
+        for (let i = 0; i < MAX_VIEWS; i++) {
+            const a = currentState.attempts[i];
+            if (!a) squares.push('⬜');
+            else if (a.type === 'skip') squares.push('⬛');
+            else if (a.correct) squares.push('🟩');
+            else squares.push('🟥');
+        }
+        return squares.join('');
+    }
+
+    function buildShareText() {
+        const dayNum = currentDayIdx + 1;
+        const score = currentState.status === 'won' ? `${currentState.attempts.length}/${MAX_VIEWS}` : `X/${MAX_VIEWS}`;
+        return `Draft Zero #${dayNum} · ${score}\n${buildSquares()}`;
+    }
+
+    function renderControlsAndResult() {
+        const banner = document.getElementById('result-banner');
+        const guessRow = document.getElementById('guess-row');
+        const skipBtn = document.getElementById('skip-btn');
+
+        if (currentState.status === 'playing') {
+            banner.classList.add('hidden');
+            banner.classList.remove('won', 'lost');
+            guessRow.classList.remove('hidden');
+            skipBtn.textContent = currentState.attempts.length === MAX_VIEWS - 1 ? 'Give Up' : 'Skip';
+        } else {
+            guessRow.classList.add('hidden');
+            closeDropdown();
+            banner.classList.remove('hidden', 'won', 'lost');
+            banner.classList.add(currentState.status);
+
+            const isWon = currentState.status === 'won';
+            const tries = currentState.attempts.length;
+            document.getElementById('result-kicker').textContent = isWon
+                ? `Solved in ${tries} of ${MAX_VIEWS}`
+                : 'Better luck tomorrow';
+
+            const titleEl = document.getElementById('result-title');
+            titleEl.innerHTML = '';
+            titleEl.appendChild(document.createTextNode(currentPuzzle.title));
+            if (currentPuzzle.year) {
+                const yr = document.createElement('span');
+                yr.className = 'result-year';
+                yr.textContent = ` (${currentPuzzle.year})`;
+                titleEl.appendChild(yr);
+            }
+
+            const tvTag = document.getElementById('result-tv-tag');
+            tvTag.classList.toggle('hidden', currentPuzzle.media_type !== 'tv');
+
+            document.getElementById('result-squares').textContent = buildSquares();
+
+            const srcLink = document.getElementById('source-link');
+            if (currentPuzzle.source) {
+                srcLink.href = currentPuzzle.source;
+                srcLink.classList.remove('hidden');
+            } else {
+                srcLink.classList.add('hidden');
+            }
+        }
+    }
+
+    function renderAll() {
+        renderControlsAndResult();
+        renderTabs();
+        renderScript();
+        renderChips();
+    }
+
+    function loadByDay(idx) {
+        if (!schedule.length) return;
+        const maxIdx = Math.min(todayIdx(), schedule.length - 1);
+        currentDayIdx = Math.max(0, Math.min(idx, maxIdx));
+        const entry = schedule[currentDayIdx];
+        const key = `${entry.tmdb_id}:${entry.media_type}`;
+        currentPuzzle = pagesByKey.get(key);
+
+        if (!currentPuzzle) {
+            document.getElementById('script-paper').innerHTML = '<div class="load-error">Puzzle data missing for this day.</div>';
+            return;
+        }
+
+        const existing = savedStates['day-' + currentDayIdx];
+        if (existing && Array.isArray(existing.attempts)) {
+            currentState = existing;
+        } else {
+            currentState = { attempts: [], status: 'playing' };
+        }
+
+        activeView = maxUnlockedView();
+
+        const titleEl = document.getElementById('puzzle-title');
+        titleEl.innerHTML = `Draft Zero <span class="puzzle-number">#${currentDayIdx + 1}</span>`;
+
+        const input = document.getElementById('guess-input');
+        input.value = '';
+        selectedCandidate = null;
+        closeDropdown();
+
+        renderAll();
+        renderArchiveList(maxIdx);
+    }
+
+    /* --- AUTOCOMPLETE --- */
+    function searchCatalog(query) {
+        const raw = query.trim().toLowerCase();
+        const norm = normalizeTitle(query);
+        if (!raw) return [];
+
+        const scored = [];
+        for (const item of catalog) {
+            let tier = 99;
+            if (item.lower === raw || (norm && item.norm === norm)) {
+                tier = 0;
+            } else if (item.lower.startsWith(raw) || (norm && item.norm.startsWith(norm))) {
+                tier = 1;
+            } else if (
+                item.lower.includes(' ' + raw) ||
+                (norm && item.norm.includes(' ' + norm))
+            ) {
+                tier = 2;
+            } else if (item.lower.includes(raw) || (norm && item.norm.includes(norm))) {
+                tier = 3;
+            } else {
+                continue;
+            }
+            scored.push({ item, tier });
+        }
+
+        scored.sort((a, b) => a.tier - b.tier || a.item.rank - b.item.rank);
+        return scored.slice(0, 10).map(s => s.item);
+    }
+
+    function renderDropdown() {
+        const listEl = document.getElementById('autocomplete-list');
+        if (!dropdownMatches.length) {
+            listEl.classList.add('hidden');
+            listEl.innerHTML = '';
+            return;
+        }
+        listEl.innerHTML = '';
+        dropdownMatches.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'ac-item' + (idx === highlightIdx ? ' active' : '');
+            row.setAttribute('role', 'option');
+            row.setAttribute('aria-selected', String(idx === highlightIdx));
+
+            const left = document.createElement('span');
+            left.className = 'ac-title';
+            left.textContent = item.title;
+            if (item.year) {
+                const yr = document.createElement('span');
+                yr.className = 'ac-year';
+                yr.textContent = `(${item.year})`;
+                left.appendChild(yr);
+            }
+            row.appendChild(left);
+
+            if (item.media_type === 'tv') {
+                const tag = document.createElement('span');
+                tag.className = 'tv-tag';
+                tag.textContent = 'TV';
+                row.appendChild(tag);
+            }
+
+            row.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                selectCandidate(item);
             });
-            const unrevealed = Object.keys(freqMap).filter(w => !gameState.revealedWords.has(w) && !gameState.revealedWords.has(getStem(w)));
-            if (unrevealed.length === 0) { showToast("No hints left!"); return; }
+            listEl.appendChild(row);
+        });
+        listEl.classList.remove('hidden');
+    }
 
-            unrevealed.sort((a, b) => (freqMap[a] !== freqMap[b]) ? freqMap[a] - freqMap[b] : b.length - a.length);
-            const hintWord = unrevealed[0];
-            gameState.revealedWords.add(hintWord);
-            gameState.revealedWords.add(getStem(hintWord));
-            updateScore(-2.5);
-            renderScript();
-            showToast(`Hint: Revealed "${hintWord}"`);
+    function closeDropdown() {
+        dropdownMatches = [];
+        highlightIdx = -1;
+        const listEl = document.getElementById('autocomplete-list');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+    }
+
+    function selectCandidate(item) {
+        selectedCandidate = item;
+        const input = document.getElementById('guess-input');
+        input.value = item.year ? `${item.title} (${item.year})` : item.title;
+        closeDropdown();
+        input.focus();
+    }
+
+    function isMatchForAnswer(candidate, rawText) {
+        if (candidate) {
+            if (
+                candidate.tmdb_id === Number(currentPuzzle.tmdb_id) &&
+                candidate.media_type === currentPuzzle.media_type
+            ) {
+                return true;
+            }
+        }
+        const normTyped = normalizeTitle(rawText);
+        if (!normTyped) return false;
+        const normAnswer = normalizeTitle(currentPuzzle.answer || currentPuzzle.title);
+        const normTitle = normalizeTitle(currentPuzzle.title);
+        return normTyped === normAnswer || normTyped === normTitle;
+    }
+
+    function shakeInput() {
+        const input = document.getElementById('guess-input');
+        input.classList.remove('shake');
+        void input.offsetWidth;
+        input.classList.add('shake');
+    }
+
+    function submitGuess(forcedCandidate) {
+        if (currentState.status !== 'playing') return;
+        const input = document.getElementById('guess-input');
+        const raw = input.value.trim();
+
+        let candidate = forcedCandidate || selectedCandidate;
+        if (!candidate && dropdownMatches.length && highlightIdx >= 0 && dropdownMatches[highlightIdx]) {
+            candidate = dropdownMatches[highlightIdx];
+        }
+        if (!raw && !candidate) {
+            shakeInput();
+            return;
         }
 
-        function submitGuess() {
-            if (gameState.isGameOver) return;
-            const input = document.getElementById('guess-input');
-            const val = input.value.trim().toLowerCase();
-            if (!val) return;
-            if (val === gameState.currentScript.title.toLowerCase()) {
-                gameState.isGameOver = true; showToast("SCENE! Correct."); renderScript();
+        // If the user typed an exact title from the catalog without clicking, resolve it
+        if (!candidate && raw) {
+            const normRaw = normalizeTitle(raw);
+            candidate = catalog.find(c => c.lower === raw.toLowerCase() || (normRaw && c.norm === normRaw)) || null;
+        }
+
+        const guessTitle = candidate ? candidate.title : raw;
+        const guessYear = candidate ? candidate.year : '';
+        const guessNorm = normalizeTitle(guessTitle);
+
+        // Prevent duplicate guesses
+        const alreadyGuessed = currentState.attempts.some(a =>
+            a.type === 'guess' && (
+                (candidate && a.tmdb_id === candidate.tmdb_id && a.media_type === candidate.media_type) ||
+                (!candidate && normalizeTitle(a.title) === guessNorm)
+            )
+        );
+        if (alreadyGuessed) {
+            showToast('Already guessed');
+            shakeInput();
+            return;
+        }
+
+        const correct = isMatchForAnswer(candidate, candidate ? candidate.title : raw);
+        currentState.attempts.push({
+            type: 'guess',
+            title: guessTitle,
+            year: guessYear,
+            tmdb_id: candidate ? candidate.tmdb_id : null,
+            media_type: candidate ? candidate.media_type : null,
+            correct
+        });
+
+        input.value = '';
+        selectedCandidate = null;
+        closeDropdown();
+
+        if (correct) {
+            currentState.status = 'won';
+            activeView = MAX_VIEWS - 1;
+        } else if (currentState.attempts.length >= MAX_VIEWS) {
+            currentState.status = 'lost';
+            activeView = MAX_VIEWS - 1;
+        } else {
+            activeView = currentState.attempts.length;
+        }
+
+        persistState();
+        renderAll();
+        renderArchiveList(Math.min(todayIdx(), schedule.length - 1));
+    }
+
+    function skipTurn() {
+        if (currentState.status !== 'playing') return;
+        currentState.attempts.push({ type: 'skip' });
+
+        const input = document.getElementById('guess-input');
+        input.value = '';
+        selectedCandidate = null;
+        closeDropdown();
+
+        if (currentState.attempts.length >= MAX_VIEWS) {
+            currentState.status = 'lost';
+            activeView = MAX_VIEWS - 1;
+        } else {
+            activeView = currentState.attempts.length;
+        }
+
+        persistState();
+        renderAll();
+        renderArchiveList(Math.min(todayIdx(), schedule.length - 1));
+    }
+
+    function copyShare() {
+        const text = buildShareText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+                () => showToast('Copied to clipboard'),
+                () => fallbackCopy(text)
+            );
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('Copied to clipboard');
+        } catch (e) {
+            showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('show');
+        void el.offsetWidth;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    /* --- ARCHIVE --- */
+    function toggleArchive() {
+        const over = document.getElementById('archive-overlay');
+        over.classList.toggle('open');
+    }
+
+    function renderArchiveList(maxIdx) {
+        const list = document.getElementById('archive-list');
+        list.innerHTML = '';
+        // Newest first
+        for (let i = maxIdx; i >= 0; i--) {
+            const btn = document.createElement('button');
+            const st = savedStates['day-' + i];
+            let cls = 'archive-day';
+            if (st && st.status === 'won') cls += ' won';
+            else if (st && st.status === 'lost') cls += ' lost';
+            if (i === currentDayIdx) cls += ' current';
+            btn.className = cls;
+            btn.type = 'button';
+
+            const num = document.createElement('span');
+            num.className = 'archive-day-num';
+            num.textContent = '#' + (i + 1);
+            btn.appendChild(num);
+
+            const dt = document.createElement('span');
+            dt.className = 'archive-day-date';
+            dt.textContent = formatDayDate(i);
+            btn.appendChild(dt);
+
+            btn.onclick = () => {
+                loadByDay(i);
+                toggleArchive();
+            };
+            list.appendChild(btn);
+        }
+    }
+
+    /* --- THEME (snap, never fade) --- */
+    const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+
+    function toggleTheme() {
+        const root = document.documentElement;
+        const dark = root.getAttribute('data-theme') !== 'dark';
+        root.classList.add('theme-snap');
+        if (dark) root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        void root.offsetHeight;
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-snap')));
+        try { localStorage.setItem('dz-theme', dark ? 'dark' : 'light'); } catch (e) {}
+        updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.getElementById('btn-theme').innerHTML = dark ? ICON_SUN : ICON_MOON;
+    }
+
+    /* --- INPUT EVENTS --- */
+    const guessInput = document.getElementById('guess-input');
+    guessInput.addEventListener('input', () => {
+        selectedCandidate = null;
+        const q = guessInput.value;
+        dropdownMatches = searchCatalog(q);
+        highlightIdx = dropdownMatches.length ? 0 : -1;
+        renderDropdown();
+    });
+
+    guessInput.addEventListener('keydown', (e) => {
+        const listOpen = dropdownMatches.length > 0 && !document.getElementById('autocomplete-list').classList.contains('hidden');
+        if (e.key === 'ArrowDown') {
+            if (listOpen) {
+                e.preventDefault();
+                highlightIdx = (highlightIdx + 1) % dropdownMatches.length;
+                renderDropdown();
+            }
+        } else if (e.key === 'ArrowUp') {
+            if (listOpen) {
+                e.preventDefault();
+                highlightIdx = (highlightIdx - 1 + dropdownMatches.length) % dropdownMatches.length;
+                renderDropdown();
+            }
+        } else if (e.key === 'Escape') {
+            if (listOpen) {
+                e.preventDefault();
+                closeDropdown();
+            }
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (listOpen && highlightIdx >= 0 && dropdownMatches[highlightIdx]) {
+                submitGuess(dropdownMatches[highlightIdx]);
             } else {
-                updateScore(-2.5); showToast("Incorrect Title.");
+                submitGuess();
             }
-            input.value = '';
         }
+    });
 
-        function giveUp() {
-            if (gameState.isGameOver) return;
-            gameState.isGameOver = true;
-            gameState.score = 0;
-            document.getElementById('score-display').innerText = `Score: 0.0`;
-            renderScript();
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.autocomplete-wrap')) {
+            closeDropdown();
         }
+    });
 
-        function openModal() {
-            const container = document.getElementById('game-list-container');
-            container.innerHTML = '';
-            const diffDays = Math.floor(Math.abs(new Date() - EPOCH) / (1000 * 60 * 60 * 24)) + 1;
-            for (let i = 1; i <= diffDays; i++) {
-                const a = document.createElement('a');
-                a.className = 'game-link'; a.href = `?g=${i}`; a.innerText = `#${i}`;
-                container.appendChild(a);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const over = document.getElementById('archive-overlay');
+            if (over.classList.contains('open')) toggleArchive();
+        }
+    });
+
+    /* --- INIT --- */
+    async function init() {
+        updateThemeIcon();
+        loadSavedStates();
+        try {
+            const [pagesRes, schedRes, csvRes] = await Promise.all([
+                fetch('jsons/draft_zero_pages.json'),
+                fetch('jsons/draft_zero_schedule.json'),
+                fetch('lists/redactle_source_list.csv')
+            ]);
+            if (!pagesRes.ok) throw new Error('Failed to load pages: ' + pagesRes.status);
+            if (!schedRes.ok) throw new Error('Failed to load schedule: ' + schedRes.status);
+            if (!csvRes.ok) throw new Error('Failed to load title list: ' + csvRes.status);
+
+            const [pages, sched, csvText] = await Promise.all([
+                pagesRes.json(),
+                schedRes.json(),
+                csvRes.text()
+            ]);
+
+            pagesByKey.clear();
+            for (const p of pages) {
+                const key = `${p.tmdb_id}:${p.media_type}`;
+                if (!pagesByKey.has(key)) pagesByKey.set(key, p);
             }
-            document.getElementById('calendar-modal').style.display = 'block';
-        }
+            schedule = sched;
+            catalog = parseCSV(csvText);
 
-        function closeModal() { document.getElementById('calendar-modal').style.display = 'none'; }
-        window.onclick = (e) => { if (e.target == document.getElementById('calendar-modal')) closeModal(); }
-        window.onload = init;
-    </script>
+            const startIdx = Math.min(todayIdx(), schedule.length - 1);
+            loadByDay(startIdx);
+        } catch (e) {
+            console.error('Draft Zero load failure:', e);
+            document.getElementById('script-paper').innerHTML =
+                '<div class="load-error">Could not load today\'s puzzle. Check the console for details.</div>';
+        }
+    }
+
+    init();
+</script>
 </body>
 </html>
