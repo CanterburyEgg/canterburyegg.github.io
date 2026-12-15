@@ -62,9 +62,11 @@ def _place(mo, warped, tm_pairs, full):
         if not near:
             continue
         match = [f for f in near if int(f[2]) % 12 == int(r[2]) % 12]
-        # (a drum hit on the band's long held note rings with it, whatever key it's on -- a drum note's pitch is only a
-        # stand-in for its key: user, Dec 15, Ride Percussion 3:15, the hit lost its hold when the crash moved to K)
-        if not match and _is_drum(r):
+        # (a drum note's pitch is only a stand-in for its key, so it never matches a band note by pitch -- that gave
+        # crashes holds by accident; user, Dec 15: "if so we should fix that". Instead a drum hit on the band's long held
+        # note rings with it, whatever key it's on -- Ride Percussion 3:15, the hit lost its hold when the crash moved
+        # to K)
+        if _is_drum(r):
             match = [f for f in near if abs(float(f[0]) - t) < 0.05 and float(f[1]) - float(f[0]) >= 1.0]
         if match:
             f = min(match, key=lambda f: abs(float(f[0]) - t))
