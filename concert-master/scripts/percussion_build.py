@@ -85,6 +85,10 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
     def bar_no(t):
         return next((m[0] for m in grid if m[1] - 0.02 <= t < m[2] - 0.02), None)
 
+    def sixteenth(t):
+        m_ = G.get(bar_no(t))
+        return (m_[2] - m_[1]) / (m_[3] * 16 / m_[4]) if m_ else 0.125
+
     # Mallet rolls: a roll on two notes at once is a roll on two keys (roll key 9 = the engine picks the other hand);
     # a one-note roll, or any roll under ROLL_MIN, is a hold. A note tied into a roll on the same pitch is struck once.
     mallets = {k: [dict(n) for n in v] for k, v in mallets.items()}
@@ -246,7 +250,10 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
     i = 0
     while i < len(rows):
         j = i
+        # (faster than the bar's own sixteenths too: plain sixteenths at a fast tempo aren't a roll -- user, Dec 15,
+        # Ride 0:06 / 0:14, the floor tom's and timpani's sixteenths lumped into one roll; "lgtm")
         while (j + 1 < len(rows) and rows[j + 1][2] == rows[i][2] and rows[j + 1][0] - rows[j][0] < ROLL_GAP
+               and rows[j + 1][0] - rows[j][0] < 0.85 * sixteenth(rows[j][0])
                and not is_roll[j] and not is_roll[j + 1]):
             j += 1
         if j - i >= 2:
@@ -266,7 +273,15 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
     n_rolls = 0
     notes_prev = []
     CHORD_DROPS = []
-    for (st, en, code, ch, lane), roll in zip(merged, merged_roll):
+    m_lanes = [r[4] for r in merged]
+    for mi, ((st, en, code, ch, lane), roll) in enumerate(zip(merged, merged_roll)):
+        # (no chord on the key of the line's note right before or right after, within an eighth -- user, Dec 15, Ride
+        # 0:21: "chords where the next note or previous note repeats a chord note ... VERY difficult to follow"; "lgtm")
+        eighth = 2 * sixteenth(st)
+        if ch is not None and ((mi > 0 and st - merged[mi - 1][0] <= eighth + 0.01 and m_lanes[mi - 1] == lane_of(ch)) or
+                               (mi + 1 < len(merged) and merged[mi + 1][0] - st <= eighth + 0.01 and m_lanes[mi + 1] == lane_of(ch))):
+            CHORD_DROPS.append(round(st, 2))
+            ch = None
         n = {"start": round(st, 4), "end": round(max(en, st + 0.05), 4), "midi": 60 + 3 * lane, "vel": 90,
              "trill": False, "local_hint": lane, "drum": code}
         if ch is not None and lane_of(ch) != lane and not any(0 < st - p_[0] <= SIXTEENTH and p_[1] == lane_of(ch) for p_ in notes_prev[-3:]):
