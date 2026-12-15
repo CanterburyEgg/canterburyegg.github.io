@@ -690,6 +690,10 @@ def _percussion_from_score(full_score_path, lead_staves):
     if not raw:
         return None
     hits, timp, toms = [], [], []
+    # (a drum hit is a tap, whatever its written length -- only a written roll lasts: a quarter-note bass drum read at
+    # its full length counted as a roll and swallowed the snare between -- user, Dec 15, Ride's start: "I hear the snare
+    # in the up-beats")
+    raw = [dict(h, end=h["end"] if h["roll"] else h["start"] + 0.1) for h in raw]
     for h in raw:
         code = _pb.code_for(h["inst"], h["part"])
         if code is None:
