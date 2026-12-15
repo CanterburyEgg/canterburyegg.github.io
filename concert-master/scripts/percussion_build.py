@@ -146,6 +146,7 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
             bars.setdefault(j, []).append(h)
 
     TIMP_BARS, TUTTI, TUTTI_BARS = [], [], []
+    FILL_CAND = []
     line_hits = []  # (start, end, code, chord_code or None)
     prev_lead = None
     for j in sorted(bars):
@@ -209,21 +210,11 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
                     notes_j.append((h[0], h[1], h[2], None))
                 elif lone and k != "cym" and not any(a_ - 0.03 < h[0] < b_ for a_, b_ in rolls_j):
                     notes_j.append((h[0], h[1], h[2], None))
-        # (the line's gaps fill: where the line has no note within an eighth either side, another drum's hit there is
-        # charted -- the drums first, then the cymbals: user, Dec 15, Ride 3:08, the timpani and ride bell's sixteenths
-        # between the bass drum and snare, "I'm just missing notes in this fill"; "LGTM")
+        # (gap-fill candidates: the other drums' hits -- worked out over the whole song after the bars, below)
         if lead != "timb":
-            for k in ("p1", "drum", "cym"):
-                if k == lead:
-                    continue
-                for h in groups[k]:
-                    if timp_led and h[2] == "SD":
-                        continue
-                    e8 = 2 * sixteenth(h[0]) - 0.02
-                    if any(abs(n[0] - h[0]) < e8 for n in notes_j) or any(a_ - 0.03 < h[0] < b_ for a_, b_ in rolls_j):
-                        continue
-                    notes_j.append((h[0], h[1], h[2], None))
-            notes_j.sort(key=lambda n: n[0])
+            for k in ("p1", "drum"):
+                if k != lead:
+                    FILL_CAND.extend(h for h in groups[k] if not (timp_led and h[2] == "SD"))
         if timp_led:
             TIMP_BARS.append(j)
         moments = {}
@@ -241,6 +232,36 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
         line_hits += sorted(notes_j, key=lambda n: n[0])
         prev_lead = lead
 
+    # (the line's gaps fill, over the whole song so a bar line is no border: where the line has no note within an eighth
+    # either side, another drum's hit there is charted -- drums only, never inside the line's roll or hold, never on the
+    # key of the line note just before or after it -- user, Dec 15, Ride 3:08, "I'm just missing notes in this fill";
+    # Ride 0:44, the cymbals filling between the toms on the same key, "completely unplayable"; Sevens 0:27 / 1:22,
+    # fills on the bass drum's roll, "should have the roll here")
+    line_hits.sort(key=lambda n: n[0])
+    holds = [(a_, b_) for a_, b_, _, _ in line_hits if b_ - a_ > 0.3]
+    added = []
+    for h in sorted(FILL_CAND, key=lambda h: h[0]):
+        e8 = 2 * sixteenth(h[0]) - 0.02
+        if any(abs(n[0] - h[0]) < e8 for n in line_hits) or any(abs(n[0] - h[0]) < e8 for n in added):
+            continue
+        if any(a_ - 0.03 < h[0] < b_ + 0.03 for a_, b_ in holds):
+            continue
+        before = [n for n in line_hits if n[0] < h[0]]
+        after = [n for n in line_hits if n[0] > h[0]]
+        lk = lane_of(h[2])
+        if (before and h[0] - before[-1][0] < 4 * sixteenth(h[0]) and lane_of(before[-1][2]) == lk) or \
+                (after and after[0][0] - h[0] < 4 * sixteenth(h[0]) and lane_of(after[0][2]) == lk):
+            continue
+        added.append((h[0], h[1], h[2], None))
+    # (a fill is a run: three or more hits in the same gap of the line -- a single hit there is left out, Sevens 0:29 /
+    # 1:23; user, Dec 15: "this entire section is worse")
+    starts = [n[0] for n in line_hits]
+    import bisect as _bs
+    gaps = {}
+    for f in added:
+        gaps.setdefault(_bs.bisect_left(starts, f[0]), []).append(f)
+    added = [f for g_ in gaps.values() if len(g_) >= 3 for f in g_]
+    line_hits = sorted(line_hits + added, key=lambda n: n[0])
     kept = [(a_, b_, c_) for a_, b_, c_, _ in line_hits]
     BD_DROPS = []
     home = [lane_of(c) for _, _, c in kept]

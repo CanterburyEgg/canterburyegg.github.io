@@ -193,7 +193,11 @@ def percussion_lead(lead_staves, band_staves, grid):
         what = "drums" if dr else "rest"
         if not dr and ml:
             notes, what = ml, "mallets (drums resting)"
-        elif len(dr) <= 1 and len(ml) >= 3 and len({int(n["midi"]) for n in ml}) >= 2:
+        elif len(dr) <= 1 and len(ml) >= 3 and len({int(n["midi"]) for n in ml}) >= 2 and \
+                not any(float(n["end"]) - float(n["start"]) >= 0.3 or n.get("roll_lane") is not None or n.get("keep_hold")
+                        for n in dr):
+            # (not when that one hit is a roll or a hold that fills the bar: Sevens 0:28 / 1:22 / 2:26, "should have the
+            # roll here", "the hold was better than the bell fill")
             # (a bar where the drums strike once at most and the mallets play a line: the mallets -- user, Dec 15,
             # Ride 1:47, a lone ride bell under the bells' line: "what's this one F"; "LGTM")
             notes, what = ml, "mallets (drums resting)"
@@ -240,8 +244,20 @@ def percussion_lead(lead_staves, band_staves, grid):
         i += 1
     W = [r[3] for r in bars_]
     for i in range(1, len(bars_) - 1):
-        if W[i] == TUNE and not W[i - 1].startswith(TUNE) and not W[i + 1].startswith(TUNE) and bars_[i][0]:
+        if W[i] == TUNE and not W[i - 1].startswith(TUNE) and not W[i + 1].startswith(TUNE) and len(bars_[i][0]) >= 3:
             bars_[i][2], bars_[i][3] = list(bars_[i][0]), "drums (bells' lone bar)"
+    # (in a mallet bar, a lone drum hit -- no other drum within 0.3s -- takes over its moment from the mallets: the drum
+    # interjections are part of the line -- user, Dec 15, Ride 1:21: "Can we have the one-note interjects supercede the
+    # bell part on just that note?")
+    for r in bars_:
+        dr, ml, notes, what = r
+        if not what.startswith("mallets") or not dr:
+            continue
+        lone = [n for n in dr if not any(o is not n and abs(float(o["start"]) - float(n["start"])) < 0.3 for o in dr)]
+        if lone:
+            keep = [n for n in notes if not any(abs(float(n["start"]) - float(d["start"])) < 0.06 for d in lone)]
+            r[2] = sorted(keep + lone, key=lambda n: float(n["start"]))
+            r[3] = what + " + drum interjections"
     for dr, ml, notes, what in bars_:
         lead += notes
         report.append(what)

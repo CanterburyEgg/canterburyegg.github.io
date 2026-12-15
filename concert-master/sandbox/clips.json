@@ -3,7 +3,7 @@
   "song": "ride",
   "part": "percussion",
   "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15b.cadenza.json",
-  "label": "Ride Percussion 0:44-0:49: the snare part's toms lead over the ride bell (rule 1), and the gaps fill",
+  "label": "Ride Percussion 0:44-0:49: the toms lead (rule 1); no cymbal fills now, so no repeated F's",
   "start": 44.0,
   "end": 49.2,
   "issue": "left: before \u00b7 right: now"
@@ -12,7 +12,7 @@
   "song": "ride",
   "part": "percussion",
   "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15b.cadenza.json",
-  "label": "Ride Percussion 1:21-1:36: the bells hold their stretch (m.70-73), drums m.74-76, bells m.77-79 (rule 3)",
+  "label": "Ride Percussion 1:21-1:36: the bells hold m.70-73 and m.77-79, and every lone drum hit takes its moment from the bells",
   "start": 80.5,
   "end": 96.5,
   "issue": "left: before \u00b7 right: now"
@@ -21,7 +21,7 @@
   "song": "ride",
   "part": "percussion",
   "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15b.cadenza.json",
-  "label": "Ride Percussion 1:45-1:47: the bells' line instead of the lone ride bell F (rule 4)",
+  "label": "Ride Percussion 1:45-1:47: the bells' line instead of the lone ride bell F",
   "start": 104.5,
   "end": 108.0,
   "issue": "left: before \u00b7 right: now"
@@ -30,7 +30,7 @@
   "song": "ride",
   "part": "percussion",
   "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15b.cadenza.json",
-  "label": "Ride Percussion 3:07-3:11: the fill's timpani / ride bell sixteenths fill the gap (rule 2)",
+  "label": "Ride Percussion 3:07-3:11: the fill's timpani sixteenths fill the gap (drums only, as a run)",
   "start": 186.5,
   "end": 191.5,
   "issue": "left: before \u00b7 right: now"
@@ -40,8 +40,8 @@
   "part": "percussion",
   "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
   "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
-  "label": "Sevens Percussion (locked) 0:28-0:31: gap fills (rule 2)",
-  "start": 27.5,
+  "label": "Sevens Percussion (locked) 0:30-0:31: the chimes' F B-flat C E-flat into the snare roll (dotted eighths in the score)",
+  "start": 29.5,
   "end": 32.0,
   "issue": "left: locked \u00b7 right: candidate (not installed)"
  },
@@ -50,59 +50,9 @@
   "part": "percussion",
   "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
   "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
-  "label": "Sevens Percussion (locked) 0:34-0:44: gap fills (rule 2)",
-  "start": 33.5,
-  "end": 44.5,
-  "issue": "left: locked \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "sevens",
-  "part": "percussion",
-  "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
-  "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
-  "label": "Sevens Percussion (locked) 0:44-0:55: gap fills (rule 2)",
-  "start": 44.0,
-  "end": 56.0,
-  "issue": "left: locked \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "sevens",
-  "part": "percussion",
-  "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
-  "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
-  "label": "Sevens Percussion (locked) 1:04-1:08: gap fills (rule 2)",
-  "start": 63.5,
-  "end": 69.0,
-  "issue": "left: locked \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "sevens",
-  "part": "percussion",
-  "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
-  "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
-  "label": "Sevens Percussion (locked) 1:23-1:39: gap fills (rule 2)",
-  "start": 82.5,
-  "end": 100.0,
-  "issue": "left: locked \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "sevens",
-  "part": "percussion",
-  "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
-  "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
-  "label": "Sevens Percussion (locked) 2:19-2:27: gap fills (rule 2)",
-  "start": 138.5,
-  "end": 148.5,
-  "issue": "left: locked \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "sevens",
-  "part": "percussion",
-  "baseSidecar": "./sandbox/parts-base/sevens.percussion.locked.cadenza.json",
-  "sidecar": "./sandbox/parts-base/sevens.percussion.candidate.cadenza.json",
-  "label": "Sevens Percussion (locked) 3:40-3:41: gap fill (rule 2)",
-  "start": 219.5,
-  "end": 222.0,
+  "label": "Sevens Percussion (locked) 3:23-3:28: the timpani's downbeat takes over from the bells (lone drum interjection); two bell keys shift J to F",
+  "start": 203.0,
+  "end": 209.0,
   "issue": "left: locked \u00b7 right: candidate (not installed)"
  }
 ]
