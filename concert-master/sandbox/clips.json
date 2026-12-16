@@ -2,28 +2,94 @@
  {
   "song": "arabesque",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16d.cadenza.json",
-  "label": "1. Upper Winds 3:08-3:18: the flute line (installed)",
-  "start": 188.0,
-  "end": 197.6,
-  "issue": "left: before \u00b7 right: installed now"
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16e.cadenza.json",
+  "baseSkipRules": [
+   "ghostTapsStepBack"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16f.cadenza.json",
+  "label": "1. Upper Winds 0:24-0:29: after the trill, the leap up goes to K (not the trill's tapped key J)",
+  "start": 24.0,
+  "end": 29.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
  },
  {
   "song": "arabesque",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16d.cadenza.json",
-  "label": "2. Side effect, Upper Winds 3:23-3:26: the line after it stays with the flutes an octave up (keys shift a little)",
-  "start": 203.2,
-  "end": 205.8,
-  "issue": "left: before \u00b7 right: installed now"
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16e.cadenza.json",
+  "baseSkipRules": [
+   "ghostTapsStepBack"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16f.cadenza.json",
+  "label": "2. Upper Winds 0:34-0:36: the 88 hold stays on K, no trill (the full chart has none there): J K J",
+  "start": 33.8,
+  "end": 36.2,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
  },
  {
   "song": "arabesque",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16d.cadenza.json",
-  "label": "3. Side effect, Upper Winds 2:22.5: one key moves, 82 F -> J",
-  "start": 141.6,
-  "end": 143.2,
-  "issue": "left: before \u00b7 right: installed now"
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16e.cadenza.json",
+  "baseSkipRules": [
+   "ghostTapsStepBack"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16f.cadenza.json",
+  "label": "3. Upper Winds 0:38-0:41: the run starts J K J F D (the L before it steps back)",
+  "start": 38.0,
+  "end": 41.5,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16e.cadenza.json",
+  "baseSkipRules": [
+   "ghostTapsStepBack"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16f.cadenza.json",
+  "label": "4. Upper Winds 1:50-1:55: after the G trill, the G6 hold goes to J (not the trill's tapped F)",
+  "start": 110.3,
+  "end": 115.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16e.cadenza.json",
+  "baseSkipRules": [
+   "ghostTapsStepBack"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16f.cadenza.json",
+  "label": "5. Upper Winds 5:03-5:05: the walking-pace start of the run steps back: F D F J K (was S D F J K)",
+  "start": 302.6,
+  "end": 305.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "label": "6. LOCKED full Arabesque 0:27.9: after the trill, K (same rule as clip 1)",
+  "start": 24.0,
+  "end": 29.0,
+  "issue": "left: approved \u00b7 right: with the new rules"
+ },
+ {
+  "song": "arabesque",
+  "label": "7. LOCKED full Arabesque 0:38.9: J K J F D (same as clip 3)",
+  "start": 38.0,
+  "end": 41.5,
+  "issue": "left: approved \u00b7 right: with the new rules"
+ },
+ {
+  "song": "arabesque",
+  "label": "8. LOCKED full Arabesque 1:47.8: a walking-pace start steps back, L -> J",
+  "start": 106.8,
+  "end": 109.0,
+  "issue": "left: approved \u00b7 right: with the new rules"
+ },
+ {
+  "song": "arabesque",
+  "label": "9. LOCKED full Arabesque 5:03.8: F D F J K (same as clip 5)",
+  "start": 302.6,
+  "end": 305.0,
+  "issue": "left: approved \u00b7 right: with the new rules"
  }
 ]

@@ -157,6 +157,23 @@ def run(ns):
             if abs(le0 - float(r[1])) > 1e-4:
                 w["pre_rhythm_e"], w["rhythm_end"] = le0, float(r[1])
     print(f"    -> section timing from the full chart: {same} shared notes, {beat} on its beats")
+    # (a section note the full chart also plays -- same moment, same pitch class -- trills only if the full chart's does:
+    # the full chart's trills are the ones confirmed by ear; a "tr" the score reader finds isn't enough. User, Dec 16,
+    # Arabesque Upper Winds 0:36: "is that true in the main chart?" -- a K hold there, untrilled, came out J J J)
+    if os.environ.get("CM_SECTION") != "percussion":
+        ft_ = [float(f[0]) for f in full]
+        for r in mo:
+            i_ = bisect.bisect_left(ft_, float(r[0]) - 0.05)
+            f = next((f for f in full[i_:i_ + 6] if abs(float(f[0]) - float(r[0])) < 0.05 and int(f[2]) % 12 == int(r[2]) % 12), None)
+            if f is None:
+                continue
+            want = int(f[9]) if len(f) > 9 else 0
+            have = int(r[9]) if len(r) > 9 else 0
+            # (it only ever takes a trill away: a section that lacks one keeps its plain hold -- Ride Low Winds 1:05.8)
+            if have and not want:
+                while len(r) < 10:
+                    r.append(0)
+                r[9] = want
     # (a section's last held note rings until the song's last hit in the full chart -- user, Dec 11, Ride Upper Winds
     # 3:19: "the chord should hold all the way to the last hit in the chart")
     if mo and full and float(mo[-1][1]) - float(mo[-1][0]) >= 0.5:

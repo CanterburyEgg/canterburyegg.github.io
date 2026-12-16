@@ -2039,6 +2039,17 @@ function setupTrills(notes, lanes) {
       } else n.lane -= 1;
     }
     if (!n.wantTrill) continue;
+    // (the note right after a trill, a leap up, doesn't land on the trill's tapped key: it goes one further -- user,
+    // Dec 16, Arabesque Upper Winds 0:30: "after the hold/trill the flute hit should be on K")
+    {
+      const i2 = lead.indexOf(n);
+      const nx = lead[i2 + 1];
+      const nn = lead[i2 + 2];
+      if (nx && nx.lane === n.lane + 1 && nx.midi > n.midi + 2 && nx.lane + 1 < lanes && nx.time - n.endTime < 0.6 &&
+          !nx.fixedLane && !nx.localPin && (!nn || nn.time - nx.time > 0.6 || nn.midi === nx.midi || (nn.midi < nx.midi) === (nn.lane <= nx.lane + 1 && nn.lane !== nx.lane + 1))) {
+        nx.lane += 1;
+      }
+    }
     const start = Math.max(n.time + TRILL_DELAY, n.trillStart ?? 0);
     const target = Math.floor((n.endTime - start) * TRILL_RATE);
     if (target < 2) continue;
@@ -5317,6 +5328,17 @@ function applyGhostTapsStepBack(notes, lanes) {
     // separation on BOTH sides")
     const apartBefore = i === 0 || !quick(prim[i - 1], x);
     const apartAfter = i + 1 >= prim.length || !quick(x, prim[i + 1]);
+    // (or the first note of a run that starts at a walking pace, after a gap: it steps back like F D F J K / J K J F D --
+    // user, Dec 16, Arabesque Upper Winds 0:39, the L before the flute's run down: "this L tap is the exact kind of
+    // ghost key I wanted to eliminate")
+    const nx = prim[i + 1];
+    const slowStart = apartBefore && nx && nx.time - x.time >= 0.18 && nx.time - x.time < 0.4 &&
+      runLen(i + 1, Math.sign(nx.midi - x.midi)) >= 4 && Math.sign(nx.midi - x.midi) === (x.lane === S ? 1 : -1);
+    if (slowStart) {
+      x.lane = x.lane === S ? 1 : 2;
+      x.ghost = null;
+      continue;
+    }
     if (inRun || !apartBefore || !apartAfter) continue;
     x.lane = x.lane === S ? 1 : 2;
     x.ghost = null;
@@ -7049,7 +7071,15 @@ export class ConcertAudioController {
         }
         if (!this.mediaEl.paused && !this.mediaEl.seeking && raw >= this._mediaStartTarget + 0.05) {
           this._mediaOffsetLocked = true;
-          this._mediaInitialOffset = raw - est;
+          // (after a seek or a resume there's no pre-roll clock to keep: the recording's own position is the song time.
+          // A stream can land a little past the asked-for spot, and baking that into the offset put the keys behind the
+          // music until the next pause; user, Dec 16: "when I pause and unpause the chart seems to desync again")
+          this._mediaInitialOffset = this._mediaSeekHold ? 0 : raw - est;
+          if (this._mediaSeekHold) {
+            this.songOffsetAtStart = raw;
+            this.ctxTimeAtStart = now;
+            est = raw;
+          }
           this._spinupRecorded = true;
           this.diag.spinupMs = Math.round(-this._mediaInitialOffset * 1000);
         } else {
