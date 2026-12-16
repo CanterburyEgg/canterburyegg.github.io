@@ -1452,6 +1452,9 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
             sec_staves = [st for st in staves if _sections.section_of(st["name"]) == "percussion"] + [
                 st for st in cps if _sections.section_of(st["name"]) != "percussion"]
             print(f"    -> using {len(cps)} concert parts from {cp_path.name}")
+        # (the strings aren't a section: in Arabesque's score they nearly all double the band, 0-9% of their notes their
+        # own -- user, Dec 15: "I'm not sure it's true that the strings carry a lot of Arabesque"; "yes, go ahead")
+        sec_staves = [st for st in sec_staves if _sections.section_of(st["name"]) != "strings"]
         lead_staves = _sections.filter_staves(sec_staves, section)
         if section == "percussion":
             ds = _sections.drum_staff(raw_staves)

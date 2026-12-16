@@ -2025,9 +2025,15 @@ function setupTrills(notes, lanes) {
       let j = i;
       while (j > 0 && n.time - lead[j - 1].time < 4 && lead[j].time - lead[j - 1].endTime < 0.5 && lead[j - 1].type !== 'hold') j--;
       const chain = lead.slice(j, i + 1);
+      const prevN = i > 0 ? lead[i - 1] : null;
       if (chain.every((x) => x.lane >= 1)) chain.forEach((x) => { x.lane -= 1; });
-      else n.lane -= 1;
+      else if (prevN && prevN.lane === n.lane - 1 && prevN.midi !== n.midi && n.time - prevN.time < 0.5) {
+        // (moving just the trill note would put it on the note before's key at another pitch: it stays a plain hold
+        // on K, as the full chart has it -- Arabesque Upper Winds 5:04.4, 79 then 81 both on J)
+        n.wantTrill = null;
+      } else n.lane -= 1;
     }
+    if (!n.wantTrill) continue;
     const start = Math.max(n.time + TRILL_DELAY, n.trillStart ?? 0);
     const target = Math.floor((n.endTime - start) * TRILL_RATE);
     if (target < 2) continue;
@@ -4464,10 +4470,18 @@ function applyNeighbourTurns(notes, lanes) {
       .sort((p, q) => p.cost - q.cost);
     if (!opts.length) continue;
     const o = opts[0];
+    const w0 = Math.max(0, k - 2);
+    const before = prim.slice(w0, k + 6).map((q) => q.lane);
     x.lane = o.l;
     y.lane = o.yl;
     z.lane = o.l;
     if (o.tail) replanAfter(prim, k + 1, lanes);
+    // (not if that leaves two different notes back to back on one key nearby, where the layout before had none -- a
+    // step onto the same key: Arabesque Upper Winds 4:14, 75 74 75 74 72 = J F J F F; the layout before reads)
+    const clash = (ls) => prim.slice(w0, k + 6).some((q, i, arr) => i > 0 && ls[i] === ls[i - 1] && q.midi !== arr[i - 1].midi && q.time - arr[i - 1].time < 0.4 && !q.fixedLane && !arr[i - 1].fixedLane);
+    if (clash(prim.slice(w0, k + 6).map((q) => q.lane)) && !clash(before)) {
+      prim.slice(w0, k + 6).forEach((q, i) => { q.lane = before[i]; });
+    }
   }
 }
 
@@ -4580,7 +4594,9 @@ function applyFiveNoteClimbGhost(notes, lanes) {
     const run = prim.slice(a, a + 5);
     const steps = run.slice(1).map((x, j) => x.midi - run[j].midi);
     const dir = Math.sign(steps[0]);
-    if (!dir || steps.some((s) => Math.sign(s) !== dir || Math.abs(s) > 4)) continue;
+    // (a 4th allowed as the last step, the run reaching its top or bottom note: Arabesque Low Winds 4:27.7, 38 39 41 45
+    // 50 came out D F J K K)
+    if (!dir || steps.some((s, j) => Math.sign(s) !== dir || Math.abs(s) > (j === 3 ? 5 : 4))) continue;
     const gaps = run.slice(1).map((x, j) => x.time - run[j].time);
     if (Math.max(...gaps) > 0.3 || Math.max(...gaps) > 1.4 * Math.min(...gaps) + 0.02) continue;
     // a longer run in the same direction isn't five notes
