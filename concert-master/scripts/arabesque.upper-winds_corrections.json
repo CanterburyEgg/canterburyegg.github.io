@@ -15,5 +15,12 @@
    "midi": 79,
    "why": "4:35.4 (m.103): the rip's top G is an eighth in every upper wind part (nobody holds it); the hold came from the full chart. User, Dec 16: 'the end of this rip is a hold here, but to my ear it should be a hit'."
   }
+ ],
+ "parts": [
+  {
+   "measures": "66-69",
+   "part": "Flute 1, 2",
+   "why": "3:08-3:18 (m.66-69): the flutes' line, two octaves over the horns; clarinet 1's turns there can't be heard in the recording (user, Dec 16: 'what I'm hearing doesn't have ANY woodwind in it', 'flute line')."
+  }
  ]
 }
