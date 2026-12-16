@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "song": "ride",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/ride.percussion.dec15f.cadenza.json",
+  "sidecar": "./sandbox/parts-base/ride.percussion.bdthin.cadenza.json",
+  "label": "1. Ride Percussion 1:35-1:40: two different chords in a row with the bass drum on D: the second drops its D (1:37.2, 1:37.7, 1:38.8, 1:39.3)",
+  "start": 95.0,
+  "end": 100.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ }
+]
