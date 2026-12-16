@@ -1,47 +1,28 @@
 [
  {
   "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
-  "baseSkipRules": [
-   "dipsBelowD"
-  ],
-  "label": "1. Arabesque Upper Winds 4:13-4:15: the dip below D takes S: J F J F D S D",
-  "start": 252.6,
-  "end": 255.8,
-  "issue": "left: before \u00b7 right: now"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
-  "baseSkipRules": [
-   "dipsBelowD"
-  ],
-  "label": "2. Same rule, Upper Winds 1:31-1:33 (the same figure a step lower): J F J F D S D",
-  "start": 90.9,
-  "end": 93.6,
-  "issue": "left: before \u00b7 right: now"
- },
- {
-  "song": "arabesque",
   "part": "upper-brass",
   "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
   "baseSkipRules": [
-   "dipsBelowD"
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
   ],
-  "label": "3. Same rule, Upper Brass 1:33-1:35: 79 77 76 73 76 77 79 plays J F D S D J K (was J F K D F J K)",
+  "label": "1. Ghost taps step back: Upper Brass 1:33-1:35, 79 77 76 73 76 now J F D F D (the lone S tap goes up to F)",
   "start": 92.9,
   "end": 95.0,
-  "issue": "left: before \u00b7 right: now"
+  "issue": "left: before \u00b7 right: with the new rule"
  },
  {
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "4. Upper Winds 0:59-1:07: the flute's figure repeats as in the full chart (its approved notes); the F6 lands at 1:06.56, ahead of the band",
-  "start": 59.0,
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16c.cadenza.json",
+  "label": "2. Upper Winds 1:06: the flute's F6 a touch earlier (1:06.42)",
+  "start": 64.5,
   "end": 68.0,
   "issue": "left: installed \u00b7 right: candidate (not installed)"
  },
@@ -49,90 +30,105 @@
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "5. Upper Winds 1:45-1:47: no D on the downbeat (the clarinets tie over the bar in the band score)",
-  "start": 104.6,
-  "end": 107.6,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "6. Upper Winds 1:50-1:54: the flutes' trilled G holds (no clarinet walk-down)",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16c.cadenza.json",
+  "label": "3. Upper Winds 1:50-1:53: the trilled G holds alone, no chord on a trill",
   "start": 110.0,
-  "end": 114.5,
+  "end": 114.0,
   "issue": "left: installed \u00b7 right: candidate (not installed)"
  },
  {
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "7. Upper Winds 1:57-2:00: same line, now the flutes an octave up (follows from the trill)",
-  "start": 117.0,
-  "end": 120.0,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "8. Upper Winds 2:30-2:36: the run takes the full chart's approved notes and timing",
-  "start": 149.5,
-  "end": 156.5,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "9. Upper Winds 2:44-2:46: the clap is gone (also gone from Upper Brass and Low Winds)",
-  "start": 164.0,
-  "end": 166.5,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "10. Upper Winds 4:34-4:36: the rip's top G is a hit",
-  "start": 274.5,
-  "end": 276.5,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "11. QUESTION side effect, Upper Winds 3:05-3:08: the key layout shifted here and now reads worse (79 77 76 = J D J). Not intended; I'd fix it before installing",
-  "start": 185.0,
-  "end": 188.3,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "12. QUESTION side effect, Upper Winds 3:15-3:17: the layout shifted here too, I think for the better (no wrap). OK?",
-  "start": 195.0,
-  "end": 197.0,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
-  "label": "13. QUESTION side effect, Upper Winds 3:37-3:38: the layout shifted; 79 now lands on J and on D. Not intended; I'd fix it before installing",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16c.cadenza.json",
+  "label": "4. Upper Winds 3:37-3:38: 79 84 79 keeps 79 on J (new rule: a leap and return keeps its key)",
   "start": 216.6,
-  "end": 218.5,
+  "end": 218.6,
   "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "label": "5. LOCKED full chart, Arabesque 4:07.8: a lone L tap becomes J (ghost taps step back)",
+  "start": 246.5,
+  "end": 249.0,
+  "issue": "left: before \u00b7 right: with the new rule"
+ },
+ {
+  "song": "jupiter",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "label": "6. LOCKED full chart, Jupiter 1:49-2:23: the repeated L taps become J (ghost taps step back)",
+  "start": 108.5,
+  "end": 143.5,
+  "issue": "left: before \u00b7 right: with the new rule"
+ },
+ {
+  "song": "jupiter",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "label": "7. LOCKED full chart, Jupiter 6:48.7: a lone L tap (ghost taps step back)",
+  "start": 407.5,
+  "end": 410.0,
+  "issue": "left: before \u00b7 right: with the new rule"
+ },
+ {
+  "song": "jupiter",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "label": "8. LOCKED full chart, Jupiter 1:27.4: leap and return keeps its key (83 J -> K)",
+  "start": 86.0,
+  "end": 88.5,
+  "issue": "left: before \u00b7 right: with the new rule"
+ },
+ {
+  "song": "jupiter",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "label": "9. LOCKED full chart, Jupiter 5:07.5: leap and return keeps its key (80 J -> K)",
+  "start": 306.0,
+  "end": 309.0,
+  "issue": "left: before \u00b7 right: with the new rule"
+ },
+ {
+  "song": "ride",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "label": "10. LOCKED full chart, Ride 2:34.7: leap and return keeps its key (63 J -> F)",
+  "start": 153.5,
+  "end": 156.0,
+  "issue": "left: before \u00b7 right: with the new rule"
+ },
+ {
+  "song": "mars",
+  "baseSkipRules": [
+   "ghostTapsStepBack",
+   "figureNotesKeepKey"
+  ],
+  "label": "11. LOCKED full chart, Mars 5:59.5: leap and return keeps its key (67 D -> J)",
+  "start": 358.0,
+  "end": 361.0,
+  "issue": "left: before \u00b7 right: with the new rule"
  }
 ]

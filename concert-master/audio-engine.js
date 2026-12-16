@@ -765,6 +765,7 @@ export function hydrateSidecarFeatures(sidecar, audioBuffer) {
     noGhostWindows: sidecar.noGhostWindows || [], // [from, to] audio seconds with no ghost keys (the song's corrections)
     tryRules: sidecar.tryRules || [], // (sandbox previews only: layout rules switched on for a song they don't yet apply to)
     // charted from an exact score (MusicXML): its written rhythm and lines can be trusted note for note (Jupiter)
+    section: sidecar.section || null, // (a section chart's part, e.g. 'percussion')
     exactScore: /\.(mxl|musicxml|xml)$/i.test(sidecar.scoreFile || '') || sidecar.exactScore === true, // (or flagged: a MIDI laid out by hand, like Sea Shanty II's arranged score)
     chordHits: sidecar.chordHits || [], // ensemble chord hits on a melody note: [time, chord tone above, chord tone below]
     counterNotes: sidecar.counterNotes || [], // a second line for the other hand (two_hands corrections): [start, end, midi]
@@ -1234,7 +1235,7 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
   // back mid-run: S D F J K up, L K J F D down (or, continuing straight off a run that just used the end key, the
   // ghost lands on the far end instead, e.g. Ride 1:13 S D F J K J F D S)
   ghostEdgeOK = isDense && features.ghostNotes !== false;
-  const layoutCtx = { isDense, ghosts: isDense && features.ghostNotes !== false, chordHits: features.chordHits || [], exactScore: !!features.exactScore, tryRules: features.tryRules || [], ghostTunes: features.ghostNotes !== 'runs' };
+  const layoutCtx = { isDense, ghosts: isDense && features.ghostNotes !== false, chordHits: features.chordHits || [], exactScore: !!features.exactScore, tryRules: features.tryRules || [], ghostTunes: features.ghostNotes !== 'runs', percussion: features.section === 'percussion' };
   const noGhostWindows = features.noGhostWindows || [];
   if (layoutCtx.ghosts && noGhostWindows.length) {
     // (stretches with no ghost keys, from the song's corrections: the layout is worked out twice, with and without the
@@ -1517,6 +1518,8 @@ const LAYOUT_RULES = [
   ['ghostLandingsTakeEdge', (n, l) => applyGhostLandingsTakeEdge(n, l)],
   // (after the ghost landings: a dip's S is the bottom of a turn, not a rip's landing -- Arabesque Upper Brass 1:33.7)
   ['dipsBelowD', (n, l) => applyDipsBelowD(n, l), 'ghosts'],
+  ['ghostTapsStepBack', (n, l) => applyGhostTapsStepBack(n, l), 'ghosts'],
+  ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
   ['easyRoomToClimb', (n, l, c) => { if (!c.isDense) applyEasyRoomToClimb(n, l); }],
@@ -5286,6 +5289,63 @@ function applyDipsBelowD(notes, lanes) {
   }
 }
 
+/**
+ * Ghost taps step back instead: a tap on a ghost key that isn't part of a run (four or more quick notes stepping one way,
+ * the ghost at the run's far end) goes back inside, S to F and L to J, the way a five-note climb starts F D F J K
+ * (user, Dec 16, Arabesque Upper Brass 1:32.9: "this S tap is not in the spirit of ghost keys ... if it's a tap and not
+ * actively inside a run, it should go up a key ... FDFD").
+ */
+function applyGhostTapsStepBack(notes, lanes) {
+  if (lanes !== 4) return;
+  const S = lanes;
+  const L = lanes + 1;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && !x.isPercussionSolo);
+  const quick = (a, b) => b.time - a.time < 0.25;
+  // (four or more quick notes stepping one way, the ghost anywhere in them -- a run that wraps through it counts)
+  const runLen = (i, d) => {
+    let n = 1;
+    for (let k = i; k > 0 && quick(prim[k - 1], prim[k]) && Math.sign(prim[k].midi - prim[k - 1].midi) === d; k--) n++;
+    for (let k = i; k + 1 < prim.length && quick(prim[k], prim[k + 1]) && Math.sign(prim[k + 1].midi - prim[k].midi) === d; k++) n++;
+    return n;
+  };
+  for (let i = 0; i < prim.length; i++) {
+    const x = prim[i];
+    if (x.lane < lanes || x.type === 'hold' || x.pinGhost) continue;
+    const inRun = runLen(i, 1) >= 4 || runLen(i, -1) >= 4;
+    if (inRun) continue;
+    x.lane = x.lane === S ? 1 : 2;
+    x.ghost = null;
+  }
+}
+
+/**
+ * A leap and return keeps its key (Arabesque Upper Winds 3:37, 79 84 79 86 84 79 came out J K D K J D; user, Dec 16:
+ * "this one seems clearly wrong"): x y x, y a 3rd or more away, quick, takes x's first key for the return, if that still
+ * reads from the notes either side.
+ */
+function applyFigureNotesKeepKey(notes, lanes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const reads = (p, q, lp, lq) => (p.midi === q.midi ? lp === lq : lp !== lq && Math.sign(lq - lp) === Math.sign(q.midi - p.midi));
+  for (let j = 1; j < prim.length; j++) {
+    const y = prim[j];
+    if (y.fixedLane || y.localPin) continue;
+    // (only the leap-and-return shape x y x, a leap of a 3rd or more: the neighbour-note turns are neighbourTurns')
+    {
+      const i = j - 2;
+      if (i < 0 || prim[j - 1].time - prim[i].endTime > 0.5 || y.time - prim[j - 1].endTime > 0.5) continue;
+      const x = prim[i];
+      if (x.midi !== y.midi || Math.abs(prim[j - 1].midi - x.midi) < 3 || x.fixedLane || prim[j - 1].fixedLane) continue;
+      if (x.lane !== y.lane && y.time - x.time <= 1.2) {
+        const pv = prim[j - 1];
+        const nx = prim[j + 1];
+        const okPrev = !pv || pv.time < y.time - 0.6 || reads(pv, y, pv.lane, x.lane);
+        const okNext = !nx || nx.time - y.time > 0.6 || reads(y, nx, x.lane, nx.lane);
+        if (okPrev && okNext) y.lane = x.lane;
+      }
+    }
+  }
+}
+
 function applyGhostLandingsTakeEdge(notes, lanes) {
   if (lanes !== 4) return;
   const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && !x.isPercussionSolo);
@@ -6438,7 +6498,9 @@ function addEnsembleChordHits(notes, hits, lanes) {
     // (one partner per note -- except keys fixed by the chart itself, which can stack into a three- or four-key chord:
     // Sevens' Percussion m.103, every drum striking the fill's last four hits together)
     const forced = forcedLane !== undefined && forcedLane !== null;
-    if (host.ghost || notes.some((x) => x.isChordPartner && Math.abs(x.time - host.time) < 0.03 && (!forced || x.lane === forcedLane))) continue;
+    // (and never on a trilled hold: the trill's taps are the second key -- user, Dec 16, Arabesque Upper Winds 1:50, "the
+    // trill inside the chord is WEIRD")
+    if (host.ghost || host.wantTrill || notes.some((x) => x.isChordPartner && Math.abs(x.time - host.time) < 0.03 && (!forced || x.lane === forcedLane))) continue;
     const cands = [];
     // (any two keys can make a chord, D+F and J+K included; the partner sits on the side of its chord
     // tone (a tone below -> a key to the left), as close as the interval: a 3rd or 4th next door, wider further)

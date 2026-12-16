@@ -4,9 +4,9 @@
   {
    "score_start": 73.656,
    "midi": 89,
-   "to": 66.56,
+   "to": 66.42,
    "keep_length": true,
-   "why": "1:06 (m.14, beat 4): the flute's F6 after its flourish lands ahead of the percussion and low winds' hit at 1:07.1 (the F6 band peaks 1:06.40-1:06.68); user, Dec 16: 'the flute hits earlier than the percussion / low winds, so this should be an earlier hit'."
+   "why": "1:06 (m.14, beat 4): the flute's F6 after its flourish lands ahead of the percussion and low winds' hit at 1:07.1 (the F6 band peaks 1:06.40-1:06.68); moved to its first peak, 1:06.42 (user, Dec 16: 'the J at the end needs to be a touch earlier'); user, Dec 16: 'the flute hits earlier than the percussion / low winds, so this should be an earlier hit'."
   }
  ],
  "taps": [
