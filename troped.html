@@ -563,16 +563,18 @@
     .hint-group {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
     }
     .hint-dots {
         display: inline-flex;
+        flex-direction: column;
         align-items: center;
-        gap: 5px;
+        justify-content: center;
+        gap: 4px;
     }
     .hint-dot {
-        width: 9px;
-        height: 9px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         background: var(--border-default);
         transition: background-color 0.2s ease, transform 0.2s ease;

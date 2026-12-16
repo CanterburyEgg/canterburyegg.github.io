@@ -22,13 +22,15 @@ Usage (from the repo root):
 
 Generates the full batch from scratch: puzzle #1 is START_DATE (Pacific time on the site).
 """
+import argparse
 import itertools
 import json
 import math
 import random
 import re
+import unicodedata
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 import pandas as pd
 
@@ -1001,8 +1003,25 @@ SQUADS = {
 SQUAD_REPLACES_TV = {"Seinfeld", "Sex and the City", "Schitt's Creek", "Scrubs"}
 
 
-def _norm(n):
-    return re.sub(r'[^a-z ]', '', n.lower())
+def _name_tokens(n):
+    s = unicodedata.normalize('NFKD', n).encode('ascii', 'ignore').decode('ascii').lower()
+    s = re.sub(r"'s\b", '', s)
+    return re.findall(r'[a-z]+', s)
+
+
+def _token_matches(tok, k):
+    if tok == k or tok == k + 's':
+        return True
+    if k.endswith(('s', 'x', 'z', 'ch', 'sh')) and tok == k + 'es':
+        return True
+    if k.endswith('y') and len(k) > 2 and k[-2] not in 'aeiou' and tok == k[:-1] + 'ies':
+        return True
+    return False
+
+
+def _name_matches_keywords(name, keywords):
+    toks = _name_tokens(name)
+    return any(_token_matches(tok, k) for tok in toks for k in keywords)
 
 
 def _groups(mapping):
@@ -1065,15 +1084,17 @@ def build_templates():
         add(title, 'screen', 'director', members, list(leads), 0.45, ref=title, roles=leads)
     for title, g in HAND.items():
         slot = 'screen' if g['family'] == 'role' else 'other'
-        add(title, slot, g['family'], set(g['picks']) | set(g['extra']), g['picks'], g['diff'], roles=g.get('roles'))
+        roles = g.get('roles') or {}
+        if title.startswith('Famously Played') and roles:
+            valid_picks = [p for p in g['picks'] if p in POOL]
+            if len({roles.get(p, p) for p in valid_picks}) < 4:
+                continue
+        add(title, slot, g['family'], set(g['picks']) | set(g['extra']), g['picks'], g['diff'], roles=roles)
     for title, g in NAME_LISTS.items():
-        if g.get('tokens'):
-            extra = {n for n in ALL_NAMES if set(_norm(n).split()) & set(g['keywords'])}
-        else:
-            # match at the start of a name part ("Wolfhard", "Woodley"), not anywhere inside
-            # ("Lawrence" must not count as a hidden "wren")
-            extra = {n for n in ALL_NAMES if any(tok.startswith(k) for tok in _norm(n).split() for k in g['keywords'])}
-        add(title, 'other', 'name', extra | set(g['picks']), g['picks'], g['diff'])
+        kws = [k.lower() for k in g['keywords']]
+        picks = [p for p in g['picks'] if _name_matches_keywords(p, kws)]
+        extra = {n for n in ALL_NAMES if _name_matches_keywords(n, kws)}
+        add(title, 'other', 'name', extra | set(picks), picks, g['diff'])
     for val, names in _groups(FIRST).items():
         add(f"First Name: {val}", 'other', 'name', names, names, 0.12, ref=val)
     for val, names in _groups(LAST).items():
@@ -1089,7 +1110,7 @@ def build_templates():
     colors = [n for n in ALL_NAMES if any(tok.startswith(c) for tok in n.split() for c in COLOR_WORDS)]
     add("Hidden Colors", 'other', 'name', colors, colors, 0.7)
     for kw in NAME_KEYWORDS:
-        names = [n for n in ALL_NAMES if re.search(rf'\b{kw}', n)]
+        names = [n for n in ALL_NAMES if _name_matches_keywords(n, [kw.lower()])]
         add(f"Names containing '{kw}'", 'other', 'name', names, names, 0.5, ref=kw)
     return T
 
@@ -1448,6 +1469,9 @@ def try_group(t, used_tiers, puzzle, idx):
             films = [f.strip() for n in names for f in t['roles'].get(n, n).split('/')]
             if len(films) != len(set(films)):
                 continue  # e.g. never Emma Stone + Ryan Gosling (both La La Land) in one musical group
+        if group_kind(t) == 'charname' and t['roles']:
+            if len({t['roles'].get(n, n) for n in names}) < 4:
+                continue  # all 4 actors in a "Famously Played a '<Name>'" group must be different characters
         if t['family'] == 'name' and not t['title'].startswith('Last Name') and len({LAST[n] for n in names}) < 4:
             continue  # e.g. no Will Smith + Maggie Smith in "Last Name Is a Job"
         if not tracker.ok(t, names, idx):
@@ -1596,14 +1620,54 @@ def calibrate(samples=8000):
     return [ds[int(len(ds) * q)] for q in (0.25, 0.5, 0.75)]
 
 
+def replay_frozen(puzzles):
+    """Replay already-published puzzles into tracker and quota counters so regenerated days respect cooldowns."""
+    global franchise_count, simple_name_count
+    by_ident = {t['ident']: t for t in TEMPLATES}
+    for idx, puzzle in enumerate(puzzles):
+        entries = []
+        for g in puzzle:
+            t = by_ident.get(g['title']) or dict(
+                title=g['title'], ident=g['title'], family=g['type'], ref=None, roles={})
+            names = [a['name'] for a in g['actors']]
+            entries.append((t, names, g['tier']))
+        franchise_count += any(t['family'] == 'franchise' for t, _, _ in entries)
+        simple_name_count += any(group_kind(t) == 'simple_name' for t, _, _ in entries)
+        for t, names, _ in entries:
+            tracker.add(t, names, idx)
+        tracker.history.append([(t['ident'], group_kind(t), t['family'], tier) for t, _, tier in entries])
+
+
 def main():
     global TIER_CUTS
+    parser = argparse.ArgumentParser(description='Generate Hollywood Connections daily puzzles.')
+    parser.add_argument('--keep-through', metavar='YYYY-MM-DD',
+                        help='Keep existing puzzles from START_DATE through this date (inclusive) frozen.')
+    args = parser.parse_args()
+
     random.seed(2026)
     print('Movie/TV tier cut points:', TIER_CUTS)
     fam = Counter(t['family'] for t in TEMPLATES)
     print(f'{len(TEMPLATES)} group templates {dict(fam)}, {len(POOL)} actors')
+    for title, g in NAME_LISTS.items():
+        kws = [k.lower() for k in g['keywords']]
+        picks = [p for p in g['picks'] if p in POOL and p not in RESTRICTED and _name_matches_keywords(p, kws)]
+        if len(picks) < 6:
+            print(f'  Shrunken NAME_LISTS "{title}": {len(picks)} picks (<6): {picks}')
 
     new = []
+    if args.keep_through:
+        keep_date = date.fromisoformat(args.keep_through)
+        keep_n = (keep_date - START_DATE).days + 1
+        if keep_n > 0:
+            with open(OUTPUT) as f:
+                existing = json.load(f)
+            if keep_n > len(existing):
+                raise ValueError(f'--keep-through {args.keep_through} needs {keep_n} puzzles, but {OUTPUT} only has {len(existing)}')
+            new = existing[:keep_n]
+            replay_frozen(new)
+            print(f'Kept {len(new)} frozen puzzles ({START_DATE} through {keep_date}) from {OUTPUT}', flush=True)
+
     relaxed = Counter()
     while len(new) < TARGET:
         p = None
