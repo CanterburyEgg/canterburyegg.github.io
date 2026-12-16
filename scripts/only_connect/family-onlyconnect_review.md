@@ -92,10 +92,10 @@
 - **Answer:** Titles contain metals with decreasing value
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: J.R.R. Tolkien, 1954 *(solution: J.R.R. Tolkien, 1954 (Lord of the Rings))*
-- Clue 2: Various authors, ~7th Century AD *(solution: Various authors, ~7th Century AD (The Quran))*
-- Clue 3: Mao Zedong, 1964 *(solution: Mao Zedong, 1964 (Quotations from Chairman Mao Tse-tung))*
-- Clue 4: Various authors, ~1st Century AD (The Bible)
+- Clue 1: J.R.R. Tolkien, 1954 *(solution: J.R.R. Tolkien, 1954*(Lord of the Rings)*)*
+- Clue 2: Various authors, ~7th Century AD *(solution: Various authors, ~7th Century AD *(The Quran)*)*
+- Clue 3: Mao Zedong, 1964 *(solution: Mao Zedong, 1964 *(Quotations from Chairman Mao Tse-tung)*)*
+- Clue 4: Various authors, ~1st Century AD *(The Bible)*
 - **Answer:** Books by author with most copies sold in history, 4th up to 1st
 
 ### 4. 𓆒 Horned viper escaping enclosure

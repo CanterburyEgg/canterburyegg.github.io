@@ -385,18 +385,54 @@
           "clues": [
             {
               "text": "J.R.R. Tolkien, 1954",
-              "solutionText": "J.R.R. Tolkien, 1954 (Lord of the Rings)"
+              "solutionText": "J.R.R. Tolkien, 1954 (Lord of the Rings)",
+              "solutionRuns": [
+                {
+                  "text": "J.R.R. Tolkien, 1954"
+                },
+                {
+                  "text": "(Lord of the Rings)",
+                  "i": true
+                }
+              ]
             },
             {
               "text": "Various authors, ~7th Century AD",
-              "solutionText": "Various authors, ~7th Century AD (The Quran)"
+              "solutionText": "Various authors, ~7th Century AD (The Quran)",
+              "solutionRuns": [
+                {
+                  "text": "Various authors, ~7th Century AD "
+                },
+                {
+                  "text": "(The Quran)",
+                  "i": true
+                }
+              ]
             },
             {
               "text": "Mao Zedong, 1964",
-              "solutionText": "Mao Zedong, 1964 (Quotations from Chairman Mao Tse-tung)"
+              "solutionText": "Mao Zedong, 1964 (Quotations from Chairman Mao Tse-tung)",
+              "solutionRuns": [
+                {
+                  "text": "Mao Zedong, 1964 "
+                },
+                {
+                  "text": "(Quotations from Chairman Mao Tse-tung)",
+                  "i": true
+                }
+              ]
             },
             {
-              "text": "Various authors, ~1st Century AD (The Bible)"
+              "text": "Various authors, ~1st Century AD (The Bible)",
+              "runs": [
+                {
+                  "text": "Various authors, ~1st Century AD "
+                },
+                {
+                  "text": "(The Bible)",
+                  "i": true
+                }
+              ]
             }
           ],
           "answer": "Books by author with most copies sold in history, 4th up to 1st"

@@ -133,18 +133,6 @@
           "count": 4
         }
       ]
-    },
-    {
-      "slug": "sample-wall",
-      "title": "Sample Connecting Wall",
-      "file": "jsons/only_connect/sample-wall.json",
-      "rounds": [
-        {
-          "type": "wall",
-          "label": "The Wall",
-          "count": 2
-        }
-      ]
     }
   ]
 }

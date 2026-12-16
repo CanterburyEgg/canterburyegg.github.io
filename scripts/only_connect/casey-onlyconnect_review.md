@@ -13,10 +13,10 @@
 - **Answer:** The Good, The Bad, & The Ugly
 
 ### 2. 𓅇 Falcon in boat
-- Clue 1: No More Dream
-- Clue 2: Boy In Luv
-- Clue 3: Butter (Hotter Remix)
-- Clue 4: Boy With Luv
+- Clue 1: No [#F1C232]More[/#F1C232] Dream
+- Clue 2: Boy [#E69138]In [/#E69138][#582D00]Luv[/#582D00]
+- Clue 3: [#741B47]B[/#741B47][#00FFFF]u[/#00FFFF][#FF00FF]t[/#FF00FF][#741B47]t[/#741B47][#00FFFF]e[/#00FFFF][#FF00FF]r[/#FF00FF] ([#582D00]Hotter[/#582D00] [#674EA7]Remix[/#674EA7])
+- Clue 4: [#FF00FF]Boy [/#FF00FF][#1155CC]With [/#1155CC][#582D00]Luv[/#582D00]
 - **Answer:** BTS music videos colored by Maknaeline hair color
 
 ### 3. 𓃳 Oryx with irrigation system

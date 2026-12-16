@@ -134,10 +134,10 @@
 - **Answer:** Four-part palindrome
 
 ### 9. 𓅜 Northern bald ibis
-- Clue 1: [1,4,6 remain] target: 1, 4, or 6
-- Clue 2: [1,4 remain] target: 1 or 4
-- Clue 3: [4 remains] target: 4
-- Clue 4: [none remain] target: 8
+- Clue 1: [[#F1C232]**1**[/#F1C232],[#674EA7]**4**[/#674EA7],[#38761D]**6**[/#38761D] remain] target: [#F1C232]**1**[/#F1C232], [#674EA7]**4**[/#674EA7], or [#38761D]**6**[/#38761D]
+- Clue 2: [[#F1C232]**1**[/#F1C232],[#674EA7]**4**[/#674EA7] remain] target: [#F1C232]**1**[/#F1C232] or [#674EA7]**4**[/#674EA7]
+- Clue 3: [[#674EA7]**4**[/#674EA7] remains] target: [#674EA7]**4**[/#674EA7]
+- Clue 4: [none remain] target: **8**
 - **Answer:** Shooting pool
 
 ### 10. 𓆋 Crocodile on shrine

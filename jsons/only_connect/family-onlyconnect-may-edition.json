@@ -152,28 +152,73 @@
                 "title": "Planet EARTH",
                 "artist": "Duran Duran",
                 "preview": "https://p.scdn.co/mp3-preview/2ac91189c237a37b359eba6fd786f608089b9a50"
-              }
+              },
+              "solutionRuns": [
+                {
+                  "text": "Planet "
+                },
+                {
+                  "text": "EARTH",
+                  "b": true
+                },
+                {
+                  "text": "(Duran Duran)"
+                }
+              ]
             },
             {
               "audio": {
                 "title": "Bridge Over Troubled WATER",
                 "artist": "Simon & Garfunkel",
                 "preview": "https://p.scdn.co/mp3-preview/7ba50f24df50f2ade3068f023ce652c42ff64b6e"
-              }
+              },
+              "solutionRuns": [
+                {
+                  "text": "Bridge Over Troubled "
+                },
+                {
+                  "text": "WATER",
+                  "b": true
+                },
+                {
+                  "text": "(Simon & Garfunkel)"
+                }
+              ]
             },
             {
               "audio": {
                 "title": "In The AIR Tonight",
                 "artist": "Phil Collins",
                 "preview": "https://p.scdn.co/mp3-preview/f473d24b69befb3d54b6ea2c313eade337313f4e"
-              }
+              },
+              "solutionRuns": [
+                {
+                  "text": "In The "
+                },
+                {
+                  "text": "AIR ",
+                  "b": true
+                },
+                {
+                  "text": "Tonight(Phil Collins)"
+                }
+              ]
             },
             {
               "audio": {
                 "title": "FIRE",
                 "artist": "BTS",
                 "preview": "https://p.scdn.co/mp3-preview/bb3ec531ee0ff621de05c907f70c9ac3501da5f1"
-              }
+              },
+              "solutionRuns": [
+                {
+                  "text": "FIRE",
+                  "b": true
+                },
+                {
+                  "text": "(BTS)"
+                }
+              ]
             }
           ],
           "answer": "Four classical elements",
@@ -225,13 +270,31 @@
               "text": "Dark beer & champagne cocktail"
             },
             {
-              "text": "Flowering plant from Southeast Asia"
+              "text": "Flowering plant from Southeast Asia",
+              "runs": [
+                {
+                  "text": "Flowering plant from Southeast Asia",
+                  "color": "#351C75"
+                }
+              ]
             },
             {
-              "text": "David Lynch neo-noir mystery thriller"
+              "text": "David Lynch neo-noir mystery thriller",
+              "runs": [
+                {
+                  "text": "David Lynch neo-noir mystery thriller",
+                  "color": "#1155CC"
+                }
+              ]
             },
             {
-              "text": "Chocolate layer cake"
+              "text": "Chocolate layer cake",
+              "runs": [
+                {
+                  "text": "Chocolate layer cake",
+                  "color": "#85200C"
+                }
+              ]
             }
           ],
           "answer": "Description of “(font color) velvet”"
@@ -349,19 +412,84 @@
           "name": "Oryx with irrigation system",
           "clues": [
             {
-              "text": "4th-most: Philippines"
+              "text": "4th-most: Philippines",
+              "runs": [
+                {
+                  "text": "4th-most: "
+                },
+                {
+                  "text": "P",
+                  "color": "#990000",
+                  "b": true
+                },
+                {
+                  "text": "hilippines"
+                }
+              ]
             },
             {
-              "text": "3rd-most: Japan"
+              "text": "3rd-most: Japan",
+              "runs": [
+                {
+                  "text": "3rd-most: "
+                },
+                {
+                  "text": "J",
+                  "color": "#990000",
+                  "b": true
+                },
+                {
+                  "text": "apan"
+                }
+              ]
             },
             {
-              "text": "2nd-most: India"
+              "text": "2nd-most: India",
+              "runs": [
+                {
+                  "text": "2nd-most: "
+                },
+                {
+                  "text": "I",
+                  "color": "#990000",
+                  "b": true
+                },
+                {
+                  "text": "ndia"
+                }
+              ]
             },
             {
-              "text": "1st-most: China"
+              "text": "1st-most: China",
+              "runs": [
+                {
+                  "text": "1st-most: "
+                },
+                {
+                  "text": "C",
+                  "color": "#990000",
+                  "b": true
+                },
+                {
+                  "text": "hina"
+                }
+              ]
             }
           ],
-          "answer": "Countries with most populated Capital cities"
+          "answer": "Countries with most populated Capital cities",
+          "answerRuns": [
+            {
+              "text": "Countries with most populated "
+            },
+            {
+              "text": "C",
+              "color": "#990000",
+              "b": true
+            },
+            {
+              "text": "apital cities"
+            }
+          ]
         },
         {
           "glyph": "𓆒",

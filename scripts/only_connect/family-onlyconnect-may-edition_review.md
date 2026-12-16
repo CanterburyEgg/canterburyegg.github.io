@@ -41,10 +41,10 @@
 - **Answer:** Movies based on Shakespeare plays
 
 ### 6. 𓃕 Sacred cow
-- Clue 1: [Audio: preview OK] Planet EARTH (Duran Duran)
-- Clue 2: [Audio: preview OK] Bridge Over Troubled WATER (Simon & Garfunkel)
-- Clue 3: [Audio: preview OK] In The AIR Tonight (Phil Collins)
-- Clue 4: [Audio: preview OK] FIRE (BTS)
+- Clue 1: [Audio: preview OK] Planet EARTH (Duran Duran) | formatted: Planet **EARTH**(Duran Duran)
+- Clue 2: [Audio: preview OK] Bridge Over Troubled WATER (Simon & Garfunkel) | formatted: Bridge Over Troubled **WATER**(Simon & Garfunkel)
+- Clue 3: [Audio: preview OK] In The AIR Tonight (Phil Collins) | formatted: In The **AIR **Tonight(Phil Collins)
+- Clue 4: [Audio: preview OK] FIRE (BTS) | formatted: **FIRE**(BTS)
 - **Answer:** Four classical elements
 
 ### 7. 𓈝 Pool with legs
@@ -63,9 +63,9 @@
 
 ### 9. 𓅜 Northern bald ibis
 - Clue 1: Dark beer & champagne cocktail
-- Clue 2: Flowering plant from Southeast Asia
-- Clue 3: David Lynch neo-noir mystery thriller
-- Clue 4: Chocolate layer cake
+- Clue 2: [#351C75]Flowering plant from Southeast Asia[/#351C75]
+- Clue 3: [#1155CC]David Lynch neo-noir mystery thriller[/#1155CC]
+- Clue 4: [#85200C]Chocolate layer cake[/#85200C]
 - **Answer:** Description of “(font color) velvet”
 
 ### 10. 𓆋 Crocodile on shrine
@@ -92,11 +92,11 @@
 - **Answer:** Number of legs, decreasing
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: 4th-most: Philippines
-- Clue 2: 3rd-most: Japan
-- Clue 3: 2nd-most: India
-- Clue 4: 1st-most: China
-- **Answer:** Countries with most populated Capital cities
+- Clue 1: 4th-most: [#990000]**P**[/#990000]hilippines
+- Clue 2: 3rd-most: [#990000]**J**[/#990000]apan
+- Clue 3: 2nd-most: [#990000]**I**[/#990000]ndia
+- Clue 4: 1st-most: [#990000]**C**[/#990000]hina
+- **Answer:** Countries with most populated [#990000]**C**[/#990000]apital cities
 
 ### 4. 𓆒 Horned viper escaping enclosure
 - Clue 1: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q4_c1_ae1632b0.png`

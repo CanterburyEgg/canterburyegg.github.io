@@ -493,16 +493,127 @@
           "name": "Northern bald ibis",
           "clues": [
             {
-              "text": "[1,4,6 remain] target: 1, 4, or 6"
+              "text": "[1,4,6 remain] target: 1, 4, or 6",
+              "runs": [
+                {
+                  "text": "["
+                },
+                {
+                  "text": "1",
+                  "color": "#F1C232",
+                  "b": true
+                },
+                {
+                  "text": ","
+                },
+                {
+                  "text": "4",
+                  "color": "#674EA7",
+                  "b": true
+                },
+                {
+                  "text": ","
+                },
+                {
+                  "text": "6",
+                  "color": "#38761D",
+                  "b": true
+                },
+                {
+                  "text": " remain] target: "
+                },
+                {
+                  "text": "1",
+                  "color": "#F1C232",
+                  "b": true
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "4",
+                  "color": "#674EA7",
+                  "b": true
+                },
+                {
+                  "text": ", or "
+                },
+                {
+                  "text": "6",
+                  "color": "#38761D",
+                  "b": true
+                }
+              ]
             },
             {
-              "text": "[1,4 remain] target: 1 or 4"
+              "text": "[1,4 remain] target: 1 or 4",
+              "runs": [
+                {
+                  "text": "["
+                },
+                {
+                  "text": "1",
+                  "color": "#F1C232",
+                  "b": true
+                },
+                {
+                  "text": ","
+                },
+                {
+                  "text": "4",
+                  "color": "#674EA7",
+                  "b": true
+                },
+                {
+                  "text": " remain] target: "
+                },
+                {
+                  "text": "1",
+                  "color": "#F1C232",
+                  "b": true
+                },
+                {
+                  "text": " or "
+                },
+                {
+                  "text": "4",
+                  "color": "#674EA7",
+                  "b": true
+                }
+              ]
             },
             {
-              "text": "[4 remains] target: 4"
+              "text": "[4 remains] target: 4",
+              "runs": [
+                {
+                  "text": "["
+                },
+                {
+                  "text": "4",
+                  "color": "#674EA7",
+                  "b": true
+                },
+                {
+                  "text": " remains] target: "
+                },
+                {
+                  "text": "4",
+                  "color": "#674EA7",
+                  "b": true
+                }
+              ]
             },
             {
-              "text": "[none remain] target: 8"
+              "text": "[none remain] target: 8",
+              "runs": [
+                {
+                  "text": "[none remain] target: "
+                },
+                {
+                  "text": "8",
+                  "b": true
+                }
+              ]
             }
           ],
           "answer": "Shooting pool"

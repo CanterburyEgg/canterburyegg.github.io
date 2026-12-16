@@ -6,7 +6,7 @@
     <title>Only Connect</title>
     <link rel="icon" type="image/x-icon" href="/img/favicon.png">
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
 
     /* --- ONLY CONNECT SLIDE DECK PALETTE --- */
     :root {
@@ -186,80 +186,169 @@
         gap: 20px;
     }
 
-    /* --- DECK PICKER --- */
-    .picker-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
+    /* --- DECK PICKER HOMEPAGE --- */
+    .app.is-picker header {
+        display: none;
     }
-    .picker-head h2 {
+    .app.is-picker main.stage {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 8px 4px 20px;
+        gap: 24px;
+    }
+    .picker-hero {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 12px 2px;
+    }
+    .hero-frieze {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        width: 100%;
+        max-width: 720px;
+    }
+    .hero-frieze::before,
+    .hero-frieze::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(164, 194, 244, 0.30);
+    }
+    .hero-glyphs {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1.8vw, 20px);
+        font-size: clamp(18px, 2vw, 24px);
+        color: rgba(164, 194, 244, 0.72);
+        line-height: 1;
+        user-select: none;
+    }
+    .hero-wordmark {
         margin: 0;
         font-family: var(--font-display);
-        font-size: 22px;
+        font-size: clamp(46px, 6.2vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        text-transform: lowercase;
+        color: #FFFFFF;
+    }
+    .hero-wordmark .w-only {
+        font-weight: 400;
+        color: #A4C2F4;
+        margin-right: 0.14em;
+    }
+    .hero-wordmark .w-connect {
         font-weight: 900;
-        letter-spacing: -0.02em;
+        color: #FFFFFF;
     }
-    .picker-head p {
+    .hero-meta {
         margin: 0;
-        font-size: 14px;
-        color: var(--text-secondary);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgba(164, 194, 244, 0.85);
     }
+
     .deck-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
     }
     .deck-card {
-        background: var(--bg-card);
-        border: 2px solid var(--border-subtle);
+        background: linear-gradient(165deg, #0A467D 0%, #073763 58%, #052B4F 100%);
+        border: 1.5px solid rgba(164, 194, 244, 0.36);
         border-radius: var(--radius-lg);
-        padding: 20px 22px;
+        padding: 24px 26px;
+        min-height: 132px;
         text-align: left;
         cursor: pointer;
         display: flex;
-        flex-direction: column;
-        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
         color: var(--text-primary);
-        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+        box-shadow: inset 0 1px 0 rgba(164, 194, 244, 0.26), 0 14px 28px -12px rgba(2, 18, 36, 0.65);
+        animation: deckCardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        animation-delay: calc(var(--i, 0) * 50ms);
+        transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .deck-card:hover {
-        background: var(--bg-hover);
+        background: linear-gradient(165deg, #135896 0%, #0A467D 58%, #073763 100%);
         border-color: #FFFFFF;
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-card);
+        transform: translateY(-4px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 22px 38px -12px rgba(2, 18, 36, 0.8);
     }
-    .deck-card:hover .pill-badge {
-        background: rgba(7, 55, 99, 0.55);
-        color: #FFFFFF;
-        border-color: rgba(255, 255, 255, 0.35);
+    .deck-card:focus-visible {
+        outline: 3px solid #FFFFFF;
+        outline-offset: 3px;
+        border-color: #FFFFFF;
+        transform: translateY(-3px);
+    }
+    .deck-card:active {
+        transform: translateY(-1px);
+    }
+    .deck-card-titles {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+    .deck-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+        color: #A4C2F4;
     }
     .deck-card-title {
         font-family: var(--font-display);
-        font-size: 20px;
+        font-size: clamp(22px, 2.1vw, 26px);
         font-weight: 900;
         letter-spacing: -0.02em;
-        line-height: 1.25;
+        line-height: 1.15;
+        color: #FFFFFF;
     }
-    .deck-badges {
+    .deck-glyph-box {
+        width: 72px;
+        height: 72px;
+        flex-shrink: 0;
+        border-radius: 15px;
+        background: rgba(11, 83, 148, 0.48);
+        border: 1px solid rgba(164, 194, 244, 0.30);
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-    .pill-badge {
-        display: inline-flex;
         align-items: center;
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
-        background: var(--bg-subtle);
-        color: var(--text-secondary);
-        border: 1px solid var(--border-subtle);
+        justify-content: center;
+        font-size: 42px;
+        line-height: 1;
+        color: #FFFFFF;
+        user-select: none;
+        overflow: hidden;
+        transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .deck-card:hover .deck-glyph-box,
+    .deck-card:focus-visible .deck-glyph-box {
+        background: #3D85C6;
+        border-color: rgba(255, 255, 255, 0.65);
+        transform: translateY(-2px) scale(1.06);
+    }
+    .glyph-ink {
+        display: inline-block;
+        line-height: 1;
+        transform-origin: center center;
+    }
+    @keyframes deckCardIn {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
-    /* --- ROUND TABS --- */
+    /* --- ROUND NAVIGATION --- */
     .round-bar {
         display: flex;
         align-items: center;
@@ -271,27 +360,39 @@
     }
     .round-tabs {
         display: flex;
-        gap: 8px;
+        align-items: center;
+        gap: 6px;
         flex-wrap: wrap;
     }
     .round-tab {
         font-family: var(--font-display);
+        font-size: clamp(14px, 1.2vw, 15.5px);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        padding: 4px 2px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #A4C2F4;
+        cursor: pointer;
+        transition: color 0.15s ease;
+    }
+    .round-tab:hover { color: #FFFFFF; }
+    .round-tab:focus-visible {
+        outline: 2px solid #FFFFFF;
+        outline-offset: 4px;
+        color: #FFFFFF;
+    }
+    .round-tab.active {
+        color: #FFFFFF;
+        font-weight: 900;
+    }
+    .round-sep {
+        color: rgba(164, 194, 244, 0.45);
         font-size: 15px;
         font-weight: 700;
-        height: 40px;
-        padding: 0 18px;
-        border-radius: 999px;
-        border: 1px solid var(--border-subtle);
-        background: var(--bg-subtle);
-        color: var(--text-secondary);
-        cursor: pointer;
-        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .round-tab:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .round-tab.active {
-        background: var(--accent);
-        color: var(--accent-fg);
-        border-color: var(--accent);
+        padding: 0 5px;
+        user-select: none;
     }
 
     /* --- GLYPH BOARD --- */
@@ -315,14 +416,14 @@
         background: var(--bg-slot);
         border: 2px solid var(--border-subtle);
         border-radius: var(--radius-lg);
-        padding: 26px 14px 20px;
+        padding: 18px 10px 14px;
         cursor: pointer;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 12px;
-        min-height: 195px;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 215px;
         color: var(--text-primary);
         position: relative;
         transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
@@ -333,22 +434,36 @@
         transform: translateY(-3px);
         box-shadow: var(--shadow-card);
     }
+    .glyph-tile:focus-visible {
+        outline: 3px solid #FFFFFF;
+        outline-offset: 3px;
+        border-color: #FFFFFF;
+    }
     .glyph-tile:hover .glyph-name {
         color: #FFFFFF;
     }
     .glyph-symbol {
-        font-size: clamp(58px, 6.2vw, 84px);
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(74px, 8vw, 108px);
         line-height: 1;
         user-select: none;
     }
     .glyph-name {
         font-family: var(--font-display);
-        font-size: clamp(14px, 1.3vw, 17px);
-        font-weight: 700;
+        font-size: clamp(11px, 0.9vw, 12.5px);
+        font-style: italic;
+        font-weight: 400;
         text-align: center;
-        color: var(--text-secondary);
+        color: #A4C2F4;
         text-transform: capitalize;
         line-height: 1.25;
+        white-space: nowrap;
+        max-width: 100%;
+        transition: color 0.15s ease;
     }
     .glyph-tile.used {
         opacity: 0.36;
@@ -369,6 +484,15 @@
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--text-muted);
+    }
+
+    .app.is-question {
+        height: calc(100vh - 40px);
+    }
+    .app.is-question main.stage {
+        min-height: 0;
+        padding: 18px 20px;
+        gap: 14px;
     }
 
     /* --- QUESTION VIEW (CONNECTIONS & SEQUENCES) --- */
@@ -396,61 +520,24 @@
         border: 1px solid var(--border-subtle);
         font-family: var(--font-display);
         font-weight: 700;
-        font-size: 16px;
-    }
-    .question-glyph-badge .g { font-size: 24px; line-height: 1; }
-
-    .points-ladder {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .points-label {
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--text-muted);
-        margin-right: 4px;
-    }
-    .pt-chip {
-        min-width: 48px;
-        height: 36px;
-        padding: 0 12px;
-        border-radius: 999px;
-        border: 1px solid var(--border-subtle);
-        background: var(--bg-slot);
-        color: var(--text-muted);
-        font-family: var(--font-display);
         font-size: 15px;
-        font-weight: 900;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
     }
-    .pt-chip.active {
-        background: var(--accent);
-        color: var(--accent-fg);
-        border-color: var(--accent);
-        transform: scale(1.06);
-    }
-    .pt-chip.passed {
-        opacity: 0.4;
-        text-decoration: line-through;
-    }
+    .question-glyph-badge .g { font-size: 22px; line-height: 1; }
 
     .clue-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 14px;
         flex: 1;
+        min-height: 0;
     }
     .clue-card {
         background: var(--bg-slot);
         border: 2px solid var(--border-subtle);
         border-radius: var(--radius-lg);
-        min-height: 220px;
-        padding: 24px 26px;
+        min-height: 0;
+        padding: 36px 24px 20px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -481,7 +568,7 @@
     }
     .clue-num {
         position: absolute;
-        top: 12px;
+        top: 11px;
         left: 14px;
         font-family: var(--font-display);
         font-size: 12px;
@@ -490,23 +577,33 @@
         letter-spacing: 0.06em;
         color: var(--text-muted);
     }
-    .clue-pts-tag {
-        position: absolute;
-        top: 12px;
-        right: 14px;
-        font-family: var(--font-display);
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--text-muted);
-    }
     .clue-text {
         font-family: var(--font-display);
-        font-size: clamp(24px, 2.8vw, 36px);
+        font-size: clamp(22px, 2.5vw, 34px);
         font-weight: 700;
         letter-spacing: -0.02em;
-        line-height: 1.25;
+        line-height: 1.22;
         color: var(--text-primary);
         word-break: break-word;
+    }
+    .clue-card.has-color-paper {
+        padding: 36px 16px 16px;
+    }
+    .clue-paper {
+        background: #F5F3EE;
+        color: #18181B;
+        border-radius: 12px;
+        padding: 16px 22px;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 14px rgba(3, 22, 43, 0.28);
+    }
+    .clue-paper .clue-text {
+        color: #18181B;
     }
     .clue-solution-note {
         margin-top: 10px;
@@ -519,23 +616,22 @@
     }
     .clue-mystery-q {
         font-family: var(--font-display);
-        font-size: clamp(56px, 6vw, 84px);
+        font-size: clamp(52px, 5.5vw, 78px);
         font-weight: 900;
         color: var(--text-muted);
         line-height: 1;
     }
 
-    /* Image clue */
+    /* Image clue: consistent aspect-filling crop; click opens uncropped lightbox */
     .clue-card.has-image {
-        padding: 38px 16px 16px;
-        min-height: 260px;
+        padding: 34px 14px 14px;
     }
     .clue-image {
-        max-width: 100%;
-        max-height: 230px;
-        width: auto;
-        height: auto;
-        object-fit: contain;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        object-position: center;
         border-radius: 10px;
         display: block;
         cursor: zoom-in;
@@ -623,21 +719,30 @@
         color: var(--answer-fg);
         border: 2px solid var(--border-strong);
         border-radius: var(--radius-lg);
-        padding: 20px 28px;
+        padding: 14px 24px;
         text-align: center;
+        flex-shrink: 0;
         animation: clueReveal 0.25s ease-out;
     }
+    .answer-banner.has-color-paper {
+        background: #F5F3EE;
+        color: #18181B;
+        border-color: #A4C2F4;
+    }
+    .answer-banner.has-color-paper .answer-kicker {
+        color: #073763;
+    }
     .answer-kicker {
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.1em;
         color: var(--answer-sub);
-        margin-bottom: 4px;
+        margin-bottom: 3px;
     }
     .answer-text {
         font-family: var(--font-display);
-        font-size: clamp(24px, 3vw, 38px);
+        font-size: clamp(22px, 2.5vw, 32px);
         font-weight: 900;
         letter-spacing: -0.02em;
         line-height: 1.2;
@@ -650,27 +755,11 @@
         justify-content: space-between;
         gap: 12px;
         flex-wrap: wrap;
-        padding-top: 8px;
+        flex-shrink: 0;
+        padding-top: 2px;
     }
-    .kbd-hints {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        font-size: 13px;
-        color: var(--text-muted);
-        flex-wrap: wrap;
-    }
-    .kbd {
-        display: inline-block;
-        padding: 2px 7px;
-        border-radius: 6px;
-        background: var(--bg-subtle);
-        border: 1px solid var(--border-subtle);
-        font-family: var(--font-display);
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--text-secondary);
-        margin-right: 4px;
+    .question-footer.align-end {
+        justify-content: flex-end;
     }
     .question-controls {
         display: flex;
@@ -875,10 +964,19 @@
         100% { opacity: 0; transform: translate(-50%, -12px); }
     }
 
+    @media (max-width: 1040px) {
+        .deck-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 900px) {
+        .app.is-question { height: auto; }
         .glyph-board { grid-template-columns: repeat(2, 1fr); }
-        .clue-grid { grid-template-columns: 1fr; }
+        .clue-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+        .clue-card { min-height: 170px; }
+        .clue-image { aspect-ratio: 16 / 10; height: auto; }
         .wall-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+        .deck-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 540px) {
         body { padding: 12px; }
@@ -932,6 +1030,75 @@ function escapeHtml(str) {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+}
+
+// --- RICH RUN RENDERING ---
+function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function relLuminance([r, g, b]) {
+    const f = c => {
+        const s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+
+// Detect color-driven questions: two or more distinct run colors across the question's clues
+// (counting the default/base color as one color so e.g. base black + red or base black + purple/blue/red trigger paper mode).
+function isColorDrivenQuestion(q) {
+    const colors = new Set();
+    for (const c of (q.clues || [])) {
+        if (c.image || c.audio) continue;
+        const runs = c.runs || c.solutionRuns;
+        if (runs && runs.length) {
+            for (const r of runs) {
+                if (r.text && r.text.trim()) {
+                    colors.add(r.color ? r.color.toUpperCase() : 'BASE');
+                }
+            }
+        } else if (c.text && c.text.trim()) {
+            colors.add('BASE');
+        }
+    }
+    return colors.size >= 2;
+}
+
+function renderRunsHtml(runs, plainText, onLightPaper = false) {
+    if (!runs || !runs.length) return escapeHtml(plainText);
+    const hasMixedBold = runs.some(r => r.b) && runs.some(r => !r.b && r.text.trim());
+    return runs.map(r => {
+        const styles = [];
+        if (r.color) {
+            styles.push(`color:${r.color}`);
+            if (onLightPaper) {
+                const rgb = hexToRgb(r.color);
+                if (rgb && relLuminance(rgb) > 0.55) {
+                    styles.push('text-shadow:0 0 1px rgba(0,0,0,0.45),0 1px 1px rgba(0,0,0,0.22)');
+                }
+            }
+        }
+        if (r.hl) {
+            styles.push(`background:${r.hl};padding:0 4px;border-radius:4px`);
+        }
+        if (r.b) styles.push('font-weight:900');
+        else if (hasMixedBold) styles.push('font-weight:400');
+        if (r.i) styles.push('font-style:italic');
+        const decos = [];
+        if (r.u) decos.push('underline');
+        if (r.s) decos.push('line-through');
+        if (decos.length) styles.push(`text-decoration:${decos.join(' ')}`);
+
+        const content = escapeHtml(r.text);
+        const tag = r.sup ? 'sup' : (r.sub ? 'sub' : 'span');
+        return styles.length
+            ? `<${tag} style="${styles.join(';')}">${content}</${tag}>`
+            : (tag === 'span' ? content : `<${tag}>${content}</${tag}>`);
+    }).join('');
 }
 
 function showToast(msg) {
@@ -1257,11 +1424,109 @@ document.addEventListener('keydown', e => {
     }
 });
 
+const DECK_GLYPHS = ['𓊛', '𓅇', '𓃳', '𓆒', '𓅜', '𓃕', '𓈝', '𓆋', '𓊜', '𓈓'];
+const glyphMetricsCache = new Map();
+
+// Measure actual ink bounds of a hieroglyph on an offscreen canvas relative to its CSS box
+// center so uneven side bearings and baselines are optically centered in any container.
+function measureGlyphInk(glyph) {
+    if (glyphMetricsCache.has(glyph)) return glyphMetricsCache.get(glyph);
+    const size = 160;
+    const fontSize = 64;
+    const originX = 32;
+    const originY = 104;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `${fontSize}px ${getComputedStyle(document.body).fontFamily || 'sans-serif'}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    const tm = ctx.measureText(glyph);
+    ctx.fillText(glyph, originX, originY);
+
+    const data = ctx.getImageData(0, 0, size, size).data;
+    let minX = size, maxX = -1, minY = size, maxY = -1;
+    for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+            if (data[(y * size + x) * 4 + 3] > 16) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+            }
+        }
+    }
+
+    let metrics = { dx: 0, dy: 0, scale: 1 };
+    if (maxX >= minX && maxY >= minY) {
+        const inkCx = (minX + maxX) / 2;
+        const inkCy = (minY + maxY) / 2;
+        const inkW = maxX - minX + 1;
+        const inkH = maxY - minY + 1;
+
+        const cssCx = originX + tm.width / 2;
+        const ascent = tm.fontBoundingBoxAscent ?? fontSize * 0.8;
+        const descent = tm.fontBoundingBoxDescent ?? fontSize * 0.2;
+        const cssCy = originY + (descent - ascent) / 2;
+
+        const dx = (cssCx - inkCx) / fontSize;
+        const dy = (cssCy - inkCy) / fontSize;
+        const maxSpan = Math.max(inkW, inkH) / fontSize;
+        const scale = maxSpan > 1.0 ? (0.96 / maxSpan) : 1;
+        metrics = { dx, dy, scale };
+    }
+    glyphMetricsCache.set(glyph, metrics);
+    return metrics;
+}
+
+function renderGlyphHtml(glyph) {
+    const g = glyph || '?';
+    const { dx, dy, scale } = measureGlyphInk(g);
+    const style = `transform:translate(${dx.toFixed(3)}em,${dy.toFixed(3)}em) scale(${scale.toFixed(3)})`;
+    return `<span class="glyph-ink" style="${style}">${escapeHtml(g)}</span>`;
+}
+
+function parseDeckDisplay(title) {
+    const m = title.match(/^(.+?)\s*\((.+?)\)\s*$/);
+    if (m) {
+        return { eyebrow: m[1].trim(), mainTitle: m[2].trim() };
+    }
+    if (/^family\s+only\s*connect$/i.test(title.trim())) {
+        return { eyebrow: title.trim(), mainTitle: 'Original Edition' };
+    }
+    return { eyebrow: 'Special Edition', mainTitle: title.trim() };
+}
+
+function sortDecks(decks) {
+    const order = {
+        'family-onlyconnect': 1,
+        'family-onlyconnect-2023-edition': 2,
+        'family-onlyconnect-spring-edition': 3,
+        'family-onlyconnect-may-edition': 4,
+        'family-onlyconnect-christmas-edition': 5,
+        'family-onlyconnect-christmas-day-edition': 6,
+        'casey-onlyconnect': 7,
+    };
+    return [...decks].sort((a, b) => {
+        const oa = order[a.slug] ?? 99;
+        const ob = order[b.slug] ?? 99;
+        if (oa !== ob) return oa - ob;
+        return a.title.localeCompare(b.title);
+    });
+}
+
 // --- RENDER ---
 function render() {
+    const app = document.querySelector('.app');
     const headerLeft = document.getElementById('header-left');
     const pageTitle = document.getElementById('page-title');
     const stage = document.getElementById('stage');
+
+    app.classList.toggle('is-picker', state.view === 'picker');
+    app.classList.toggle('is-question', state.view === 'question');
 
     if (state.view === 'picker') {
         headerLeft.innerHTML = '';
@@ -1271,7 +1536,7 @@ function render() {
     }
 
     const round = state.deck.rounds[state.roundIdx];
-    pageTitle.innerHTML = `${escapeHtml(state.deck.title)}<span class="header-subtitle">${escapeHtml(round.label)}</span>`;
+    pageTitle.textContent = state.deck.title;
 
     if (state.view === 'board') {
         headerLeft.innerHTML = `<button class="btn btn-sm" onclick="backToPicker()">${ICON_BACK} Decks</button>`;
@@ -1286,22 +1551,31 @@ function render() {
 }
 
 function renderPicker(stage) {
-    const cards = state.decks.map(d => {
-        const badges = (d.rounds || []).map(r =>
-            `<span class="pill-badge">${escapeHtml(r.label)} (${r.count})</span>`
-        ).join('');
+    const ordered = sortDecks(state.decks);
+    const friezeHtml = DECK_GLYPHS.map(g => `<span>${renderGlyphHtml(g)}</span>`).join('');
+
+    const cards = ordered.map((d, idx) => {
+        const { eyebrow, mainTitle } = parseDeckDisplay(d.title);
+        const glyph = DECK_GLYPHS[idx % DECK_GLYPHS.length];
+
         return `
-            <button class="deck-card" onclick="openDeck('${escapeHtml(d.slug)}')">
-                <div class="deck-card-title">${escapeHtml(d.title)}</div>
-                <div class="deck-badges">${badges}</div>
+            <button class="deck-card" style="--i:${idx}" onclick="openDeck('${escapeHtml(d.slug)}')">
+                <div class="deck-card-titles">
+                    <span class="deck-eyebrow">${escapeHtml(eyebrow)}</span>
+                    <div class="deck-card-title">${escapeHtml(mainTitle)}</div>
+                </div>
+                <div class="deck-glyph-box" aria-hidden="true">${renderGlyphHtml(glyph)}</div>
             </button>
         `;
     }).join('');
 
     stage.innerHTML = `
-        <div class="picker-head">
-            <h2>Choose a Deck</h2>
-            <p>${state.decks.length} decks ready to host</p>
+        <div class="picker-hero">
+            <div class="hero-frieze" aria-hidden="true">
+                <div class="hero-glyphs">${friezeHtml}</div>
+            </div>
+            <h1 class="hero-wordmark"><span class="w-only">only</span><span class="w-connect">connect</span></h1>
+            <p class="hero-meta">${ordered.length} ${ordered.length === 1 ? 'edition' : 'editions'}</p>
         </div>
         <div class="deck-grid">${cards}</div>
     `;
@@ -1312,7 +1586,7 @@ function renderBoard(stage, round) {
         <button class="round-tab ${i === state.roundIdx ? 'active' : ''}" onclick="selectRound(${i})">
             ${escapeHtml(r.label)}
         </button>
-    `).join('');
+    `).join('<span class="round-sep" aria-hidden="true">&middot;</span>');
 
     const qCount = round.questions.length;
     const gridClass = qCount <= 2 ? 'compact-2' : (qCount <= 4 ? 'compact-4' : '');
@@ -1321,7 +1595,7 @@ function renderBoard(stage, round) {
         const used = !!state.used[`${state.deck.slug}:${state.roundIdx}:${qi}`];
         return `
             <button class="glyph-tile ${used ? 'used' : ''}" onclick="openQuestion(${qi})">
-                <div class="glyph-symbol">${escapeHtml(q.glyph || '?')}</div>
+                <div class="glyph-symbol">${renderGlyphHtml(q.glyph)}</div>
                 <div class="glyph-name">${escapeHtml(q.name || `Question ${qi + 1}`)}</div>
             </button>
         `;
@@ -1340,22 +1614,13 @@ function renderQuestion(stage, round, q) {
     const isSeq = round.type === 'sequences';
     const maxStep = maxStepForRound(round);
     const answerRevealed = state.revealStep >= maxStep;
-    const pointLadder = isSeq ? [5, 3, 2] : [5, 3, 2, 1];
     const cluesShown = isSeq ? Math.min(state.revealStep, 3) : Math.min(state.revealStep, 4);
-
-    const ladderHtml = pointLadder.map((pts, i) => {
-        const stepNum = i + 1;
-        let cls = 'pt-chip';
-        if (!answerRevealed && state.revealStep === stepNum) cls += ' active';
-        else if (answerRevealed || state.revealStep > stepNum) cls += ' passed';
-        return `<span class="${cls}">${pts} ${pts === 1 ? 'pt' : 'pts'}</span>`;
-    }).join('');
+    const colorPaper = isColorDrivenQuestion(q);
 
     const clueCards = q.clues.map((c, ci) => {
         const num = ci + 1;
-        const ptsTag = ci < pointLadder.length ? `${pointLadder[ci]} ${pointLadder[ci] === 1 ? 'pt' : 'pts'}` : '';
 
-        // Sequences 4th slot: show "?" once 3rd clue is up (or always as the target), reveal actual clue on Answer
+        // Sequences 4th slot: show "?" until Answer reveal
         if (isSeq && ci === 3 && !answerRevealed) {
             return `
                 <div class="clue-card mystery-slot">
@@ -1370,7 +1635,6 @@ function renderQuestion(stage, round, q) {
             return `
                 <div class="clue-card hidden-slot">
                     <span class="clue-num">Clue ${num}</span>
-                    <span class="clue-pts-tag">${ptsTag}</span>
                 </div>
             `;
         }
@@ -1390,8 +1654,10 @@ function renderQuestion(stage, round, q) {
                 : 0;
             const dashOffset = RING_CIRC * (1 - pct);
             const captionHtml = answerRevealed
-                ? `<div class="audio-caption">${c.eg ? '(e.g.) ' : ''}${escapeHtml(c.audio.title)}</div>
-                   <div class="audio-artist">${escapeHtml(c.audio.artist)}</div>`
+                ? (c.solutionRuns
+                    ? `<div class="audio-caption">${renderRunsHtml(c.solutionRuns, c.audio.title, false)}</div>`
+                    : `<div class="audio-caption">${c.eg ? '(e.g.) ' : ''}${escapeHtml(c.audio.title)}</div>
+                       <div class="audio-artist">${escapeHtml(c.audio.artist)}</div>`)
                 : `<div class="audio-muted-label">${hasPrev ? `Audio Clue ${num}` : 'No audio preview available'}</div>`;
 
             bodyHtml = `
@@ -1413,23 +1679,31 @@ function renderQuestion(stage, round, q) {
                 </div>
             `;
         } else {
-            const mainText = (answerRevealed && c.solutionText) ? c.solutionText : c.text;
-            bodyHtml = `<div class="clue-text">${escapeHtml(mainText)}</div>`;
+            const useSolution = answerRevealed && (c.solutionText || c.solutionRuns);
+            const mainText = useSolution ? (c.solutionText || c.text) : c.text;
+            const mainRuns = useSolution ? (c.solutionRuns || c.runs) : c.runs;
+            const textHtml = `<div class="clue-text">${renderRunsHtml(mainRuns, mainText, colorPaper)}</div>`;
+            if (colorPaper) {
+                extraClass = ' has-color-paper';
+                bodyHtml = `<div class="clue-paper">${textHtml}</div>`;
+            } else {
+                bodyHtml = textHtml;
+            }
         }
 
         return `
             <div class="clue-card revealed${isLatest ? ' latest' : ''}${extraClass}">
                 <span class="clue-num">${isSeq && ci === 3 ? '4th in Sequence' : `Clue ${num}`}</span>
-                <span class="clue-pts-tag">${ptsTag}</span>
                 ${bodyHtml}
             </div>
         `;
     }).join('');
 
+    const ansHasColor = !!(q.answerRuns && q.answerRuns.some(r => r.color));
     const answerHtml = answerRevealed ? `
-        <div class="answer-banner">
+        <div class="answer-banner${ansHasColor ? ' has-color-paper' : ''}">
             <div class="answer-kicker">${isSeq ? 'Sequence' : 'Connection'}</div>
-            <div class="answer-text">${escapeHtml(q.answer)}</div>
+            <div class="answer-text">${renderRunsHtml(q.answerRuns, q.answer, ansHasColor)}</div>
         </div>
     ` : '';
 
@@ -1438,26 +1712,13 @@ function renderQuestion(stage, round, q) {
     else if (answerRevealed) nextLabel = 'Answer Revealed';
 
     stage.innerHTML = `
-        <div class="question-topbar">
-            <div class="question-meta">
-                <span class="question-glyph-badge">
-                    <span class="g">${escapeHtml(q.glyph)}</span>
-                    <span>${escapeHtml(q.name)}</span>
-                </span>
-            </div>
-            <div class="points-ladder">
-                <span class="points-label">Worth</span>
-                ${ladderHtml}
-            </div>
-        </div>
         <div class="clue-grid">${clueCards}</div>
         ${answerHtml}
         <div class="question-footer">
-            <div class="kbd-hints">
-                <span><span class="kbd">Space</span> / <span class="kbd">Right</span> Next</span>
-                <span><span class="kbd">Left</span> Undo</span>
-                <span><span class="kbd">Esc</span> Board</span>
-            </div>
+            <span class="question-glyph-badge">
+                <span class="g">${renderGlyphHtml(q.glyph)}</span>
+                <span>${escapeHtml(q.name)}</span>
+            </span>
             <div class="question-controls">
                 <button class="btn" onclick="prevReveal()" ${state.revealStep <= 1 ? 'disabled' : ''}>Undo</button>
                 <button id="btn-next-reveal" class="btn btn-primary" onclick="nextReveal()" ${answerRevealed ? 'disabled' : ''}>${nextLabel}</button>
@@ -1512,7 +1773,7 @@ function renderWall(stage, wallQ) {
         <div class="question-topbar">
             <div class="question-meta">
                 <span class="question-glyph-badge">
-                    <span class="g">${escapeHtml(wallQ.glyph)}</span>
+                    <span class="g">${renderGlyphHtml(wallQ.glyph)}</span>
                     <span>${escapeHtml(wallQ.name)}</span>
                 </span>
             </div>
@@ -1522,11 +1783,7 @@ function renderWall(stage, wallQ) {
             <div class="wall-solved">${solvedHtml}</div>
             ${remainingTiles.length ? `<div class="wall-grid" id="wall-grid">${gridHtml}</div>` : ''}
         </div>
-        <div class="question-footer">
-            <div class="kbd-hints">
-                <span>Select 4 connected tiles</span>
-                <span><span class="kbd">Esc</span> Board</span>
-            </div>
+        <div class="question-footer align-end">
             <div class="question-controls">
                 <button class="btn" onclick="shuffleWall()" ${allSolved || w.frozen ? 'disabled' : ''}>Shuffle</button>
                 <button class="btn" onclick="deselectWall()" ${w.selectedIds.length === 0 ? 'disabled' : ''}>Deselect</button>

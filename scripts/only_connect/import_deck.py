@@ -64,6 +64,165 @@ def clean_text(text: str) -> str:
     return out
 
 
+BASE_TEXT_COLORS = {"#FFFFFF", "#000000", "#D9D9D9", "#F3F3F3", "#EFEFEF", "#CFE2F3", "#A4C2F4"}
+
+
+def get_theme_colors(z: zipfile.ZipFile) -> dict[str, str]:
+    colors = {}
+    for name in z.namelist():
+        if name.startswith("ppt/theme/theme") and name.endswith(".xml"):
+            root = ET.fromstring(z.read(name))
+            cs = root.find(".//a:clrScheme", NS)
+            if cs is not None:
+                for child in cs:
+                    tag = child.tag.split("}")[-1]
+                    srgb = child.find("a:srgbClr", NS)
+                    sysclr = child.find("a:sysClr", NS)
+                    if srgb is not None:
+                        colors[tag] = "#" + srgb.attrib["val"].upper()
+                    elif sysclr is not None and "lastClr" in sysclr.attrib:
+                        colors[tag] = "#" + sysclr.attrib["lastClr"].upper()
+            break
+    for src, dst in (("lt1", "bg1"), ("dk1", "tx1"), ("lt2", "bg2"), ("dk2", "tx2")):
+        if src in colors:
+            colors[dst] = colors[src]
+    return colors
+
+
+def resolve_fill_color(fill_el, theme: dict[str, str]) -> str | None:
+    if fill_el is None:
+        return None
+    srgb = fill_el.find("a:srgbClr", NS)
+    if srgb is not None:
+        return "#" + srgb.attrib["val"].upper()
+    sch = fill_el.find("a:schemeClr", NS)
+    if sch is not None:
+        return theme.get(sch.attrib["val"])
+    return None
+
+
+def extract_shape_runs(sp, theme: dict[str, str]) -> list[dict]:
+    """Extract formatted runs across paragraphs of a shape, merging adjacent identical styles."""
+    raw_runs = []
+    paras = sp.findall(".//a:p", NS)
+    first_para = True
+    for p in paras:
+        para_runs = []
+        for r in p.findall("a:r", NS):
+            t_el = r.find("a:t", NS)
+            txt = t_el.text if (t_el is not None and t_el.text) else ""
+            if not txt:
+                continue
+            rpr = r.find("a:rPr", NS)
+            fmt = {}
+            if rpr is not None:
+                col = resolve_fill_color(rpr.find("a:solidFill", NS), theme)
+                if col and col not in BASE_TEXT_COLORS:
+                    fmt["color"] = col
+                hl = resolve_fill_color(rpr.find("a:highlight", NS), theme)
+                if hl:
+                    fmt["hl"] = hl
+                if rpr.attrib.get("b") == "1":
+                    fmt["b"] = True
+                if rpr.attrib.get("i") == "1":
+                    fmt["i"] = True
+                if rpr.attrib.get("u") and rpr.attrib.get("u") != "none":
+                    fmt["u"] = True
+                if rpr.attrib.get("strike") and rpr.attrib.get("strike") != "noStrike":
+                    fmt["s"] = True
+                bl = int(rpr.attrib.get("baseline", "0"))
+                if bl > 0:
+                    fmt["sup"] = True
+                elif bl < 0:
+                    fmt["sub"] = True
+            para_runs.append({"text": txt, **fmt})
+        if not para_runs:
+            continue
+        if not first_para:
+            raw_runs.append({"text": " "})
+        first_para = False
+        raw_runs.extend(para_runs)
+
+    # Merge adjacent runs with identical formatting keys
+    merged = []
+    for run in raw_runs:
+        style_key = tuple(sorted((k, v) for k, v in run.items() if k != "text"))
+        if merged:
+            prev_key = tuple(sorted((k, v) for k, v in merged[-1].items() if k != "text"))
+            if style_key == prev_key:
+                merged[-1]["text"] += run["text"]
+                continue
+        merged.append(dict(run))
+
+    # Trim leading/trailing whitespace on first/last runs and normalize NBSP
+    for r in merged:
+        r["text"] = re.sub(r"[\t\u00a0]+", " ", r["text"])
+    if merged:
+        merged[0]["text"] = merged[0]["text"].lstrip()
+        merged[-1]["text"] = merged[-1]["text"].rstrip()
+    merged = [r for r in merged if r["text"]]
+    return merged
+
+
+def normalize_meaningful_runs(runs: list[dict], is_answer: bool = False) -> list[dict] | None:
+    """
+    Return cleaned runs if the text contains meaningful formatting (color, highlight,
+    underline, strike, sup/sub, non-default italic, or mixed bold), else None.
+    """
+    if not runs:
+        return None
+    cleaned = [dict(r) for r in runs]
+    if is_answer:
+        # Answer banners are uniformly italic by slide template default; drop uniform italic
+        if all(r.get("i") for r in cleaned):
+            for r in cleaned:
+                r.pop("i", None)
+
+    has_special = any(
+        any(k in r for k in ("color", "hl", "u", "s", "sup", "sub"))
+        for r in cleaned
+    )
+    has_non_eg_italic = any(
+        r.get("i") and not re.match(r"^\s*\(e\.g\.?\)\s*$", r["text"], re.IGNORECASE)
+        for r in cleaned
+    )
+    bold_states = {bool(r.get("b")) for r in cleaned if r["text"].strip()}
+    has_mixed_bold = len(bold_states) > 1
+
+    if not (has_special or has_non_eg_italic or has_mixed_bold):
+        return None
+
+    # If bold is uniform across every run (e.g. colored all-bold clues), drop redundant b:True
+    if len(bold_states) == 1 and True in bold_states:
+        for r in cleaned:
+            r.pop("b", None)
+    return cleaned
+
+
+def format_runs_md(runs: list[dict]) -> str:
+    parts = []
+    for r in runs:
+        t = r["text"]
+        if r.get("b"):
+            t = f"**{t}**"
+        if r.get("i"):
+            t = f"*{t}*"
+        if r.get("s"):
+            t = f"~~{t}~~"
+        if r.get("u"):
+            t = f"<u>{t}</u>"
+        if r.get("sup"):
+            t = f"^{t}^"
+        if r.get("sub"):
+            t = f"~{t}~"
+        if r.get("color"):
+            t = f"[{r['color']}]{t}[/{r['color']}]"
+        if r.get("hl"):
+            t = f"[hl:{r['hl']}]{t}[/hl]"
+        parts.append(t)
+    return "".join(parts)
+
+
 def extract_shape_text(sp) -> str:
     paras = []
     for p in sp.findall(".//a:p", NS):
@@ -96,8 +255,8 @@ def get_slide_rels(z: zipfile.ZipFile, slide_num: int) -> dict[str, str]:
     return rels
 
 
-def get_slide_elements(root, cx: int, cy: int):
-    """Return all in-bounds text shapes and pictures with (z, tag, x, y, w, h, text_or_rid)."""
+def get_slide_elements(root, cx: int, cy: int, theme: dict[str, str]):
+    """Return all in-bounds text shapes and pictures with (z, tag, x, y, w, h, text_or_rid, runs)."""
     tree = root.find(".//p:spTree", NS)
     if tree is None:
         return []
@@ -121,7 +280,8 @@ def get_slide_elements(root, cx: int, cy: int):
             txt = extract_shape_text(el)
             if not txt:
                 continue
-            elems.append({"z": z_idx, "tag": "sp", "x": x, "y": y, "w": w, "h": h, "text": txt})
+            runs = extract_shape_runs(el, theme)
+            elems.append({"z": z_idx, "tag": "sp", "x": x, "y": y, "w": w, "h": h, "text": txt, "runs": runs})
         else:
             blip = el.find(".//a:blip", NS)
             rid = blip.attrib.get(f"{{{NS['r']}}}embed") if blip is not None else None
@@ -412,6 +572,7 @@ def parse_deck(pptx_path: Path, spotify: SpotifyClient) -> tuple[dict, dict]:
 
     with zipfile.ZipFile(pptx_path) as z:
         cx, cy = get_slide_size(z)
+        theme = get_theme_colors(z)
         slide_files = sorted(
             [n for n in z.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)],
             key=lambda s: int(re.search(r"(\d+)", s).group(1)),
@@ -420,7 +581,7 @@ def parse_deck(pptx_path: Path, spotify: SpotifyClient) -> tuple[dict, dict]:
         for sf in slide_files:
             num = int(re.search(r"(\d+)", sf).group(1))
             root = ET.fromstring(z.read(sf))
-            elems = get_slide_elements(root, cx, cy)
+            elems = get_slide_elements(root, cx, cy, theme)
             stitle = get_slide_title(elems)
             slides_data.append({"num": num, "elems": elems, "title": stitle})
 
@@ -473,7 +634,9 @@ def parse_deck(pptx_path: Path, spotify: SpotifyClient) -> tuple[dict, dict]:
                 # Answer banner: y between 1000000 and 1750000, highest z
                 ans_cands = [e for e in sd["elems"] if e["tag"] == "sp" and 1000000 <= e["y"] < 1750000]
                 ans_cands.sort(key=lambda e: e["z"])
-                answer = ans_cands[-1]["text"] if ans_cands else ""
+                ans_el = ans_cands[-1] if ans_cands else None
+                answer = ans_el["text"] if ans_el else ""
+                answer_runs = normalize_meaningful_runs(ans_el["runs"], is_answer=True) if ans_el else None
 
                 sol_slots = extract_2x2_slots(sd["elems"], min_y=1650000, cx=cx, cy=cy)
                 prev_slots = [None, None, None, None]
@@ -524,16 +687,33 @@ def parse_deck(pptx_path: Path, spotify: SpotifyClient) -> tuple[dict, dict]:
                         }
                         if parsed["eg"]:
                             clue_obj["eg"] = True
+                        sol_runs = normalize_meaningful_runs(se["runs"])
+                        if sol_runs:
+                            clue_obj["solutionRuns"] = sol_runs
                         clues.append(clue_obj)
                     else:
                         sol_txt = se["text"]
+                        sol_runs = normalize_meaningful_runs(se["runs"])
                         prev_txt = pe["text"] if (pe is not None and pe["tag"] == "sp") else ""
+                        prev_runs = normalize_meaningful_runs(pe["runs"]) if (pe is not None and pe["tag"] == "sp") else None
                         if qtype == "sequences" and ci == 3:
-                            clues.append({"text": sol_txt})
+                            clue_obj = {"text": sol_txt}
+                            if sol_runs:
+                                clue_obj["runs"] = sol_runs
+                            clues.append(clue_obj)
                         elif prev_txt and prev_txt != "?" and prev_txt != sol_txt:
-                            clues.append({"text": prev_txt, "solutionText": sol_txt})
+                            clue_obj = {"text": prev_txt, "solutionText": sol_txt}
+                            if prev_runs:
+                                clue_obj["runs"] = prev_runs
+                            if sol_runs:
+                                clue_obj["solutionRuns"] = sol_runs
+                            clues.append(clue_obj)
                         else:
-                            clues.append({"text": sol_txt})
+                            clue_obj = {"text": sol_txt}
+                            chosen_runs = prev_runs if prev_runs else sol_runs
+                            if chosen_runs:
+                                clue_obj["runs"] = chosen_runs
+                            clues.append(clue_obj)
 
                 q_obj = {
                     "glyph": glyph,
@@ -541,6 +721,8 @@ def parse_deck(pptx_path: Path, spotify: SpotifyClient) -> tuple[dict, dict]:
                     "clues": clues,
                     "answer": answer,
                 }
+                if answer_runs:
+                    q_obj["answerRuns"] = answer_runs
                 if is_music:
                     q_obj["isMusic"] = True
                 current_round["questions"].append(q_obj)
@@ -615,62 +797,22 @@ def write_review(deck: dict, stats: dict):
                     elif "audio" in c:
                         a = c["audio"]
                         status = "preview OK" if a.get("preview") else "NO PREVIEW"
-                        lines.append(f"- Clue {ci}: [Audio: {status}] {a['title']} ({a['artist']})")
+                        fmt_note = f" | formatted: {format_runs_md(c['solutionRuns'])}" if c.get("solutionRuns") else ""
+                        lines.append(f"- Clue {ci}: [Audio: {status}] {a['title']} ({a['artist']}){fmt_note}")
                     else:
-                        extra = f" *(solution: {c['solutionText']})*" if "solutionText" in c else ""
-                        lines.append(f"- Clue {ci}: {c['text']}{extra}")
-                lines.append(f"- **Answer:** {q['answer']}")
+                        main_disp = format_runs_md(c["runs"]) if c.get("runs") else c["text"]
+                        if "solutionText" in c:
+                            sol_disp = format_runs_md(c["solutionRuns"]) if c.get("solutionRuns") else c["solutionText"]
+                            extra = f" *(solution: {sol_disp})*"
+                        else:
+                            extra = ""
+                        lines.append(f"- Clue {ci}: {main_disp}{extra}")
+                ans_disp = format_runs_md(q["answerRuns"]) if q.get("answerRuns") else q["answer"]
+                lines.append(f"- **Answer:** {ans_disp}")
             lines.append("")
 
     out_path = REVIEW_DIR / f"{deck['slug']}_review.md"
     out_path.write_text("\n".join(lines), encoding="utf-8")
-
-
-def write_sample_wall():
-    sample = {
-        "title": "Sample Connecting Wall",
-        "slug": "sample-wall",
-        "rounds": [
-            {
-                "type": "wall",
-                "label": "The Wall",
-                "board": [
-                    {"glyph": "𓊛", "name": "boat"},
-                    {"glyph": "𓅇", "name": "falcon in boat"},
-                ],
-                "questions": [
-                    {
-                        "glyph": "𓊛",
-                        "name": "Boat",
-                        "groups": [
-                            {"answer": "Card games", "items": ["Bridge", "Snap", "War", "Hearts"]},
-                            {"answer": "Parts of a shoe", "items": ["Sole", "Tongue", "Heel", "Lace"]},
-                            {"answer": "Words before 'cake'", "items": ["Pan", "Cup", "Cheese", "Short"]},
-                            {"answer": "Types of pasta", "items": ["Penne", "Bowtie", "Shell", "Elbow"]},
-                        ],
-                    },
-                    {
-                        "glyph": "𓅇",
-                        "name": "Falcon in boat",
-                        "groups": [
-                            {"answer": "Chess pieces", "items": ["Knight", "Bishop", "Rook", "Pawn"]},
-                            {"answer": "Classic board games", "items": ["Risk", "Clue", "Sorry", "Life"]},
-                            {"answer": "Types of cloud", "items": ["Cumulus", "Stratus", "Cirrus", "Nimbus"]},
-                            {"answer": "Synonyms for fast", "items": ["Swift", "Brisk", "Fleet", "Rapid"]},
-                        ],
-                    },
-                ],
-            }
-        ],
-    }
-    out = JSON_DIR / "sample-wall.json"
-    out.write_text(json.dumps(sample, indent=2, ensure_ascii=False), encoding="utf-8")
-    return {
-        "slug": sample["slug"],
-        "title": sample["title"],
-        "file": "jsons/only_connect/sample-wall.json",
-        "rounds": [{"type": "wall", "label": "The Wall", "count": 2}],
-    }
 
 
 def main():
@@ -705,7 +847,6 @@ def main():
         })
         all_stats.append(stats)
 
-    index_entries.append(write_sample_wall())
     (JSON_DIR / "index.json").write_text(json.dumps({"decks": index_entries}, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print("\n=== IMPORT SUMMARY ===")
@@ -722,7 +863,7 @@ def main():
         total_img += st["images"]
         total_mus += st["music_total"]
         total_found += st["music_found"]
-    print(f"TOTAL: {len(all_stats)} decks (+ sample-wall), {total_img} images, {total_found}/{total_mus} audio previews.")
+    print(f"TOTAL: {len(all_stats)} decks, {total_img} images, {total_found}/{total_mus} audio previews.")
 
 
 if __name__ == "__main__":

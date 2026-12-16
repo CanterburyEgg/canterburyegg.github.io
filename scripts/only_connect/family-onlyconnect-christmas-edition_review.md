@@ -69,10 +69,10 @@
 - **Answer:** Atomic numbers and country codes
 
 ### 10. 𓆋 Crocodile on shrine
-- Clue 1: Charlie Sheen in A Nightmare on Elm Street
-- Clue 2: Dwayne Johnson in Charlie and the Chocolate Factory
-- Clue 3: Robert De Niro in Pirates of the Caribbean
-- Clue 4: Tom Cruise in Edward Scissorhands
+- Clue 1: Charlie Sheen in *A Nightmare on Elm Street*
+- Clue 2: Dwayne Johnson in *Charlie and the Chocolate Factory*
+- Clue 3: Robert De Niro in *Pirates of the Caribbean*
+- Clue 4: Tom Cruise in *Edward Scissorhands*
 - **Answer:** Actors considered for roles that eventually went to Johnny Depp
 
 ## Sequences (sequences, 10 questions)

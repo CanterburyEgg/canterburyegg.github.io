@@ -72,16 +72,98 @@
           "name": "Falcon in boat",
           "clues": [
             {
-              "text": "No More Dream"
+              "text": "No More Dream",
+              "runs": [
+                {
+                  "text": "No "
+                },
+                {
+                  "text": "More",
+                  "color": "#F1C232"
+                },
+                {
+                  "text": " Dream"
+                }
+              ]
             },
             {
-              "text": "Boy In Luv"
+              "text": "Boy In Luv",
+              "runs": [
+                {
+                  "text": "Boy "
+                },
+                {
+                  "text": "In ",
+                  "color": "#E69138"
+                },
+                {
+                  "text": "Luv",
+                  "color": "#582D00"
+                }
+              ]
             },
             {
-              "text": "Butter (Hotter Remix)"
+              "text": "Butter (Hotter Remix)",
+              "runs": [
+                {
+                  "text": "B",
+                  "color": "#741B47"
+                },
+                {
+                  "text": "u",
+                  "color": "#00FFFF"
+                },
+                {
+                  "text": "t",
+                  "color": "#FF00FF"
+                },
+                {
+                  "text": "t",
+                  "color": "#741B47"
+                },
+                {
+                  "text": "e",
+                  "color": "#00FFFF"
+                },
+                {
+                  "text": "r",
+                  "color": "#FF00FF"
+                },
+                {
+                  "text": " ("
+                },
+                {
+                  "text": "Hotter",
+                  "color": "#582D00"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "Remix",
+                  "color": "#674EA7"
+                },
+                {
+                  "text": ")"
+                }
+              ]
             },
             {
-              "text": "Boy With Luv"
+              "text": "Boy With Luv",
+              "runs": [
+                {
+                  "text": "Boy ",
+                  "color": "#FF00FF"
+                },
+                {
+                  "text": "With ",
+                  "color": "#1155CC"
+                },
+                {
+                  "text": "Luv",
+                  "color": "#582D00"
+                }
+              ]
             }
           ],
           "answer": "BTS music videos colored by Maknaeline hair color"

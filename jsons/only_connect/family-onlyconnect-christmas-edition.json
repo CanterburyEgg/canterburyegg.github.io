@@ -257,16 +257,52 @@
           "name": "Crocodile on shrine",
           "clues": [
             {
-              "text": "Charlie Sheen in A Nightmare on Elm Street"
+              "text": "Charlie Sheen in A Nightmare on Elm Street",
+              "runs": [
+                {
+                  "text": "Charlie Sheen in "
+                },
+                {
+                  "text": "A Nightmare on Elm Street",
+                  "i": true
+                }
+              ]
             },
             {
-              "text": "Dwayne Johnson in Charlie and the Chocolate Factory"
+              "text": "Dwayne Johnson in Charlie and the Chocolate Factory",
+              "runs": [
+                {
+                  "text": "Dwayne Johnson in "
+                },
+                {
+                  "text": "Charlie and the Chocolate Factory",
+                  "i": true
+                }
+              ]
             },
             {
-              "text": "Robert De Niro in Pirates of the Caribbean"
+              "text": "Robert De Niro in Pirates of the Caribbean",
+              "runs": [
+                {
+                  "text": "Robert De Niro in "
+                },
+                {
+                  "text": "Pirates of the Caribbean",
+                  "i": true
+                }
+              ]
             },
             {
-              "text": "Tom Cruise in Edward Scissorhands"
+              "text": "Tom Cruise in Edward Scissorhands",
+              "runs": [
+                {
+                  "text": "Tom Cruise in "
+                },
+                {
+                  "text": "Edward Scissorhands",
+                  "i": true
+                }
+              ]
             }
           ],
           "answer": "Actors considered for roles that eventually went to Johnny Depp"
