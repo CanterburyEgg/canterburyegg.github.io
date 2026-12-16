@@ -21,17 +21,21 @@ The rules, as the user set them for Sevens:
     'interject' (one drum's hits between the line's notes), 'chords' (forced chord keys).
 """
 
-DRUM_LANE = {"BDi": 0, "BD": 0, "RC": 1, "CC": 3, "GG": 3, "SD": 2, "T2": 1, "T1": 3, "TL": 2, "TH": 3}
-PRIORITY = {"BD": 0, "SD": 1, "T1": 2, "T2": 2, "TH": 2, "TL": 2, "TIMP": 3, "CC": 4, "GG": 4, "RC": 5}
+# (Arabesque's hand drums, user, Dec 15, "those keys work for me": darabuka low hit D, high slap J; congas low F, high J;
+# tambourine F, with the cymbal pattern)
+DRUM_LANE = {"BDi": 0, "BD": 0, "RC": 1, "CC": 3, "GG": 3, "SD": 2, "T2": 1, "T1": 3, "TL": 2, "TH": 3,
+             "DL": 0, "DH": 2, "CL": 1, "CH": 2, "TB": 1}
+PRIORITY = {"BD": 0, "SD": 1, "T1": 2, "T2": 2, "TH": 2, "TL": 2, "TIMP": 3, "CC": 4, "GG": 4, "RC": 5,
+            "DL": 0, "DH": 1, "CL": 2, "CH": 2, "TB": 5}
 PARTNER = {0: 3, 3: 0, 1: 2, 2: 1}
 STICK_GAP = 0.2
 ROLL_MIN = 0.6
 TIE_GAP = 0.2
 ROLL_GAP = 0.1
 SIXTEENTH = 0.16
-P1 = {"SD", "BD"}
+P1 = {"SD", "BD", "DL", "DH"}  # (the darabuka is Arabesque's snare: the groove)
 TIMB = {"TH", "TL"}
-CYM = {"RC", "CC", "GG"}
+CYM = {"RC", "CC", "GG", "TB"}
 
 
 def _spans(entries, key):
