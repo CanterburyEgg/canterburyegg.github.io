@@ -24,6 +24,7 @@ def run(ns):
                 melody_out[k][0] = round(t_new, 4)
                 melody_out[k][1] = round(max(end, t_new + 0.04), 4)
                 warped[k]["start"] = t_new
+                warped[k]["audio_moved"] = True  # (a section build's full-chart clock leaves it where the ear put it)
                 if k > 0 and float(melody_out[k - 1][1]) > t_new - 0.015:
                     melody_out[k - 1][1] = round(max(float(melody_out[k - 1][0]) + 0.04, t_new - 0.015), 4)
 

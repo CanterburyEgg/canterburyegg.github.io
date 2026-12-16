@@ -40,7 +40,7 @@ def _place(mo, warped, tm_pairs, full):
 
         moved = 0
         for r, w in zip(mo, warped):
-            if w.get("score_start") is None:
+            if w.get("score_start") is None or w.get("audio_moved"):
                 continue
             to = clock(float(w["score_start"]))
             d = to - float(r[0])
@@ -57,6 +57,8 @@ def _place(mo, warped, tm_pairs, full):
     same = beat = 0
     for k, r in enumerate(mo):
         t = float(r[0])
+        if isinstance(warped, list) and len(warped) == len(mo) and warped[k].get("audio_moved"):
+            continue
         i = bisect.bisect_left(ft, t - 0.08)
         near = [f for f in full[i:i + 8] if abs(float(f[0]) - t) < 0.08]
         if not near:
@@ -167,6 +169,16 @@ def run(ns):
     # (a section chart's key pins, <song>.<section>_restore.json 'pins' [audio time, lane], are matched on these final
     # times: restore_pins runs before the notes move onto the full chart's clock, so its times don't line up yet)
     sp = ns.get("score_path")
+    # (a section's 'taps' corrections, [{time, midi}] (as ringing_quarters_hold reads them), by ear: a note that takes a hold from the full chart but is a hit
+    # in this section -- Arabesque Upper Winds 4:34, the rip's top G; user, Dec 16: "to my ear it should be a hit")
+    cf_ = Path(__file__).resolve().parents[1] / f"{sp.stem.lower()}_corrections.json" if sp is not None else None
+    if cf_ is not None and cf_.exists():
+        for tp in json.loads(cf_.read_text(encoding="utf-8")).get("taps", []):
+            for r in mo:
+                if abs(float(r[0]) - float(tp.get("time", tp.get("audio", -9)))) < 0.05 and int(r[2]) == int(tp["midi"]):
+                    r[1] = round(min(float(r[1]), float(r[0]) + 0.12), 4)
+                    if len(r) > 8:
+                        r[8] = 0
     rp = Path(__file__).resolve().parents[1] / f"{sp.stem.lower()}_restore.json" if sp is not None else None
     if rp is not None and rp.exists():
         for t_pin, lane_pin in json.loads(rp.read_text(encoding="utf-8")).get("pins", []):

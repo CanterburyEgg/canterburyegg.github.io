@@ -34,5 +34,105 @@
   "start": 92.9,
   "end": 95.0,
   "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "4. Upper Winds 0:59-1:07: the flute's figure repeats as in the full chart (its approved notes); the F6 lands at 1:06.56, ahead of the band",
+  "start": 59.0,
+  "end": 68.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "5. Upper Winds 1:45-1:47: no D on the downbeat (the clarinets tie over the bar in the band score)",
+  "start": 104.6,
+  "end": 107.6,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "6. Upper Winds 1:50-1:54: the flutes' trilled G holds (no clarinet walk-down)",
+  "start": 110.0,
+  "end": 114.5,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "7. Upper Winds 1:57-2:00: same line, now the flutes an octave up (follows from the trill)",
+  "start": 117.0,
+  "end": 120.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "8. Upper Winds 2:30-2:36: the run takes the full chart's approved notes and timing",
+  "start": 149.5,
+  "end": 156.5,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "9. Upper Winds 2:44-2:46: the clap is gone (also gone from Upper Brass and Low Winds)",
+  "start": 164.0,
+  "end": 166.5,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "10. Upper Winds 4:34-4:36: the rip's top G is a hit",
+  "start": 274.5,
+  "end": 276.5,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "11. QUESTION side effect, Upper Winds 3:05-3:08: the key layout shifted here and now reads worse (79 77 76 = J D J). Not intended; I'd fix it before installing",
+  "start": 185.0,
+  "end": 188.3,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "12. QUESTION side effect, Upper Winds 3:15-3:17: the layout shifted here too, I think for the better (no wrap). OK?",
+  "start": 195.0,
+  "end": 197.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16a.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16b.cadenza.json",
+  "label": "13. QUESTION side effect, Upper Winds 3:37-3:38: the layout shifted; 79 now lands on J and on D. Not intended; I'd fix it before installing",
+  "start": 216.6,
+  "end": 218.5,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
  }
 ]

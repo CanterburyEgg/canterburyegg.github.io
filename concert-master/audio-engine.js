@@ -4474,6 +4474,7 @@ function applyNeighbourTurns(notes, lanes) {
     const o = opts[0];
     const w0 = Math.max(0, k - 2);
     const before = prim.slice(w0, k + 6).map((q) => q.lane);
+    const beforeAll = prim.map((q) => q.lane); // (replanAfter can reach past the window: undo all of it)
     x.lane = o.l;
     y.lane = o.yl;
     z.lane = o.l;
@@ -4482,7 +4483,7 @@ function applyNeighbourTurns(notes, lanes) {
     // step onto the same key: Arabesque Upper Winds 4:14, 75 74 75 74 72 = J F J F F; the layout before reads)
     const clash = (ls) => prim.slice(w0, k + 6).some((q, i, arr) => i > 0 && ls[i] === ls[i - 1] && q.midi !== arr[i - 1].midi && q.time - arr[i - 1].time < 0.4 && !q.fixedLane && !arr[i - 1].fixedLane);
     if (clash(prim.slice(w0, k + 6).map((q) => q.lane)) && !clash(before)) {
-      prim.slice(w0, k + 6).forEach((q, i) => { q.lane = before[i]; });
+      prim.forEach((q, i) => { q.lane = beforeAll[i]; });
     }
   }
 }

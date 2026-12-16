@@ -31,6 +31,32 @@ def run(ns):
     # rebuild, e.g. Arabesque's (1:00 accelerating
     # figure, 1:09 & 2:40 low line, 2:14 horns, 2:30 woodwind lick landing, 3:27 horn figure) take those notes verbatim.
     restore_path = Path(__file__).with_name(f"{score_path.stem.lower()}_restore.json")
+    # (a section build also takes the song's restore windows where it plays the full chart's line there: 60%+ of its
+    # notes in the window are the restored notes -- Arabesque Upper Winds 1:00, the flute's accelerating figure, and
+    # 2:30, the woodwind run; user, Dec 16: "Didn't follow the chart, where the flute plays this pattern multiple more
+    # times"; "this run feels jumpy ... I don't think it lines up properly")
+    import os as _os
+    song_rp = Path(__file__).with_name(f"{score_path.stem.lower().split('.')[0]}_restore.json")
+    if _os.environ.get("CM_SECTION") and song_rp.exists() and song_rp != restore_path and len(warped) == len(melody_out):
+        srest = json.loads(song_rp.read_text(encoding="utf-8"))
+        take_w, take_n = [], []
+        for a0, a1 in srest.get("windows", []):
+            mine = [mm for mm in melody_out if a0 <= float(mm[0]) < a1]
+            theirs = [r_ for r_ in srest.get("notes", []) if a0 <= float(r_[0]) < a1]
+            hit = sum(1 for mm in mine if any(abs(float(mm[0]) - float(r_[0])) < 0.15 and int(mm[2]) % 12 == int(r_[2]) % 12 for r_ in theirs))
+            same = sum(1 for mm in mine if any(abs(float(mm[0]) - float(r_[0])) < 0.15 and int(mm[2]) == int(r_[2]) for r_ in theirs))
+            # (and in the same register, mostly: Low Winds doubling the horns' 3:27 figure two octaves down isn't the line)
+            if len(mine) >= 4 and hit >= 0.6 * len(mine) and same >= 0.5 * hit:
+                take_w.append([a0, a1])
+                take_n += theirs
+                print(f"    -> section plays the full chart's restored line at {a0:.1f}-{a1:.1f}s: {len(theirs)} notes")
+        if take_w:
+            own = json.loads(restore_path.read_text(encoding="utf-8")) if restore_path.exists() else {"windows": [], "notes": []}
+            merged = dict(own, windows=own.get("windows", []) + take_w, notes=own.get("notes", []) + take_n)
+            import tempfile as _tf
+            _tmp = Path(_tf.gettempdir()) / f"{score_path.stem.lower()}_restore.merged.json"
+            _tmp.write_text(json.dumps(merged), encoding="utf-8")
+            restore_path = _tmp
     if restore_path.exists() and len(warped) == len(melody_out):
         rest = json.loads(restore_path.read_text(encoding="utf-8"))
         wins = rest.get("windows", [])
