@@ -1,1 +1,31 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "label": "1. QUESTION Upper Winds 3:08-3:18 (m.66-69): right side follows the flutes' line (two octaves over the horns) instead of clarinet 1's turns. Which?",
+  "start": 188.0,
+  "end": 197.6,
+  "issue": "left: installed \u00b7 right: option",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.q-flutes.cadenza.json"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "label": "2. QUESTION Upper Winds 4:45-4:48: right side plays the rip as a wave, S D F J F J K J K (left: S D F J K D F J K). Which, or another pattern?",
+  "start": 285.6,
+  "end": 287.8,
+  "issue": "left: installed \u00b7 right: option",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.q-wave.cadenza.json"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "label": "3. QUESTION Upper Winds 5:41-5:52: one long hold now. The flutes play their D again at 5:45.1 (piccolo trills there); the clarinets move to C at 5:44.2 and A at 5:47.5. Split at 5:45.1, follow the clarinets, or leave it?",
+  "start": 340.5,
+  "end": 352.0,
+  "issue": "both sides: the installed chart"
+ }
+]
