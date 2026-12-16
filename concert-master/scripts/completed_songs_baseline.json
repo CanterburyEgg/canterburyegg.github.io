@@ -21469,7 +21469,7 @@
         "time": 154.7146,
         "endTime": 154.7146,
         "type": "tap",
-        "lane": 2,
+        "lane": 1,
         "midi": 63,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -39337,7 +39337,7 @@
         "time": 87.3651,
         "endTime": 87.3651,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 83,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -43909,7 +43909,7 @@
         "time": 307.5095,
         "endTime": 307.5095,
         "type": "tap",
-        "lane": 2,
+        "lane": 3,
         "midi": 80,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -55481,7 +55481,7 @@
         "time": 359.4739,
         "endTime": 359.4739,
         "type": "tap",
-        "lane": 0,
+        "lane": 2,
         "midi": 67,
         "isPercussionSolo": false,
         "isChordPartner": false

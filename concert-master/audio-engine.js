@@ -5290,8 +5290,8 @@ function applyDipsBelowD(notes, lanes) {
 }
 
 /**
- * Ghost taps step back instead: a tap on a ghost key that isn't part of a run (four or more quick notes stepping one way,
- * the ghost at the run's far end) goes back inside, S to F and L to J, the way a five-note climb starts F D F J K
+ * Ghost taps step back instead: a tap on a ghost key standing apart from the notes on both sides (no quick note
+ * before or after it, not part of a run) goes back inside, S to F and L to J, the way a five-note climb starts F D F J K
  * (user, Dec 16, Arabesque Upper Brass 1:32.9: "this S tap is not in the spirit of ghost keys ... if it's a tap and not
  * actively inside a run, it should go up a key ... FDFD").
  */
@@ -5312,7 +5312,12 @@ function applyGhostTapsStepBack(notes, lanes) {
     const x = prim[i];
     if (x.lane < lanes || x.type === 'hold' || x.pinGhost) continue;
     const inRun = runLen(i, 1) >= 4 || runLen(i, -1) >= 4;
-    if (inRun) continue;
+    // (only a tap standing apart on both sides: one that ends or starts a quick figure stays -- user, Dec 16, Jupiter
+    // 1:49: "these are in a run. So they END the run but that's still fine. The problem in Arabesque was it had
+    // separation on BOTH sides")
+    const apartBefore = i === 0 || !quick(prim[i - 1], x);
+    const apartAfter = i + 1 >= prim.length || !quick(x, prim[i + 1]);
+    if (inRun || !apartBefore || !apartAfter) continue;
     x.lane = x.lane === S ? 1 : 2;
     x.ghost = null;
   }
