@@ -6874,6 +6874,22 @@ export class ConcertAudioController {
         audio.removeEventListener('error', onError);
       };
 
+      // (the stream stalling mid-song -- waiting on the network -- logged with how much was buffered ahead, so a freeze
+      // can be told apart from the page being busy; user, Dec 16: the gameplay hitch "isn't actually what I noticed in
+      // the console")
+      const logStream = (ev) => {
+        if (!this.isPlaying) return;
+        const t = audio.currentTime || 0;
+        let ahead = 0;
+        for (let i = 0; i < audio.buffered.length; i++) {
+          if (audio.buffered.start(i) <= t + 0.01 && audio.buffered.end(i) >= t) ahead = audio.buffered.end(i) - t;
+        }
+        const info = { event: ev.type, at: +t.toFixed(2), bufferedAhead: +ahead.toFixed(2), readyState: audio.readyState };
+        (window.__cmStream = window.__cmStream || []).push(info);
+        console.warn('[concert-master] stream', info);
+      };
+      for (const evName of ['waiting', 'stalled', 'suspend']) audio.addEventListener(evName, (ev) => { if (ev.type !== 'suspend' || audio.readyState < 3) logStream(ev); });
+      audio.addEventListener('playing', (ev) => { if ((window.__cmStream || []).length) logStream(ev); });
       audio.addEventListener('canplaythrough', finish, { once: true });
       audio.addEventListener('loadeddata', finish, { once: true });
       audio.addEventListener('error', onError, { once: true });

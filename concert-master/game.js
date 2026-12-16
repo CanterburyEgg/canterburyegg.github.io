@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm397';
-import { StageRenderer } from './stage-renderer.js?v=cm397';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm397';
+} from './audio-engine.js?v=cm398';
+import { StageRenderer } from './stage-renderer.js?v=cm398';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm398';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -1064,6 +1064,7 @@ class ConcertMasterApp {
     this._setScreen('playing');
     // Start with -1.5s pre-roll so even opening 0:00 hits glide cleanly down the highway!
     this.audio.play(-1.5);
+    this._playStartTs = performance.now(); // (the frame that built the chart is long: not a hitch -- see _loop)
   }
 
   pauseConcert() {
@@ -1489,7 +1490,7 @@ class ConcertMasterApp {
   _loop(ts) {
     // (a long frame while playing: log what the audio was doing, so a hitch can be told apart -- the recording stalling
     // to buffer, or the page itself busy)
-    if (this.screenState === 'playing' && ts - this._lastFrameTs > 150 && this.audio) {
+    if (this.screenState === 'playing' && ts - this._lastFrameTs > 150 && this.audio && ts - (this._playStartTs || 0) > 500) {
       const m = this.audio.mediaEl;
       const info = { at: +this._getJudgedSongTime().toFixed(2), frameMs: Math.round(ts - this._lastFrameTs),
                      audio: m && this.audio.usingMediaElement ? (m.readyState < 3 ? 'buffering' : m.paused ? 'paused' : 'playing') : 'decoded' };
