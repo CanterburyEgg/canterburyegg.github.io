@@ -7,14 +7,5 @@
   "start": 252.6,
   "end": 255.8,
   "issue": "both sides: the chart as built"
- },
- {
-  "song": "arabesque",
-  "part": "low-winds",
-  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
-  "label": "2. QUESTION Arabesque Low Winds 4:27-4:29: the climb now starts on the S ghost key (S D F J K), but then the two 48s that follow play J then F. They should both be J. OK to fix?",
-  "start": 266.8,
-  "end": 269.3,
-  "issue": "both sides: the chart as built"
  }
 ]
