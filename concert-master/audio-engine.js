@@ -1515,6 +1515,8 @@ const LAYOUT_RULES = [
   // rip down that ends on D, D again -- user, Dec 12, Ride Low Winds 3:03: "I have cut out this top L so many times.
   // Why does it keep coming back?"; Ride 2:55, "the two notes back-to-back on K feel better")
   ['ghostLandingsTakeEdge', (n, l) => applyGhostLandingsTakeEdge(n, l)],
+  // (after the ghost landings: a dip's S is the bottom of a turn, not a rip's landing -- Arabesque Upper Brass 1:33.7)
+  ['dipsBelowD', (n, l) => applyDipsBelowD(n, l), 'ghosts'],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
   ['easyRoomToClimb', (n, l, c) => { if (!c.isDense) applyEasyRoomToClimb(n, l); }],
@@ -5243,6 +5245,43 @@ function applyHeldClimbsFit(notes, lanes) {
     }
     else run.forEach((x, k) => (x.lane = dir > 0 ? k % 4 : 3 - (k % 4)));
     a = b;
+  }
+}
+
+/**
+ * Dips below D: in a quick figure, a step down that the layout wraps up to a higher key (Arabesque Upper Winds 4:14, 75
+ * 74 75 74 72 70 72 = J F J F K D F) instead plays down from the note before, in pitch order, using the S ghost key for
+ * the lowest pitch: J F J F D S D (user, Dec 15: "yes, go ahead"). The dip is the notes after the step that stay below
+ * the note before it; there must be room for its pitches (keys below, plus S), each pitch keeps one key, and only a tap
+ * goes on S.
+ */
+function applyDipsBelowD(notes, lanes) {
+  if (lanes !== 4) return;
+  const S = lanes;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && !x.isPercussionSolo);
+  for (let i = 1; i < prim.length; i++) {
+    const a = prim[i - 1];
+    const b = prim[i];
+    if (!(b.midi < a.midi && b.lane < lanes && a.lane < lanes && b.lane > a.lane && b.time - a.time < 0.2)) continue;
+    let j = i;
+    while (j + 1 < prim.length && prim[j + 1].midi < a.midi && prim[j + 1].time - prim[j].endTime < 0.3) j++;
+    const dip = prim.slice(i, j + 1);
+    if (dip.some((x) => x.fixedLane || x.localPin || x.ghost || x.lane >= lanes)) continue;
+    const pitches = [...new Set(dip.map((x) => x.midi))].sort((p, q) => q - p);
+    // (only a dip that needs S: one that fits on the keys below is another rule's business -- Jupiter 0:02.8)
+    if (pitches.length !== a.lane + 1) continue;
+    const keyOf = (m) => { const r = pitches.indexOf(m); const l = a.lane - 1 - r; return l < 0 ? S : l; };
+    if (dip.some((x) => keyOf(x.midi) === S && x.type === 'hold')) continue;
+    // (the note after the dip must still read: a step up from the dip's last key)
+    const nx = prim[j + 1];
+    const last = dip[dip.length - 1];
+    const kp = (l) => (l === S ? -1 : l);
+    if (nx && nx.time - last.endTime < 0.4 && nx.lane < lanes && !(nx.midi > last.midi ? kp(nx.lane) > kp(keyOf(last.midi)) : nx.midi === last.midi ? nx.lane === keyOf(last.midi) : kp(nx.lane) < kp(keyOf(last.midi)))) continue;
+    dip.forEach((x) => {
+      x.lane = keyOf(x.midi);
+      x.ghost = x.lane === S ? 'S' : null;
+    });
+    i = j;
   }
 }
 

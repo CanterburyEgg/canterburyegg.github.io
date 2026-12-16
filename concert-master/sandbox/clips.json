@@ -3,9 +3,36 @@
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
-  "label": "1. QUESTION Arabesque Upper Winds 4:13-4:15: 75 74 75 74 72 70 72 plays J F J F K D F. I'd rather use the S ghost key: J F J F D S D, so every note keeps one key. OK?",
+  "baseSkipRules": [
+   "dipsBelowD"
+  ],
+  "label": "1. Arabesque Upper Winds 4:13-4:15: the dip below D takes S: J F J F D S D",
   "start": 252.6,
   "end": 255.8,
-  "issue": "both sides: the chart as built"
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "dipsBelowD"
+  ],
+  "label": "2. Same rule, Upper Winds 1:31-1:33 (the same figure a step lower): J F J F D S D",
+  "start": 90.9,
+  "end": 93.6,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "baseSkipRules": [
+   "dipsBelowD"
+  ],
+  "label": "3. Same rule, Upper Brass 1:33-1:35: 79 77 76 73 76 77 79 plays J F D S D J K (was J F K D F J K)",
+  "start": 92.9,
+  "end": 95.0,
+  "issue": "left: before \u00b7 right: now"
  }
 ]
