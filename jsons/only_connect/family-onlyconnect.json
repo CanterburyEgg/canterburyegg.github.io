@@ -1,0 +1,744 @@
+{
+  "title": "Family OnlyConnect",
+  "slug": "family-onlyconnect",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Don’t eat Boiling",
+              "solutionText": "Don’t eat & Boiling =Fast & Furious"
+            },
+            {
+              "text": "Test runner Bet",
+              "solutionText": "Test runner & Bet =Procter & Gamble"
+            },
+            {
+              "text": "17th U.S. president 36th U.S. president",
+              "solutionText": "17th U.S. president & 36th U.S. president =Johnson & Johnson"
+            },
+            {
+              "text": "Corridor Some cereals",
+              "solutionText": "Corridor & Some cereals =Hall & Oates"
+            }
+          ],
+          "answer": "Put & in between synonyms to get a famous proper noun"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Speedboat racer"
+            },
+            {
+              "text": "Garbage truck operator"
+            },
+            {
+              "text": "Boris Johnson, pre-2019"
+            },
+            {
+              "text": "Mailman"
+            }
+          ],
+          "answer": "All drive vehicles with steering mechanism on right side"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect/r1_q3_c1_cbb65d76.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect/r1_q3_c2_4152ef5b.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect/r1_q3_c3_d3175b58.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect/r1_q3_c4_0c743c0b.png"
+            }
+          ],
+          "answer": "Parks (Channel Island National Park, Fenway Park, Park Jimin, car park)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Pea",
+              "solutionText": "Pea (r)"
+            },
+            {
+              "text": "Fi",
+              "solutionText": "Fi (g)"
+            },
+            {
+              "text": "Tamarin",
+              "solutionText": "Tamarin (d)"
+            },
+            {
+              "text": "Orang",
+              "solutionText": "Orang (e)"
+            }
+          ],
+          "answer": "Add a letter to the end to get a fruit"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Wreck-It Ralph (1h 26m)"
+            },
+            {
+              "text": "Iron Man (1h 52m)"
+            },
+            {
+              "text": "Suicide Squad (41m)"
+            },
+            {
+              "text": "The Avengers (1h 42m)"
+            }
+          ],
+          "answer": "Movies and the time within that a giant skybeam opens up"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "3005",
+                "artist": "Childish Gambino",
+                "preview": "https://p.scdn.co/mp3-preview/5c319fc2570a17a25c93e01166b0713c3c9c58bc"
+              }
+            },
+            {
+              "audio": {
+                "title": "4’33",
+                "artist": "John Cage",
+                "preview": "https://p.scdn.co/mp3-preview/85a3df1ef4892d23156de47019fbbfdd92a91ed6"
+              }
+            },
+            {
+              "audio": {
+                "title": "22",
+                "artist": "Taylor Swift",
+                "preview": "https://p.scdn.co/mp3-preview/3b460b3d560ddad96d54a59e41a93ec1116dccd8"
+              }
+            },
+            {
+              "audio": {
+                "title": "1985",
+                "artist": "Bowling for Soup",
+                "preview": "https://p.scdn.co/mp3-preview/36def8ad023a46418ea12b4354b7fb288ceb8cef"
+              }
+            }
+          ],
+          "answer": "All songs with names entirely made up of numbers",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Sacramento => Los Angeles",
+              "solutionText": "Sacramento => Los Angeles (Kings)"
+            },
+            {
+              "text": "New York => Texas",
+              "solutionText": "New York => Texas (Rangers)"
+            },
+            {
+              "text": "San Francisco => New York",
+              "solutionText": "San Francisco => New York (Giants)"
+            },
+            {
+              "text": "St. Louis => Arizona",
+              "solutionText": "St. Louis => Arizona (Cardinals)"
+            }
+          ],
+          "answer": "Big 4 sports teams sharing names, older => newer"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Percussion instrument featuring small metal discs",
+              "solutionText": "Percussion instrument featuring small metal discs (tambourine)"
+            },
+            {
+              "text": "Giant redwood tree",
+              "solutionText": "Giant redwood tree (sequoia)"
+            },
+            {
+              "text": "Process of systematic instruction",
+              "solutionText": "Process of systematic instruction (education)"
+            },
+            {
+              "text": "Car",
+              "solutionText": "Car (automobile)"
+            }
+          ],
+          "answer": "Definitions of words containing all 5 vowels"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Appeared on The Martha Stewart Show",
+              "solutionText": "Appeared on the Martha Stewart Show"
+            },
+            {
+              "text": "Received an Augie award"
+            },
+            {
+              "text": "Beat Bobby Flay"
+            },
+            {
+              "text": "Recurred as a judge on Chopped"
+            }
+          ],
+          "answer": "All things done by Amanda Freitag"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Nutmeg"
+            },
+            {
+              "text": "Rhubarb leaves"
+            },
+            {
+              "text": "Bitter almonds"
+            },
+            {
+              "text": "Cherry pits"
+            }
+          ],
+          "answer": "Foods that are lethal when eaten in surprisingly low doses"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Blackpink",
+              "solutionText": "Blackpink (4)"
+            },
+            {
+              "text": "TXT",
+              "solutionText": "TXT (5)"
+            },
+            {
+              "text": "Monsta X",
+              "solutionText": "Monsta X (6)"
+            },
+            {
+              "text": "(e.g.) BTS (7)"
+            }
+          ],
+          "answer": "K-Pop bands with increasing number of members"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "audio": {
+                "title": "Platinum",
+                "artist": "Miranda Lambert",
+                "preview": "https://p.scdn.co/mp3-preview/0c1a090d5985c0149519df37095b10ae70b7ff9f"
+              }
+            },
+            {
+              "audio": {
+                "title": "Gold Digger",
+                "artist": "Kanye West",
+                "preview": "https://p.scdn.co/mp3-preview/c07d8315fb8fc3a820a312e29961c96a2e7d7229"
+              }
+            },
+            {
+              "audio": {
+                "title": "Silver Spoon",
+                "artist": "BTS",
+                "preview": "https://p.scdn.co/mp3-preview/81cb5972e5088c54da23604c7644d6bb519466b7"
+              }
+            },
+            {
+              "audio": {
+                "title": "Bronze",
+                "artist": "Stormzy",
+                "preview": "https://p.scdn.co/mp3-preview/88bbab52431f3c4f0535d30b65f361c82fc824a9"
+              },
+              "eg": true
+            }
+          ],
+          "answer": "Titles contain metals with decreasing value",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "J.R.R. Tolkien, 1954",
+              "solutionText": "J.R.R. Tolkien, 1954 (Lord of the Rings)"
+            },
+            {
+              "text": "Various authors, ~7th Century AD",
+              "solutionText": "Various authors, ~7th Century AD (The Quran)"
+            },
+            {
+              "text": "Mao Zedong, 1964",
+              "solutionText": "Mao Zedong, 1964 (Quotations from Chairman Mao Tse-tung)"
+            },
+            {
+              "text": "Various authors, ~1st Century AD (The Bible)"
+            }
+          ],
+          "answer": "Books by author with most copies sold in history, 4th up to 1st"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect/r2_q4_c1_14a06a42.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect/r2_q4_c2_030768c3.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect/r2_q4_c3_e3971ca1.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect/r2_q4_c4_c9f5c6e3.png"
+            }
+          ],
+          "answer": "Crosby, Stills, Nash & Young (Bing Crosby, still lifes, Steve Nash, (e.g.) Michael Young)"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Alcatraz"
+            },
+            {
+              "text": "Bombay"
+            },
+            {
+              "text": "Chateauroux"
+            },
+            {
+              "text": "(e.g.) Drew"
+            }
+          ],
+          "answer": "Location names starting A-Z, moving together alphabetically"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "Göring",
+              "solutionText": "Emmy Göring"
+            },
+            {
+              "text": "Norma",
+              "solutionText": "Grammy Norma"
+            },
+            {
+              "text": "De La Hoya",
+              "solutionText": "Oscar De La Hoya"
+            },
+            {
+              "text": "(e.g.) Tony Romo"
+            }
+          ],
+          "answer": "First names create the EGOT"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "1:1",
+              "solutionText": "1:1On (e)"
+            },
+            {
+              "text": "2:0",
+              "solutionText": "2:0 Two"
+            },
+            {
+              "text": "3:2",
+              "solutionText": "3:2 Thr (e)(e)"
+            },
+            {
+              "text": "4:0 Four"
+            }
+          ],
+          "answer": "Number:Number of times the letter ‘e’ shows up in that number, increasing"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Sag",
+              "solutionText": "Sag (Hang low)"
+            },
+            {
+              "text": "Swing back and forth",
+              "solutionText": "Swing back and forth (Wobble to and fro)"
+            },
+            {
+              "text": "Fasten together in a tangled mass",
+              "solutionText": "Fasten together in a tangled mass (Tie ‘em in a knot)"
+            },
+            {
+              "text": "(e.g.) Fasten together in a knot with two loops (Tie ‘em in a bow)"
+            }
+          ],
+          "answer": "Questions about your ears in “Do your ears hang low?”"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Stephen Schwartz",
+              "solutionText": "Stephen Schwartz (Wicked)"
+            },
+            {
+              "text": "Andrew Lloyd Webber",
+              "solutionText": "Andrew Lloyd Webber (Cats)"
+            },
+            {
+              "text": "Andrew Lloyd Webber",
+              "solutionText": "Andrew Lloyd Webber (Phantom of the Opera)"
+            },
+            {
+              "text": "Elton John (Lion King)"
+            }
+          ],
+          "answer": "Composer of highest-grossing non-jukebox musicals, 4th to 1st"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "I Want to Hold Your Hand => She Loves You => Can’t Buy Me Love (1964)"
+            },
+            {
+              "text": "Yeah! => Burn => Confessions Part II (2004)"
+            },
+            {
+              "text": "God’s Plan => Nice for What => In My Feelings (2018)"
+            },
+            {
+              "text": "Butter => Permission to Dance => Butter (2021)"
+            }
+          ],
+          "answer": "Artists that replaced themselves atop the Billboard 100, then did it again"
+        }
+      ]
+    },
+    {
+      "type": "wall",
+      "label": "The Wall",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "groups": [
+            {
+              "answer": "Synonyms",
+              "items": [
+                "Cheat",
+                "Lift",
+                "Rob",
+                "Sack"
+              ]
+            },
+            {
+              "answer": "Baseball terms",
+              "items": [
+                "Bag",
+                "Foul",
+                "Jack",
+                "Steal"
+              ]
+            },
+            {
+              "answer": "End in sea creatures",
+              "items": [
+                "Betray",
+                "Potter",
+                "Raffish",
+                "Steel"
+              ]
+            },
+            {
+              "answer": "50 Shades surnames",
+              "items": [
+                "Grey",
+                "Kavanagh",
+                "Steele",
+                "Taylor"
+              ]
+            }
+          ]
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "groups": [
+            {
+              "answer": "Deadly sins",
+              "items": [
+                "Gluttony",
+                "Greed",
+                "Lust",
+                "Sloth"
+              ]
+            },
+            {
+              "answer": "Animal groups",
+              "items": [
+                "Colony",
+                "Murder",
+                "Party",
+                "Pride"
+              ]
+            },
+            {
+              "answer": "Sound like letters",
+              "items": [
+                "Envy",
+                "Escapee",
+                "Excellency",
+                "Tea"
+              ]
+            },
+            {
+              "answer": "____ of God",
+              "items": [
+                "Assembly",
+                "Fear",
+                "Word",
+                "Wrath"
+              ]
+            }
+          ]
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "groups": [
+            {
+              "answer": "BTS members in middle",
+              "items": [
+                "Desugars",
+                "Hijinks",
+                "Marmot",
+                "Movie"
+              ]
+            },
+            {
+              "answer": "Ingredients in chicken piccata",
+              "items": [
+                "Butter",
+                "Capers",
+                "Chicken",
+                "Lemon juice"
+              ]
+            },
+            {
+              "answer": "Synonyms",
+              "items": [
+                "Horseplay",
+                "Larks",
+                "Shenanigans",
+                "Tomfoolery"
+              ]
+            },
+            {
+              "answer": "Rock ____",
+              "items": [
+                "Lobster",
+                "Opera",
+                "Rabbit",
+                "Salt"
+              ]
+            }
+          ]
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "groups": [
+            {
+              "answer": "Typed with top row",
+              "items": [
+                "Equity",
+                "Pirouette",
+                "Repertory",
+                "Typewriter"
+              ]
+            },
+            {
+              "answer": "Pepperidge Farms trademarks",
+              "items": [
+                "Chessmen",
+                "Farmhouse",
+                "Milano",
+                "Verona"
+              ]
+            },
+            {
+              "answer": "Keys",
+              "items": [
+                "Escape room",
+                "Florida",
+                "Map",
+                "Song"
+              ]
+            },
+            {
+              "answer": "____ Theatre",
+              "items": [
+                "Globe",
+                "Home",
+                "Operating",
+                "Street"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

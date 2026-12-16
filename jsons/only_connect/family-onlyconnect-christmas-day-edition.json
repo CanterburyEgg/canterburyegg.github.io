@@ -1,0 +1,532 @@
+{
+  "title": "Family OnlyConnect (Christmas Day Edition)",
+  "slug": "family-onlyconnect-christmas-day-edition",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Photo of a photo",
+              "solutionText": "Photo of a photo (J-Hope)"
+            },
+            {
+              "text": "Trees by the side of the road",
+              "solutionText": "Trees by the side of the road (Suga)"
+            },
+            {
+              "text": "Man sitting by the beach",
+              "solutionText": "Man sitting by the beach (RM)"
+            },
+            {
+              "text": "Skeleton of a cartoon dinosaur",
+              "solutionText": "Skeleton of a cartoon dinosaur (V)"
+            }
+          ],
+          "answer": "First Instagram posts of BTS members"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Kuwait"
+            },
+            {
+              "text": "Guatemala"
+            },
+            {
+              "text": "Panama"
+            },
+            {
+              "text": "Mexico"
+            }
+          ],
+          "answer": "Countries where capital is <Country> City"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c1_3098ec44.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c2_cfc5dda4.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c3_633a688f.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c4_e05c6ede.png"
+            }
+          ],
+          "answer": "Birds (rail, cardinal, teal, crane)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Discovered under a hedge by a dog named Pickles",
+              "solutionText": "Discovered under a hedge by a dog named Pickles (Jules Rimet trophy)"
+            },
+            {
+              "text": "Delivered alongside a glass of milk",
+              "solutionText": "Delivered alongside a glass of milk (Borg-Warner trophy)"
+            },
+            {
+              "text": "Stolen by Sophie Devereaux",
+              "solutionText": "Stolen by Sophie Devereaux (Stanley Cup)"
+            },
+            {
+              "text": "Thrown between two yachts",
+              "solutionText": "Thrown between two yachts (Lombardi trophy)"
+            }
+          ],
+          "answer": "Things that happened to famous trophies"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Techno"
+            },
+            {
+              "text": "Meteorite"
+            },
+            {
+              "text": "Atlas"
+            },
+            {
+              "text": "Baron Zemo"
+            }
+          ],
+          "answer": "Members of the original Thunderbolts"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "Ghost",
+                "artist": "Mystery Skulls",
+                "preview": "https://p.scdn.co/mp3-preview/64ea5ab4dde0d5f427bf1417a4ae13875ae6c40d"
+              }
+            },
+            {
+              "audio": {
+                "title": "Ghost",
+                "artist": "Halsey",
+                "preview": "https://p.scdn.co/mp3-preview/01750c54d8f134f364a432b75198e6fbf01cbb42"
+              }
+            },
+            {
+              "audio": {
+                "title": "Ghost",
+                "artist": "Ella Henderson",
+                "preview": "https://p.scdn.co/mp3-preview/cb65cc4a808e692e2565415346fdff5db4a1aa9f"
+              }
+            },
+            {
+              "audio": {
+                "title": "Ghost",
+                "artist": "Justin Bieber",
+                "preview": "https://p.scdn.co/mp3-preview/10746d0627d5dd428001083030cf6726c5e92c67"
+              }
+            }
+          ],
+          "answer": "All named ‘Ghost’",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Tony Flow and the Miraculously Majestic Masters of Mayhem",
+              "solutionText": "Tony Flow and the Miraculously Majestic Masters of Mayhem (Red Hot Chili Peppers)"
+            },
+            {
+              "text": "Rainbow Butt Monkeys",
+              "solutionText": "Rainbow Butt Monkeys (Finger Eleven)"
+            },
+            {
+              "text": "The New Yardbirds",
+              "solutionText": "The New Yardbirds (Led Zeppelin)"
+            },
+            {
+              "text": "The Quarrymen",
+              "solutionText": "The Quarrymen (The Beatles)"
+            }
+          ],
+          "answer": "Old names of famous bands"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "BardotBudapestAlabamaKruschev"
+            },
+            {
+              "text": "North KoreaSouth KoreaMarilyn Monroe"
+            },
+            {
+              "text": "Ayatollah’s in IranRussians in Afghanistan"
+            },
+            {
+              "text": "Harry TrumanDoris DayRed ChinaJohnnie Ray"
+            }
+          ],
+          "answer": "Lines in “We Didn’t Start the Fire”"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "The Mafia: 1,000,000"
+            },
+            {
+              "text": "Hansel & Gretel: 100 each"
+            },
+            {
+              "text": "The Audience: ~3.5 billion"
+            },
+            {
+              "text": "Ryan & Colin: ~1.003 trillion each"
+            }
+          ],
+          "answer": "Points awarded on Whose Line is it Anyway?"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Jet China"
+            },
+            {
+              "text": "Midnight Champagne"
+            },
+            {
+              "text": "Ebony Barbie"
+            },
+            {
+              "text": "Charcoal Flamingo"
+            }
+          ],
+          "answer": "BLACKPINK (shade of black + shade of pink)"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Farm & country",
+              "solutionText": "Farm & country (clubs)"
+            },
+            {
+              "text": "Hope & paragon",
+              "solutionText": "Hope & paragon (diamonds)"
+            },
+            {
+              "text": "Purple & artichoke",
+              "solutionText": "Purple & artichoke (hearts)"
+            },
+            {
+              "text": "(e.g.) David & Kate (spades)"
+            }
+          ],
+          "answer": "Suits in ascending contract bridge value"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Neatly trim, as a lawn"
+            },
+            {
+              "text": "Fertilizer ingredient"
+            },
+            {
+              "text": "Female equine"
+            },
+            {
+              "text": "(e.g.) Speaker’s self"
+            }
+          ],
+          "answer": "MANICURE removing middle letters to ME"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "audio": {
+                "title": "Ocean Avenue",
+                "artist": "YELLOWcard",
+                "preview": "https://p.scdn.co/mp3-preview/a6f4ef75a4d5fcb7211f978ba900ab46171793da"
+              }
+            },
+            {
+              "audio": {
+                "title": "Good Riddance",
+                "artist": "GREEN Day",
+                "preview": "https://p.scdn.co/mp3-preview/25e3289a356f376e09cc0089de4fcff05f1ec838"
+              }
+            },
+            {
+              "audio": {
+                "title": "Calling You",
+                "artist": "BLUE October",
+                "preview": "https://p.scdn.co/mp3-preview/0c10f9565a419c9a311ba43d435fb359390af4d3"
+              }
+            },
+            {
+              "audio": {
+                "title": "Closer to Fine",
+                "artist": "INDIGO Girls",
+                "preview": "https://p.scdn.co/mp3-preview/b607a1315744ee96ec0afb301eadcfc99e4bf855"
+              },
+              "eg": true
+            }
+          ],
+          "answer": "Rainbow colors",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c1_410d2ae9.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c2_eabbb83d.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c3_86669880.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c4_a8866fec.png"
+            }
+          ],
+          "answer": "Freddi Fish (Kelp Seeds, Haunted Schoolhouse, Missing Conch, Hogfish Rustlers)"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "41. Massachusetts"
+            },
+            {
+              "text": "42. Arkansas"
+            },
+            {
+              "text": "43. Connecticut"
+            },
+            {
+              "text": "44. Hawaii"
+            }
+          ],
+          "answer": "Presidents by number and birth state"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "SO:I"
+            },
+            {
+              "text": "OI:Z"
+            },
+            {
+              "text": "SI:E"
+            },
+            {
+              "text": "OZ:h"
+            }
+          ],
+          "answer": "Seven-cell clock faces rotated 180 degrees"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Wispy Sunny Pines mental institution"
+            },
+            {
+              "text": "Natural History Museum"
+            },
+            {
+              "text": "Drive-in movie theater"
+            },
+            {
+              "text": "Pier & clock tower"
+            }
+          ],
+          "answer": "Location of climactic scenes in Psych season finales"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "A is an I …"
+            },
+            {
+              "text": "… M is six …"
+            },
+            {
+              "text": "… X is S …"
+            },
+            {
+              "text": "… I’m in Asia."
+            }
+          ],
+          "answer": "Four-part palindrome"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "[1,4,6 remain] target: 1, 4, or 6"
+            },
+            {
+              "text": "[1,4 remain] target: 1 or 4"
+            },
+            {
+              "text": "[4 remains] target: 4"
+            },
+            {
+              "text": "[none remain] target: 8"
+            }
+          ],
+          "answer": "Shooting pool"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "IV: one (red)"
+            },
+            {
+              "text": "III: four (two blue,two green)"
+            },
+            {
+              "text": "II: two, one lost (both red)"
+            },
+            {
+              "text": "I: one, double-sided (red)"
+            }
+          ],
+          "answer": "Light sabers wielded by villains in Star Wars movies"
+        }
+      ]
+    }
+  ]
+}

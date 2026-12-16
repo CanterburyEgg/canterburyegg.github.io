@@ -1,0 +1,525 @@
+{
+  "title": "Family OnlyConnect (Spring Edition)",
+  "slug": "family-onlyconnect-spring-edition",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Bletchley Park"
+            },
+            {
+              "text": "Askew"
+            },
+            {
+              "text": "Recursion"
+            },
+            {
+              "text": "Anagram"
+            }
+          ],
+          "answer": "All have special effects when Google searched"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Ulysses S. Grant"
+            },
+            {
+              "text": "J.K. Rowling"
+            },
+            {
+              "text": "Michael J. Fox"
+            },
+            {
+              "text": "Harry S Truman"
+            }
+          ],
+          "answer": "Middle initial doesn’t represent a name"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q3_c1_e6998d01.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q3_c2_d5c9b1af.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q3_c3_5d603dda.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q3_c4_42e16074.png"
+            }
+          ],
+          "answer": "All DJs (Djibouti, Steve Aoki, Derek Jeter, DJ Tanner)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Witch, Batch,& American"
+            },
+            {
+              "text": "Doctor, Guys, & Duchess"
+            },
+            {
+              "text": "Place, Place,& Truth"
+            },
+            {
+              "text": "Dinosaur, News Bears, & Duckling"
+            }
+          ],
+          "answer": "The Good, the Bad, and the Ugly"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "thrill smooth rock"
+            },
+            {
+              "text": "Former Green Party candidate Stork classification"
+            },
+            {
+              "text": "Washington baseball team, familiarly High school exams"
+            },
+            {
+              "text": "Military Auditory combat organ"
+            }
+          ],
+          "answer": "Words replacing letters with compass points"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "Jupiter",
+                "artist": "Holst",
+                "preview": "https://p.scdn.co/mp3-preview/016e6c15fd3a2e904f5300484fcfb3309742f16f"
+              }
+            },
+            {
+              "audio": {
+                "title": "Oranges",
+                "artist": "Lawrence",
+                "preview": "https://p.scdn.co/mp3-preview/d3db7b29d924f28b2207161e240e2e2e73e56a5f"
+              }
+            },
+            {
+              "audio": {
+                "title": "Marbles",
+                "artist": "The Amazing Devil",
+                "preview": "https://p.scdn.co/mp3-preview/7ecf230f9d5c68e780521c4ab896801dcd8dcb56"
+              }
+            },
+            {
+              "audio": {
+                "title": "Red Rubber Ball",
+                "artist": "The Cyrkle",
+                "preview": "https://p.scdn.co/mp3-preview/caf40b62701b959f5593edf72946272ff40b09d7"
+              }
+            }
+          ],
+          "answer": "Spheres",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Illness from vaccine",
+              "solutionText": "Illness from vaccine (Injection => Infection)"
+            },
+            {
+              "text": "Soft candy from justice",
+              "solutionText": "Soft candy from justice (Judge => Fudge)"
+            },
+            {
+              "text": "Watch chain from work",
+              "solutionText": "Watch chain from work (Job => Fob)"
+            },
+            {
+              "text": "Anger from panel of peers",
+              "solutionText": "Anger from panel of peers (Jury => Fury)"
+            }
+          ],
+          "answer": "Change J to F"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "367: Red Force (Spain)"
+            },
+            {
+              "text": "306: Leviathan (Canada)"
+            },
+            {
+              "text": "318: Steel Dragon 2000 (Japan)"
+            },
+            {
+              "text": "456: Kingda Ka (United States)"
+            }
+          ],
+          "answer": "Tallest roller coasters by country with their height in feet"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Homage to Switzerland",
+              "solutionText": "Homage to Switzerland (Helvetica)"
+            },
+            {
+              "text": "British newspaper",
+              "solutionText": "British newspaper (Times New Roman)"
+            },
+            {
+              "text": "To indicate that a letter is not just an ordinary messenger",
+              "solutionText": "To indicate that a letter is not just an ordinary messenger (Courier)"
+            },
+            {
+              "text": "Lettering style of comic books",
+              "solutionText": "Lettering style of comic books (Comic Sans)"
+            }
+          ],
+          "answer": "Fonts and their namesakes"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q10_c1_dabca8d4.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q10_c2_35265c8d.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q10_c3_e704705e.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r1_q10_c4_94e7cd60.png"
+            }
+          ],
+          "answer": "Periodic Table elements (NEON Trees, TINTIN, Freddie MERCURY, IRON)"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "4. Iron 4. Sodium 4. Carbon"
+            },
+            {
+              "text": "3. Aluminum 3. Chlorine 3. Argon"
+            },
+            {
+              "text": "2. Silicon 2. Hydrogen 2. Oxygen"
+            },
+            {
+              "text": "1. Oxygen 1. Oxygen 1. Nitrogen"
+            }
+          ],
+          "answer": "Most common elements in Earth’s land, sea, and air"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "1: Columbus (e.g.)"
+            },
+            {
+              "text": "2: Kansas City (e.g.)"
+            },
+            {
+              "text": "3: Houston (e.g.)"
+            },
+            {
+              "text": "4: Philadelphia (e.g.)"
+            }
+          ],
+          "answer": "Cities and number of teams in Big 4 sports leagues"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "Poseidon (G)"
+            },
+            {
+              "text": "Caelus (R)"
+            },
+            {
+              "text": "Cronus (G)"
+            },
+            {
+              "text": "Zeus (G)"
+            }
+          ],
+          "answer": "Planets by non-planet counterpart God, Neptune inwards"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q4_c1_c051c776.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q4_c2_1a5f2950.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q4_c3_9f5c33d7.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q4_c4_7ef1f6c1.png"
+            }
+          ],
+          "answer": "AB CD EF GH (Antonio Brown, Celine Dion, Elsie Fisher, George Howard)"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "0: Nauru"
+            },
+            {
+              "text": "1: United States (e.g.)"
+            },
+            {
+              "text": "2: Bolivia (e.g.)"
+            },
+            {
+              "text": "3. South Africa"
+            }
+          ],
+          "answer": "Countries by number of capital cities"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q6_c1_4d1d7f84.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q6_c2_03aa07ce.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q6_c3_bef8b010.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-spring-edition/r2_q6_c4_4efa24aa.png"
+            }
+          ],
+          "answer": "Spelling FLAG with flags (France, Lebanon, Algeria, Germany)"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "audio": {
+                "title": "One Week",
+                "artist": "Bare Naked Ladies",
+                "preview": "https://p.scdn.co/mp3-preview/07d07770b7271de52eeacc2e4892205b47b91594"
+              }
+            },
+            {
+              "audio": {
+                "title": "Ten Duel Commandments",
+                "artist": "Hamilton",
+                "preview": "https://p.scdn.co/mp3-preview/77409bbf5c4a85ab628441f70d6c082e8a1bc08c"
+              }
+            },
+            {
+              "audio": {
+                "title": "100 Years",
+                "artist": "Five for Fighting",
+                "preview": "https://p.scdn.co/mp3-preview/252cc0ba7be30a7fdb06b7c6e6ce51a410e8afba"
+              }
+            },
+            {
+              "audio": {
+                "title": "1000 Miles",
+                "artist": "Vanessa Carlton",
+                "preview": "https://p.scdn.co/mp3-preview/72b01522ae33fb70e858b7f40d7a6128617f473f"
+              },
+              "eg": true
+            }
+          ],
+          "answer": "Numbers starting at one, multiplied by 10",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "(-inf, 0], [2, inf)"
+            },
+            {
+              "text": "At 1400"
+            },
+            {
+              "text": "Bronze medalist"
+            },
+            {
+              "text": "Four dollars"
+            }
+          ],
+          "answer": "Numbers and their special characters on a keyboard"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Donna"
+            },
+            {
+              "text": "Karan"
+            },
+            {
+              "text": "New"
+            },
+            {
+              "text": "York"
+            }
+          ],
+          "answer": "DKNY"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "____ Black"
+            },
+            {
+              "text": "Beauty ____"
+            },
+            {
+              "text": "____ Crab"
+            },
+            {
+              "text": "(e.g.) ____ Ventura"
+            }
+          ],
+          "answer": "Face cards in a deck"
+        }
+      ]
+    }
+  ]
+}

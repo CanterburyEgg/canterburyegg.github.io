@@ -1,0 +1,150 @@
+{
+  "decks": [
+    {
+      "slug": "casey-onlyconnect",
+      "title": "Casey OnlyConnect",
+      "file": "jsons/only_connect/casey-onlyconnect.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "slug": "family-onlyconnect-2023-edition",
+      "title": "Family OnlyConnect (2023 Edition)",
+      "file": "jsons/only_connect/family-onlyconnect-2023-edition.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections 1",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences 1",
+          "count": 10
+        },
+        {
+          "type": "connections",
+          "label": "Connections 2",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences 2",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "slug": "family-onlyconnect-christmas-day-edition",
+      "title": "Family OnlyConnect (Christmas Day Edition)",
+      "file": "jsons/only_connect/family-onlyconnect-christmas-day-edition.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "slug": "family-onlyconnect-christmas-edition",
+      "title": "Family OnlyConnect (Christmas Edition)",
+      "file": "jsons/only_connect/family-onlyconnect-christmas-edition.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "slug": "family-onlyconnect-may-edition",
+      "title": "Family OnlyConnect (May Edition)",
+      "file": "jsons/only_connect/family-onlyconnect-may-edition.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "slug": "family-onlyconnect-spring-edition",
+      "title": "Family OnlyConnect (Spring Edition)",
+      "file": "jsons/only_connect/family-onlyconnect-spring-edition.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "slug": "family-onlyconnect",
+      "title": "Family OnlyConnect",
+      "file": "jsons/only_connect/family-onlyconnect.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences",
+          "count": 10
+        },
+        {
+          "type": "wall",
+          "label": "The Wall",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "slug": "sample-wall",
+      "title": "Sample Connecting Wall",
+      "file": "jsons/only_connect/sample-wall.json",
+      "rounds": [
+        {
+          "type": "wall",
+          "label": "The Wall",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

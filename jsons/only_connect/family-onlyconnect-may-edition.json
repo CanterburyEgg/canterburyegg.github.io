@@ -1,0 +1,505 @@
+{
+  "title": "Family OnlyConnect (May Edition)",
+  "slug": "family-onlyconnect-may-edition",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "J. R. R. Tolkein"
+            },
+            {
+              "text": "Lyndon B. Johnson"
+            },
+            {
+              "text": "Bruce Lee"
+            },
+            {
+              "text": "Pablo Picasso"
+            }
+          ],
+          "answer": "All died in 1973"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Robert Wadlow"
+            },
+            {
+              "text": "Olympus Mons"
+            },
+            {
+              "text": "Kingda Ka"
+            },
+            {
+              "text": "Burj Khalifa"
+            }
+          ],
+          "answer": "All the tallest (man, mountain in the solar system, roller coaster, building)"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c1_f7695d80.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c2_dcc16fc9.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c3_9b2988d8.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c4_e5dc3d8d.png"
+            }
+          ],
+          "answer": "DC super heroes (Shazam, Green Arrow, Flash, Robin)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Odin"
+            },
+            {
+              "text": "Popeye the Sailor Man"
+            },
+            {
+              "text": "Cylons"
+            },
+            {
+              "text": "Mike Wazowski"
+            }
+          ],
+          "answer": "One (good) eye"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Forbidden Planet"
+            },
+            {
+              "text": "The Lion King"
+            },
+            {
+              "text": "10 Things I Hate About You"
+            },
+            {
+              "text": "She’s the Man"
+            }
+          ],
+          "answer": "Movies based on Shakespeare plays"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "Planet EARTH",
+                "artist": "Duran Duran",
+                "preview": "https://p.scdn.co/mp3-preview/2ac91189c237a37b359eba6fd786f608089b9a50"
+              }
+            },
+            {
+              "audio": {
+                "title": "Bridge Over Troubled WATER",
+                "artist": "Simon & Garfunkel",
+                "preview": "https://p.scdn.co/mp3-preview/7ba50f24df50f2ade3068f023ce652c42ff64b6e"
+              }
+            },
+            {
+              "audio": {
+                "title": "In The AIR Tonight",
+                "artist": "Phil Collins",
+                "preview": "https://p.scdn.co/mp3-preview/f473d24b69befb3d54b6ea2c313eade337313f4e"
+              }
+            },
+            {
+              "audio": {
+                "title": "FIRE",
+                "artist": "BTS",
+                "preview": "https://p.scdn.co/mp3-preview/bb3ec531ee0ff621de05c907f70c9ac3501da5f1"
+              }
+            }
+          ],
+          "answer": "Four classical elements",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "April 1st"
+            },
+            {
+              "text": "May 2nd"
+            },
+            {
+              "text": "February 6th"
+            },
+            {
+              "text": "August 1st"
+            }
+          ],
+          "answer": "The letter A :)"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Jackson Pollock"
+            },
+            {
+              "text": "U.S. stock market"
+            },
+            {
+              "text": "Oceanic Flight 815"
+            },
+            {
+              "text": "The Titanic"
+            }
+          ],
+          "answer": "Famously crashed :("
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Dark beer & champagne cocktail"
+            },
+            {
+              "text": "Flowering plant from Southeast Asia"
+            },
+            {
+              "text": "David Lynch neo-noir mystery thriller"
+            },
+            {
+              "text": "Chocolate layer cake"
+            }
+          ],
+          "answer": "Description of “(font color) velvet”"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c1_2716617c.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c2_51a2b30c.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c3_71d4d16d.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c4_398212a1.png"
+            }
+          ],
+          "answer": "Share first names with U.S. presidents"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "1,000 squash",
+              "solutionText": "1,000 squash (MASH)"
+            },
+            {
+              "text": "500 race",
+              "solutionText": "500 race (DASH)"
+            },
+            {
+              "text": "100 currency",
+              "solutionText": "100 currency (CASH)"
+            },
+            {
+              "text": "50 whip (LASH)"
+            }
+          ],
+          "answer": "Roman number before _ASH"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Relay race, commonly"
+            },
+            {
+              "text": "Flag of Sicily"
+            },
+            {
+              "text": "Big Bird"
+            },
+            {
+              "text": "Monopod"
+            }
+          ],
+          "answer": "Number of legs, decreasing"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "4th-most: Philippines"
+            },
+            {
+              "text": "3rd-most: Japan"
+            },
+            {
+              "text": "2nd-most: India"
+            },
+            {
+              "text": "1st-most: China"
+            }
+          ],
+          "answer": "Countries with most populated Capital cities"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c1_ae1632b0.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c2_abb866f3.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c3_d4a2cd50.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c4_bc0a99f7.png"
+            }
+          ],
+          "answer": "Heads, shoulders, knees, toes"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "An almost fanatical devotion to the Pope"
+            },
+            {
+              "text": "Ruthless efficiency"
+            },
+            {
+              "text": "Surprise"
+            },
+            {
+              "text": "Fear"
+            }
+          ],
+          "answer": "Chief weapons of the Spanish Inquisition"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "1st of 46"
+            },
+            {
+              "text": "3rd of 46"
+            },
+            {
+              "text": "26th of 46"
+            },
+            {
+              "text": "16th of 46"
+            }
+          ],
+          "answer": "Presidents on Mount Rushmore"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c1_a984f538.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c2_bc5ca0a8.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c3_0b7d3528.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c4_00d469cb.png"
+            }
+          ],
+          "answer": "Vowel pattern (_A_A_A, …)"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "ott"
+            },
+            {
+              "text": "ffs"
+            },
+            {
+              "text": "sen"
+            },
+            {
+              "text": "tet"
+            }
+          ],
+          "answer": "First letters of numbers"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "4th: U.S. Navy"
+            },
+            {
+              "text": "3rd: Russian Air Force"
+            },
+            {
+              "text": "2nd: U.S. Army"
+            },
+            {
+              "text": "1st: U.S. Air Force"
+            }
+          ],
+          "answer": "Largest air forces in the world by military branch"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Books in the New Testament",
+              "solutionText": "Books in the New Testament (27)"
+            },
+            {
+              "text": "Heads of the Hydra, according to Alcaeus",
+              "solutionText": "Heads of the Hydra, according to Alcaeus (9)"
+            },
+            {
+              "text": "Fates",
+              "solutionText": "Fates (3)"
+            },
+            {
+              "text": "Pegasus (1)"
+            }
+          ],
+          "answer": "Powers of 3, down to 3^0th"
+        }
+      ]
+    }
+  ]
+}

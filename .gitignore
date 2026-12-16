@@ -45,3 +45,6 @@ scripts/movie-ranker/.cache/
 
 # Draft Zero script download cache
 scripts/draft_zero/.cache/
+
+# Only Connect source decks (Google Slides exports) stay local
+lists/only-connect/*.pptx

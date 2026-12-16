@@ -1,0 +1,516 @@
+{
+  "title": "Casey OnlyConnect",
+  "slug": "casey-onlyconnect",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Witch, Batch,& American"
+            },
+            {
+              "text": "Doctor, Guys, & Duchess"
+            },
+            {
+              "text": "Place, Place,& Truth"
+            },
+            {
+              "text": "Dinosaur, News Bears, & Duckling"
+            }
+          ],
+          "answer": "The Good, The Bad, & The Ugly"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "No More Dream"
+            },
+            {
+              "text": "Boy In Luv"
+            },
+            {
+              "text": "Butter (Hotter Remix)"
+            },
+            {
+              "text": "Boy With Luv"
+            }
+          ],
+          "answer": "BTS music videos colored by Maknaeline hair color"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q3_c1_e21d4c20.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q3_c2_dbf067b8.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q3_c3_aa3d4cc6.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q3_c4_fec1227c.png"
+            }
+          ],
+          "answer": "BTS ship names (Mount Taegi, V. Cook, Soap, Cookie Monster)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Toadblatt’s Summer School",
+              "solutionText": "Toadblatt’s Summer School (Grim Adventures of Bill & Mandy)"
+            },
+            {
+              "text": "Unseen University",
+              "solutionText": "Unseen University (Discworld)"
+            },
+            {
+              "text": "Miss Robichaux’s Academy for Exceptional Young Ladies",
+              "solutionText": "Miss Robichaux’s Academy for Exceptional Young Ladies (AHS)"
+            },
+            {
+              "text": "Brakebills University",
+              "solutionText": "Brakebills University (The Magicians)"
+            }
+          ],
+          "answer": "Magic schools"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "John Ambrose McClaren"
+            },
+            {
+              "text": "Lucas James"
+            },
+            {
+              "text": "Josh Sanderson"
+            },
+            {
+              "text": "Peter Kavinsky"
+            }
+          ],
+          "answer": "All the boys I’ve loved before"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "Boomerang",
+                "artist": "Imagine Dragons",
+                "preview": "https://p.scdn.co/mp3-preview/f2545df06defd66724d845961f3584e62bc55ec9"
+              }
+            },
+            {
+              "audio": {
+                "title": "Boom Clap",
+                "artist": "Charli XCX",
+                "preview": "https://p.scdn.co/mp3-preview/9ace654d50ca2e58e36cf23ec42c432196def289"
+              }
+            },
+            {
+              "audio": {
+                "title": "Boom Pow",
+                "artist": "Black Eyed Peas",
+                "preview": "https://p.scdn.co/mp3-preview/cf823925e9e910dabd1121790a42f9922b7158f4"
+              }
+            },
+            {
+              "audio": {
+                "title": "BOOMBAYAH",
+                "artist": "Blackpink",
+                "preview": "https://p.scdn.co/mp3-preview/1456b2c25081430313dd1c81c505f98d27585075"
+              }
+            }
+          ],
+          "answer": "Boom",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Actor playing Bart",
+              "solutionText": "Actor playing Bart (Jonathan Groff)"
+            },
+            {
+              "text": "Maureen Johnson",
+              "solutionText": "Maureen Johnson (Idina Menzel)"
+            },
+            {
+              "text": "Elder Cunningham",
+              "solutionText": "Elder Cunningham (Josh Gad)"
+            },
+            {
+              "text": "Veronica Mars",
+              "solutionText": "Veronica Mars (Kristen Bell)"
+            }
+          ],
+          "answer": "Other roles of main Frozen cast"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Sekai Datte, just for you Zenbu kaette, just for you",
+              "solutionText": "Sekai Datte, just for you Zenbu kaette, just for you (Fake Love)"
+            },
+            {
+              "text": "Kiss me on the lips, lips Ni nin no himitsu",
+              "solutionText": "Kiss me on the lips, lips Ni nin no himitsu (Blood Sweat & Tears)"
+            },
+            {
+              "text": "Kodo ga shizuka ni hibiku bump bump bump",
+              "solutionText": "Kodo ga shizuka ni hibiku bump bump bump (Black Swan)"
+            },
+            {
+              "text": "Tonde NY ya CaliLondon ni Parisore-ra ga ike ba doko da tte party",
+              "solutionText": "Tonde NY ya CaliLondon ni Parisore-ra ga ike ba doko da tte party (Airplane pt. 2)"
+            }
+          ],
+          "answer": "Lines in Japanese BTS songs"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "149.6 million kilometers",
+              "solutionText": "149.6 million kilometers (astronomical unit)"
+            },
+            {
+              "text": "0.1 nanometers",
+              "solutionText": "0.1 nanometers (Angstrom unit)"
+            },
+            {
+              "text": "Casey’s fanfiction tastes"
+            },
+            {
+              "text": "Gold"
+            }
+          ],
+          "answer": "AU"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q10_c1_7818dc69.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q10_c2_6f89121b.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q10_c3_1b5a6d1f.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r1_q10_c4_c6df59ad.png"
+            }
+          ],
+          "answer": "Members of Bill Cipher’s gang (Amorphous Shape, Keyhole, 8 Ball, Teeth)"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Jitney"
+            },
+            {
+              "text": "Selma"
+            },
+            {
+              "text": "Get Lifted (and 9 others)"
+            },
+            {
+              "text": "Jesus Christ Superstar Live in Concert"
+            }
+          ],
+          "answer": "John Legend’s EGOT, in reverse order"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Pernilla August"
+            },
+            {
+              "text": "Hayden Christensen"
+            },
+            {
+              "text": "Carrie Fisher"
+            },
+            {
+              "text": "Adam Driver"
+            }
+          ],
+          "answer": "Star Wars family tree, by actors portraying characters"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "4. Give it to Me"
+            },
+            {
+              "text": "3. So Far Away"
+            },
+            {
+              "text": "2. People"
+            },
+            {
+              "text": "1. Daechwita"
+            }
+          ],
+          "answer": "Top 4 most-streamed Agust D songs"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q4_c1_f1c3898c.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q4_c2_4a66ed13.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q4_c3_d306d7e6.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q4_c4_ae6f2db0.png"
+            }
+          ],
+          "answer": "UOIEA actor initials (Una O’Connor; Oscar Isaac; Idris Elba; Ed Asner)"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Roll"
+            },
+            {
+              "text": "Stone"
+            },
+            {
+              "text": "LeBron"
+            },
+            {
+              "text": "Pong"
+            }
+          ],
+          "answer": "Last words of lines of JK’s verse in Dynamite"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q6_c1_991dfd47.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q6_c2_55afbb88.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q6_c3_c581a286.png"
+            },
+            {
+              "image": "img/only_connect/casey-onlyconnect/r2_q6_c4_0ed074a9.png"
+            }
+          ],
+          "answer": "Fairly OddParents theme"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Reed Richards",
+              "solutionText": "Reed Richards (Fantastic 4)"
+            },
+            {
+              "text": "Fred Jones",
+              "solutionText": "Fred Jones (Mystery Gang)"
+            },
+            {
+              "text": "Doctor Octopus",
+              "solutionText": "Doctor Octopus (Sinister Six)"
+            },
+            {
+              "text": "(e.g) RM (BTS)"
+            }
+          ],
+          "answer": "Leaders of groups, increasing in member size"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Bethesda, Maryland => Santorini, Greece"
+            },
+            {
+              "text": "Santorini, Greece => Bethesda, Maryland"
+            },
+            {
+              "text": "Bethesda, Maryland => South Carolina"
+            },
+            {
+              "text": "South Carolina => Baja California, Mexico"
+            }
+          ],
+          "answer": "Travels of the travelling pants"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Slash dash backslash"
+            },
+            {
+              "text": "Vertical-bar three"
+            },
+            {
+              "text": "Open-parentheses"
+            },
+            {
+              "text": "Vertical-bar close-parentheses"
+            }
+          ],
+          "answer": "Spelling letters with special characters (A, B, C, D)"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Jin and Jungkook leaning on each other"
+            },
+            {
+              "text": "V saluting"
+            },
+            {
+              "text": "Suga and Jimin shaking hands"
+            },
+            {
+              "text": "J-Hope with reaching to the sky"
+            }
+          ],
+          "answer": "BTS spelling “ARMY”, Butter music video"
+        }
+      ]
+    }
+  ]
+}

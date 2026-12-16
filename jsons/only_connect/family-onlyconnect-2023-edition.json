@@ -1,0 +1,1001 @@
+{
+  "title": "Family OnlyConnect (2023 Edition)",
+  "slug": "family-onlyconnect-2023-edition",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections 1",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Micronesia: 4"
+            },
+            {
+              "text": "Germany: 16"
+            },
+            {
+              "text": "Mexico: 31"
+            },
+            {
+              "text": "USA: 50"
+            }
+          ],
+          "answer": "Countries and their number of states"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Goiter Treatment"
+            },
+            {
+              "text": "Mock Goose"
+            },
+            {
+              "text": "Nitroglycerine"
+            },
+            {
+              "text": "Peanut Bar #1"
+            }
+          ],
+          "answer": "G.W. Carver’s peanut inventions"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r1_q3_c1_71f03d17.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r1_q3_c2_869fd1fd.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r1_q3_c3_da2821e4.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r1_q3_c4_d8d9a7b0.png"
+            }
+          ],
+          "answer": "Paintings by the Ninja Turtles (Donatello, Raphael, Leonardo, Michelangelo)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Xi’an: Qin Shi Huang"
+            },
+            {
+              "text": "Thebes: Amphion and Zethus"
+            },
+            {
+              "text": "Mali: Emperor Askia Mohammad I"
+            },
+            {
+              "text": "Giza: Khufu"
+            }
+          ],
+          "answer": "Pyramid locations and their entombees"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "He was a stimulator"
+            },
+            {
+              "text": "He was a saint"
+            },
+            {
+              "text": "He ate the world"
+            },
+            {
+              "text": "He cracked corn"
+            }
+          ],
+          "answer": "Things Jimmy did"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "The Night the Carousel Burned Down",
+                "artist": "Todd Rundgren",
+                "preview": "https://p.scdn.co/mp3-preview/f96eaeca6c19cf35d0ed387ec7da4931ebb7dfd9"
+              }
+            },
+            {
+              "audio": {
+                "title": "For the Benefit of Mr. Kite",
+                "artist": "The Beatles",
+                "preview": "https://p.scdn.co/mp3-preview/97af8caf0ad64e1c1d250781694326ff5f3f6937"
+              }
+            },
+            {
+              "audio": {
+                "title": "The Greatest Show",
+                "artist": "Hugh Jackman",
+                "preview": "https://p.scdn.co/mp3-preview/90116a0dfeb5048e49585dcb48f302e132d9338a"
+              }
+            },
+            {
+              "audio": {
+                "title": "Circus",
+                "artist": "Stray Kids",
+                "preview": "https://p.scdn.co/mp3-preview/177c0a11465ddb3b9efd33a24823780801a17c1a"
+              }
+            }
+          ],
+          "answer": "Circuses",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Christina Aguilera"
+            },
+            {
+              "text": "Christina Applegate"
+            },
+            {
+              "text": "Carmen Electra"
+            },
+            {
+              "text": "Nicole Scherzinger"
+            }
+          ],
+          "answer": "Former Pussycat Dolls"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "The Bronx Zoo: The Bronx"
+            },
+            {
+              "text": "Hershey’s Kisses: A third Kiss"
+            },
+            {
+              "text": "Toblerone: A bear"
+            },
+            {
+              "text": "Baskin-Robbins: 31"
+            }
+          ],
+          "answer": "Things hidden in logos"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "What am I to You => Does That Make Sense?"
+            },
+            {
+              "text": "Ringerwanderung => Crack"
+            },
+            {
+              "text": "Boy Meets Evil => Wings"
+            },
+            {
+              "text": "Persona => Ego"
+            }
+          ],
+          "answer": "BTS album intros => outros"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Katey Sagal"
+            },
+            {
+              "text": "Keegan-Michael Key"
+            },
+            {
+              "text": "Pentatonix"
+            },
+            {
+              "text": "Hailee Steinfeld"
+            }
+          ],
+          "answer": "Appeared in Pitch Perfect 2"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences 1",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "DaDa"
+            },
+            {
+              "text": "PrVi"
+            },
+            {
+              "text": "CoCu"
+            },
+            {
+              "text": "DoBl"
+            }
+          ],
+          "answer": "First two letters of Santa’s reindeer"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "2020: too many to name just one"
+            },
+            {
+              "text": "2021: vax"
+            },
+            {
+              "text": "2022: goblin mode"
+            },
+            {
+              "text": "2023: rizz"
+            }
+          ],
+          "answer": "OED words of the year"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "4: One Piece"
+            },
+            {
+              "text": "3: Yu-Gi-Oh!"
+            },
+            {
+              "text": "2: Pokemon"
+            },
+            {
+              "text": "1: Magic the Gathering"
+            }
+          ],
+          "answer": "Best-selling TCGs of 2023"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r2_q4_c1_5e55587b.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r2_q4_c2_f35af163.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r2_q4_c3_c7e06951.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r2_q4_c4_b457e2e4.png"
+            }
+          ],
+          "answer": "PINTO => PINT => PIN => PI"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "John Duda, for Goodman Theatre"
+            },
+            {
+              "text": "Bill Murray, in “Scrooged”"
+            },
+            {
+              "text": "Rowan Atkinson, in “Blackadder’s Christmas Carol”"
+            },
+            {
+              "text": "Michael Caine, in “A Muppet Christmas Carol”"
+            }
+          ],
+          "answer": "Chronological portrayers of Scrooge"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "Dallas basketballer",
+              "solutionText": "Dallas basketballer (mAvErIck)"
+            },
+            {
+              "text": "Country that’s home to Aztec ruins",
+              "solutionText": "Country that’s home to Aztec ruins (mExIcO)"
+            },
+            {
+              "text": "Lacking",
+              "solutionText": "Lacking (wIthOUt)"
+            },
+            {
+              "text": "French cheese (gOUdA)"
+            }
+          ],
+          "answer": "Three consecutive vowels"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "31: Life Partners"
+            },
+            {
+              "text": "32: Dating"
+            },
+            {
+              "text": "33: Internet Personalities"
+            },
+            {
+              "text": "34: Reality Romance"
+            }
+          ],
+          "answer": "Amazing Race season winners and their descriptions"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Go Live"
+            },
+            {
+              "text": "Noeasy"
+            },
+            {
+              "text": "The Sound"
+            },
+            {
+              "text": "5-Star"
+            }
+          ],
+          "answer": "Stray Kids studio albums, chronologically"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "4: Turkmenistan (e.g.)"
+            },
+            {
+              "text": "3: Venezuela (e.g.)"
+            },
+            {
+              "text": "2: United States (e.g.)"
+            },
+            {
+              "text": "1: South Korea (e.g.)"
+            }
+          ],
+          "answer": "Number of land borders with other countries"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Coypu"
+            },
+            {
+              "text": "Porcupine"
+            },
+            {
+              "text": "Beaver"
+            },
+            {
+              "text": "Capybara"
+            }
+          ],
+          "answer": "Largest rodents in the world"
+        }
+      ]
+    },
+    {
+      "type": "connections",
+      "label": "Connections 2",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Captain Cook’s killer"
+            },
+            {
+              "text": "Jack Johnson"
+            },
+            {
+              "text": "Miss Universe 1997"
+            },
+            {
+              "text": "Barack Obama"
+            }
+          ],
+          "answer": "Hawaiians"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Bulgaria"
+            },
+            {
+              "text": "Ottoman Empire"
+            },
+            {
+              "text": "Austria-Hungary"
+            },
+            {
+              "text": "Germany"
+            }
+          ],
+          "answer": "WWI Central Powers"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r3_q3_c1_7da83a50.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r3_q3_c2_f193029e.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r3_q3_c3_8f936672.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r3_q3_c4_e3482a64.png"
+            }
+          ],
+          "answer": "When doubled, clothing items (glasses / shorts / pants / clogs)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "D_____: Dogs"
+            },
+            {
+              "text": "X_____: Former employees"
+            },
+            {
+              "text": "N_____: New hires"
+            },
+            {
+              "text": "G_____: Current employees"
+            }
+          ],
+          "answer": "_OOGLER nicknames"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "(I’ve Had) The Time of My Life: 7"
+            },
+            {
+              "text": "I Got You Babe: 11"
+            },
+            {
+              "text": "Don’t Go Breaking My Heart: 0"
+            },
+            {
+              "text": "All I Want for Christmas Is You: -25"
+            }
+          ],
+          "answer": "Age difference between male and female singers in duets"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "One Girl / One Boy",
+                "artist": "!!!",
+                "preview": "https://p.scdn.co/mp3-preview/f69d49fa23dcf6ddafac8e07941f993db6f5434c"
+              }
+            },
+            {
+              "audio": {
+                "title": "Wake Me Up Before You Go-Go",
+                "artist": "Wham!",
+                "preview": "https://p.scdn.co/mp3-preview/48ce25ff385552880371a3c460f0b90ecbcfceea"
+              }
+            },
+            {
+              "audio": {
+                "title": "So What",
+                "artist": "P!nk",
+                "preview": "https://p.scdn.co/mp3-preview/a43eb0df921c27ff59c1e05a08bee51d6a823fc4"
+              }
+            },
+            {
+              "audio": {
+                "title": "I Write Sins (Not Tragedies)",
+                "artist": "Panic! At the Disco",
+                "preview": "https://p.scdn.co/mp3-preview/c547151649f25d0145a74d04c77530ff6111b11c"
+              }
+            }
+          ],
+          "answer": "Artists with exclamation points",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Koalas cuddling trees"
+            },
+            {
+              "text": "Vultures pooping on their own legs"
+            },
+            {
+              "text": "Pigs in the Bahamas swimming"
+            },
+            {
+              "text": "Humans sweating"
+            }
+          ],
+          "answer": "Animal kingdom methods of keepin’ it cool"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Arceus"
+            },
+            {
+              "text": "Shiva"
+            },
+            {
+              "text": "Brahma"
+            },
+            {
+              "text": "God"
+            }
+          ],
+          "answer": "Creators of the Universe"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Twenty One Pilots (since creation)"
+            },
+            {
+              "text": "Maroon 5 (since 2014)"
+            },
+            {
+              "text": "The Three Musketeers (in many iterations)"
+            },
+            {
+              "text": "SEVENTEEN (since creation)"
+            }
+          ],
+          "answer": "Groups with a different number of members than the number in their name"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Shrek: May 20, 2010"
+            },
+            {
+              "text": "The Simpsons: January 14, 2000"
+            },
+            {
+              "text": "Big Bird: April 21, 1994"
+            },
+            {
+              "text": "Mickey Mouse: November 13, 1978"
+            }
+          ],
+          "answer": "Hollywood stars on the walk of fame for animated characters"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences 2",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "4. Wii Sports"
+            },
+            {
+              "text": "3. Grand Theft Auto V"
+            },
+            {
+              "text": "2. Minecraft"
+            },
+            {
+              "text": "1. Tetris"
+            }
+          ],
+          "answer": "Best-selling video games of all time"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "NHL: Ducks"
+            },
+            {
+              "text": "NBA: Hornets"
+            },
+            {
+              "text": "MLB: Guardians"
+            },
+            {
+              "text": "NFL: Commanders"
+            }
+          ],
+          "answer": "Most recently renamed teams in each Big 4 league, chronologically"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "John: 66"
+            },
+            {
+              "text": "Paul: 60"
+            },
+            {
+              "text": "George: 27"
+            },
+            {
+              "text": "Ringo: 2"
+            }
+          ],
+          "answer": "Beatles solo writing credits"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r4_q4_c1_075dfd8e.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r4_q4_c2_2fd13afa.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r4_q4_c3_d5ca89d8.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-2023-edition/r4_q4_c4_8834e075.png"
+            }
+          ],
+          "answer": "This Land is Your Land"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Home of the Blue Devils",
+              "solutionText": "Home of the Blue Devils (Duke)"
+            },
+            {
+              "text": "French aristocrat de Lafayette",
+              "solutionText": "French aristocrat de Lafayette (Marquise)"
+            },
+            {
+              "text": "Titular character portrayed by Jason Lee",
+              "solutionText": "Character portrayed by Jason Lee (Earl)"
+            },
+            {
+              "text": "… something something viscount"
+            }
+          ],
+          "answer": "Peerage ranks"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "The Pelican state",
+              "solutionText": "The Pelican state (La)"
+            },
+            {
+              "text": "The yellow Teletubby",
+              "solutionText": "The yellow Teletubby (La-La)"
+            },
+            {
+              "text": "2019 hit by Y2K and bbno$",
+              "solutionText": "2019 hit by Y2K and bbno$ (lalala)"
+            },
+            {
+              "text": "2023 hit by Stray Kids (LALALALA)"
+            }
+          ],
+          "answer": "Increasing LAs"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Terry Crews"
+            },
+            {
+              "text": "Cedric the Entertainer"
+            },
+            {
+              "text": "Meredith Vieira"
+            },
+            {
+              "text": "Regis Philbin"
+            }
+          ],
+          "answer": "Hosts of Who Wants to Be a Millionaire? going backwards, chronologically"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "4th: Fourth"
+            },
+            {
+              "text": "3rd: First"
+            },
+            {
+              "text": "2nd: Third"
+            },
+            {
+              "text": "1st: Second"
+            }
+          ],
+          "answer": "Most common street names in the USA"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Soup _______________"
+            },
+            {
+              "text": "Villain _______________"
+            },
+            {
+              "text": "Employee ____________"
+            },
+            {
+              "text": "Person _______________"
+            }
+          ],
+          "answer": "Things of the day / week / month / year"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Patrick Mahomes: 10, 450"
+            },
+            {
+              "text": "Cristiano Ronaldo: 2.5, ~536"
+            },
+            {
+              "text": "Lionel Messi: 4, 674"
+            },
+            {
+              "text": "Shohei Ohtani: 10, 700"
+            }
+          ],
+          "answer": "Most lucrative sports contracts and their lengths (years, millions)"
+        }
+      ]
+    }
+  ]
+}

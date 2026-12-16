@@ -1,0 +1,521 @@
+{
+  "title": "Family OnlyConnect (Christmas Edition)",
+  "slug": "family-onlyconnect-christmas-edition",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "Thackery Binx"
+            },
+            {
+              "text": "Gumball Watterson"
+            },
+            {
+              "text": "Salem Saberhagen"
+            },
+            {
+              "text": "Team Rocket’s Meowth"
+            }
+          ],
+          "answer": "Talking cats"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Jeonnam’s professional football club"
+            },
+            {
+              "text": "Shanghai’s professional Overwatch team"
+            },
+            {
+              "text": "Bhutan’s flag"
+            },
+            {
+              "text": "Nordkassel’s sole export"
+            }
+          ],
+          "answer": "Dragons"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c1_54a9efd7.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c2_192e09e8.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c3_da285663.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c4_968ec794.png"
+            }
+          ],
+          "answer": "Palindromes (Anna, nun, racecar, level)"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Korg & one of Hajo’s heads",
+              "solutionText": "Korg & one of Hajo’s heads (Taika Waititi)"
+            },
+            {
+              "text": "Thor & one of Hajo’s heads",
+              "solutionText": "Thor & one of Hajo’s heads (Chris Hemsworth)"
+            },
+            {
+              "text": "Kraglin & Rocket Raccoon",
+              "solutionText": "Kraglin & Rocket Raccoon (Sean Gunn)"
+            },
+            {
+              "text": "Doctor Strange & Dormammu",
+              "solutionText": "Doctor Strange & Dormammu (Benedict Cumberbatch)"
+            }
+          ],
+          "answer": "MCU characters acted by the same actor"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Eye infection",
+              "solutionText": "Pink eye: Infection"
+            },
+            {
+              "text": "Berry frozen yogurt",
+              "solutionText": "Pinkberry: Frozen yogurt"
+            },
+            {
+              "text": "Lady cocktail",
+              "solutionText": "Pink Lady: Cocktail"
+            },
+            {
+              "text": "Floyd prog rock band",
+              "solutionText": "Pink Floyd: Prog rock band"
+            }
+          ],
+          "answer": "“Pink” things followed by their definition"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "audio": {
+                "title": "Semi-Charmed Life",
+                "artist": "THIRD Eye Blind",
+                "preview": "https://p.scdn.co/mp3-preview/3c46a9f2954735cab673dd930ddc7d5e1a2fd1f5"
+              }
+            },
+            {
+              "audio": {
+                "title": "The Sign",
+                "artist": "Ace of BASE",
+                "preview": "https://p.scdn.co/mp3-preview/80fb2519938df63631258cfb4908e6a906c15e32"
+              }
+            },
+            {
+              "audio": {
+                "title": "Sweet Caroline",
+                "artist": "Neil DIAMOND",
+                "preview": "https://p.scdn.co/mp3-preview/02b08ccf7ade7793f7165c3b00f8a3bb6469666c"
+              }
+            },
+            {
+              "audio": {
+                "title": "Your Love",
+                "artist": "The OUTFIELD",
+                "preview": "https://p.scdn.co/mp3-preview/70ba0126426a961829911794993a07c520a95d96"
+              }
+            }
+          ],
+          "answer": "Baseball-related artists",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "2011, 2015 & 2019 Cricket World Cups"
+            },
+            {
+              "text": "1998 FIFA World Cup"
+            },
+            {
+              "text": "Men’s & Women’s Street Skateboarding, 2020 Summer Olympics"
+            },
+            {
+              "text": "Men’s Curling, 2010 Winter Olympics"
+            }
+          ],
+          "answer": "Events won by the host city"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Ronny & Sally",
+              "solutionText": "Ronny & Sally Dobbs"
+            },
+            {
+              "text": "Angela & Tony",
+              "solutionText": "Angela & Tony Delvecchio"
+            },
+            {
+              "text": "Ashley & Sidney",
+              "solutionText": "Ashley & Sidney Webber"
+            },
+            {
+              "text": "Kenny & Vicki",
+              "solutionText": "Kenny & Vicki Kawaguchi"
+            }
+          ],
+          "answer": "Siblings in Humongous Entertainment backyard sports games"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "47: Antigua and Barbuda",
+              "solutionText": "47: Antigua and Barbuda (Ag)"
+            },
+            {
+              "text": "11: Namibia",
+              "solutionText": "11: Namibia (Na)"
+            },
+            {
+              "text": "79: Australia",
+              "solutionText": "79: Australia (Au)"
+            },
+            {
+              "text": "3: Liechtenstein",
+              "solutionText": "3: Liechtenstein (Li)"
+            }
+          ],
+          "answer": "Atomic numbers and country codes"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Charlie Sheen in A Nightmare on Elm Street"
+            },
+            {
+              "text": "Dwayne Johnson in Charlie and the Chocolate Factory"
+            },
+            {
+              "text": "Robert De Niro in Pirates of the Caribbean"
+            },
+            {
+              "text": "Tom Cruise in Edward Scissorhands"
+            }
+          ],
+          "answer": "Actors considered for roles that eventually went to Johnny Depp"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "$4: All-Star Comics #8"
+            },
+            {
+              "text": "$3: Detective Comics #27"
+            },
+            {
+              "text": "$2: Amazing Fantasy #15"
+            },
+            {
+              "text": "$1: Action Comics #1"
+            }
+          ],
+          "answer": "Most expensive comic books"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "2005 MTV reality dating show"
+            },
+            {
+              "text": "First sign listed in the Manual on Uniform Traffic Control Devices"
+            },
+            {
+              "text": "Famous chicken or mouse"
+            },
+            {
+              "text": "(e.g.) Nun"
+            }
+          ],
+          "answer": "Next stop, little sister! (Catbus quote from My Neighbor Totoro)"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "62/89: Driving Miss Daisy"
+            },
+            {
+              "text": "72/99: American Beauty"
+            },
+            {
+              "text": "82/09: The Hurt Locker"
+            },
+            {
+              "text": "92/19: Parasite"
+            }
+          ],
+          "answer": "nth/yy: Oscar-winning best picture, 1989-2019"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c1_c051c776.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c2_9e1d4345.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c3_4dcff094.png"
+            },
+            {
+              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c4_5d9d0af4.png"
+            }
+          ],
+          "answer": "African-American contestants on Masked Singer season 1, in order of elimination"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Disfigure",
+              "solutionText": "Disfigure (mar)"
+            },
+            {
+              "text": "Yearly cost of a loan",
+              "solutionText": "Yearly cost of a loan (APR)"
+            },
+            {
+              "text": "Is permitted to",
+              "solutionText": "Is permitted to (may)"
+            },
+            {
+              "text": "(e.g.) Fermented green tea drink (jun)"
+            }
+          ],
+          "answer": "Months by 3-letter code"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "Minus every shift (2,8)",
+              "solutionText": "Minus every shift (2,8): My Universe"
+            },
+            {
+              "text": "Each task ruined a docent (10,2,5)",
+              "solutionText": "Each task ruined a docent (10,2,5): Permission to Dance"
+            },
+            {
+              "text": "Ram? (6)",
+              "solutionText": "Ram? (6): Butter"
+            },
+            {
+              "text": "(e.g.) Audibly stuff mouth, mostly (4,3): Film Out"
+            }
+          ],
+          "answer": "BTS releases cryptically clued in reverse order"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Iron Man (6)"
+            },
+            {
+              "text": "Iron Man 3 (6)"
+            },
+            {
+              "text": "Captain America: Civil War (11)"
+            },
+            {
+              "text": "Black Widow (4)"
+            }
+          ],
+          "answer": "MCU movies by phase and number of movies in that phase"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "M: We got some time."
+            },
+            {
+              "text": "R: Okay, should we get some coffee?"
+            },
+            {
+              "text": "C: Sure."
+            },
+            {
+              "text": "C: Where?"
+            }
+          ],
+          "answer": "Last four lines of Friends"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "A blowout football match"
+            },
+            {
+              "text": "Every story"
+            },
+            {
+              "text": "The Flatiron Building"
+            },
+            {
+              "text": "(e.g.) Central Park"
+            }
+          ],
+          "answer": "Increasing number of sides"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "… Fugitive"
+            },
+            {
+              "text": "… Gumshoe"
+            },
+            {
+              "text": "… Homicide"
+            },
+            {
+              "text": "… Innocent"
+            }
+          ],
+          "answer": "Sue Grafton novels"
+        }
+      ]
+    }
+  ]
+}
