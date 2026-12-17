@@ -56,6 +56,45 @@
    "to": 286.851,
    "keep_length": true,
    "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
+  },
+  {
+   "score_start": 50.364,
+   "midi": 84,
+   "to": 46.97,
+   "keep_length": false,
+   "end": 47.015,
+   "why": "0:46.9-0:47.2 (m.10): the flute's rip runs up fast at the end of beat 3 and the G lands at 0:47.20 (the recording's D-flat rings to ~0:46.95, F at 0:47.04, the G peaks 0:47.2); user, Dec 16: 'the rip is faster and I think that K hits a little later'."
+  },
+  {
+   "score_start": 50.556,
+   "midi": 85,
+   "to": 47.02,
+   "keep_length": false,
+   "end": 47.065,
+   "why": "0:46.9-0:47.2 (m.10): the flute's rip runs up fast at the end of beat 3 and the G lands at 0:47.20 (the recording's D-flat rings to ~0:46.95, F at 0:47.04, the G peaks 0:47.2); user, Dec 16: 'the rip is faster and I think that K hits a little later'."
+  },
+  {
+   "score_start": 50.748,
+   "midi": 88,
+   "to": 47.07,
+   "keep_length": false,
+   "end": 47.115,
+   "why": "0:46.9-0:47.2 (m.10): the flute's rip runs up fast at the end of beat 3 and the G lands at 0:47.20 (the recording's D-flat rings to ~0:46.95, F at 0:47.04, the G peaks 0:47.2); user, Dec 16: 'the rip is faster and I think that K hits a little later'."
+  },
+  {
+   "score_start": 50.94,
+   "midi": 89,
+   "to": 47.12,
+   "keep_length": false,
+   "end": 47.165,
+   "why": "0:46.9-0:47.2 (m.10): the flute's rip runs up fast at the end of beat 3 and the G lands at 0:47.20 (the recording's D-flat rings to ~0:46.95, F at 0:47.04, the G peaks 0:47.2); user, Dec 16: 'the rip is faster and I think that K hits a little later'."
+  },
+  {
+   "score_start": 51.132,
+   "midi": 91,
+   "to": 47.2,
+   "why": "0:46.9-0:47.2 (m.10): the flute's rip runs up fast at the end of beat 3 and the G lands at 0:47.20 (the recording's D-flat rings to ~0:46.95, F at 0:47.04, the G peaks 0:47.2); user, Dec 16: 'the rip is faster and I think that K hits a little later'.",
+   "end": 47.32
   }
  ],
  "taps": [
@@ -74,29 +113,89 @@
  ],
  "keys": [
   {
-   "time": 46.55,
+   "time": 46.97,
    "key": "S",
-   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+   "why": "0:47 (m.10): the flute's rip into its G reads S D F J K."
   },
   {
-   "time": 46.7,
+   "time": 47.02,
    "key": "D",
-   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+   "why": "0:47 (m.10): the flute's rip into its G reads S D F J K."
   },
   {
-   "time": 46.85,
+   "time": 47.07,
    "key": "F",
-   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+   "why": "0:47 (m.10): the flute's rip into its G reads S D F J K."
   },
   {
-   "time": 47.0,
+   "time": 47.12,
    "key": "J",
-   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+   "why": "0:47 (m.10): the flute's rip into its G reads S D F J K."
   },
   {
-   "time": 47.15,
+   "time": 47.2,
    "key": "K",
-   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+   "why": "0:47 (m.10): the flute's rip into its G reads S D F J K."
+  },
+  {
+   "time": 228.43,
+   "key": "D",
+   "why": "3:48.4: the held 72 stays on D (user, Dec 16: the move to K is 'worse')."
+  },
+  {
+   "time": 263.32,
+   "key": "F",
+   "why": "4:23.3: the 81 stays on F (user, Dec 16: 'the first change is worse')."
+  },
+  {
+   "time": 263.43,
+   "key": "D",
+   "why": "4:23.4: the 79 after it stays on D, as before."
+  },
+  {
+   "time": 256.1,
+   "key": "K",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 256.43,
+   "key": "F",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 256.7,
+   "key": "J",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 257.03,
+   "key": "K",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 257.12,
+   "key": "L",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 257.18,
+   "key": "K",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 257.28,
+   "key": "J",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 257.54,
+   "key": "F",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
+  },
+  {
+   "time": 257.87,
+   "key": "D",
+   "why": "4:16-4:18 (m.94-95): G Eb A G A G F Eb D -- the A's above the G's on K, the lone first A demoted to J (user, Dec 16: 'that L is all by itself and demoted to J'), the walk down ending on D."
   }
  ]
 }
