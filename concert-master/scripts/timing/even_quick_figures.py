@@ -1,8 +1,9 @@
-"""Quick figures play straight in a section chart: a run of four or more quick notes (16ths, 32nds -- up to ~0.2s apart)
+"""Quick figures play straight in a section chart: a run of three or more quick notes (16ths, 32nds -- up to ~0.2s apart)
 written evenly (the same written step each time) is spaced evenly in the recording too, between its first note and the
 note it lands on, instead of following every small wobble the alignment finds. User, Dec 16, Arabesque Upper Winds: "a
 lot of the sixteenth- and thirty-second-note flourishes aren't evenly spaced with themselves. I think it's trying to
-match to the audio, but I'd rather just play the figure straight."
+match to the audio, but I'd rather just play the figure straight."; "I'm even looking at two- or three-note
+patterns" -- so three notes count: two quick notes and the one they land on.
 
 Left alone: notes moved by ear (audio_moves), restored notes (an approved chart's timing, e.g. Arabesque 1:00's
 accelerating figure), grace notes, and the Percussion chart (its drums have their own steady-pulse rule).
@@ -25,7 +26,7 @@ def run(ns):
     evened = groups = 0
     i = 0
     n = len(mo)
-    while i < n - 3:
+    while i < n - 2:
         if not ok(i):
             i += 1
             continue
@@ -38,7 +39,7 @@ def run(ns):
                     break
                 j += 1
         # (i..j: an evenly written quick figure -- its first and last notes stay where they are)
-        if j - i >= 3:
+        if j - i >= 2:
             t0, t1 = float(mo[i][0]), float(mo[j][0])
             s0, s1 = float(warped[i]["score_start"]), float(warped[j]["score_start"])
             for k in range(i + 1, j):

@@ -3,8 +3,11 @@
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "sequenceSteps"
+  ],
   "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
-  "label": "1. 2:19: second statement F F J F D",
+  "label": "1. 2:19: second statement F F J F D by the rule (the G's after it now land on D right after the A-flat on D)",
   "start": 137.9,
   "end": 142.6,
   "issue": "left: now \u00b7 right: new"
@@ -13,6 +16,9 @@
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "sequenceSteps"
+  ],
   "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
   "label": "2. 3:08: the C is a hit",
   "start": 187.3,
@@ -23,19 +29,25 @@
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "sequenceSteps"
+  ],
   "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
-  "label": "3. Straight flourishes: 0:36-0:41",
+  "label": "3. Straight flourishes, now 3-note figures too: 0:36-0:42",
   "start": 35.8,
-  "end": 41.6,
+  "end": 42.0,
   "issue": "left: now \u00b7 right: new"
  },
  {
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "sequenceSteps"
+  ],
   "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
-  "label": "4. Straight flourishes: 1:44-1:46",
-  "start": 103.6,
+  "label": "4. Straight flourishes: 1:41-1:46",
+  "start": 100.6,
   "end": 106.0,
   "issue": "left: now \u00b7 right: new"
  },
@@ -43,20 +55,54 @@
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "sequenceSteps"
+  ],
   "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
-  "label": "5. Straight flourishes: 2:21-2:23",
-  "start": 140.6,
-  "end": 143.2,
+  "label": "5. Straight flourishes: 4:00-4:08",
+  "start": 239.5,
+  "end": 248.0,
   "issue": "left: now \u00b7 right: new"
  },
  {
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "sequenceSteps"
+  ],
   "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
-  "label": "6. Straight flourishes: 2:24-2:27",
-  "start": 144.0,
-  "end": 147.0,
+  "label": "6. Straight flourishes: 4:24-4:33",
+  "start": 263.5,
+  "end": 273.5,
   "issue": "left: now \u00b7 right: new"
+ },
+ {
+  "song": "arabesque",
+  "label": "7. LOCKED main chart 2:56, 3:05, 3:15, 3:24: the same figure a step lower takes the keys a key lower",
+  "start": 175.5,
+  "end": 197.0,
+  "issue": "left: approved \u00b7 right: new rule"
+ },
+ {
+  "song": "arabesque",
+  "label": "8. LOCKED main chart 4:30.5: one note K -> D",
+  "start": 269.5,
+  "end": 271.5,
+  "issue": "left: approved \u00b7 right: new rule"
+ },
+ {
+  "song": "mercury",
+  "label": "9. LOCKED Mercury 3:15-3:17: a rising sequence shifts up a key",
+  "start": 194.6,
+  "end": 197.5,
+  "issue": "left: approved \u00b7 right: new rule"
+ },
+ {
+  "song": "mercury",
+  "label": "10. LOCKED Mercury 3:23",
+  "start": 202.6,
+  "end": 204.2,
+  "issue": "left: approved \u00b7 right: new rule"
  }
 ]

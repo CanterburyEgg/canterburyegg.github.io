@@ -1520,6 +1520,7 @@ const LAYOUT_RULES = [
   ['dipsBelowD', (n, l) => applyDipsBelowD(n, l), 'ghosts'],
   ['ghostTapsStepBack', (n, l) => applyGhostTapsStepBack(n, l), 'ghosts'],
   ['valleyRuns', (n, l) => applyValleyRuns(n, l), 'ghosts'],
+  ['sequenceSteps', (n, l) => applySequenceSteps(n, l)],
   ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
@@ -5420,6 +5421,47 @@ function applyValleyRuns(notes, lanes) {
       x.lane = toLane(pos[k]);
       x.ghost = pos[k] === -1 ? 'S' : pos[k] === lanes ? 'L' : null;
     });
+  }
+}
+
+/**
+ * A figure repeated a step lower plays a key lower (a step higher, a key higher): the same rhythm and shape again, every
+ * note moved a step the same way (a tone or a semitone, as the scale has it), takes the first statement's keys shifted one key, when they all fit on the
+ * board (Arabesque Upper Winds 2:19, C C D-flat C B-flat = J J K J F, then B-flat B-flat C B-flat A-flat = F F J F D;
+ * user, Dec 16: "the second should be F FJF D right?", "2:19 should be a rule").
+ */
+function applySequenceSteps(notes, lanes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  for (let i = 0; i < prim.length; i++) {
+    for (const k of [5, 4, 6]) {
+      const A = prim.slice(i, i + k);
+      const B = prim.slice(i + k, i + 2 * k);
+      if (B.length < k) continue;
+      const d = B[0].midi - A[0].midi;
+      // (a step in the scale: every note moves a tone or a semitone the same way -- C C D-flat C B-flat to B-flat B-flat
+      // C B-flat A-flat is a tone, a tone, a semitone, a tone, a tone)
+      if (![-2, -1, 1, 2].includes(d) || B.some((x, j) => { const e = x.midi - A[j].midi; return Math.sign(e) !== Math.sign(d) || Math.abs(e) > 2; })) continue;
+      // (the same rhythm, quick enough to be one figure, the second right after the first)
+      const ia = A.slice(1).map((x, j) => x.time - A[j].time);
+      const ib = B.slice(1).map((x, j) => x.time - B[j].time);
+      // (the timing can wobble note to note -- the recording's -- so the rhythm is compared loosely, and the two
+      // statements' spans within 30% of each other)
+      const spanA = A[k - 1].time - A[0].time;
+      const spanB = B[k - 1].time - B[0].time;
+      if (ia.some((x, j) => x > 0.6 || ib[j] > 0.6 || Math.abs(ib[j] - x) > 0.5 * Math.max(x, ib[j]) + 0.03)) continue;
+      if (Math.abs(spanA - spanB) > 0.3 * Math.max(spanA, spanB)) continue;
+      if (B[0].time - A[k - 1].time > 1.0) continue;
+      // (the first statement reads cleanly: a repeated pitch keeps its key)
+      if (A.some((x, j) => A.some((y, m) => m < j && y.midi === x.midi && y.lane !== x.lane))) continue;
+      const sh = Math.sign(d);
+      if (A.some((x) => x.lane + sh < 0 || x.lane + sh >= lanes)) continue;
+      // (a one-off key a section copied from the full chart gives way; a key planned by the score doesn't)
+      if (B.some((x) => (x.fixedLane && !x.localHint) || x.localPin)) continue;
+      if (B.every((x, j) => x.lane === A[j].lane + sh)) { i += k - 1; break; }
+      B.forEach((x, j) => { x.lane = A[j].lane + sh; });
+      i += k - 1;
+      break;
+    }
   }
 }
 

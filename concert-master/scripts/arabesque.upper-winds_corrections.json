@@ -206,31 +206,6 @@
    "time": 43.86,
    "key": "F",
    "why": "0:43.9 (m.10): the grace note before the first hold sits on F, the key above the held G on D (user, Dec 16: 'the first grace note should be a F')."
-  },
-  {
-   "time": 139.69,
-   "key": "F",
-   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
-  },
-  {
-   "time": 139.92,
-   "key": "F",
-   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
-  },
-  {
-   "time": 140.0,
-   "key": "J",
-   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
-  },
-  {
-   "time": 140.2,
-   "key": "F",
-   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
-  },
-  {
-   "time": 140.41,
-   "key": "D",
-   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
   }
  ]
 }
