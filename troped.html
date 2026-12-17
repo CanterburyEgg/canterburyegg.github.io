@@ -948,7 +948,9 @@
     // ============================================================
     // DATA & SIMILARITY ENGINE (Troped V2)
     // ============================================================
+    const DATA_VARIANT = 'live';
     const DATA_FILE = 'jsons/troped_data.json';
+    const STORAGE_PREFIX = 'troped_v3_day_';  // fresh slate from Dec 1, 2026 (v3 catalog)
     const START_DATE_PST = { y: 2026, m: 12, d: 1 };
     const DAILY_PRIME = 499;
     const DAILY_OFFSET = 19;
@@ -1032,8 +1034,19 @@
                 const w = (s.tw[k] / 100) * tIdf[s.tp[k]];
                 sq += w * w;
             }
-            const rawNorm = Math.sqrt(sq);
-            const piv = (tNormB < 1 && tMedNorm > 0) ? ((1 - tNormB) * tMedNorm + tNormB * rawNorm) : rawNorm;
+            let rawNorm = Math.sqrt(sq);
+            let medNorm = tMedNorm;
+            if (D.levelW && D.effMedNorm) {
+                const mj = new Set(s.mj || []);
+                sq = 0;
+                for (let k = 0; k < s.tp.length; k++) {
+                    const w = (s.tw[k] / 100) * tIdf[s.tp[k]];
+                    sq += w * w * (mj.has(s.tp[k]) ? D.levelW[2] : D.levelW[0]);
+                }
+                rawNorm = Math.sqrt(sq);
+                medNorm = D.effMedNorm;
+            }
+            const piv = (tNormB < 1 && medNorm > 0) ? ((1 - tNormB) * medNorm + tNormB * rawNorm) : rawNorm;
             tropeNorms[i] = piv > 0 ? piv : 1;
 
             sq = 0;
@@ -1058,6 +1071,10 @@
                 inR1Maps[j].set(i, w);
             }
             r1Maps[i] = m;
+            if (s.mj && s.mj.length) {
+                if (!D.majorSets) D.majorSets = new Array(N).fill(null);
+                D.majorSets[i] = new Set(s.mj);
+            }
 
             searchIndex[i] = { id: i, title: s.t, norm: normSearch(s.t), year: s.y };
         }
@@ -1069,13 +1086,18 @@
         const sgIdf = D.sgIdf;
         const recIdf = D.recIdf;
         const fmtRow = D.fmtCompat[target.f];
+        const gateRow = D.fmtGate ? D.fmtGate[target.f] : null;
 
+        // Major/minor levels (v2+): each shared trope is scaled by levelW[number of sides where it's major]
+        const levelW = D.levelW || null;
+        const tMajor = new Set(target.mj || []);
         const tTropeMap = new Map();
         const tTNorm = tropeNorms[ti];
         for (let k = 0; k < target.tp.length; k++) {
             const tid = target.tp[k];
             tTropeMap.set(tid, ((target.tw[k] / 100) * tIdf[tid]) / tTNorm);
         }
+        const majorSets = D.majorSets;
 
         const tSgMap = new Map();
         const tSgNorm = sgNorms[ti];
@@ -1106,6 +1128,15 @@
         const embSpan = D.embP99 - embP5;
         const tHubPen = D.hubPen[ti];
 
+        const [cw0, cw1, cw2, cw3] = D.compW || [0.48, 0.26, 0.16, 0.10];
+        const linkW = D.linkW || null;
+        const domSet = new Set(D.domestic || []);
+        const originGate = D.originGate || 1;
+        const isDomestic = sh => (sh.co || []).some(c => domSet.has(c));
+        const tDom = isDomestic(target);
+        const tFam = new Map((target.fm || []).map(([j, w]) => [j, w]));
+        const tNet = target.n || '';
+
         const items = new Array(N);
 
         for (let j = 0; j < N; j++) {
@@ -1117,11 +1148,13 @@
 
             let simTrope = 0;
             const jTNorm = tropeNorms[j];
+            const jMajor = majorSets ? majorSets[j] : null;
             for (let k = 0; k < s.tp.length; k++) {
                 const tid = s.tp[k];
                 const tw = tTropeMap.get(tid);
                 if (tw !== undefined) {
-                    simTrope += tw * (((s.tw[k] / 100) * tIdf[tid]) / jTNorm);
+                    const lv = levelW ? levelW[(tMajor.has(tid) ? 1 : 0) + (jMajor && jMajor.has(tid) ? 1 : 0)] : 1;
+                    simTrope += tw * lv * (((s.tw[k] / 100) * tIdf[tid]) / jTNorm);
                 }
             }
             if (simTrope > 1) simTrope = 1;
@@ -1176,8 +1209,25 @@
             if (simEmb < 0) simEmb = 0;
             else if (simEmb > 1) simEmb = 1;
 
-            const rawTotal = 0.48 * simTrope + 0.26 * simDna + 0.16 * simCowatch + 0.10 * simEmb;
+            let rawTotal = cw0 * simTrope + cw1 * simDna + cw2 * simCowatch + cw3 * simEmb;
+            if (linkW) {
+                // Franchise family, same network, shared creator
+                let link = linkW[0] * ((tFam.get(j) || 0) / 100);
+                if (tNet && s.n === tNet) link += linkW[1] * (D.netW[tNet] || 0);
+                link += linkW[2] * simCreator;
+                rawTotal += link;
+            }
+            if (gateRow) rawTotal *= gateRow[s.f];
+            if (originGate !== 1 && tDom !== isDomestic(s)) rawTotal *= originGate;
             items[j] = { id: j, score: rawTotal - 0.15 * (tHubPen + D.hubPen[j]) };
+        }
+
+        // Diminishing franchise siblings: best keeps full score, then famSteps[1], then famSteps[2] for the rest
+        if (D.famSteps && tFam.size) {
+            const sib = [...tFam.keys()].map(j => items[j]).sort((a, b) => b.score - a.score);
+            sib.forEach((it, r) => {
+                if (it.score > 0) it.score *= D.famSteps[Math.min(r, D.famSteps.length - 1)];
+            });
         }
 
         items.sort((a, b) => b.score - a.score);
@@ -1278,6 +1328,8 @@
     }
 
     function getSecretForDay(day) {
+        const sched = D.schedule;
+        if (sched && day <= sched.length && sched[day - 1] >= 0) return sched[day - 1];
         const lim = D.dailyLimit;
         return day <= lim ? ((day - 1) * DAILY_PRIME + DAILY_OFFSET) % lim : ((day - 1) * 997 + 131) % N;
     }
@@ -1285,7 +1337,7 @@
     function saveDailyState() {
         if (mode !== 'daily') return;
         try {
-            localStorage.setItem(`troped_v2_day_${currentDay}`, JSON.stringify({
+            localStorage.setItem(`${STORAGE_PREFIX}${currentDay}`, JSON.stringify({
                 showId: D.shows[secretIdx].id,
                 guesses: guesses.map(g => g.id),
                 status,
@@ -1296,7 +1348,7 @@
 
     function loadDailyState(day) {
         try {
-            const raw = localStorage.getItem(`troped_v2_day_${day}`);
+            const raw = localStorage.getItem(`${STORAGE_PREFIX}${day}`);
             if (!raw) return null;
             const st = JSON.parse(raw);
             return st.showId === D.shows[getSecretForDay(day)].id ? st : null;
@@ -1352,7 +1404,11 @@
         }
 
         const maxDay = getTodayDayNumber();
-        const url = day === maxDay ? window.location.pathname : `${window.location.pathname}?day=${day}`;
+        const urlParams = new URLSearchParams();
+        if (DATA_VARIANT === 'v2') urlParams.set('data', 'v2');
+        if (day !== maxDay) urlParams.set('day', String(day));
+        const qs = urlParams.toString();
+        const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
         window.history.replaceState({}, '', url);
 
         document.getElementById('mode-daily-btn').classList.add('active');

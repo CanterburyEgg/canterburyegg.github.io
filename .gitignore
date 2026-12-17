@@ -48,3 +48,7 @@ scripts/draft_zero/.cache/
 
 # Only Connect source decks (Google Slides exports) stay local
 lists/only-connect/*.pptx
+
+# Troped raw TMDB / Wikipedia fetch cache
+scripts/troped/.cache/
+scripts/troped/review.html

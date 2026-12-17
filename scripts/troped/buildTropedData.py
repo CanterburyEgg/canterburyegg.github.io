@@ -67,6 +67,16 @@ DROP_IDS = {
     4177,    # Perry Mason (1957)
     21494,   # V (2009)
     51817,   # TMNT (2012)
+    # v2 audit: telenovelas / influencer reality the audience won't know
+    16286,   # Yo soy Betty, la fea (Ugly Betty is canonical)
+    44953,   # El Señor de los Cielos
+    5522,    # Doña Bárbara
+    130392,  # The D'Amelio Show
+    # v2 audit: obscure hub shows that crowd dozens of top 10s
+    587,     # Barnaby Jones
+    996,     # Spenser: For Hire
+    4590,    # The PJs
+    4541,    # Total Recall 2070
 }
 
 DROP_TITLES_EXACT = {
@@ -700,10 +710,33 @@ TROPES = [
      ["african american", "black family"],
      ["black sitcoms", "black television series"],
      []),
+    # --- Added by the v2 hand audit; assigned only via troped_corrections.json "tropes" overrides ---
+    ("Adventure & Treasure Hunting", "Tropes", 1.05, [], [], []),
+    ("Animals & Wildlife", "Setting", 1.00, [], [], []),
+    ("Cars & Racing", "Setting", 1.10, [], [], []),
+    ("Dating & Matchmaking", "Structure", 1.15, [], [], []),
+    ("Educational", "Structure", 1.05, [], [], []),
+    ("Elementary School", "Setting", 1.05, [], [], []),
+    ("Fashion & Style", "Setting", 1.05, [], [], []),
+    ("Hidden Camera & Pranks", "Structure", 1.15, [], [], []),
+    ("Mecha & Giant Robots", "Tropes", 1.15, [], [], []),
+    ("Panel Show & Improv", "Structure", 1.15, [], [], []),
+    ("Puppets", "Structure", 1.10, [], [], []),
+    ("Singing & Talent Competition", "Structure", 1.15, [], [], []),
+    ("Soap Opera", "Structure", 1.10, [], [], []),
+    ("Plane Crash", "Tropes", 1.20, [], [], []),
+    ("Aviation & Airlines", "Setting", 1.10, [], [], []),
+    ("Dinosaurs", "Tropes", 1.20, [], [], []),
+    ("Hitmen & Assassins", "Tropes", 1.15, [], [], []),
+    ("Mystery Box", "Structure", 1.15, [], [], []),
+    ("Radio & Broadcasting", "Setting", 1.10, [], [], []),
+    ("Therapy & Psychiatrists", "Setting", 1.10, [], [], []),
+    ("Time Loop", "Tropes", 1.20, [], [], []),
+    ("Vigilantes", "Tropes", 1.10, [], [], []),
 ]
 
-FORMAT_KEYS = ["live_scripted", "adult_anim", "kids_anim", "anime", "reality_comp", "sketch", "kids_live"]
-FORMAT_LABELS = ["Live-Action", "Adult Animation", "Animation", "Anime", "Reality Competition", "Sketch & Variety", "Family Live-Action"]
+FORMAT_KEYS = ["live_scripted", "adult_anim", "kids_anim", "anime", "reality_comp", "sketch", "kids_live", "preschool", "reality_doc"]
+FORMAT_LABELS = ["Live-Action", "Adult Animation", "Animation", "Anime", "Reality Competition", "Sketch & Variety", "Family Live-Action", "Preschool", "Reality"]
 
 FMT_COMPAT_DICT = {
     ("live_scripted", "live_scripted"): 1.0,
@@ -724,6 +757,16 @@ FMT_COMPAT_DICT = {
     ("anime", "anime"): 1.0,
     ("reality_comp", "reality_comp"): 1.0,
     ("sketch", "sketch"): 1.0,
+    # Preschool cartoons should mostly match each other, not all-ages animation
+    ("preschool", "preschool"): 1.0,
+    ("preschool", "kids_live"): 0.50,
+    ("preschool", "kids_anim"): 0.20,
+    ("preschool", "anime"): 0.05,
+    # Docu-reality (Deadliest Catch, Real Housewives) vs competitions
+    ("reality_doc", "reality_doc"): 1.0,
+    ("reality_doc", "reality_comp"): 0.35,
+    ("reality_doc", "sketch"): 0.15,
+    ("reality_doc", "live_scripted"): 0.05,
 }
 
 def fmt_sim_val(a, b):
@@ -732,6 +775,19 @@ def fmt_sim_val(a, b):
     return FMT_COMPAT_DICT.get((a, b), FMT_COMPAT_DICT.get((b, a), 0.0))
 
 FMT_COMPAT_MATRIX = [[round(fmt_sim_val(a, b), 2) for b in FORMAT_KEYS] for a in FORMAT_KEYS]
+
+# Multiplicative audience gate on the final score. Format compat alone is too small a slice of
+# the score to keep preschool cartoons out of all-ages animation top 10s.
+FMT_GATE_DICT = {
+    ("preschool", "kids_anim"): 0.90,
+    ("preschool", "adult_anim"): 0.85,
+    ("preschool", "anime"): 0.85,
+}
+
+def fmt_gate_val(a, b):
+    return FMT_GATE_DICT.get((a, b), FMT_GATE_DICT.get((b, a), 1.0))
+
+FMT_GATE_MATRIX = [[round(fmt_gate_val(a, b), 2) for b in FORMAT_KEYS] for a in FORMAT_KEYS]
 
 def scrub_title(text, title):
     if not text:
@@ -753,6 +809,12 @@ def normalize_wiki_cats(cats):
         normed.append(cl)
     return normed
 
+# Preschool cartoons Wikipedia doesn't file under "preschool" (TMDB's TV-Y rating is too noisy to use)
+PRESCHOOL_EXTRA = {
+    "Muppet Babies", "The Care Bears", "The Berenstain Bears", "Caillou", "Max & Ruby",
+    "Teletubbies", "Little Einsteins", "Arthur's Baby", "Babar",
+}
+
 def classify_format(s, w_cats_norm):
     genres = set(s["genres"])
     lang = s["original_language"]
@@ -760,8 +822,13 @@ def classify_format(s, w_cats_norm):
     cat_blob = " | ".join(w_cats_norm)
     if lang == "ja" and "Animation" in genres:
         return "anime"
-    if "Reality" in genres or "reality competition" in cat_blob or "game show" in cat_blob:
-        return "reality_comp"
+    if "Animation" not in genres and ("Reality" in genres or "reality competition" in cat_blob or "game show" in cat_blob):
+        kw_blob = " | ".join(s["keywords"]).lower()
+        is_comp = (
+            any(x in cat_blob for x in ("competition", "game show", "talent show", "dating")) or
+            any(x in kw_blob for x in ("competition", "game show", "talent", "contest"))
+        )
+        return "reality_comp" if is_comp else "reality_doc"
     if "Animation" in genres:
         is_adult = (
             "adult animated" in cat_blob or
@@ -769,7 +836,11 @@ def classify_format(s, w_cats_norm):
             cr in ("TV-MA", "18", "18+", "15") or
             (cr == "TV-14" and "Kids" not in genres and "children's" not in cat_blob)
         )
-        return "adult_anim" if is_adult else "kids_anim"
+        if is_adult:
+            return "adult_anim"
+        if "preschool" in cat_blob or s["title"] in PRESCHOOL_EXTRA:
+            return "preschool"
+        return "kids_anim"
     if "sketch comedy" in cat_blob or "sketch comedy" in s["keywords"] or "variety television" in cat_blob:
         return "sketch"
     if "Kids" in genres and cr in ("TV-Y", "TV-Y7", "TV-G", "G"):
@@ -781,7 +852,7 @@ def infer_runtime_bucket(s, fmt, trope_names):
     if rts:
         avg = sum(rts) / len(rts)
         return 1 if avg <= 36 else 0  # 1 = half_hour, 0 = hour_long
-    if fmt in ("adult_anim", "kids_anim", "anime"):
+    if fmt in ("adult_anim", "kids_anim", "anime", "preschool"):
         return 1
     if "Sitcom" in trope_names or "Workplace Comedy" in trope_names or "Mockumentary" in trope_names or "Animated Sitcom" in trope_names:
         return 1
@@ -798,7 +869,7 @@ def rating_score(cr, fmt):
         return 0.35
     if cr in ("TV-G", "TV-Y7", "TV-Y", "G", "U"):
         return 0.05
-    if fmt == "kids_anim":
+    if fmt in ("kids_anim", "preschool"):
         return 0.10
     if fmt == "adult_anim":
         return 0.85
@@ -808,7 +879,46 @@ ANIME_CLASSIC_ICONS = {
     "Sailor Moon", "Yu-Gi-Oh! Duel Monsters", "Digimon: Digital Monsters",
 }
 
+CORRECTIONS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "troped_corrections.json")
+try:
+    with open(CORRECTIONS_PATH) as _f:
+        _corr = json.load(_f)
+except FileNotFoundError:
+    _corr = {}
+REMOVE_IDS = {r["tmdb_id"] for r in _corr.get("remove", [])}
+PROMOTE_IDS = {r["tmdb_id"] for r in _corr.get("promote", [])} | {
+    r["tmdb_id"] for r in _corr.get("add", []) if r.get("pool") == "answer"}
+DEMOTE_IDS = {r["tmdb_id"] for r in _corr.get("demote", [])}
+# Per-show tag overrides from the hand audit: {tmdb_id: {"major": [...], "minor": [...]}}
+TROPE_OVERRIDES = {int(k): v for k, v in _corr.get("tropes", {}).items()}
+TROPE_INDEX = {t[0]: ti for ti, t in enumerate(TROPES)}
+# Franchise / sibling-show families from the hand audit (lists of tmdb ids)
+FAMILIES = [f["ids"] for f in _corr.get("families", [])]
+# Final score weights: trope, DNA, co-watch, premise embedding, then the "link" signals
+COMP_W = (0.48, 0.26, 0.16, 0.22)
+LINK_W = (0.25, 0.08, 0.15)  # same family (scaled down for big families), same network (rarer counts more), shared creator
+# Per secret show: its best franchise sibling keeps full score, the 2nd gets x0.85, the rest x0.65
+FAM_STEPS = (1.0, 0.85, 0.65)
+# US/Canadian vs other-country pairs get scaled down (the audience is American)
+ORIGIN_GATE = 0.90
+DOMESTIC = {"US", "CA"}
+TROPE_LEVEL_W = (0.7, 1.0, 1.3)  # minor x minor, major x minor, major x major
+OVERRIDE_ADDED_STRENGTH = 0.9
+
+# Explicit hand-picked answer pool (tmdb ids). When present it replaces the prominence heuristics entirely.
+POOL_IDS = set(_corr.get("pool", []))
+if POOL_IDS:
+    DAILY_LIMIT = len(POOL_IDS)
+SCHEDULE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "troped_schedule.json")
+
 def daily_prominence_score(s, fmt):
+    if POOL_IDS:
+        return (1e9 if s["id"] in POOL_IDS else 0) + (s["vote_count"] or 0)
+    # Hand audit overrides: promoted shows always make the answer pool, demoted never do
+    if s["id"] in PROMOTE_IDS:
+        return 1e9 + (s["vote_count"] or 0)
+    if s["id"] in DEMOTE_IDS:
+        return -1.0 + (s["vote_count"] or 0) * 1e-9
     yr = int((s["first_air_date"] or "2015")[:4])
     v = s["vote_count"] or 0
     if fmt == "anime":
@@ -823,9 +933,9 @@ def daily_prominence_score(s, fmt):
         elif yr >= 2024: mult = 1.4
         else: mult = 1.0
 
-        if fmt == "reality_comp":
+        if fmt in ("reality_comp", "reality_doc"):
             mult *= 3.5
-        elif fmt in ("kids_anim", "kids_live") and s["title"] not in ALL_AGES_ICONS:
+        elif fmt in ("kids_anim", "kids_live", "preschool") and s["title"] not in ALL_AGES_ICONS:
             # Keep non-iconic kids/tween shows in guessable catalog rather than daily answer pool
             mult *= 0.12
 
@@ -833,7 +943,39 @@ def daily_prominence_score(s, fmt):
         mult *= 1.65
     return v * mult
 
-def build(tmdb_path, wiki_path):
+def build_schedule(out_shows, show_dna):
+    """Pinned daily schedule: day N -> catalog index. The id list lives in troped_schedule.json so later data
+    fixes never reshuffle answers. Created once (seeded shuffle that spaces out animation and franchise siblings)."""
+    import random
+    id_to_i = {s["id"]: i for i, s in enumerate(out_shows)}
+    if os.path.exists(SCHEDULE_PATH):
+        ids = json.load(open(SCHEDULE_PATH))["ids"]
+    else:
+        pool = [s["id"] for s in out_shows[:DAILY_LIMIT]]
+        rng = random.Random(int.from_bytes(os.urandom(8), "big"))
+        rng.shuffle(pool)
+        anim = {s["id"] for s in out_shows if s["f"] in (1, 2, 3, 7)}
+        fam = {s["id"]: {out_shows[j]["id"] for j, _ in s.get("fm", [])} for s in out_shows}
+        ids = []
+        rest = pool[:]
+        while rest:
+            for k, x in enumerate(rest):
+                recent = ids[-7:]
+                if ids and x in anim and ids[-1] in anim:
+                    continue
+                if any(r in fam.get(x, ()) for r in recent):
+                    continue
+                ids.append(rest.pop(k))
+                break
+            else:
+                ids.append(rest.pop(0))
+        json.dump({"start": "2026-12-01", "ids": ids}, open(SCHEDULE_PATH, "w"), indent=0)
+    missing = [x for x in ids if x not in id_to_i]
+    if missing:
+        print(f"WARNING: {len(missing)} scheduled shows are no longer in the catalog: {missing[:10]}")
+    return [id_to_i.get(x, -1) for x in ids]
+
+def build(tmdb_path, wiki_path, out_json=OUT_JSON):
     with open(tmdb_path) as f:
         raw_shows = json.load(f)
     with open(wiki_path) as f:
@@ -842,7 +984,7 @@ def build(tmdb_path, wiki_path):
     # 1. Filter & disambiguate titles
     shows = []
     for s in raw_shows:
-        if s["id"] in DROP_IDS or s["title"] in DROP_TITLES_EXACT or "porn" in s["title"].lower():
+        if s["id"] in DROP_IDS or s["id"] in REMOVE_IDS or s["title"] in DROP_TITLES_EXACT or "porn" in s["title"].lower():
             continue
         shows.append(s)
 
@@ -889,6 +1031,7 @@ def build(tmdb_path, wiki_path):
     ]
 
     trope_mat = np.zeros((N, N_TROPES), dtype=np.float32)
+    major_mat = np.zeros((N, N_TROPES), dtype=np.float32)
     show_trope_pairs = []  # list of (tp_ids, tp_weights_int)
     show_dna = []
     clean_texts = []
@@ -948,6 +1091,28 @@ def build(tmdb_path, wiki_path):
                 tp_ids.append(ti)
                 tp_wts.append(int(round(w_val * 100)))
                 scored_names.append((strength, tname))
+
+        # Hand-audited tags: replace the scraped set, and weight each show's defining (major) tropes up
+        ov = TROPE_OVERRIDES.get(s["id"])
+        if ov:
+            auto = {TROPES[ti][0]: (tp_wts[k] / 100.0) / TROPES[ti][2] for k, ti in enumerate(tp_ids)}
+            trope_mat[i, :] = 0
+            matched_names, tp_ids, tp_wts, scored_names = set(), [], [], []
+            for level in ("major", "minor"):
+                for tname in ov.get(level, []):
+                    ti = TROPE_INDEX.get(tname)
+                    if ti is None or tname in matched_names:
+                        continue
+                    base = auto.get(tname, OVERRIDE_ADDED_STRENGTH)
+                    strength = max(base, 1.0) if level == "major" else base
+                    if level == "major":
+                        major_mat[i, ti] = 1.0
+                    w_val = round(strength * TROPES[ti][2], 2)
+                    trope_mat[i, ti] = w_val
+                    matched_names.add(tname)
+                    tp_ids.append(ti)
+                    tp_wts.append(int(round(w_val * 100)))
+                    scored_names.append((strength, tname))
 
         show_trope_pairs.append((tp_ids, tp_wts))
 
@@ -1013,11 +1178,19 @@ def build(tmdb_path, wiki_path):
     trope_tfidf = trope_mat * trope_idf[None, :]
     t_raw_norms = np.linalg.norm(trope_tfidf, axis=1)
     trope_med_norm = round(float(np.median(t_raw_norms[t_raw_norms > 0])), 4)
-    trope_norm_b = 0.65
+    trope_norm_b = 0.45
     t_norms = ((1.0 - trope_norm_b) * trope_med_norm + trope_norm_b * t_raw_norms).astype(np.float32)[:, None]
     t_norms[t_norms == 0] = 1.0
-    trope_unit = trope_tfidf / t_norms
-    sim_trope = np.clip(trope_unit @ trope_unit.T, 0.0, 1.0)
+    # Major/minor level weights, symmetric: major x major, major x minor (either way), minor x minor
+    lw_mm, lw_x, lw_MM = TROPE_LEVEL_W
+    eff_raw = np.sqrt((trope_tfidf ** 2 * (lw_mm + (lw_MM - lw_mm) * major_mat)).sum(axis=1))
+    eff_med = float(np.median(eff_raw[eff_raw > 0]))
+    eff_norms = ((1.0 - trope_norm_b) * eff_med + trope_norm_b * eff_raw).astype(np.float32)[:, None]
+    eff_norms[eff_norms == 0] = 1.0
+    tu = trope_tfidf / eff_norms
+    tm = tu * major_mat
+    sim_trope = lw_mm * (tu @ tu.T) + (lw_x - lw_mm) * (tm @ tu.T + tu @ tm.T) + (lw_MM - 2 * lw_x + lw_mm) * (tm @ tm.T)
+    sim_trope = np.clip(sim_trope, 0.0, 1.0)
 
     # Component 2: Show DNA
     all_sg = sorted({g for d in show_dna for g in d["subgenres"]})
@@ -1170,8 +1343,39 @@ def build(tmdb_path, wiki_path):
     np.fill_diagonal(sim_emb, 1.0)
 
     # Final hybrid score + gentle hubness penalty
-    sim_total = 0.48 * sim_trope + 0.26 * sim_dna + 0.16 * sim_cowatch + 0.10 * sim_emb
-    sim_total_ref = 0.48 * sim_trope + 0.26 * sim_dna + 0.16 * sim_cowatch + 0.10 * sim_emb_ref
+    fmt_gate = np.array(FMT_GATE_MATRIX, dtype=np.float32)[f_idxs][:, f_idxs]
+    dom = np.array([bool(set(d["countries"]) & DOMESTIC) for d in show_dna])
+    fmt_gate = fmt_gate * np.where(dom[:, None] != dom[None, :], ORIGIN_GATE, 1.0).astype(np.float32)
+    # Link signals: franchise family, network, creator
+    id_to_i = {s["id"]: i for i, s in enumerate(shows)}
+    sim_fam = np.zeros((N, N), dtype=np.float32)
+    for fam in FAMILIES:
+        ids = [id_to_i[x] for x in fam if x in id_to_i]
+        if len(ids) < 2:
+            continue
+        w = min(1.0, 6.0 / len(ids))
+        for a in ids:
+            for b in ids:
+                if a != b:
+                    sim_fam[a, b] = max(sim_fam[a, b], w)
+    nets = [s["networks"][0] if s.get("networks") else "" for s in shows]
+    net_count = Counter(n for n in nets if n)
+    net_w = {n: round(float(1.0 / np.log2(2 + c / 20.0)), 4) for n, c in net_count.items()}
+    sim_net = np.zeros((N, N), dtype=np.float32)
+    by_net = defaultdict(list)
+    for i, n in enumerate(nets):
+        if n:
+            by_net[n].append(i)
+    for n, L in by_net.items():
+        sim_net[np.ix_(L, L)] = net_w[n]
+    np.fill_diagonal(sim_net, 0.0)
+    cr_link = sim_creator.copy()
+    np.fill_diagonal(cr_link, 0.0)
+    sim_link = LINK_W[0] * sim_fam + LINK_W[1] * sim_net + LINK_W[2] * cr_link
+
+    wt_, wd_, wc_, we_ = COMP_W
+    sim_total = (wt_ * sim_trope + wd_ * sim_dna + wc_ * sim_cowatch + we_ * sim_emb + sim_link) * fmt_gate
+    sim_total_ref = (wt_ * sim_trope + wd_ * sim_dna + wc_ * sim_cowatch + we_ * sim_emb_ref + sim_link) * fmt_gate
 
     np.fill_diagonal(sim_total, -999.0)
     hub_pen = np.round(np.sort(sim_total, axis=1)[:, -15:].mean(axis=1), 4).astype(np.float32)
@@ -1219,13 +1423,16 @@ def build(tmdb_path, wiki_path):
             "cr": show_cr_ids[i],
             "tp": tp_ids,
             "tw": tp_wts,
+            "mj": [int(ti) for ti in tp_ids if major_mat[i, ti] > 0],
             "rc": show_rec_compact[i],
             "r1": show_r1_list[i],
+            "fm": [[int(j), int(round(float(sim_fam[i, j]) * 100))] for j in np.nonzero(sim_fam[i])[0]],
         })
 
     payload = {
         "v": 2,
         "dailyLimit": DAILY_LIMIT,
+        "schedule": build_schedule(out_shows, show_dna),
         "tropes": [t[0] for t in TROPES],
         "tropeGroups": [t[1] for t in TROPES],
         "tropeIdf": [round(float(x), 3) for x in trope_idf],
@@ -1233,6 +1440,15 @@ def build(tmdb_path, wiki_path):
         "tropeNormB": trope_norm_b,
         "formats": FORMAT_LABELS,
         "fmtCompat": FMT_COMPAT_MATRIX,
+        "fmtGate": FMT_GATE_MATRIX,
+        "levelW": list(TROPE_LEVEL_W),
+        "compW": list(COMP_W),
+        "linkW": list(LINK_W),
+        "originGate": ORIGIN_GATE,
+        "famSteps": list(FAM_STEPS),
+        "domestic": sorted(DOMESTIC),
+        "netW": net_w,
+        "effMedNorm": round(eff_med, 4),
         "subgenres": all_sg,
         "sgIdf": [round(float(x), 3) for x in sg_idf],
         "creators": creator_list,
@@ -1246,11 +1462,11 @@ def build(tmdb_path, wiki_path):
         "shows": out_shows,
     }
 
-    with open(OUT_JSON, "w") as f:
+    with open(out_json, "w") as f:
         json.dump(payload, f, separators=(",", ":"), ensure_ascii=False)
 
-    size_kb = os.path.getsize(OUT_JSON) / 1024.0
-    print(f"Wrote {OUT_JSON} ({size_kb:.1f} KB raw, {size_kb/1024:.2f} MB)")
+    size_kb = os.path.getsize(out_json) / 1024.0
+    print(f"Wrote {out_json} ({size_kb:.1f} KB raw, {size_kb/1024:.2f} MB)")
 
     # Print sample daily puzzles (Day 1..15) using prime stride 499 + offset
     print("\nSample Daily Puzzles (formula: ((day - 1) * 499 + 19) % 730):")
@@ -1263,5 +1479,6 @@ def build(tmdb_path, wiki_path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--from-cache", nargs=2, metavar=("TMDB_JSON", "WIKI_JSON"), required=True)
+    parser.add_argument("--out", default=OUT_JSON, help="Output JSON path (default: jsons/troped_data.json)")
     args = parser.parse_args()
-    build(args.from_cache[0], args.from_cache[1])
+    build(args.from_cache[0], args.from_cache[1], out_json=args.out)
