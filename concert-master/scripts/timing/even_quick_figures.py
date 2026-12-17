@@ -1,5 +1,5 @@
-"""Quick figures play straight in a section chart: a run of three or more quick notes (16ths, 32nds -- up to ~0.2s apart)
-written evenly (the same written step each time) is spaced evenly in the recording too, between its first note and the
+"""Quick figures play straight in a section chart: a run of three or more quick notes (up to ~0.3s apart, 2s at most)
+plays its written rhythm in the recording too, between its first note and the
 note it lands on, instead of following every small wobble the alignment finds. User, Dec 16, Arabesque Upper Winds: "a
 lot of the sixteenth- and thirty-second-note flourishes aren't evenly spaced with themselves. I think it's trying to
 match to the audio, but I'd rather just play the figure straight."; "I'm even looking at two- or three-note
@@ -33,13 +33,22 @@ def run(ns):
             continue
         step = float(warped[i + 1]["score_start"]) - float(warped[i]["score_start"]) if ok(i + 1) else 0
         j = i + 1
-        if step > 0.01 and float(mo[i + 1][0]) - float(mo[i][0]) <= 0.2:
+        # (any quick written rhythm, not only even steps: an eighth and two sixteenths play as written -- user, Dec 17,
+        # Arabesque Upper Winds 2:29, "the second pattern here of F FJF might be mis-spaced"; kept to a quick stretch,
+        # 2s at most, so the tempo can't drift inside it)
+        if step > 0.01 and float(mo[i + 1][0]) - float(mo[i][0]) <= 0.3:
             while j + 1 < n and ok(j + 1):
                 s_ = float(warped[j + 1]["score_start"]) - float(warped[j]["score_start"])
-                if abs(s_ - step) > 0.03 * step + 0.004 or float(mo[j + 1][0]) - float(mo[j][0]) > 0.25:
+                gap_ = float(mo[j + 1][0]) - float(mo[j][0])
+                if s_ <= 0.01 or gap_ > 0.3 or float(mo[j + 1][0]) - float(mo[i][0]) > 2.0 or s_ > 2.5 * step or step > 2.5 * s_:
                     break
                 j += 1
         # (i..j: an evenly written quick figure -- its first and last notes stay where they are)
+        # (a repeated note isn't a flourish: those are rhythm hits, often half of a chord that has to stay together --
+        # Arabesque 2:14, the F and C pulses came apart and the C's dropped out)
+        if j - i >= 2 and len({int(mo[k][2]) for k in range(i, j + 1)}) == 1:
+            i = j
+            continue
         if j - i >= 2:
             t0, t1 = float(mo[i][0]), float(mo[j][0])
             s0, s1 = float(warped[i]["score_start"]), float(warped[j]["score_start"])
