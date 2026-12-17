@@ -815,6 +815,43 @@ def write_review(deck: dict, stats: dict):
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
+# Deck display names: one hieroglyph plus its plain name per deck, kept in deck_names.json so re-imports never
+# rename existing decks. New decks take the next unused pair. Glyphs used on question boards are left out.
+DECK_NAME_POOL = [
+    ("Ankh", "𓋹"), ("Scarab", "𓆣"), ("Lotus", "𓆸"), ("Reed", "𓇋"), ("Star", "𓇼"), ("Sun Disk", "𓇳"),
+    ("Eye of Horus", "𓂀"), ("Owl", "𓅓"), ("Cat", "𓃠"), ("Bee", "𓆤"), ("Cobra", "𓆗"), ("Feather", "𓆄"),
+    ("Lion", "𓃭"), ("Moon", "𓇹"), ("Fish", "𓆛"), ("House", "𓉐"), ("Pyramid", "𓉴"), ("Water", "𓈗"),
+    ("Crown", "𓋑"), ("Throne", "𓊨"), ("Sky", "𓇯"), ("Mountain", "𓈋"), ("Basket", "𓎡"), ("Bread", "𓏏"),
+    ("Hand", "𓂧"), ("Jackal", "𓃢"), ("Duckling", "𓅷"), ("Swallow", "𓅨"), ("Beetle", "𓆢"), ("Lizard", "𓆈"),
+    ("Frog", "𓆏"), ("Hare", "𓃹"), ("Elephant", "𓃰"), ("Giraffe", "𓃱"), ("Ram", "𓃝"), ("Papyrus", "𓇅"),
+    ("Flower", "𓇗"), ("Tree", "𓆭"), ("Shrine", "𓉲"), ("Obelisk", "𓉾"),
+]
+DECK_NAMES_PATH = JSON_DIR / "deck_names.json"
+
+
+def occasion_from_title(title: str) -> str:
+    m = re.match(r"^(.+?)\s*\((.+?)\)\s*$", title)
+    if m:
+        return m.group(2).strip()
+    if re.match(r"^family\s+only\s*connect$", title.strip(), re.I):
+        return "Original Edition"
+    base = re.sub(r"\s*only\s*connect\s*$", "", title, flags=re.I).strip() or title.strip()
+    return f"{base} Edition"
+
+
+def assign_deck_names(decks: list[dict]) -> dict:
+    names = json.loads(DECK_NAMES_PATH.read_text(encoding="utf-8")) if DECK_NAMES_PATH.exists() else {}
+    used = {v["glyph"] for v in names.values()}
+    for d in decks:
+        if d["slug"] in names:
+            continue
+        name, glyph = next(((n, g) for n, g in DECK_NAME_POOL if g not in used), (d["title"], "𓋹"))
+        names[d["slug"]] = {"name": name, "glyph": glyph, "occasion": occasion_from_title(d["title"])}
+        used.add(glyph)
+    DECK_NAMES_PATH.write_text(json.dumps(names, indent=1, ensure_ascii=False), encoding="utf-8")
+    return names
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-spotify", action="store_true", help="Skip Spotify preview lookup")
@@ -833,15 +870,23 @@ def main():
     index_entries = []
     all_stats = []
 
+    parsed = []
     for p in pptx_files:
         print(f"Importing {p.name}...")
-        deck, stats = parse_deck(p, spotify)
+        parsed.append(parse_deck(p, spotify))
+    names = assign_deck_names([deck for deck, _ in parsed])
+
+    for deck, stats in parsed:
+        deck.update(names[deck["slug"]])
         out_json = JSON_DIR / f"{deck['slug']}.json"
         out_json.write_text(json.dumps(deck, indent=2, ensure_ascii=False), encoding="utf-8")
         write_review(deck, stats)
         index_entries.append({
             "slug": deck["slug"],
             "title": deck["title"],
+            "name": deck["name"],
+            "glyph": deck["glyph"],
+            "occasion": deck["occasion"],
             "file": f"jsons/only_connect/{deck['slug']}.json",
             "rounds": [{"type": r["type"], "label": r["label"], "count": len(r["questions"])} for r in deck["rounds"]],
         })

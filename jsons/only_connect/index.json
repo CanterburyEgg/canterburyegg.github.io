@@ -15,7 +15,10 @@
           "label": "Sequences",
           "count": 10
         }
-      ]
+      ],
+      "name": "Eye of Horus",
+      "glyph": "𓂀",
+      "occasion": "Casey Edition"
     },
     {
       "slug": "family-onlyconnect-2023-edition",
@@ -42,7 +45,10 @@
           "label": "Sequences 2",
           "count": 10
         }
-      ]
+      ],
+      "name": "Scarab",
+      "glyph": "𓆣",
+      "occasion": "2023 Edition"
     },
     {
       "slug": "family-onlyconnect-christmas-day-edition",
@@ -59,7 +65,10 @@
           "label": "Sequences",
           "count": 10
         }
-      ]
+      ],
+      "name": "Sun Disk",
+      "glyph": "𓇳",
+      "occasion": "Christmas Day Edition"
     },
     {
       "slug": "family-onlyconnect-christmas-edition",
@@ -76,7 +85,10 @@
           "label": "Sequences",
           "count": 10
         }
-      ]
+      ],
+      "name": "Star",
+      "glyph": "𓇼",
+      "occasion": "Christmas Edition"
     },
     {
       "slug": "family-onlyconnect-may-edition",
@@ -93,7 +105,10 @@
           "label": "Sequences",
           "count": 10
         }
-      ]
+      ],
+      "name": "Reed",
+      "glyph": "𓇋",
+      "occasion": "May Edition"
     },
     {
       "slug": "family-onlyconnect-spring-edition",
@@ -110,7 +125,10 @@
           "label": "Sequences",
           "count": 10
         }
-      ]
+      ],
+      "name": "Lotus",
+      "glyph": "𓆸",
+      "occasion": "Spring Edition"
     },
     {
       "slug": "family-onlyconnect",
@@ -132,7 +150,10 @@
           "label": "The Wall",
           "count": 4
         }
-      ]
+      ],
+      "name": "Ankh",
+      "glyph": "𓋹",
+      "occasion": "Original Edition"
     }
   ]
 }

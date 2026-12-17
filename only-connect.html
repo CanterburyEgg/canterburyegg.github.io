@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Only Connect</title>
+    <title>Family Connect</title>
     <link rel="icon" type="image/x-icon" href="/img/favicon.png">
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
@@ -42,10 +42,10 @@
         --giveup-bg: #AF4345; --giveup-hover: #963638; --giveup-fg: #FFFFFF;
 
         /* Wall group lock-in colors: yellow, green, pink, mid blue */
-        --tier-0-bg: #F6CD4C; --tier-0-fg: #073763;
-        --tier-1-bg: #47D06A; --tier-1-fg: #052E16;
-        --tier-2-bg: #F58F8F; --tier-2-fg: #3B0D14;
-        --tier-3-bg: #3D85C6; --tier-3-fg: #FFFFFF;
+        --tier-0-bg: #F7E3A1; --tier-0-fg: #111111;
+        --tier-1-bg: #BFE6C8; --tier-1-fg: #111111;
+        --tier-2-bg: #F5C7CE; --tier-2-fg: #111111;
+        --tier-3-bg: #D3CCF1; --tier-3-fg: #111111;
 
         --answer-bg: #3D85C6;
         --answer-fg: #FFFFFF;
@@ -474,17 +474,6 @@
         opacity: 0.65;
         transform: translateY(-1px);
     }
-    .glyph-tile.used::after {
-        content: 'Used';
-        position: absolute;
-        top: 10px;
-        right: 12px;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--text-muted);
-    }
 
     .app.is-question {
         height: calc(100vh - 40px);
@@ -523,6 +512,22 @@
         font-size: 15px;
     }
     .question-glyph-badge .g { font-size: 22px; line-height: 1; }
+    .wall-topbar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+    }
+    .wall-topbar .wall-status { justify-self: end; }
+    .wall-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 24px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .wall-title .g { font-size: 34px; line-height: 1; }
 
     .clue-grid {
         display: grid;
@@ -550,8 +555,8 @@
         background: var(--bg-card);
         border-color: var(--border-default);
         box-shadow: var(--shadow-sm);
-        animation: clueReveal 0.22s ease-out;
     }
+    .clue-card.revealed.latest { animation: clueReveal 0.22s ease-out; }
     .clue-card.latest {
         border-color: #FFFFFF;
         box-shadow: 0 0 0 2px rgba(61, 133, 198, 0.7), var(--shadow-card);
@@ -789,28 +794,24 @@
         justify-content: space-between;
         gap: 16px;
         flex-wrap: wrap;
-        animation: clueReveal 0.25s ease-out;
     }
+    .wall-solved-row.fresh { animation: clueReveal 0.25s ease-out; }
     .cat-0 { background: var(--tier-0-bg); color: var(--tier-0-fg); }
     .cat-1 { background: var(--tier-1-bg); color: var(--tier-1-fg); }
     .cat-2 { background: var(--tier-2-bg); color: var(--tier-2-fg); }
-    .cat-3 { background: var(--tier-3-bg); color: var(--tier-3-fg); border: 1px solid var(--border-strong); }
+    .cat-3 { background: var(--tier-3-bg); color: var(--tier-3-fg); }
 
     .wall-solved-items {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        align-items: baseline;
+        gap: 4px 12px;
         font-family: var(--font-display);
         font-size: clamp(16px, 1.6vw, 20px);
         font-weight: 700;
     }
-    .wall-solved-pill {
-        padding: 4px 12px;
-        border-radius: 999px;
-        background: rgba(7, 55, 99, 0.14);
-    }
-    .cat-3 .wall-solved-pill {
-        background: rgba(7, 55, 99, 0.35);
+    .wall-solved-sep {
+        opacity: 0.55;
     }
     .wall-solved-answer {
         font-family: var(--font-display);
@@ -830,7 +831,7 @@
         cursor: pointer;
         opacity: 0.85;
     }
-    .wall-reveal-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.18); }
+    .wall-reveal-btn:hover { opacity: 1; background: rgba(0, 0, 0, 0.06); }
 
     .wall-grid {
         display: grid;
@@ -856,7 +857,7 @@
         user-select: none;
         transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
     }
-    .wall-tile:hover:not(.locked) {
+    .wall-tile:hover:not(.locked):not(.selected) {
         background: #0D4B85;
         border-color: var(--border-strong);
         transform: translateY(-1px);
@@ -867,6 +868,9 @@
         border-color: #FFFFFF;
         transform: translateY(-2px);
         box-shadow: var(--shadow-card);
+    }
+    .wall-tile.selected:hover:not(.locked) {
+        background: var(--accent-hover);
     }
     .wall-tile.locked {
         opacity: 0.55;
@@ -990,7 +994,7 @@
 <div class="app">
     <header class="surface">
         <div class="header-left" id="header-left"></div>
-        <h1 id="page-title">Only Connect</h1>
+        <h1 id="page-title">Family Connect</h1>
         <div class="header-actions"></div>
     </header>
 
@@ -1306,6 +1310,7 @@ function initWall(wallQ) {
         selectedIds: [],
         solvedGroupIdxs: [],
         revealedAnswers: {},
+        shownSolved: new Set(),  // solved rows already on screen, so re-renders don't replay their entrance
         lives: 3,
         frozen: false,
     };
@@ -1317,16 +1322,27 @@ function clickWallTile(tileId) {
     const idx = w.selectedIds.indexOf(tileId);
     if (idx >= 0) {
         w.selectedIds.splice(idx, 1);
-        render();
+        syncWallSelection();
         return;
     }
     if (w.selectedIds.length >= 4) return;
     w.selectedIds.push(tileId);
-    render();
+    syncWallSelection();
 
     if (w.selectedIds.length === 4) {
         setTimeout(checkWallSelection, 160);
     }
+}
+
+// Selecting or deselecting only flips classes on the existing tiles. Re-rendering the grid would swap in new
+// elements under the cursor, which briefly lose :hover and flash the wrong color.
+function syncWallSelection() {
+    const w = state.wall;
+    document.querySelectorAll('.wall-tile[data-id]').forEach(el => {
+        el.classList.toggle('selected', w.selectedIds.includes(el.dataset.id));
+    });
+    const desel = document.getElementById('wall-deselect');
+    if (desel) desel.disabled = w.selectedIds.length === 0;
 }
 
 function checkWallSelection() {
@@ -1353,7 +1369,7 @@ function checkWallSelection() {
             w.lives--;
             if (w.lives <= 0) {
                 w.frozen = true;
-                showToast('Out of lives! Reveal the remaining groups.');
+                revealRemainingGroupsSlowly();
             }
         }
         w.selectedIds = [];
@@ -1366,6 +1382,20 @@ function checkWallSelection() {
     }
 }
 
+// Out of lives: pause, then drop in the remaining groups one at a time.
+function revealRemainingGroupsSlowly() {
+    const w = state.wall;
+    const step = () => {
+        if (state.wall !== w || state.view !== 'wall') return;
+        const next = w.question.groups.findIndex((_, i) => !w.solvedGroupIdxs.includes(i));
+        if (next < 0) return;
+        w.solvedGroupIdxs.push(next);
+        render();
+        setTimeout(step, 900);
+    };
+    setTimeout(step, 1100);
+}
+
 function shuffleWall() {
     const w = state.wall;
     if (!w) return;
@@ -1376,7 +1406,7 @@ function shuffleWall() {
 function deselectWall() {
     if (!state.wall) return;
     state.wall.selectedIds = [];
-    render();
+    syncWallSelection();
 }
 
 function revealWallConnection(gIdx) {
@@ -1385,15 +1415,20 @@ function revealWallConnection(gIdx) {
     render();
 }
 
+// First press reveals the remaining groups; once every group is showing, the next press reveals all connections.
 function revealAllWall() {
     const w = state.wall;
     if (!w) return;
-    for (let i = 0; i < w.question.groups.length; i++) {
-        if (!w.solvedGroupIdxs.includes(i)) w.solvedGroupIdxs.push(i);
-        w.revealedAnswers[i] = true;
+    const n = w.question.groups.length;
+    if (w.solvedGroupIdxs.length < n) {
+        for (let i = 0; i < n; i++) {
+            if (!w.solvedGroupIdxs.includes(i)) w.solvedGroupIdxs.push(i);
+        }
+        w.selectedIds = [];
+        w.frozen = true;
+    } else {
+        for (let i = 0; i < n; i++) w.revealedAnswers[i] = true;
     }
-    w.selectedIds = [];
-    w.frozen = true;
     render();
 }
 
@@ -1530,13 +1565,13 @@ function render() {
 
     if (state.view === 'picker') {
         headerLeft.innerHTML = '';
-        pageTitle.innerHTML = 'Only Connect';
+        pageTitle.innerHTML = 'Family Connect';
         renderPicker(stage);
         return;
     }
 
     const round = state.deck.rounds[state.roundIdx];
-    pageTitle.textContent = state.deck.title;
+    pageTitle.textContent = state.deck.name || state.deck.title;
 
     if (state.view === 'board') {
         headerLeft.innerHTML = `<button class="btn btn-sm" onclick="backToPicker()">${ICON_BACK} Decks</button>`;
@@ -1555,8 +1590,10 @@ function renderPicker(stage) {
     const friezeHtml = DECK_GLYPHS.map(g => `<span>${renderGlyphHtml(g)}</span>`).join('');
 
     const cards = ordered.map((d, idx) => {
-        const { eyebrow, mainTitle } = parseDeckDisplay(d.title);
-        const glyph = DECK_GLYPHS[idx % DECK_GLYPHS.length];
+        const fallback = parseDeckDisplay(d.title);
+        const eyebrow = d.occasion || fallback.eyebrow;
+        const mainTitle = d.name || fallback.mainTitle;
+        const glyph = d.glyph || DECK_GLYPHS[idx % DECK_GLYPHS.length];
 
         return `
             <button class="deck-card" style="--i:${idx}" onclick="openDeck('${escapeHtml(d.slug)}')">
@@ -1574,8 +1611,7 @@ function renderPicker(stage) {
             <div class="hero-frieze" aria-hidden="true">
                 <div class="hero-glyphs">${friezeHtml}</div>
             </div>
-            <h1 class="hero-wordmark"><span class="w-only">only</span><span class="w-connect">connect</span></h1>
-            <p class="hero-meta">${ordered.length} ${ordered.length === 1 ? 'edition' : 'editions'}</p>
+            <h1 class="hero-wordmark"><span class="w-only">family</span><span class="w-connect">connect</span></h1>
         </div>
         <div class="deck-grid">${cards}</div>
     `;
@@ -1734,15 +1770,17 @@ function renderWall(stage, wallQ) {
     const remainingTiles = w.tiles.filter(t => !solvedSet.has(t.groupIdx));
     const allSolved = w.solvedGroupIdxs.length === wallQ.groups.length;
     const livesActive = w.solvedGroupIdxs.length >= 2 && !allSolved;
+    const allConnections = wallQ.groups.every((_, i) => w.revealedAnswers[i]);
 
     const solvedHtml = w.solvedGroupIdxs.map((gIdx, orderIdx) => {
         const g = wallQ.groups[gIdx];
-        const itemsHtml = g.items.map(it => `<span class="wall-solved-pill">${escapeHtml(it)}</span>`).join('');
+        const itemsHtml = g.items.map(it => `<span>${escapeHtml(it)}</span>`).join('<span class="wall-solved-sep" aria-hidden="true">&middot;</span>');
         const ansHtml = w.revealedAnswers[gIdx]
             ? `<div class="wall-solved-answer">${escapeHtml(g.answer)}</div>`
             : `<button class="wall-reveal-btn" onclick="revealWallConnection(${gIdx})">Reveal Connection</button>`;
+        const fresh = !w.shownSolved.has(gIdx);
         return `
-            <div class="wall-solved-row cat-${orderIdx % 4}">
+            <div class="wall-solved-row cat-${orderIdx % 4}${fresh ? ' fresh' : ''}">
                 <div class="wall-solved-items">${itemsHtml}</div>
                 ${ansHtml}
             </div>
@@ -1752,7 +1790,7 @@ function renderWall(stage, wallQ) {
     const gridHtml = remainingTiles.map(t => {
         const sel = w.selectedIds.includes(t.id);
         return `
-            <button class="wall-tile ${sel ? 'selected' : ''} ${w.frozen ? 'locked' : ''}"
+            <button class="wall-tile ${sel ? 'selected' : ''} ${w.frozen ? 'locked' : ''}" data-id="${escapeHtml(t.id)}"
                 onclick="clickWallTile('${escapeHtml(t.id)}')">
                 ${escapeHtml(t.text)}
             </button>
@@ -1760,22 +1798,18 @@ function renderWall(stage, wallQ) {
     }).join('');
 
     let statusHtml = '';
-    if (allSolved) {
-        statusHtml = `<span>All 4 groups found</span>`;
-    } else if (livesActive) {
+    if (livesActive) {
         const dots = [0, 1, 2].map(i => `<span class="life-dot ${i >= w.lives ? 'lost' : ''}"></span>`).join('');
         statusHtml = `<span>Lives remaining</span><span class="lives-dots">${dots}</span>`;
-    } else {
-        statusHtml = `<span>Find 2 groups (unlimited tries, then 3 lives)</span>`;
     }
 
+    w.solvedGroupIdxs.forEach(g => w.shownSolved.add(g));
     stage.innerHTML = `
-        <div class="question-topbar">
-            <div class="question-meta">
-                <span class="question-glyph-badge">
-                    <span class="g">${renderGlyphHtml(wallQ.glyph)}</span>
-                    <span>${escapeHtml(wallQ.name)}</span>
-                </span>
+        <div class="question-topbar wall-topbar">
+            <div></div>
+            <div class="wall-title">
+                <span class="g">${renderGlyphHtml(wallQ.glyph)}</span>
+                <span>${escapeHtml(wallQ.name)} Wall</span>
             </div>
             <div class="wall-status">${statusHtml}</div>
         </div>
@@ -1786,8 +1820,8 @@ function renderWall(stage, wallQ) {
         <div class="question-footer align-end">
             <div class="question-controls">
                 <button class="btn" onclick="shuffleWall()" ${allSolved || w.frozen ? 'disabled' : ''}>Shuffle</button>
-                <button class="btn" onclick="deselectWall()" ${w.selectedIds.length === 0 ? 'disabled' : ''}>Deselect</button>
-                <button class="btn btn-giveup" onclick="revealAllWall()">Reveal All</button>
+                <button class="btn" id="wall-deselect" onclick="deselectWall()" ${w.selectedIds.length === 0 ? 'disabled' : ''}>Deselect</button>
+                <button class="btn btn-giveup" onclick="revealAllWall()" ${allSolved && allConnections ? 'disabled' : ''}>${allSolved ? 'Reveal Connections' : 'Reveal Groups'}</button>
             </div>
         </div>
     `;
