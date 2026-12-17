@@ -26,20 +26,27 @@ import argparse
 import itertools
 import json
 import math
+import os
 import random
 import re
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
 import pandas as pd
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import hc_extensions as ext
+
 TARGET = 730                           # puzzles to generate
 START_DATE = date(2026, 12, 1)         # must match START_DATE in hollywood-connections.html
 OUTPUT = 'jsons/puzzle_batch.json'
-MAX_SCREEN = 3
-FRANCHISE_SHARE = 0.15                 # at most ~1 in 7 puzzles has a franchise group
-FRANCHISE_TOP_CREDITS = 5              # the franchise film must be one of the actor's 5 best-known movies
+MAX_SCREEN = 4                         # allow 4 distinct screen flavors (still capped at <=2 movies, >=3 families)
+FRANCHISE_SHARE = 0.36                 # ~1 in 2.8 puzzles has a franchise group across 50 franchises
+FRANCHISE_TOP_CREDITS = 8              # franchise film in actor's top 8 by role score (or top-4 billed in any franchise film)
 FRANCHISE_MAX_ORDER = 5                # ...and they must be billed in its top 6
 
 # ==========================================
@@ -50,16 +57,22 @@ movies_df = pd.read_csv('lists/hc_movies.csv').fillna('')
 shows_df = pd.read_csv('lists/hc_shows.csv').fillna('')
 roles_df = pd.read_csv('lists/hc_roles.csv').fillna('')
 
-# Specialty actors: non-actors famous for a handful of roles (athletes in sports movies). They're restricted
-# (options=1), so they only ever appear in the hand group that lists them, never in name groups.
+# Specialty actors: non-actors or one-off fourths for iconic groups/squads. They're restricted
+# (options=1), so they only ever appear in the hand/squad/specialty groups that list them, never in name groups.
 SPECIALTY = [
     dict(name="LeBron James", profile_path="/wcAzgD7NFT61iUJURIY26FaCVyB.jpg", first_name="LeBron", last_name="James", initials="LJ"),
     dict(name="Michael Jordan", profile_path="/ffwq9sh7213MuPojsjc3x86QGOQ.jpg", first_name="Michael", last_name="Jordan", initials="MJ"),
     dict(name="Harold Ramis", profile_path="/kmTMTxthkDAsygk3Am4IUSVYYRi.jpg", first_name="Harold", last_name="Ramis", initials="HR"),
     dict(name="Shaquille O'Neal", profile_path="/dPpPU1y7JEOQHVGv6vNLcCDJhLP.jpg", first_name="Shaquille", last_name="O'Neal", initials="SO"),
+] + ext.EXTRA_SPECIALTY
+_existing_names = set(df['name'])
+_spec_rows = [
+    {**dict(rank=len(df) + i + 1, options=1, anchored_show='', movie_credits='', tv_shows=''), **s}
+    for i, s in enumerate(SPECIALTY) if s['name'] not in _existing_names
 ]
-df = pd.concat([df, pd.DataFrame([dict(s, rank=len(df) + i + 1, options=1, anchored_show='', movie_credits='', tv_shows='')
-                                  for i, s in enumerate(SPECIALTY)])], ignore_index=True).fillna('')
+df = pd.concat([df, pd.DataFrame(_spec_rows)], ignore_index=True).fillna('')
+if ext.EXCLUDED_ACTORS:
+    df = df[~df['name'].isin(ext.EXCLUDED_ACTORS)].reset_index(drop=True)
 
 
 def _split(v):
@@ -73,20 +86,43 @@ FIRST = dict(zip(df['name'], df['first_name']))
 LAST = dict(zip(df['name'], df['last_name']))
 INITIALS = dict(zip(df['name'], df['initials']))
 MOVIE_SET = {n: _split(v) for n, v in zip(df['name'], df['movie_credits'])}
-# movie_credits is ordered best-known first (buildUniverse sorts by role score)
-TOP_MOVIES = {n: [x.strip() for x in str(v).split('|') if x.strip()][:FRANCHISE_TOP_CREDITS]
-              for n, v in zip(df['name'], df['movie_credits'])}
-TOP8_MOVIES = {n: [x.strip() for x in str(v).split('|') if x.strip()][:8]
-               for n, v in zip(df['name'], df['movie_credits'])}
 TV_SET = {n: _split(v) for n, v in zip(df['name'], df['tv_shows'])}
 OPTIONS = dict(zip(df['name'], df['options']))
 ANCHORED = {n: s for n, s in zip(df['name'], df['anchored_show']) if s}
 RESTRICTED = set(ANCHORED) | {n for n, o in OPTIONS.items() if o < 2}
 LOW_OPTION = {n for n, o in OPTIONS.items() if o == 2}
 MOVIE_VOTES = dict(zip(movies_df['title'], movies_df['vote_count']))
+MOVIE_YEAR = {t: int(y) for t, y in zip(movies_df['title'], movies_df['year']) if str(y).isdigit()}
 ANIMATED = set(movies_df.loc[movies_df['animated'].astype(str) == 'True', 'title'])
 SHOW_VOTES = dict(zip(shows_df['name'], shows_df['votes']))
-ORDER = {(r.name, r.title): r.order for r in roles_df.itertuples()}
+ORDER = {(r.name, r.title): int(r.order) for r in roles_df.itertuples()}
+# Give specialty Back to the Future leads proper billing so they qualify for the franchise
+for _btf in ("Back to the Future", "Back to the Future Part II", "Back to the Future Part III"):
+    ORDER.setdefault(("Lea Thompson", _btf), 2)
+    ORDER.setdefault(("Thomas F. Wilson", _btf), 3)
+
+
+def _age_votes(title):
+    """Age-adjusted TMDB votes (same curve as buildUniverse.movie_weight) so classics aren't penalized."""
+    v = MOVIE_VOTES.get(title, 5000)
+    yr = MOVIE_YEAR.get(title, 2010)
+    boost = min(3.0, 1.0 + max(0, 2010 - yr) * 0.04)
+    return v * boost
+
+
+def _role_score(actor, title):
+    o = ORDER.get((actor, title), 8)
+    bw = 1.2 if o <= 1 else 0.85 if o <= 3 else 0.5 if o <= 5 else 0.25 if o <= 7 else 0.15
+    return max(0.05, math.log10(max(1000, _age_votes(title))) - 3.0) * bw
+
+
+# Order each actor's movies by true role score (lead billing * age-boosted votes), not raw TMDB vote count.
+TOP_MOVIES = {
+    n: sorted(MOVIE_SET[n], key=lambda m: -_role_score(n, m))[:FRANCHISE_TOP_CREDITS]
+    for n in ALL_NAMES
+}
+TOP8_MOVIES = TOP_MOVIES
+
 # Deep cuts: billed below 10th, or a voice role in a live-action movie (Bill Skarsgård voicing Kro in
 # Eternals). They still count as members, so they never appear alongside the group, but they're never picked.
 DEEP = {(r.name, r.title) for r in roles_df.itertuples()
@@ -1000,7 +1036,31 @@ SQUADS = {
         "Zach Braff": "J.D.", "Donald Faison": "Turk", "Sarah Chalke": "Elliot", "John C. McGinley": "Dr. Cox"}),
 }
 # These shows' whole pool cast is the squad, so the squad replaces their plain TV group
-SQUAD_REPLACES_TV = {"Seinfeld", "Sex and the City", "Schitt's Creek", "Scrubs"}
+SQUAD_REPLACES_TV = {"Seinfeld", "Sex and the City", "Schitt's Creek", "Scrubs", "The Golden Girls"}
+
+# ==========================================
+# 2c. APPLY EXTENSIONS (hc_extensions.py)
+# Kept after HAND's literal definition so buildUniverse.py's AST loader keeps working cleanly.
+# ==========================================
+for _t, _picks in ext.EXISTING_PICKS_OVERRIDE.items():
+    if _t in HAND:
+        HAND[_t]['picks'] = list(_picks)
+for _t, _roles in ext.EXISTING_ROLES_OVERRIDE.items():
+    if _t in HAND:
+        HAND[_t]['roles'] = dict(_roles)
+for _t, _roles in ext.EXISTING_ROLES_BACKFILL.items():
+    if _t in HAND:
+        HAND[_t].setdefault('roles', {}).update(_roles)
+for _t, _extras in ext.EXISTING_EXTRA_ADDITIONS.items():
+    if _t in HAND:
+        HAND[_t]['extra'] = list(dict.fromkeys(list(HAND[_t].get('extra', [])) + list(_extras)))
+HAND.update(ext.build_new_hand(_nationality_extras))
+# Replace broken Food/Animal/Car wordplay templates and add Colors/Royalty
+NAME_LISTS.pop("Animal in the Last Name", None)
+NAME_LISTS.update(ext.NEW_NAME_LISTS)
+FRANCHISES.update(ext.EXTRA_FRANCHISES)
+VOICE_FRANCHISES |= ext.EXTRA_VOICE_FRANCHISES
+SQUADS.update(ext.EXTRA_SQUADS)
 
 
 def _name_tokens(n):
@@ -1024,6 +1084,15 @@ def _name_matches_keywords(name, keywords):
     return any(_token_matches(tok, k) for tok in toks for k in keywords)
 
 
+def _matched_keyword(name, keywords):
+    toks = _name_tokens(name)
+    for tok in toks:
+        for k in keywords:
+            if _token_matches(tok, k):
+                return k
+    return name
+
+
 def _groups(mapping):
     out = defaultdict(list)
     for n, v in mapping.items():
@@ -1032,16 +1101,27 @@ def _groups(mapping):
     return out
 
 
+CACHE_IDX = ext.load_tmdb_cache_index(movies_df, shows_df, POOL)
+EXTRA_SOLVER_SETS = []  # animated puzzle_ok movie casts included in count_solutions()
+
+
 def build_templates():
     T = []
+    EXTRA_SOLVER_SETS.clear()
+    for m_title, cast in CACHE_IDX['animated_puzzle_casts'].items():
+        if len(cast) >= 4:
+            EXTRA_SOLVER_SETS.append(set(cast))
 
-    def add(title, slot, family, members, picks, diff, ref=None, roles=None):
+    def add(title, slot, family, members, picks, diff, ref=None, roles=None, distinct_keys=None):
         picks = [p for p in picks if p in POOL]
-        if family == 'name':
+        if family == 'name' and title not in ext.SPECIALTY_GROUPS and title != "Car Brand in the Name":
             picks = [p for p in picks if p not in RESTRICTED]
         if len(picks) >= 4:
-            T.append(dict(title=title, slot=slot, family=family, members=set(members) | set(picks),
-                          picks=picks, diff=diff, ident=title, ref=ref, roles=roles or {}))
+            T.append(dict(
+                title=title, slot=slot, family=family, members=set(members) | set(picks),
+                picks=picks, diff=diff, ident=title, ref=ref, roles=roles or {},
+                distinct_keys=distinct_keys or {},
+            ))
 
     by_movie, by_show = defaultdict(list), defaultdict(list)
     for n in ALL_NAMES:
@@ -1050,51 +1130,158 @@ def build_templates():
         for s in TV_SET[n]:
             by_show[s].append(n)
     for m, names in by_movie.items():
-        if m not in ANIMATED:          # voice casts are too hard to place
+        if m not in ANIMATED:          # voice casts are handled via studios/franchises/squads
             picks = [n for n in names if (n, m) not in DEEP]
-            add(f"In the movie '{m}'", 'screen', 'movie', names, picks, None, ref=m)
+            # Require at least one top-3 lead to exist in picks so no movie is 4 deep supporting actors
+            if any(ORDER.get((n, m), 99) <= 2 for n in picks):
+                add(f"In the movie '{m}'", 'screen', 'movie', names, picks, None, ref=m)
     for s, names in by_show.items():
         if s not in SQUAD_REPLACES_TV:
-            add(f"In the TV show '{s}'", 'screen', 'tv', names, names, None, ref=s)
+            extra_m = set(ext.EXISTING_EXTRA_ADDITIONS.get(f"In the TV show '{s}'", []))
+            add(f"In the TV show '{s}'", 'screen', 'tv', set(names) | extra_m, names, None, ref=s)
     for title, (src, roles) in SQUADS.items():
         add(title, 'screen', 'squad', list(roles), list(roles), None, ref=src, roles=roles)
     for title, (diff, rule) in FRANCHISES.items():
         voice = title in VOICE_FRANCHISES
-        def fits(n, allow_deep):
-            return any(rule(re.sub(r' \(\d{4}\)$', '', t)) and (voice or t not in ANIMATED)
-                       and (allow_deep or (n, t) not in DEEP) for t in MOVIE_SET[n])
+
+        def matching_movies(n, allow_deep):
+            return [t for t in MOVIE_SET[n]
+                    if rule(re.sub(r' \(\d{4}\)$', '', t))
+                    and (voice or t not in ANIMATED)
+                    and (allow_deep or (n, t) not in DEEP)]
 
         def known_for(n):
-            # Pick only actors this franchise is a big part of: one of their best-known movies,
-            # with a real billed role (no "research tech in a Bourne movie")
-            return any(rule(re.sub(r' \(\d{4}\)$', '', t)) and (voice or t not in ANIMATED)
-                       and (n, t) not in DEEP and ORDER.get((n, t), 99) <= FRANCHISE_MAX_ORDER
-                       for t in TOP_MOVIES[n])
-        members = [n for n in ALL_NAMES if fits(n, True)]
-        names = [n for n in members if fits(n, False) and known_for(n)]
-        add(title, 'screen', 'franchise', members, names, diff, ref=title)
+            # Qualify if top-4 billed in ANY film in the franchise, OR top-7 billed across 2+ franchise
+            # films (franchise regulars like Owen Wilson in Meet the Parents), OR top-6 in their top-8 movies.
+            ms = matching_movies(n, False)
+            if any(ORDER.get((n, t), 99) <= 3 for t in ms):
+                return True
+            if len(ms) >= 2 and any(ORDER.get((n, t), 99) <= 6 for t in ms):
+                return True
+            top_set = set(TOP_MOVIES[n])
+            return any(ORDER.get((n, t), 99) <= FRANCHISE_MAX_ORDER and t in top_set for t in ms)
+
+        members = set(n for n in ALL_NAMES if matching_movies(n, True))
+        members |= set(ext.EXISTING_EXTRA_ADDITIONS.get(title, []))
+        names = [n for n in ALL_NAMES if n in members and matching_movies(n, False) and known_for(n)]
+        # Reveal role: actor's most iconic (age-adjusted votes) top-billed movie in the franchise
+        f_roles = {}
+        for n in names:
+            ms = matching_movies(n, False)
+            best = min(ms, key=lambda t: (
+                0 if ORDER.get((n, t), 99) <= 2 else (1 if ORDER.get((n, t), 99) <= 4 else 2),
+                -_age_votes(t),
+            ))
+            f_roles[n] = re.sub(r' \(\d{4}\)$', '', best)
+        add(title, 'screen', 'franchise', members, names, diff, ref=title, roles=f_roles)
+
+    # Directors: existing 3 (Tarantino, Nolan, Scorsese) + 3 new (Wes Anderson, Tim Burton, James Cameron)
+    _dir_name_map = {
+        "Starred in a Tarantino Movie": "Quentin Tarantino",
+        "Starred in a Christopher Nolan Movie": "Christopher Nolan",
+        "Starred in a Scorsese Movie": "Martin Scorsese",
+    }
     for title, films in DIRECTORS.items():
         fs = set(films)
         def in_film(t, fs=fs):
             return re.sub(r' \(\d{4}\)$', '', t) in fs
         members = {n for n in ALL_NAMES if any(in_film(t) for t in MOVIE_SET[n])}
         members |= {r.name for r in roles_df.itertuples() if r.kind == 'movie' and in_film(r.title)}
+        members |= CACHE_IDX['director_members'].get(_dir_name_map[title], set())
         leads = DIRECTOR_PICKS[title]
         members |= set(leads)
         add(title, 'screen', 'director', members, list(leads), 0.45, ref=title, roles=leads)
+    for title, cfg in ext.NEW_DIRECTORS.items():
+        members = set(CACHE_IDX['director_members'].get(cfg['director'], set()))
+        if cfg.get('extra_films'):
+            members |= CACHE_IDX['members_for_films'](cfg['extra_films'])
+        leads = cfg['picks']
+        members |= set(leads)
+        add(title, 'screen', 'director', members, list(leads), 0.5, ref=title, roles=leads)
+
+    # Source Material Adaptations (holistic members from 2,695-movie TMDB cache)
+    for title, cfg in ext.ADAPTATIONS.items():
+        members = CACHE_IDX['members_for_films'](cfg['films'])
+        for sh in cfg.get('shows', []):
+            members |= {n for n in ALL_NAMES if sh in TV_SET[n]}
+        members |= set(cfg.get('extra', [])) | set(cfg['picks'])
+        dkeys = cfg.get('property_of') or ext.DISTINCT_KEYS_BY_TITLE.get(title) or cfg['picks']
+        add(title, 'screen', 'adaptation', members, list(cfg['picks']), 0.55, ref=title,
+            roles=cfg['picks'], distinct_keys=dkeys)
+
+    # Animation Studios (holistic members from TMDB cache; distinct-franchise guard)
+    for title, cfg in ext.ANIMATION_STUDIOS.items():
+        members = CACHE_IDX['members_for_films'](cfg['films'], animated_only=cfg.get('animated_only', False))
+        members |= set(cfg['picks'])
+        add(title, 'screen', 'studio', members, list(cfg['picks']), 0.45, ref=title,
+            roles=cfg['picks'], distinct_keys=cfg['picks'])
+
+    # TV Guest Stars (holistic members = all pool guests + main cast from TMDB aggregate_credits)
+    for title, cfg in ext.TV_GUEST_STARS.items():
+        show = cfg['show']
+        members = set(CACHE_IDX['tv_all_cast'].get(show, set())) | set(cfg['picks'])
+        members |= {n for n in ALL_NAMES if show in TV_SET[n]}
+        add(title, 'screen', 'guest', members, cfg['picks'], 0.78, ref=show)
+
+    # Michael Schur Show (1 actor from each of The Office, Parks & Rec, Brooklyn Nine-Nine, The Good Place)
+    schur_roles = {}
+    schur_members = set()
+    for sh in ext.MICHAEL_SCHUR_SHOWS:
+        for n in ALL_NAMES:
+            if sh in TV_SET[n]:
+                schur_members.add(n)
+                if n not in RESTRICTED and n not in schur_roles:
+                    schur_roles[n] = sh
+    add("Starred in a Michael Schur Show", 'screen', 'role', schur_members, list(schur_roles), 0.55,
+        ref="Michael Schur", roles=schur_roles, distinct_keys=schur_roles)
+
     for title, g in HAND.items():
         slot = 'screen' if g['family'] == 'role' else 'other'
         roles = g.get('roles') or {}
-        if title.startswith('Famously Played') and roles:
-            valid_picks = [p for p in g['picks'] if p in POOL]
-            if len({roles.get(p, p) for p in valid_picks}) < 4:
-                continue
-        add(title, slot, g['family'], set(g['picks']) | set(g['extra']), g['picks'], g['diff'], roles=roles)
+        members = set(g['picks']) | set(g['extra'])
+        # Auto-extract holistic character first-name/title extras from TMDB cache for Famously Played groups
+        cm = re.match(r"^Famously Played an? '(.+)'$", title)
+        if cm:
+            word = cm.group(1).lower()
+            members |= CACHE_IDX['char_first_members'].get(word, set())
+            if roles:
+                valid_picks = [p for p in g['picks'] if p in POOL]
+                if len({roles.get(p, p) for p in valid_picks}) < 4:
+                    continue
+        dkeys = ext.DISTINCT_KEYS_BY_TITLE.get(title)
+        add(title, slot, g['family'], members, g['picks'], g['diff'], roles=roles, distinct_keys=dkeys)
+
+    # Whole-word dictionary NAME_LISTS with distinct-matched-keyword guard
+    hidden_color_all = {
+        n for n in ALL_NAMES
+        if any(tok.startswith(c) and tok != c and tok != c + 's'
+               for tok in _name_tokens(n) for c in ext.HIDDEN_COLOR_PREFIXES)
+    }
+    whole_color_all = {
+        n for n in ALL_NAMES
+        if _name_matches_keywords(n, [k.lower() for k in NAME_LISTS['Colors in the Name']['keywords']])
+    }
     for title, g in NAME_LISTS.items():
         kws = [k.lower() for k in g['keywords']]
         picks = [p for p in g['picks'] if _name_matches_keywords(p, kws)]
         extra = {n for n in ALL_NAMES if _name_matches_keywords(n, kws)}
-        add(title, 'other', 'name', extra | set(picks), picks, g['diff'])
+        if title == "Colors in the Name":
+            extra |= hidden_color_all  # cross-exclude Hidden Colors substrings
+        dkeys = {p: _matched_keyword(p, kws) for p in picks}
+        add(title, 'other', 'name', extra | set(picks), picks, g['diff'], distinct_keys=dkeys)
+
+    # Strict prefix-substring Hidden Colors (Purple; cross-excludes whole-word Colors in the Name)
+    hc_picks = [p for p in ext.HIDDEN_COLOR_PICKS if p in POOL and p not in RESTRICTED]
+    add("Hidden Colors", 'other', 'name', hidden_color_all | whole_color_all | set(hc_picks),
+        hc_picks, 0.78, distinct_keys=ext.HIDDEN_COLOR_PICKS)
+
+    # Objective structural name groups
+    accented = [n for n in ALL_NAMES if any(ord(c) > 127 for c in n)]
+    add("Accented Names", 'other', 'name', accented, accented, 0.18)
+    init_first_picks = ["J.K. Simmons", "T.J. Miller", "B.J. Novak", "BD Wong"]
+    init_first_all = [n for n in ALL_NAMES if re.match(r'^([A-Z]\.){1,2}\s|^[A-Z]{2}\s', n)]
+    add("First Name Is Initials", 'other', 'name', set(init_first_all) | set(init_first_picks), init_first_picks, 0.16)
+
     for val, names in _groups(FIRST).items():
         add(f"First Name: {val}", 'other', 'name', names, names, 0.12, ref=val)
     for val, names in _groups(LAST).items():
@@ -1107,11 +1294,6 @@ def build_templates():
     add("Hyphenated Names", 'other', 'name', hyph, hyph, 0.25)
     three = [n for n in ALL_NAMES if len(n.split()) == 3]
     add("Three-Part Names", 'other', 'name', three, three, 0.3)
-    colors = [n for n in ALL_NAMES if any(tok.startswith(c) for tok in n.split() for c in COLOR_WORDS)]
-    add("Hidden Colors", 'other', 'name', colors, colors, 0.7)
-    for kw in NAME_KEYWORDS:
-        names = [n for n in ALL_NAMES if _name_matches_keywords(n, [kw.lower()])]
-        add(f"Names containing '{kw}'", 'other', 'name', names, names, 0.5, ref=kw)
     return T
 
 
@@ -1150,38 +1332,35 @@ def franchise_orders(names, title):
 
 def difficulty(t, names):
     if t['family'] == 'movie':
-        votes = MOVIE_VOTES.get(t['ref'], 5000)
-        return 0.42 - (math.log10(votes) - 4.0) * 0.25 + billing_adj(names, t['ref']) + fame_adj(names)
+        votes = _age_votes(t['ref'])
+        return 0.44 - (math.log10(votes) - 4.0) * 0.25 + billing_adj(names, t['ref']) + fame_adj(names)
     if t['family'] == 'tv':
-        # TV vote counts run ~3x lower than movies for the same fame
         votes = SHOW_VOTES.get(t['ref'], 2000) * 3
         return 0.42 - (math.log10(votes) - 4.0) * 0.25 + billing_adj(names, t['ref']) + fame_adj(names)
     if t['family'] == 'squad':
-        # Like the source movie or show, a bit easier since the four are the iconic ones
         if t['ref'] in SHOW_VOTES:
             votes = SHOW_VOTES[t['ref']] * 3
         else:
             votes = MOVIE_VOTES.get(t['ref'], 3000)
         return 0.37 - (math.log10(votes) - 4.0) * 0.25 + billing_adj(names, t['ref']) + fame_adj(names)
     if t['family'] == 'franchise':
-        # Same lead/supporting and fame adjustments as movies, on top of how well known the franchise is
         adj = [-0.08 if o <= 2 else 0.0 if o <= 5 else 0.08 for o in franchise_orders(names, t['ref'])]
         return t['diff'] + sum(adj) / len(adj) + fame_adj(names)
     return t['diff']
 
 
 
-# Fixed tiers (0 yellow, 1 green, 2 blue, 3 purple) for everything except movie, TV, and franchise groups,
+# Fixed tiers (0 yellow, 1 green, 2 blue, 3 purple) for everything except movie and franchise groups,
 # whose tier comes from how famous the title is and whether the four actors were leads.
 FIXED_TIER = {
     # yellow
-    "Played Batman": 0, "Played James Bond": 0, "Played Spider-Man": 0, "Played Catwoman": 0,
+    "Played Batman": 0, "Played Spider-Man": 0, "Played Catwoman": 0,
     "Played the Joker": 0, "Hyphenated Names": 0,
     # green
     "Three-Part Names": 1, "Alliterative Names": 1, "Action Heroes": 1, "Rom-Com Icons": 1, "Child Stars": 1,
     "Former Disney Channel Stars": 1, "Started in Stand-Up": 1, "SNL Cast Members": 1, "Played Superman": 1,
-    "Played the Hulk": 1, "Played Sherlock Holmes": 1, "Played a Batman Villain": 1, "Bond Girls": 1,
-    "Played an Astronaut": 1, "Played a TV Doctor": 1,
+    "Played James Bond": 1, "Played the Hulk": 1, "Played Sherlock Holmes": 1, "Played a Batman Villain": 1,
+    "Bond Girls": 1, "Played an Astronaut": 1, "Played a TV Doctor": 1,
     "Australians": 1, "Also Directed Movies": 1, "Rappers Turned Actors": 1, "Pop Stars Turned Actors": 1,
     "Played a Vampire": 1, "Former Pro Athletes": 1, "Played a Pirate": 1,
     "Baseball Movie Stars": 1, "Football Movie Stars": 1, "Basketball Movie Stars": 1, "Played a Pilot": 1,
@@ -1213,7 +1392,7 @@ FIXED_TIER = {
     "The Misters (Reservoir Dogs)": 3,
     "Played Themselves": 2, "Played a Magician": 2, "Also Rock Musicians": 2, "Played a Robot or Android": 2,
     "Played an Evil Queen": 2, "Played a Chef": 2, "Played a Nun": 2, "Played Dracula": 2,
-    "Hidden Colors": 2, "Scream Queens": 2, "Played a Boxer": 2, "Played the President": 2,
+    "Scream Queens": 2, "Played a Boxer": 2, "Played the President": 2,
     "Played a Sports Coach": 2, "Played a Real Musician": 2, "Played a Bond Villain": 2, "Played Dr. Watson": 2,
     "Played Jack Ryan": 2, "Played Robin Hood": 2, "Played Elvis Presley": 2, "Has a Famous Acting Sibling": 2,
     "Knighted or Made a Dame": 2, "Hosted the Oscars": 2, "People's Sexiest Man Alive": 2,
@@ -1222,8 +1401,11 @@ FIXED_TIER = {
     "Played Bob Dylan": 3, "Played a Ghost": 3, "Played the Pope": 3,
     "Played Lex Luthor": 3, "Played Jesus": 3, "Played the Devil": 3, "Famously Played a 'John'": 3,
     "Famously Played a 'Jack'": 3,
-    **{t: 3 for t in HAND if t.startswith("Famously Played")}, "Last Name Is a Job": 3, "Animal in the Last Name": 3,
+    **{t: 3 for t in HAND if t.startswith("Famously Played")}, "Last Name Is a Job": 3,
     "Nature in the Last Name": 3, "Food in the Name": 3, "Place Name in the Name": 3, "Car Brand in the Name": 3,
+    # Hand-tiered TV shows + all newly approved tiers from hc_extensions
+    **{f"In the TV show '{s}'": tier for s, tier in ext.TV_TIER.items()},
+    **ext.NEW_FIXED_TIERS,
 }
 FIXED_PREFIX_TIER = {"First Name: ": 0, "Last Name: ": 0, "Initials: ": 1, "Names containing ": 2}
 
@@ -1236,10 +1418,8 @@ def fixed_tier(title):
             return tier
     return None
 
-# Movie/TV cut points on the difficulty score (title fame + leads vs supporting + actor fame).
-# Anchors: The Avengers with its leads 0.12 and Breaking Bad's leads 0.26 (yellow), Fast Five 0.36 (green),
-# Gemini Man 0.41 (blue), Battleship / No Time to Die's supporting cast ~0.49 (purple).
-TIER_CUTS = [0.30, 0.40, 0.47]
+# Movie/franchise cut points on the difficulty score (age-adjusted votes + top-2 lead + actor fame).
+TIER_CUTS = [0.322, 0.360, 0.402]
 
 
 def tier_of(d):
@@ -1247,36 +1427,29 @@ def tier_of(d):
 
 
 # ==========================================
-# 5. MEMORY (cooldowns, not lifetime caps, so groups recycle evenly and the batch never dries up)
+# 5. MEMORY & PACING (90-day / 8x universal caps, lifetime shared trios, 4-day actor cooldown)
 # ==========================================
 ONE_OFFS = {"Played Themselves", "Played a Vampire", "Played a Magician", "Played Bob Dylan", "Also Rock Musicians",
             "Played a Ghost", "Former Pro Athletes", "Played a Robot or Android", "Played a Pirate",
             "Played an Evil Queen", "Played a Chef", "Played a Nun", "Played Dracula", "Played the Pope",
             "Played Santa", "Dated Brad Pitt", "Dated Ben Affleck"}
 SIMPLE_NAME_PREFIXES = ('First Name', 'Last Name', 'Initials')
-# Role groups that never use two actors from the same movie or show
-DISTINCT_ROLES = {"Sang in a Movie Musical", "Played a Spy", "Played a Gangster", "Played a Teacher",
-                  "Played a Lawyer", "Played a Princess", "Played a Real Athlete"}
+# Role / director / adaptation / studio groups that never reuse the same source movie/show
+DISTINCT_ROLES = {
+    "Sang in a Movie Musical", "Played a Spy", "Played a Gangster", "Played a Teacher",
+    "Played a Lawyer", "Played a Princess", "Played a Real Athlete",
+} | ext.EXTRA_DISTINCT_ROLES
 # Holiday groups only appear from Nov 20 through Dec 31 (by the puzzle's date)
 SEASONAL = {"Starred in a Christmas Movie", "Played Santa"}
 
-# Niche groups are fun once in a while and stale if they keep coming back. Max uses per batch
-# (730 days), spaced evenly. Everything not listed (movies, TV, franchises, directors, nationalities,
-# Oscar winners, career staples, name groups) recycles on cooldowns alone.
+# Ultra-niche groups stay at <=3 uses spread across 730 days; everything else scales cleanly by
+# cast/pool size up to 8x (90-day cooldown) with Pigeonhole bounds (<=5 picks -> 1x, 6 picks -> <=3x).
 _CAP3 = ["Has a Twin", "Hosted the Oscars", "Knighted or Made a Dame", "People's Sexiest Man Alive",
          "Dated Brad Pitt", "Dated Ben Affleck", "Played Jesus", "Played the Devil", "Played Catwoman",
          "Played Lex Luthor", "Played Dr. Watson", "Played Robin Hood", "Played Jack Ryan", "Played Elvis Presley"]
-_CAP4 = ["Played Sherlock Holmes", "Played the Joker", "Played Batman", "Played James Bond", "Played the Hulk",
-         "Played Spider-Man", "Played Superman", "Hidden Colors"]
-_CAP5 = ["Married a Music Star", "Famous Commercial Faces", "Played Both a Marvel and DC Character",
-         "Played a Batman Villain", "Played a Bond Villain", "Bond Girls", "Played the President", "Played a Boxer",
-         "Played a Sports Coach", "Played a Real Musician", "Played an Astronaut", "Played a TV Doctor",
-         "Played a Witch", "Played a Pilot", "Played a Wizard", "Baseball Movie Stars", "Football Movie Stars",
-         "Basketball Movie Stars", "Scream Queens", "Known by One Name"]
-_CAP8 = ["Played a Princess", "Frat Pack"]
-MAX_USES = {**{t: 8 for t in _CAP8}, **{t: 3 for t in _CAP3 + sorted(ONE_OFFS - SEASONAL)}, **{t: 4 for t in _CAP4}, **{t: 5 for t in _CAP5}}
+MAX_USES = {t: 3 for t in _CAP3 + sorted(ONE_OFFS - SEASONAL)}
 _MAX_RNG = random.Random(11)
-# First allowed day: a random spot inside the first gap, so capped groups don't all open on day 1
+# Spread ultra-low-cap (3x) niche groups' opening days so they don't all cluster in Week 1
 CAP_START = {t: _MAX_RNG.randrange(max(1, TARGET // n)) for t, n in MAX_USES.items()}
 
 
@@ -1297,58 +1470,224 @@ def group_kind(t):
     return t['family']
 
 
-def shadows(t):
-    """Idents of groups that share a source with t (a squad and its movie or show group)."""
+# Map every movie title -> all franchise titles it belongs to, so lifetime trios & shadow cooldowns
+# are shared across a movie, its squad, and its franchise.
+MOVIE_FRANCHISES = defaultdict(set)
+for _m in MOVIE_VOTES:
+    _clean = re.sub(r' \(\d{4}\)$', '', _m)
+    for _ft, (_, _rule) in FRANCHISES.items():
+        if _rule(_clean) and (_ft in VOICE_FRANCHISES or _m not in ANIMATED):
+            MOVIE_FRANCHISES[_m].add(_ft)
+
+
+def _compute_shadows(t):
     if not t.get('ref'):
-        return []
+        return ()
     if t['family'] == 'squad':
-        return [f"In the movie '{t['ref']}'", f"In the TV show '{t['ref']}'"]
+        out = [f"In the movie '{t['ref']}'", f"In the TV show '{t['ref']}'"]
+        out.extend(sorted(MOVIE_FRANCHISES.get(t['ref'], ())))
+        return tuple(out)
     if t['family'] in ('movie', 'tv'):
-        return [s for s, (src, _) in SQUADS.items() if src == t['ref']]
-    return []
+        return tuple(s for s, (src, _) in SQUADS.items() if src == t['ref'])
+    if t['family'] == 'franchise':
+        return tuple(s for s, (src, _) in SQUADS.items() if t['ref'] in MOVIE_FRANCHISES.get(src, ()))
+    return ()
+
+
+SHADOWS_MAP = {t['ident']: _compute_shadows(t) for t in TEMPLATES}
+FIXED_TIER_MAP = {t['ident']: fixed_tier(t['title']) for t in TEMPLATES}
+_SQUAD_PICKS = {t['ident']: set(t['picks']) for t in TEMPLATES if t['family'] == 'squad'}
+SHADOW_SQUADS_MAP = {
+    t['ident']: [(sh, _SQUAD_PICKS[sh]) for sh in SHADOWS_MAP.get(t['ident'], ()) if sh in _SQUAD_PICKS]
+    for t in TEMPLATES
+}
+
+
+def shadows(t):
+    """Idents of groups that share a source with t (a squad and its movie/show/franchise)."""
+    return SHADOWS_MAP.get(t['ident'], ())
+
+
+def _compute_trio_scopes(t):
+    scopes = {t['ident']}
+    if t['family'] in ('movie', 'squad') and t.get('ref'):
+        scopes |= MOVIE_FRANCHISES.get(t['ref'], set())
+        scopes.update(SHADOWS_MAP.get(t['ident'], ()))
+    elif t['family'] == 'franchise':
+        scopes.update(SHADOWS_MAP.get(t['ident'], ()))
+    return frozenset(scopes)
+
+
+TRIO_SCOPES_MAP = {t['ident']: _compute_trio_scopes(t) for t in TEMPLATES}
+
+
+def trio_scopes(t):
+    """Scopes where 3-actor trios are banned for life (shared across movies, squads, and franchises)."""
+    return TRIO_SCOPES_MAP.get(t['ident'], frozenset({t['ident']}))
 
 
 class Tracker:
-    # Days before the same group can return (by family, overridden by kind)
-    COOLDOWN = {'movie': 50, 'tv': 60, 'franchise': 30, 'role': 21, 'award': 30, 'career': 21,
-                'archetype': 21, 'life': 21, 'name': 21, 'director': 30, 'squad': 30}
-    KIND_COOLDOWN = {'simple_name': 21, 'wordplay': 21, 'oneoff': 30, 'charname': 30}
-    TRIO_WINDOW = 150           # the same 3 actors can't anchor the same group within this many puzzles
+    PAIR_WINDOW = 365           # same two categories never share a board twice within a year
 
     def __init__(self):
         self.last_used = {}         # group -> last puzzle index
-        self.trios = {}             # (trio, group) -> last puzzle index
+        self.trios = set()          # lifetime (trio, scope) pairs: never repeat 3 actors in same group/franchise
         self.foursomes = set()      # exact same 4 actors for the same group: never again
         self.last_four = {}         # group -> its most recent 4 actors
         self.history = []           # per puzzle: [(group, kind, family, tier)]
         self.last_kind = {}         # kind -> last puzzle index
         self.uses = {}              # group -> times used
-        self.cd_scale = 1.0         # last resort on a stuck day: shorter cooldowns for uncapped groups
+        self.actor_last = {}        # actor -> last puzzle index (for 4-day actor cooldown)
+        self.pair_last = {}         # (idA, idB) -> last puzzle index they appeared together
+        self.exhausted = set()      # templates proven to have 0 valid trio-free quartets left
+        self.cd_scale = 1.0
 
-    def cooldown(self, t):
-        base = self.KIND_COOLDOWN.get(group_kind(t), self.COOLDOWN[t['family']])
+    def cap(self, t, relax=0):
+        np = len(t['picks'])
+        # Under a lifetime 3-actor trio ban, any group with <=5 picks can only ever be used once
+        # (Pigeonhole Principle: two 4-subsets of a 5-set share >=3 elements), and 6 picks at most 3x.
+        if t['family'] == 'squad' or np <= 5:
+            return 1
+        if t['family'] == 'movie':
+            base = 3 if np == 6 else (4 if np == 7 else (5 if np <= 9 else 6))
+            return base + (1 if relax >= 3 and np >= 7 else 0)
+        if t['family'] == 'tv':
+            base = 3 if np == 6 else (4 if np <= 8 else 6)
+            return base + (1 if relax >= 3 and np >= 7 else 0)
+        if t['family'] == 'franchise':
+            if np == 6:
+                base = 3
+            elif np <= 9:
+                base = 5
+            else:
+                base = 11 if relax >= 3 else (10 if relax >= 2 else 9)
+            return base
         if t['title'] in MAX_USES:
-            return max(base, int(TARGET / MAX_USES[t['title']] * 0.75))   # spread capped groups out
+            base = MAX_USES[t['title']]
+        else:
+            # 90d/8x for <10-pick categories; 80d/9x for large (>=10-pick) categories; 10x/12x only in fallback
+            if np >= 10:
+                base = 12 if relax >= 3 else (10 if relax >= 2 else 9)
+            else:
+                base = 10 if relax >= 3 else (9 if relax >= 2 else 8)
+        if np == 6:
+            return min(base, 3)
+        if np == 7:
+            return min(base, 5)
+        return base
+
+    def cooldown(self, t, relax=0):
+        if t['title'] in MAX_USES:
+            base = max(90, int(TARGET / MAX_USES[t['title']] * 0.72))
+            return int(base * self.cd_scale)
+        if relax >= 3:
+            base = 55
+        elif relax >= 2:
+            base = 65
+        else:
+            base = 80 if len(t['picks']) >= 10 and t['family'] not in ('movie', 'tv') else 90
         return int(base * self.cd_scale)
 
-    def ok(self, t, names, idx):
-        cap = MAX_USES.get(t['title'])
-        if cap is not None and (self.uses.get(t['ident'], 0) >= cap or idx < CAP_START[t['title']]):
+    def actor_cooldown(self, relax=0):
+        return 4 if relax < 2 else (2 if relax == 2 else 0)
+
+    def pair_window(self, relax=0):
+        return self.PAIR_WINDOW if relax < 3 else 180
+
+    def pair_ok(self, id1, id2, idx, relax=0):
+        pair = (id1, id2) if id1 < id2 else (id2, id1)
+        return idx - self.pair_last.get(pair, -10**9) >= self.pair_window(relax)
+
+    def record_pairs(self, idents, idx):
+        for a, b in itertools.combinations(sorted(idents), 2):
+            self.pair_last[(a, b)] = idx
+
+    def template_eligible(self, t, idx, relax=0):
+        if t['ident'] in self.exhausted:
+            return False
+        if self.uses.get(t['ident'], 0) >= self.cap(t, relax):
+            return False
+        if idx < CAP_START.get(t['title'], 0):
+            return False
+        if idx < SINGLE_USE_AFTER.get(t['title'], 0):
+            return False
+        if t['title'] in SEASONAL and not in_holiday_window(idx):
             return False
         last = self.last_used.get(t['ident'])
-        if last is not None and idx - last < self.cooldown(t):
+        if last is not None and idx - last < self.cooldown(t, relax):
             return False
-        # A squad and its source movie/show group share a cooldown so they never feel like repeats
         for sh in shadows(t):
-            if idx - self.last_used.get(sh, -10**9) < 50:
+            if idx - self.last_used.get(sh, -10**9) < 60:
                 return False
+        return True
+
+    def _has_valid_quartet(self, t):
+        """Return False if no valid trio-free quartet can ever be formed from t again (retires zombies)."""
+        picks = t['picks']
+        if len(picks) > 16:
+            return True
+        scopes = trio_scopes(t)
+        dkeys = t.get('distinct_keys')
+        drole = t['title'] in DISTINCT_ROLES
+        charname = group_kind(t) == 'charname' and bool(t.get('roles'))
+        need_last = ((t['family'] == 'name' and not t['title'].startswith('Last Name:'))
+                     or t['title'] in ('Scandinavian', 'Accented Names'))
+        exempt = _is_heavy_exempt(t)
+        tv_max_r = 2 if (t['family'] == 'tv' and sum(p not in RESTRICTED for p in picks) >= 2) else 3
+        anchors = ext.FRANCHISE_ANCHORS.get(t['title']) if t['family'] == 'franchise' else None
+        last4 = self.last_four.get(t['ident'], set())
+        for combo in itertools.combinations(picks, 4):
+            if t['family'] == 'movie' and not any(ORDER.get((n, t['ref']), 99) <= 2 for n in combo):
+                continue
+            if anchors and not any(n in anchors for n in combo):
+                continue
+            if not exempt:
+                r = sum(n in RESTRICTED for n in combo)
+                if t['family'] == 'tv':
+                    if r > tv_max_r:
+                        continue
+                elif r > 1:
+                    continue
+            if any(n in ANCHORED and t['ref'] != ANCHORED[n] for n in combo):
+                continue
+            if sum(n in LOW_OPTION for n in combo) > 2:
+                continue
+            if dkeys and len({dkeys.get(n, n) for n in combo}) < 4:
+                continue
+            elif drole:
+                films = [f.strip() for n in combo for f in t['roles'].get(n, n).split('/')]
+                if len(films) != len(set(films)):
+                    continue
+            if charname and len({t['roles'].get(n, n) for n in combo}) < 4:
+                continue
+            if need_last and len({LAST[n] for n in combo}) < 4:
+                continue
+            s_combo = tuple(sorted(combo))
+            if (s_combo, t['ident']) in self.foursomes:
+                continue
+            if len(set(combo) & last4) >= 3:
+                continue
+            if any((trio, sc) in self.trios for trio in itertools.combinations(s_combo, 3) for sc in scopes):
+                continue
+            return True
+        return False
+
+    def ok(self, t, names, idx, relax=0):
+        if not self.template_eligible(t, idx, relax):
+            return False
+        acd = self.actor_cooldown(relax)
+        if acd > 0 and any(idx - self.actor_last.get(n, -10**9) < acd for n in names):
+            return False
         if (tuple(sorted(names)), t['ident']) in self.foursomes:
             return False
-        # A reprise never shares 3+ actors with the group's previous appearance, however long ago it was
         if len(set(names) & self.last_four.get(t['ident'], set())) >= 3:
             return False
-        return not any(idx - self.trios.get((trio, t['ident']), -10**9) < self.TRIO_WINDOW
-                       for trio in itertools.combinations(sorted(names), 3))
+        scopes = trio_scopes(t)
+        for trio in itertools.combinations(sorted(names), 3):
+            for sc in scopes:
+                if (trio, sc) in self.trios:
+                    return False
+        return True
 
     def add(self, t, names, idx):
         for sh in shadows(t):
@@ -1358,73 +1697,241 @@ class Tracker:
         self.foursomes.add((tuple(sorted(names)), t['ident']))
         self.last_four[t['ident']] = set(names)
         self.last_kind[group_kind(t)] = idx
+        for n in names:
+            self.actor_last[n] = idx
+        scopes = trio_scopes(t)
         for trio in itertools.combinations(sorted(names), 3):
-            self.trios[(trio, t['ident'])] = idx
+            for sc in scopes:
+                self.trios.add((trio, sc))
+        if t.get('picks') and len(t['picks']) <= 16 and not self._has_valid_quartet(t):
+            self.exhausted.add(t['ident'])
 
 
 tracker = Tracker()
 franchise_count = 0
 simple_name_count = 0
+curated_count = 0
+other_non_count = 0
 
-# Single-use groups (exactly 4 possible members, so they can only ever run once) are spread across the
-# batch: each gets an earliest day, evenly spaced, so two never land in the same week.
-_single = sorted(t['title'] for t in TEMPLATES if t['family'] != 'movie' and t['family'] != 'tv'
-                 and len(t['picks']) == 4)
+
+def _is_curated(t):
+    return t['slot'] == 'screen' and t['family'] not in ('movie', 'tv', 'franchise', 'squad')
+
+
+def _is_other_non(t):
+    return t['slot'] == 'other' and group_kind(t) != 'simple_name'
+
+
+# Single-use groups (<=5 picks or squads: under a lifetime trio ban they can only ever run once) are
+# evenly spaced across the 730-day batch so they arrive as a steady stream of surprises.
+_single = sorted(t['title'] for t in TEMPLATES if t['family'] not in ('movie', 'tv')
+                 and (t['family'] == 'squad' or len(t['picks']) <= 5))
 SINGLE_USE_AFTER = {title: round((k + 0.5) * TARGET / len(_single)) for k, title in enumerate(
     random.Random(7).sample(_single, len(_single)))}
 
 # ==========================================
 # 6. PUZZLE ASSEMBLY
 # ==========================================
-SCREEN_W = {'movie': 0.34, 'tv': 0.28, 'squad': 0.06, 'franchise': 0.11, 'role': 0.24, 'director': 0.08}
-OTHER_W = {'name': 0.32, 'award': 0.12, 'archetype': 0.12, 'career': 0.2, 'life': 0.24}
-SIMPLE_NAME_SHARE = 0.5        # "find the four Chrises" in at most about half of puzzles
-CANDIDATES = 6                 # valid boards built per day; the most interesting one ships
+SIMPLE_NAME_SHARE = 0.45       # "find the four Chrises" in ~45% of puzzles
+CURATED_SHARE = 0.60           # pace ~91 curated screen categories smoothly across 80-90d windows
+OTHER_NON_SHARE = 0.46         # pace ~59 non-simple 'other' categories smoothly across 80-90d windows
+CANDIDATES = 8                 # valid boards built per day; the most interesting one ships
 BY_FAMILY = defaultdict(list)
 for _t in TEMPLATES:
     BY_FAMILY[_t['family']].append(_t)
 SEASONAL_T = [t for t in TEMPLATES if t['title'] in SEASONAL]
 SQUAD_T = [t for t in TEMPLATES if t['family'] == 'squad']
+CURATED_T = [t for t in SCREEN if _is_curated(t)]
+
+# Movie quality weight: gently prefer well-known hits and age-boosted classics over 5,300-vote flops
+MOVIE_PICK_W = {
+    t['ident']: max(1.0, (_age_votes(t['ref']) / 5000.0) ** 0.55)
+    for t in BY_FAMILY['movie']
+}
+
+# Precompute solver sets: all active templates + animated puzzle_ok movie casts
+SOLVER_SETS = [t['members'] for t in TEMPLATES] + list(EXTRA_SOLVER_SETS)
+ACTOR_SOLVER_SETS = defaultdict(list)
+for _i, _mset in enumerate(SOLVER_SETS):
+    for _n in _mset:
+        ACTOR_SOLVER_SETS[_n].append(_i)
 
 
-def pick_template(weights):
-    fam = random.choices(list(weights), weights=list(weights.values()))[0]
-    return random.choice(BY_FAMILY[fam]) if BY_FAMILY[fam] else None
+def _index_by_tier(entries):
+    """Build {tier: (templates, cum_weights, total_w)} for O(1) tier-filtered sampling."""
+    groups = defaultdict(list)
+    for t, w, ft in entries:
+        groups[ft].append((t, w))
+    out = {}
+    for ft, items in groups.items():
+        ts = [x[0] for x in items]
+        cw = list(itertools.accumulate(x[1] for x in items))
+        out[ft] = (ts, cw, cw[-1])
+    return out
 
 
-ACTOR_TEMPLATES = defaultdict(list)
-for _i, _t in enumerate(TEMPLATES):
-    for _n in _t['members']:
-        ACTOR_TEMPLATES[_n].append(_i)
+def _index_flat(entries):
+    if not entries:
+        return None
+    ts = [x[0] for x in entries]
+    cw = list(itertools.accumulate(x[1] for x in entries))
+    return (ts, cw, cw[-1])
+
+
+def _sample_indexed(by_tier, needed_tiers):
+    if not by_tier:
+        return None
+    active = [by_tier[tier] for tier in needed_tiers if tier in by_tier]
+    if not active:
+        return None
+    if len(active) == 1:
+        ts, cw, _ = active[0]
+    else:
+        tot = sum(a[2] for a in active)
+        r = random.random() * tot
+        ts, cw, _ = active[-1]
+        for a in active:
+            r -= a[2]
+            if r <= 0:
+                ts, cw, _ = a
+                break
+    return random.choices(ts, cum_weights=cw, k=1)[0]
+
+
+def _sample_flat(flat):
+    if flat is None:
+        return None
+    ts, cw, _ = flat
+    return random.choices(ts, cum_weights=cw, k=1)[0]
+
+
+def _build_day_pools(idx, simple_ok, franchise_ok, curated_ok, other_non_ok, relax):
+    """Precompute tier-indexed eligible templates and cumulative weights once per day."""
+    other_simple, other_non = [], []
+    for t in OTHER:
+        if tracker.template_eligible(t, idx, relax):
+            w = max(0.5, tracker.cap(t, relax) - tracker.uses.get(t['ident'], 0))
+            if group_kind(t) == 'simple_name':
+                other_simple.append((t, w, FIXED_TIER_MAP[t['ident']]))
+            else:
+                other_non.append((t, w, FIXED_TIER_MAP[t['ident']]))
+
+    hol = [(t, 1.0, FIXED_TIER_MAP[t['ident']]) for t in SEASONAL_T
+           if in_holiday_window(idx) and tracker.template_eligible(t, idx, relax)]
+    squads = [(t, 1.0, FIXED_TIER_MAP[t['ident']]) for t in SQUAD_T
+              if tracker.template_eligible(t, idx, relax)]
+    movs = [(t, MOVIE_PICK_W[t['ident']] * (tracker.cap(t, relax) - tracker.uses.get(t['ident'], 0)))
+            for t in BY_FAMILY['movie'] if tracker.template_eligible(t, idx, relax)]
+    tvs = [(t, tracker.cap(t, relax) - tracker.uses.get(t['ident'], 0), FIXED_TIER_MAP[t['ident']])
+           for t in BY_FAMILY['tv'] if tracker.template_eligible(t, idx, relax)]
+    frans = [(t, tracker.cap(t, relax) - tracker.uses.get(t['ident'], 0))
+             for t in BY_FAMILY['franchise'] if franchise_ok and tracker.template_eligible(t, idx, relax)]
+    curated = [(t, max(0.5, tracker.cap(t, relax) - tracker.uses.get(t['ident'], 0)), FIXED_TIER_MAP[t['ident']])
+               for t in CURATED_T if tracker.template_eligible(t, idx, relax)]
+    return dict(
+        other_simple=_index_by_tier(other_simple),
+        other_non=_index_by_tier(other_non),
+        hol=_index_by_tier(hol),
+        squads=_index_by_tier(squads),
+        movs=_index_flat(movs),
+        tvs=_index_by_tier(tvs),
+        frans=_index_flat(frans),
+        curated=_index_by_tier(curated),
+        simple_ok=simple_ok or relax >= 2,
+        curated_ok=curated_ok or relax >= 2,
+        other_non_ok=other_non_ok or relax >= 2,
+    )
+
+
+def pick_template(pools, kind, needed_tiers):
+    """O(1) capacity- and pace-balanced sampling from pre-indexed daily pools."""
+    if kind == 'other':
+        has_s = pools['simple_ok'] and any(tier in pools['other_simple'] for tier in needed_tiers)
+        has_n = any(tier in pools['other_non'] for tier in needed_tiers)
+        if not has_s and not has_n:
+            return None
+        if has_s and has_n:
+            p_simple = 0.48 if pools['other_non_ok'] else 0.92
+            use_simple = random.random() < p_simple
+        else:
+            use_simple = has_s
+        return _sample_indexed(pools['other_simple'] if use_simple else pools['other_non'], needed_tiers)
+
+    if pools['hol'] and random.random() < 0.22:
+        t = _sample_indexed(pools['hol'], needed_tiers)
+        if t is not None:
+            return t
+    if pools['squads'] and random.random() < 0.24:
+        t = _sample_indexed(pools['squads'], needed_tiers)
+        if t is not None:
+            return t
+
+    buckets = []
+    if pools['movs']:
+        buckets.append((0.48, 'movs'))
+    if any(tier in pools['tvs'] for tier in needed_tiers):
+        buckets.append((0.08, 'tvs'))
+    if pools['frans']:
+        buckets.append((0.14, 'frans'))
+    if any(tier in pools['squads'] for tier in needed_tiers):
+        buckets.append((0.03, 'squads'))
+    if any(tier in pools['curated'] for tier in needed_tiers):
+        buckets.append((0.27 if pools['curated_ok'] else 0.04, 'curated'))
+    if not buckets:
+        return None
+    tot = sum(b[0] for b in buckets)
+    r = random.random() * tot
+    chosen = buckets[-1][1]
+    for w, name in buckets:
+        r -= w
+        if r <= 0:
+            chosen = name
+            break
+    if chosen in ('movs', 'frans'):
+        return _sample_flat(pools[chosen])
+    return _sample_indexed(pools[chosen], needed_tiers)
 
 
 def count_solutions(board, limit=2):
-    """How many ways can these 16 actors be split into four valid groups? (stops at `limit`)"""
-    board = set(board)
-    cands = set()
-    for i in {i for n in board for i in ACTOR_TEMPLATES[n]}:
-        inside = TEMPLATES[i]['members'] & board
+    """How many ways can these 16 actors be split into four valid groups? (16-bit bitmask exact cover)"""
+    board_list = list(board)
+    bit_of = {n: 1 << i for i, n in enumerate(board_list)}
+    board_set = set(board_list)
+    seen_masks = set()
+    by_lsb = defaultdict(list)
+    for i in {i for n in board_list for i in ACTOR_SOLVER_SETS[n]}:
+        inside = SOLVER_SETS[i] & board_set
         if len(inside) >= 4:
-            for combo in itertools.combinations(sorted(inside), 4):
-                cands.add(frozenset(combo))
-    by_actor = defaultdict(list)
-    for g in cands:
-        for n in g:
-            by_actor[n].append(g)
+            bits = [bit_of[n] for n in inside]
+            for a, b, c, d in itertools.combinations(bits, 4):
+                m = a | b | c | d
+                if m not in seen_masks:
+                    seen_masks.add(m)
+                    by_lsb[m & -m].append(m)
+
     found = 0
+    dead = set()  # bitmasks proven to have 0 solutions
 
     def solve(left):
         nonlocal found
         if not left:
             found += 1
-            return
-        first = min(left, key=lambda n: len(by_actor[n]))
-        for g in by_actor[first]:
-            if g <= left:
-                solve(left - g)
-                if found >= limit:
-                    return
-    solve(frozenset(board))
+            return True
+        if left in dead:
+            return False
+        lsb = left & -left
+        any_sol = False
+        for m in by_lsb.get(lsb, ()):
+            if (m & left) == m:
+                if solve(left ^ m):
+                    any_sol = True
+                    if found >= limit:
+                        return True
+        if not any_sol:
+            dead.add(left)
+        return any_sol
+
+    solve((1 << len(board_list)) - 1)
     return found
 
 
@@ -1438,26 +1945,58 @@ def herrings(t, names, board):
     return len((set(t['picks']) & set(board)) - set(names))
 
 
-def try_group(t, used_tiers, puzzle, idx):
+def _is_heavy_exempt(t):
+    return t['family'] == 'squad' or t['title'] in ext.SPECIALTY_GROUPS
+
+
+def try_group(t, used_tiers, puzzle, idx, relax=0):
     board = {n for _, ns, _ in puzzle for n in ns}
-    picks = [p for p in t['picks'] if p not in board]
-    n_restricted = sum(n in RESTRICTED for pt, ns, _ in puzzle if pt['family'] not in ('tv', 'squad') for n in ns)
-    n_low = sum(n in LOW_OPTION for n in board)
-    for _ in range(8):
-        if len(picks) < 4:
+    acd = tracker.actor_cooldown(relax)
+    picks = [p for p in t['picks'] if p not in board and (acd == 0 or idx - tracker.actor_last.get(p, -10**9) >= acd)]
+    if len(picks) < 4:
+        return None
+
+    # Pre-check fixed tier before sampling
+    ft = fixed_tier(t['title'])
+    if ft is not None and ft in used_tiers:
+        return None
+
+    # Identify required anchor / lead actors up front so sampling is fast and deterministic in quality
+    req_leads = None
+    if t['family'] == 'movie':
+        req_leads = [p for p in picks if ORDER.get((p, t['ref']), 99) <= 1]
+        if not req_leads:
+            req_leads = [p for p in picks if ORDER.get((p, t['ref']), 99) <= 2]
+        if not req_leads:
             return None
-        names = random.sample(picks, 4)
+    elif t['family'] == 'franchise' and t['title'] in ext.FRANCHISE_ANCHORS:
+        req_leads = [p for p in picks if p in ext.FRANCHISE_ANCHORS[t['title']]]
+        if not req_leads:
+            return None
+
+    n_restricted = sum(n in RESTRICTED for pt, ns, _ in puzzle
+                       if pt['family'] != 'tv' and not _is_heavy_exempt(pt) for n in ns)
+    n_low = sum(n in LOW_OPTION for n in board)
+    heavy = any(_is_heavy_exempt(pt) and sum(n in RESTRICTED for n in ns) >= 2 for pt, ns, _ in puzzle)
+    tv_max_r = 2 if (t['family'] == 'tv' and sum(p not in RESTRICTED for p in picks) >= 2) else 3
+
+    for _ in range(12):
+        if req_leads:
+            lead = random.choice(req_leads)
+            others = [p for p in picks if p != lead]
+            if len(others) < 3:
+                return None
+            names = [lead] + random.sample(others, 3)
+        else:
+            names = random.sample(picks, 4)
+
         r_new = sum(n in RESTRICTED for n in names)
-        # A squad made mostly of squad-only actors gives itself away, so nobody else restricted shares its board
-        heavy = any(pt['family'] == 'squad' and sum(n in RESTRICTED for n in ns) >= 3 for pt, ns, _ in puzzle)
-        if (heavy and r_new) or (t['family'] == 'squad' and r_new >= 3 and any(n in RESTRICTED for n in board)):
+        if (heavy and r_new) or (_is_heavy_exempt(t) and r_new >= 2 and any(n in RESTRICTED for n in board)):
             continue
-        if t['family'] == 'squad':
+        if _is_heavy_exempt(t):
             pass
         elif t['family'] == 'tv':
-            # TV-first actors (one-show sitcom casts) only live in their show's group. Up to 3 per
-            # group, so at least one cast member is somebody who could belong elsewhere.
-            if r_new > 3:
+            if r_new > tv_max_r:
                 continue
         elif n_restricted + r_new > 1:
             continue
@@ -1465,27 +2004,39 @@ def try_group(t, used_tiers, puzzle, idx):
             continue
         if n_low + sum(n in LOW_OPTION for n in names) > 2:
             continue
-        if t['title'] in DISTINCT_ROLES:
+        # Distinct source/property/family/keyword guard (covers siblings, wizards, gods, toys, foods, animals, colors, etc.)
+        if t.get('distinct_keys'):
+            if len({t['distinct_keys'].get(n, n) for n in names}) < 4:
+                continue
+        elif t['title'] in DISTINCT_ROLES:
             films = [f.strip() for n in names for f in t['roles'].get(n, n).split('/')]
             if len(films) != len(set(films)):
-                continue  # e.g. never Emma Stone + Ryan Gosling (both La La Land) in one musical group
+                continue
         if group_kind(t) == 'charname' and t['roles']:
             if len({t['roles'].get(n, n) for n in names}) < 4:
-                continue  # all 4 actors in a "Famously Played a '<Name>'" group must be different characters
-        if t['family'] == 'name' and not t['title'].startswith('Last Name') and len({LAST[n] for n in names}) < 4:
-            continue  # e.g. no Will Smith + Maggie Smith in "Last Name Is a Job"
-        if not tracker.ok(t, names, idx):
+                continue
+        # Fixed bug: 'Last Name:' (with colon) so 'Last Name Is a Job' is NOT exempted! Also enforce on Scandinavian.
+        if ((t['family'] == 'name' and not t['title'].startswith('Last Name:'))
+                or t['title'] in ('Scandinavian', 'Accented Names')):
+            if len({LAST[n] for n in names}) < 4:
+                continue
+        # Reserve trios of any unused shadow squad so iconic squads (e.g. The Plastics, The Wolfpack,
+        # The Roy Siblings) aren't preempted by their parent movie/show/franchise before their day arrives.
+        unused_sq = [sp for sid, sp in SHADOW_SQUADS_MAP.get(t['ident'], ()) if not tracker.uses.get(sid)]
+        if unused_sq and any(len(set(names) & sp) >= 3 for sp in unused_sq):
+            continue
+        if not tracker.ok(t, names, idx, relax):
             continue
         d = difficulty(t, names)
-        ft = fixed_tier(t['title'])
         tier = ft if ft is not None else tier_of(d)
+        if tier in used_tiers:
+            continue
         return names, d, tier
     return None
 
 
 def allowed(t, puzzle, idx, simple_ok, franchise_ok, relax=0):
-    """Per-puzzle variety rules, checked as each group is added. `relax` loosens them only on days
-    the strict rules can't fill: 1 allows a third movie cast; 2 also drops the name quota and TV spacing."""
+    """Per-puzzle variety rules, checked as each group is added."""
     fams = [g['family'] for g, _, _ in puzzle]
     kinds = [group_kind(g) for g, _, _ in puzzle]
     k = group_kind(t)
@@ -1493,26 +2044,29 @@ def allowed(t, puzzle, idx, simple_ok, franchise_ok, relax=0):
         return False
     if t.get('ref') and t['family'] in ('squad', 'movie', 'tv') and any(
             g.get('ref') == t['ref'] for g, _, _ in puzzle):
-        return False                                   # never a squad next to its own movie or show
-    if idx < SINGLE_USE_AFTER.get(t['title'], 0):
-        return False                                   # single-use group: wait for its slot in the year
-    if t['title'] in SEASONAL and not in_holiday_window(idx):
-        return False                                   # holiday groups only around the holidays
+        return False
+    # Never pair the same two categories on two boards within a year (365 days)
+    if any(not tracker.pair_ok(t['ident'], g['ident'], idx, relax) for g, _, _ in puzzle):
+        return False
+    # Never pair a squad with its own movie/franchise or two groups sharing a shadow
+    sh = set(shadows(t))
+    if sh and any(g['ident'] in sh for g, _, _ in puzzle):
+        return False
     if t['family'] == 'movie' and fams.count('movie') >= (3 if relax else 2):
         return False
     if t['family'] == 'tv' and ('tv' in fams or (relax < 2 and tracker.history
                                                  and any(f == 'tv' for _, _, f, _ in tracker.history[-1]))):
-        return False                                   # one TV group, never two days running
+        return False
     if t['family'] == 'franchise' and (not franchise_ok or 'franchise' in fams):
         return False
-    if t['family'] == 'director' and 'director' in fams:
+    if t['family'] in ('director', 'adaptation', 'studio', 'guest') and t['family'] in fams:
         return False
     if k == 'simple_name' and ((not simple_ok and relax < 2) or 'simple_name' in kinds):
         return False
     if k in ('oneoff', 'charname', 'wordplay') and k in kinds:
         return False
-    if len(puzzle) == 3 and len(set(fams + [t['family']])) < 3:
-        return False                                   # at least three kinds of group per puzzle
+    if len(puzzle) == 3 and len(set(fams + [t['family']])) < (2 if relax >= 1 and fams.count('movie') == 2 and t['family'] == 'movie' else 3):
+        return False
     return True
 
 
@@ -1523,67 +2077,67 @@ def interest(final, idx):
     kinds = [group_kind(t) for t, *_ in final]
     h = sum(herrings(t, ns, board) > 0 for t, ns, *_ in final)
     s = {0: 0.0, 1: 2.0, 2: 3.0}.get(h, 2.5)                     # one or two real red herrings is the sweet spot
-    s += 0.6 * (len(set(fams)) - 3)                               # more kinds of group
-    s -= 1.0 if fams.count('movie') == 2 else 0.0                 # prefer a single movie cast
+    s += 0.6 * (len(set(fams)) - 3)                               # gently reward 4 distinct families
+    s -= 0.15 if fams.count('movie') == 2 else 0.0                # 1 or 2 movie casts per puzzle both feel great
     purple = next(group_kind(t) for t, _, _, tier, _ in final if tier == 3)
     if tracker.history:
         prev_purple = next(k for _, k, _, tier in tracker.history[-1] if tier == 3)
-        s -= 1.0 if purple == prev_purple else 0.0                # vary the kind of 'aha' in the hardest slot
+        s -= 1.0 if purple == prev_purple else 0.0
         prev_kinds = {k for _, k, _, _ in tracker.history[-1]}
-        s -= 0.3 * len(set(kinds) & prev_kinds)                   # don't feel like yesterday
+        s -= 0.35 * len(set(kinds) & prev_kinds)
     since = idx - tracker.last_kind.get('oneoff', -100)
     if 'oneoff' in kinds:
-        s += 1.5 if since >= 5 else -1.0                          # a one-off texture group about weekly
+        s += 1.2 if since >= 5 else -0.8
     if any(t['title'] in SEASONAL for t, *_ in final):
-        s += 2.0                                                  # it's the holidays: feature holiday groups
+        s += 2.0
     for t, *_ in final:
         last = tracker.last_used.get(t['ident'])
-        if last is not None and idx - last <= 90:
-            s -= 0.3                                              # seen fairly recently
+        if last is not None and idx - last <= 120:
+            s -= 0.4
     return s + random.random() * 0.2
 
 
-def generate_puzzle(idx, attempts=4000, relax=0):
-    global franchise_count, simple_name_count
-    franchise_ok = franchise_count < FRANCHISE_SHARE * (idx + 1)
-    simple_ok = simple_name_count < SIMPLE_NAME_SHARE * (idx + 1)
+def generate_puzzle(idx, attempts=500, relax=0):
+    global franchise_count, simple_name_count, curated_count, other_non_count
+    # Small +2 cushion prevents single-day boundary deadlocks while keeping long-run shares exact
+    franchise_ok = franchise_count < FRANCHISE_SHARE * (idx + 1) + 2
+    simple_ok = simple_name_count < SIMPLE_NAME_SHARE * (idx + 1) + 2
+    curated_ok = curated_count < CURATED_SHARE * (idx + 1)
+    other_non_ok = other_non_count < OTHER_NON_SHARE * (idx + 1)
+    pools = _build_day_pools(idx, simple_ok, franchise_ok, curated_ok, other_non_ok, relax)
     candidates = []
     for _ in range(attempts):
         puzzle, used_tiers, n_screen = [], set(), 0
-        for slot in ['screen', 'other', 'any', 'any']:
+        # Anchor an 'other' group in slot 2 when 'other' capacity is on pace; otherwise allow 4 screen groups
+        p_other = 0.88 if (other_non_ok or simple_ok) else 0.35
+        slot2 = 'other' if random.random() < p_other else 'screen'
+        for slot in ['screen', slot2, 'screen', 'any']:
             placed = False
+            needed_tiers = {0, 1, 2, 3} - used_tiers
             for _ in range(25):
-                kind = slot if slot != 'any' else random.choice(['screen', 'other'])
+                kind = slot if slot != 'any' else ('screen' if random.random() < 0.90 else 'other')
                 if kind == 'screen' and n_screen >= MAX_SCREEN:
                     kind = 'other'
-                t = pick_template(SCREEN_W if kind == 'screen' else OTHER_W)
-                if kind == 'screen' and in_holiday_window(idx) and random.random() < 0.2:
-                    t = random.choice(SEASONAL_T)          # holiday groups get a real shot in their window
-                elif kind == 'screen' and random.random() < 0.15:
-                    # squads whose slot in the batch has arrived get a real shot, so they don't bunch up late
-                    due = [s for s in SQUAD_T if idx >= SINGLE_USE_AFTER.get(s['title'], 0)
-                           and s['ident'] not in tracker.uses]
-                    if due:
-                        t = random.choice(due)
+                t = pick_template(pools, kind, needed_tiers)
+                if t is None and kind == 'other':
+                    t = pick_template(pools, 'screen', needed_tiers)
                 if t is None or not allowed(t, puzzle, idx, simple_ok, franchise_ok, relax):
                     continue
-                res = try_group(t, used_tiers, puzzle, idx)
+                res = try_group(t, used_tiers, puzzle, idx, relax)
                 if res:
                     names, d, tier = res
                     puzzle.append((t, names, (d, tier)))
+                    used_tiers.add(tier)
                     n_screen += t['slot'] == 'screen'
                     placed = True
                     break
             if not placed:
                 break
-        if len(puzzle) != 4:
+        if len(puzzle) != 4 or used_tiers != {0, 1, 2, 3}:
             continue
         board = [n for _, ns, _ in puzzle for n in ns]
-        # Red herrings add spice, but the tier reflects the group itself
         final = [(t, names, d, base, decoys(t, names, board)) for t, names, (d, base) in puzzle]
         if any(f[4] > 2 for f in final):
-            continue
-        if sorted(f[3] for f in final) != [0, 1, 2, 3]:
             continue
         if count_solutions(board) != 1:
             continue
@@ -1595,15 +2149,18 @@ def generate_puzzle(idx, attempts=4000, relax=0):
     _, final = max(candidates, key=lambda c: c[0])
     franchise_count += any(t['family'] == 'franchise' for t, *_ in final)
     simple_name_count += any(group_kind(t) == 'simple_name' for t, *_ in final)
+    curated_count += sum(_is_curated(t) for t, *_ in final)
+    other_non_count += sum(_is_other_non(t) for t, *_ in final)
     for t, names, *_ in final:
         tracker.add(t, names, idx)
+    tracker.record_pairs([t['ident'] for t, *_ in final], idx)
     tracker.history.append([(t['ident'], group_kind(t), t['family'], tier) for t, _, _, tier, _ in final])
     board = [n for _, ns, *_ in final for n in ns]
 
     def actor(t, n):
         a = dict(name=n, profile_path=PROFILE[n] or None)
         if t['roles'].get(n):
-            a['role'] = t['roles'][n]      # shown on reveal, e.g. "Michael J. Fox (McFly)"
+            a['role'] = t['roles'][n]
         return a
     return [dict(title=t['title'], type=t['family'], tier=tier, decoys=dc, herrings=herrings(t, names, board),
                  difficulty=round(d, 3), actors=[actor(t, n) for n in names])
@@ -1611,10 +2168,10 @@ def generate_puzzle(idx, attempts=4000, relax=0):
 
 
 def calibrate(samples=8000):
-    """Put the movie/TV tier cut points at the quartiles of movie/TV group difficulty."""
+    """Put the movie/TV tier cut points at the quartiles of movie group difficulty."""
     ds = []
     for _ in range(samples):
-        t = random.choice(BY_FAMILY['movie'] + BY_FAMILY['tv'])
+        t = random.choice(BY_FAMILY['movie'])
         ds.append(difficulty(t, random.sample(t['picks'], 4)))
     ds.sort()
     return [ds[int(len(ds) * q)] for q in (0.25, 0.5, 0.75)]
@@ -1622,19 +2179,22 @@ def calibrate(samples=8000):
 
 def replay_frozen(puzzles):
     """Replay already-published puzzles into tracker and quota counters so regenerated days respect cooldowns."""
-    global franchise_count, simple_name_count
+    global franchise_count, simple_name_count, curated_count, other_non_count
     by_ident = {t['ident']: t for t in TEMPLATES}
     for idx, puzzle in enumerate(puzzles):
         entries = []
         for g in puzzle:
             t = by_ident.get(g['title']) or dict(
-                title=g['title'], ident=g['title'], family=g['type'], ref=None, roles={})
+                title=g['title'], ident=g['title'], family=g['type'], slot='screen', ref=None, roles={})
             names = [a['name'] for a in g['actors']]
             entries.append((t, names, g['tier']))
         franchise_count += any(t['family'] == 'franchise' for t, _, _ in entries)
         simple_name_count += any(group_kind(t) == 'simple_name' for t, _, _ in entries)
+        curated_count += sum(_is_curated(t) for t, _, _ in entries)
+        other_non_count += sum(_is_other_non(t) for t, _, _ in entries)
         for t, names, _ in entries:
             tracker.add(t, names, idx)
+        tracker.record_pairs([t['ident'] for t, _, _ in entries], idx)
         tracker.history.append([(t['ident'], group_kind(t), t['family'], tier) for t, _, tier in entries])
 
 
@@ -1646,14 +2206,16 @@ def main():
     args = parser.parse_args()
 
     random.seed(2026)
-    print('Movie/TV tier cut points:', TIER_CUTS)
+    print('Movie/franchise tier cut points:', TIER_CUTS)
     fam = Counter(t['family'] for t in TEMPLATES)
     print(f'{len(TEMPLATES)} group templates {dict(fam)}, {len(POOL)} actors')
     for title, g in NAME_LISTS.items():
         kws = [k.lower() for k in g['keywords']]
-        picks = [p for p in g['picks'] if p in POOL and p not in RESTRICTED and _name_matches_keywords(p, kws)]
-        if len(picks) < 6:
-            print(f'  Shrunken NAME_LISTS "{title}": {len(picks)} picks (<6): {picks}')
+        picks = [p for p in g['picks'] if p in POOL
+                 and (title in ext.SPECIALTY_GROUPS or title == "Car Brand in the Name" or p not in RESTRICTED)
+                 and _name_matches_keywords(p, kws)]
+        if len(picks) < 5:
+            print(f'  Compact NAME_LISTS "{title}": {len(picks)} picks: {picks}')
 
     new = []
     if args.keep_through:
@@ -1671,9 +2233,9 @@ def main():
     relaxed = Counter()
     while len(new) < TARGET:
         p = None
-        for relax in (0, 1, 2, 3):  # strict rules first; loosen only if the day can't be filled
-            tracker.cd_scale = 0.5 if relax == 3 else 1.0
-            p = generate_puzzle(len(new), attempts=1500 if relax < 2 else 4000, relax=min(relax, 2))
+        for relax in (0, 1, 2, 3):  # strict 90d/8x first; loosen to 60d/12x only if a day can't fill
+            tracker.cd_scale = 0.75 if relax == 3 else 1.0
+            p = generate_puzzle(len(new), attempts=450 if relax < 2 else 1200, relax=relax)
             if p is not None:
                 relaxed[relax] += 1
                 break
@@ -1683,7 +2245,7 @@ def main():
         new.append(p)
         if len(new) % 50 == 0:
             print(f'  [{len(new)}/{TARGET}]', flush=True)
-    print(f'Rule loosening: {relaxed[0]} strict, {relaxed[1]} allowed a 3rd movie, {relaxed[2]} fully relaxed, {relaxed[3]} with half cooldowns')
+    print(f'Rule loosening: {relaxed[0]} strict (90d/8x), {relaxed[1]} allowed 3rd movie, {relaxed[2]} 60d/12x fallback, {relaxed[3]} further relaxed')
 
     with open(OUTPUT, 'w') as f:
         json.dump(new, f, indent=1)

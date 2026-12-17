@@ -205,6 +205,9 @@ EXCLUDE = [
 # (actor name, movie title as TMDB spells it)
 BILLING_OVERRIDES = {
     ("Jennifer Lawrence", "The Hunger Games: Mockingjay - Part 2"),
+    ("James Earl Jones", "Star Wars"),
+    ("Alan Tudyk", "Moana"),
+    ("Djimon Hounsou", "A Quiet Place Part II"),
 }
 
 # The reverse: brief cameos TMDB bills high enough to count. These roles never count.
@@ -557,7 +560,7 @@ def main():
         p = people[pid]
         name = p["name"]
         parts = name.split()
-        mine = puzzle_roles[puzzle_roles["person_id"] == pid].sort_values("votes", ascending=False)
+        mine = puzzle_roles[puzzle_roles["person_id"] == pid].sort_values("score", ascending=False)
         rows.append({
             "rank": rank, "name": name, "profile_path": p["profile_path"],
             "first_name": parts[0], "last_name": parts[-1] if len(parts) > 1 else "",

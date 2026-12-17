@@ -304,6 +304,7 @@
     }
     .btn:hover { background: var(--bg-hover); }
     .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
     .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-giveup { background: var(--giveup-bg); color: var(--giveup-fg); border-color: var(--giveup-bg); }
@@ -377,7 +378,11 @@
         transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .archive-day:hover { background: var(--bg-hover); border-color: var(--border-default); }
+    .archive-day.won { background: var(--tier-1-bg); color: var(--tier-1-fg); border-color: transparent; }
+    .archive-day.lost { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-border); }
     .archive-day.current { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .archive-day.current.won { background: var(--tier-1-bg); color: var(--tier-1-fg); border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+    .archive-day.current.lost { background: var(--err-bg); color: var(--err-fg); border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
 
     /* Give-up confirmation */
     #giveup-modal {
@@ -516,15 +521,51 @@
     // Puzzle #1 is Dec 1, 2026; days roll over at midnight Pacific (matches Troped)
     const START_DATE_PT = { y: 2026, m: 12, d: 1 };
     const TMDB_BASE = "https://image.tmdb.org/t/p/w500";
-    
+    const STORAGE_KEY = 'hc-progress-v1';
+
     let allPuzzles = [];
     let currentPuzzle = [];
     let solvedCategories = [];
     let activeActors = [];
     let selection = [];
+    let guessedKeys = new Set();
     let lives = 4;
     let isGameOver = false;
+    let gaveUp = false;
     let currentDayIdx = 0;
+    let loadSeq = 0;
+
+    function puzzleSignature(puzzle) {
+        return puzzle
+            .map(c => c.title + ':' + c.actors.map(a => a.name).sort().join(','))
+            .sort()
+            .join('|');
+    }
+
+    function readProgress() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveProgress(dayIdx, puzzle) {
+        try {
+            const all = readProgress();
+            const status = (isGameOver && !gaveUp && lives > 0 && solvedCategories.length === 4)
+                ? 'won'
+                : (isGameOver ? 'lost' : 'playing');
+            all[dayIdx] = {
+                sig: puzzleSignature(puzzle),
+                solved: solvedCategories.map(c => c.title),
+                lives,
+                guesses: [...guessedKeys],
+                status,
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        } catch (e) {}
+    }
 
     function todayIdx() {
         const parts = new Intl.DateTimeFormat('en-US', {
@@ -543,31 +584,51 @@
             if (!res.ok) throw new Error("HTTP error " + res.status);
             allPuzzles = await res.json();
             loadByDay(todayIdx());
-        } catch (e) { 
+        } catch (e) {
             console.error("Critical Failure:", e);
             document.getElementById('game-container').innerHTML = `<div class="load-error">Couldn't load today's puzzle. Check the console for details.</div>`;
         }
     }
 
     function loadByDay(diff) {
+        loadSeq++;
         const idx = diff % allPuzzles.length;
         currentPuzzle = allPuzzles[idx];
-        
+
         currentDayIdx = diff;
         document.getElementById('puzzle-title').innerHTML = `Hollywood Connections <span class="puzzle-number">#${diff + 1}</span>`;
         document.getElementById('archive-overlay').style.display = 'none';
-        document.getElementById('game-controls').style.display = 'flex';
-        document.getElementById('lives-display').style.visibility = 'visible';
-        
+
         lives = 4;
         isGameOver = false;
+        gaveUp = false;
         solvedCategories = [];
+        guessedKeys = new Set();
+
+        const saved = readProgress()[diff];
+        if (saved && saved.sig === puzzleSignature(currentPuzzle)) {
+            const byTitle = new Map(currentPuzzle.map(c => [c.title, c]));
+            solvedCategories = (saved.solved || []).map(t => byTitle.get(t)).filter(Boolean);
+            lives = typeof saved.lives === 'number' ? saved.lives : 4;
+            guessedKeys = new Set(saved.guesses || []);
+            if (saved.status === 'won' || saved.status === 'lost') {
+                isGameOver = true;
+                gaveUp = saved.status === 'lost' && lives > 0;
+                const seen = new Set(solvedCategories.map(c => c.title));
+                for (const cat of currentPuzzle) {
+                    if (!seen.has(cat.title)) solvedCategories.push(cat);
+                }
+            }
+        }
+
+        document.getElementById('game-controls').style.display = isGameOver ? 'none' : 'flex';
+        document.getElementById('lives-display').style.visibility = isGameOver ? 'hidden' : 'visible';
+
         activeActors = currentPuzzle.flatMap(cat => cat.actors);
         shuffleArray(activeActors);
-        
+
         updateLives();
         renderGame();
-
         renderArchiveList(todayIdx());
     }
 
@@ -589,7 +650,12 @@
         if ((m = t.match(/^Names containing '(.+)'$/))) return `${m[1]} in the Name`;
         if ((m = t.match(/^In an? (.+) Movie$/))) return `${m[1]} Movies`;
         if ((m = t.match(/^Voiced an? (.+) Character$/))) return `${m[1]} Voice Cast`;
-        return t.replace(/: /g, ' ');
+        return t;
+    }
+
+    function updateSubmitState() {
+        const btn = document.getElementById('submit-btn');
+        if (btn) btn.disabled = isGameOver || selection.length !== 4;
     }
 
     function renderGame() {
@@ -599,7 +665,7 @@
         solvedSection.innerHTML = '';
         selection = [];
 
-        solvedCategories.forEach((cat, index) => { 
+        solvedCategories.forEach((cat, index) => {
             const row = document.createElement('div');
             // Color by difficulty tier (0 yellow ... 3 purple); older puzzles without a tier fall back to solve order
             row.className = `solved-row cat-${cat.tier ?? index}`;
@@ -609,14 +675,30 @@
 
         const solvedNames = solvedCategories.flatMap(c => c.actors.map(a => a.name));
         const remaining = activeActors.filter(a => !solvedNames.includes(a.name));
-        
+
         remaining.forEach(a => {
             const card = document.createElement('div');
             card.className = 'card';
             const imgPath = a.profile_path ? TMDB_BASE + a.profile_path : '';
-            const imgHTML = imgPath ? `<img src="${imgPath}" alt="">` : `<div class="img-placeholder"></div>`;
-            
-            card.innerHTML = `${imgHTML}<p>${a.name}</p>`;
+            if (imgPath) {
+                const img = document.createElement('img');
+                img.src = imgPath;
+                img.alt = '';
+                img.onerror = () => {
+                    const ph = document.createElement('div');
+                    ph.className = 'img-placeholder';
+                    img.replaceWith(ph);
+                };
+                card.appendChild(img);
+            } else {
+                const ph = document.createElement('div');
+                ph.className = 'img-placeholder';
+                card.appendChild(ph);
+            }
+            const label = document.createElement('p');
+            label.textContent = a.name;
+            card.appendChild(label);
+
             card.onclick = () => {
                 if (isGameOver) return;
                 if (card.classList.contains('selected')) {
@@ -626,9 +708,11 @@
                     card.classList.add('selected');
                     selection.push(a.name);
                 }
+                updateSubmitState();
             };
             board.appendChild(card);
         });
+        updateSubmitState();
         fitNames();
     }
 
@@ -649,36 +733,57 @@
     function checkGuess() {
         if (selection.length !== 4 || isGameOver) return;
 
-        const found = currentPuzzle.find(cat => 
+        const key = [...selection].sort().join('|');
+        if (guessedKeys.has(key)) {
+            showToast("Already guessed");
+            return;
+        }
+        guessedKeys.add(key);
+
+        const found = currentPuzzle.find(cat =>
             cat.actors.every(actorObj => selection.includes(actorObj.name))
         );
 
         if (found) {
             solvedCategories.push(found);
+            if (solvedCategories.length === 4) {
+                isGameOver = true;
+                document.getElementById('game-controls').style.display = 'none';
+                document.getElementById('lives-display').style.visibility = 'hidden';
+                showToast("Puzzle Complete!");
+            }
+            saveProgress(currentDayIdx, currentPuzzle);
             renderGame();
-            if (solvedCategories.length === 4) showToast("Puzzle Complete!");
+            renderArchiveList(todayIdx());
         } else {
-            currentPuzzle.forEach(cat => {
-                const matchCount = cat.actors.filter(a => selection.includes(a.name)).length;
-                if (matchCount === 3) showToast("One away...");
-            });
+            const oneAway = currentPuzzle.some(cat =>
+                cat.actors.filter(a => selection.includes(a.name)).length === 3
+            );
 
             lives--;
             updateLives();
             const board = document.getElementById('board');
             board.classList.add('shake');
             setTimeout(() => board.classList.remove('shake'), 400);
-            
-            if (lives <= 0) endGame();
+
+            if (lives <= 0) {
+                endGame(oneAway ? "One away. Game Over." : "Game Over");
+            } else {
+                if (oneAway) showToast("One away...");
+                saveProgress(currentDayIdx, currentPuzzle);
+            }
         }
     }
 
-    async function endGame() {
+    async function endGame(toastMsg = "Game Over") {
+        const seq = loadSeq;
         isGameOver = true;
-        showToast("Game Over");
+        showToast(toastMsg);
         document.getElementById('game-controls').style.display = 'none';
         document.getElementById('lives-display').style.visibility = 'hidden';
-        
+        saveProgress(currentDayIdx, currentPuzzle);
+        renderArchiveList(todayIdx());
+
         // Find categories not yet solved
         const solvedTitles = solvedCategories.map(c => c.title);
         const remainingCats = currentPuzzle.filter(cat => !solvedTitles.includes(cat.title));
@@ -686,6 +791,7 @@
         // Reveal remaining categories with a delay
         for (const cat of remainingCats) {
             await new Promise(resolve => setTimeout(resolve, 1000));
+            if (seq !== loadSeq) return;
             solvedCategories.push(cat);
             renderGame();
         }
@@ -700,10 +806,16 @@
         document.getElementById('giveup-modal').classList.remove('open');
     }
     function confirmGiveUp() {
+        gaveUp = true;
         closeGiveUp();
-        endGame();
+        endGame("Game Over");
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGiveUp(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            closeGiveUp();
+            document.getElementById('archive-overlay').style.display = 'none';
+        }
+    });
 
     function showToast(msg) {
         const t = document.getElementById('toast');
@@ -743,6 +855,7 @@
     function deselect() {
         document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
         selection = [];
+        updateSubmitState();
     }
 
     function toggleArchive() {
@@ -752,10 +865,18 @@
 
     function renderArchiveList(max) {
         const list = document.getElementById('archive-list');
+        const progress = readProgress();
         list.innerHTML = '';
         for (let i = 0; i <= max; i++) {
             const d = document.createElement('button');
-            d.className = 'archive-day' + (i === currentDayIdx ? ' current' : '');
+            const p = allPuzzles[i % allPuzzles.length];
+            const saved = progress[i];
+            let statusCls = '';
+            if (saved && p && saved.sig === puzzleSignature(p)) {
+                if (saved.status === 'won') statusCls = ' won';
+                else if (saved.status === 'lost') statusCls = ' lost';
+            }
+            d.className = 'archive-day' + statusCls + (i === currentDayIdx ? ' current' : '');
             d.innerText = i + 1;
             d.onclick = () => loadByDay(i);
             list.appendChild(d);
