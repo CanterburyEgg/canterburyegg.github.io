@@ -17,12 +17,9 @@
  },
  {
   "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.q444d.cadenza.json",
-  "label": "3. Upper Winds 4:42-4:47: your parse -- before: J JKJ F F FJF D; run: LKJFJFDSDFJKSDFJK; after: SDFJKDFJKh",
-  "start": 281.9,
-  "end": 287.6,
-  "issue": "left: now \u00b7 right: your layout"
+  "label": "3. Main chart 4:43-4:46: the same run layout, from the new rule",
+  "start": 282.9,
+  "end": 286.1,
+  "issue": "left: before \u00b7 right: now"
  }
 ]

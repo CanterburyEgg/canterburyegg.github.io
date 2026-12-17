@@ -201,56 +201,6 @@
    "time": 43.86,
    "key": "F",
    "why": "0:43.9 (m.10): the grace note before the first hold sits on F, the key above the held G on D (user, Dec 16: 'the first grace note should be a F')."
-  },
-  {
-   "time": 285.06,
-   "key": "D",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.13,
-   "key": "F",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.2,
-   "key": "D",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.27,
-   "key": "F",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.34,
-   "key": "J",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.4,
-   "key": "K",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.47,
-   "key": "D",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.54,
-   "key": "F",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.61,
-   "key": "J",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
-  },
-  {
-   "time": 285.71,
-   "key": "K",
-   "why": "4:45 (m.107): the climb from the D up to the F ends on K, stepping back once at the start like F D F J K (user, Dec 16: 'It's weird that this rip ends on F')."
   }
  ]
 }

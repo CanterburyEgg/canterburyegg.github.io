@@ -1519,6 +1519,7 @@ const LAYOUT_RULES = [
   // (after the ghost landings: a dip's S is the bottom of a turn, not a rip's landing -- Arabesque Upper Brass 1:33.7)
   ['dipsBelowD', (n, l) => applyDipsBelowD(n, l), 'ghosts'],
   ['ghostTapsStepBack', (n, l) => applyGhostTapsStepBack(n, l), 'ghosts'],
+  ['valleyRuns', (n, l) => applyValleyRuns(n, l), 'ghosts'],
   ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
@@ -5375,6 +5376,50 @@ function applyFigureNotesKeepKey(notes, lanes) {
         if (okPrev && okNext) y.lane = x.lane;
       }
     }
+  }
+}
+
+/**
+ * Valley runs: a long quick run (10+ notes, each within ~0.17s) that falls to a low point and climbs to its end uses the
+ * whole board, ghost keys included (Arabesque 4:44, C B-flat A G A G-flat E-flat D, then up to F; user, Dec 16, laid out
+ * by hand: "LKJFJFDSDFJKSDFJK"):
+ *   - the climb is planned back from its top note on K in groups of five, K J F D S, so it restarts at S and ends on K;
+ *   - the fall ends on the climb's bottom key and is planned back up from it one key per step: a step down is a key down,
+ *     a turn back up inside the fall a key up (so A G A G-flat rocks J F J F);
+ *   - only where the fall's top lands on a key that exists (L at most) and every step reads its way.
+ */
+function applyValleyRuns(notes, lanes) {
+  if (lanes !== 4) return;
+  const S = lanes;
+  const L = lanes + 1;
+  const toLane = (p) => (p === -1 ? S : p === lanes ? L : p);
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && !x.isPercussionSolo);
+  let a = 0;
+  while (a < prim.length) {
+    let b = a;
+    while (b + 1 < prim.length && prim[b + 1].time - prim[b].time <= 0.17) b++;
+    const run = prim.slice(a, b + 1);
+    a = b + 1;
+    if (run.length < 10 || run.some((x) => x.fixedLane || x.localPin || x.type === 'hold' && x !== run[run.length - 1])) continue;
+    // the low point, and a clean climb from it to the end (5+ notes, every step up)
+    let lo = 0;
+    run.forEach((x, k) => { if (x.midi < run[lo].midi) lo = k; });
+    const climb = run.slice(lo);
+    if (climb.length < 6 || lo < 4 || climb.some((x, k) => k && x.midi <= climb[k - 1].midi)) continue;
+    // the fall: mostly down, at most one turn back up between steps down
+    const fall = run.slice(0, lo + 1);
+    const ups = fall.filter((x, k) => k && x.midi > fall[k - 1].midi).length;
+    if (ups > Math.max(1, Math.floor(fall.length / 4)) || fall[0].midi <= fall[fall.length - 1].midi) continue;
+    // climb keys back from K (position 3), five to a cycle: K J F D S
+    const pos = new Array(run.length);
+    for (let k = climb.length - 1, q = 0; k >= 0; k--, q++) pos[lo + k] = 3 - (q % 5);
+    // fall keys back up from the bottom
+    for (let k = lo - 1; k >= 0; k--) pos[k] = pos[k + 1] + Math.sign(run[k].midi - run[k + 1].midi);
+    if (pos.some((p) => p < -1 || p > lanes)) continue;
+    run.forEach((x, k) => {
+      x.lane = toLane(pos[k]);
+      x.ghost = pos[k] === -1 ? 'S' : pos[k] === lanes ? 'L' : null;
+    });
   }
 }
 
