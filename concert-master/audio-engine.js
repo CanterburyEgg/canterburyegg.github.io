@@ -7054,20 +7054,48 @@ export class ConcertAudioController {
     this.isPlaying = true;
   }
 
+  // (sync log: what the clock and the recording were doing around a pause, resume or seek, and for a few seconds after
+  // -- user, Dec 16: "Is there any helpful debug logging we can dump to the console ... on pause and resume?". In the
+  // console: copy(window.__cmSync))
+  _syncLog(event, extra = {}) {
+    const m = this.mediaEl;
+    const info = {
+      event,
+      ctx: this.ctx ? +this.ctx.currentTime.toFixed(3) : null,
+      songTime: +(this.isPlaying ? this.songOffsetAtStart + (this.ctx.currentTime - this.ctxTimeAtStart) : this.pausedSongTime || 0).toFixed(3),
+      media: m && this.usingMediaElement ? +(m.currentTime || 0).toFixed(3) : null,
+      offset: +((this._mediaInitialOffset || 0) * 1000).toFixed(0),
+      locked: !!this._mediaOffsetLocked,
+      hold: !!this._mediaSeekHold,
+      mediaPaused: m ? m.paused : null,
+      seeking: m ? m.seeking : null,
+      readyState: m ? m.readyState : null,
+      ...extra,
+    };
+    (window.__cmSync = window.__cmSync || []).push(info);
+    if (window.__cmSync.length > 400) window.__cmSync.splice(0, 100);
+    console.info('[concert-master] sync', info);
+  }
+
   pause() {
     if (!this.isPlaying) return;
     this.pausedSongTime = this.getSongTime();
+    this._syncLog('pause', { at: +this.pausedSongTime.toFixed(3) });
     this.stopSource();
     this.isPlaying = false;
   }
 
   resume() {
     if (this.isPlaying) return;
+    this._syncLog('resume', { at: +(this.pausedSongTime || 0).toFixed(3) });
     this.play(this.pausedSongTime);
+    this._syncWatchUntil = this.ctx ? this.ctx.currentTime + 4 : 0;
   }
 
   seek(targetTime) {
     const wasPlaying = this.isPlaying;
+    this._syncLog('seek', { to: +targetTime.toFixed(3), wasPlaying });
+    this._syncWatchUntil = this.ctx ? this.ctx.currentTime + 4 : 0;
     this.pausedSongTime = targetTime;
     if (wasPlaying) {
       this.play(targetTime);
@@ -7141,6 +7169,7 @@ export class ConcertAudioController {
           // A stream can land a little past the asked-for spot, and baking that into the offset put the keys behind the
           // music until the next pause; user, Dec 16: "when I pause and unpause the chart seems to desync again")
           this._mediaInitialOffset = this._mediaSeekHold ? 0 : raw - est;
+          this._syncLog('lock', { raw: +raw.toFixed(3), est: +est.toFixed(3), target: +this._mediaStartTarget.toFixed(3) });
           if (this._mediaSeekHold) {
             this.songOffsetAtStart = raw;
             this.ctxTimeAtStart = now;
@@ -7189,6 +7218,10 @@ export class ConcertAudioController {
       this.diag.ctxVsMediaMs = Math.round((alignedRaw - pureCtxTime) * 1000);
       this.diag.paused = Boolean(this.mediaEl.paused);
       this.diag.seeking = Boolean(this.mediaEl.seeking);
+      if (this._syncWatchUntil && now < this._syncWatchUntil && (!this._syncLastSample || now - this._syncLastSample >= 0.25)) {
+        this._syncLastSample = now;
+        this._syncLog('sample', { est: +est.toFixed(3), alignedRaw: +alignedRaw.toFixed(3), driftMs: Math.round((alignedRaw - est) * 1000), snaps: this.diag.snapCount });
+      }
       return est;
     }
 
