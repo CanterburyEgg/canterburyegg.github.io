@@ -7172,17 +7172,29 @@ export class ConcertAudioController {
           // clock knows is playing -- belongs to the playback chain, not the spot: a seek or a resume keeps it. Starting
           // a seek at offset 0 put the clock that much behind the music for the rest of the song; user, Dec 16: "the
           // track seems to rubber band back just a touch and then the key presses are late compared to the track")
-          // (every lock -- the song's start, a seek, a resume -- puts the clock on the recording's own position. The
-          // start used to keep its pre-roll clock and bake the recording's spin-up into an offset, so the clock ran that
-          // far ahead of the music from the start; a calibrated audio offset then cancelled it, until a seek or a pause
-          // (which can't measure a spin-up) put the clock back on the music and the presses came out that much late.
-          // User, Dec 16: "the key presses are late compared to the track for the rest of the song")
-          const spinup = raw - est;
-          this._mediaInitialOffset = 0;
-          est = raw;
-          this.songOffsetAtStart = est;
-          this.ctxTimeAtStart = now;
-          this._syncLog('lock', { raw: +raw.toFixed(3), est: +(raw - spinup).toFixed(3), target: +this._mediaStartTarget.toFixed(3), spinupMs: Math.round(-spinup * 1000), start: !this._mediaSeekHold });
+          // (the gap a song's start measures between the clock and the recording's reported position -- about 0.2s here,
+          // the same as the output's latency -- belongs to the playback chain, not the spot, so a seek or a resume keeps
+          // it; one that comes before any start has measured it uses the last measured gap, else the output latency.
+          // Putting seeks on the bare reported position made every press after a click ~0.2s late; putting the start
+          // there too made the whole song late. User, Dec 16: "the key presses are late compared to the track for the
+          // rest of the song"; "the whole start is off-sync now")
+          const gap = raw - est;
+          if (this._mediaSeekHold) {
+            let base = this._baseMediaOffset;
+            if (base == null) {
+              const saved = Number(globalThis.localStorage?.getItem('cm.mediaGap'));
+              base = Number.isFinite(saved) && saved !== 0 ? saved : -((this.ctx && (this.ctx.outputLatency || this.ctx.baseLatency)) || 0);
+            }
+            this._mediaInitialOffset = base;
+            est = raw - base;
+            this.songOffsetAtStart = est;
+            this.ctxTimeAtStart = now;
+          } else {
+            this._mediaInitialOffset = gap;
+            this._baseMediaOffset = gap;
+            try { globalThis.localStorage?.setItem('cm.mediaGap', String(gap)); } catch (_) { /* (private mode) */ }
+          }
+          this._syncLog('lock', { raw: +raw.toFixed(3), est: +est.toFixed(3), target: +this._mediaStartTarget.toFixed(3), gapMs: Math.round(gap * 1000), offsetMs: Math.round(this._mediaInitialOffset * 1000), start: !this._mediaSeekHold });
           this._spinupRecorded = true;
           this.diag.spinupMs = Math.round(-this._mediaInitialOffset * 1000);
         } else {
