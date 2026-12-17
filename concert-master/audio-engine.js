@@ -7168,13 +7168,20 @@ export class ConcertAudioController {
           // (after a seek or a resume there's no pre-roll clock to keep: the recording's own position is the song time.
           // A stream can land a little past the asked-for spot, and baking that into the offset put the keys behind the
           // music until the next pause; user, Dec 16: "when I pause and unpause the chart seems to desync again")
-          this._mediaInitialOffset = this._mediaSeekHold ? 0 : raw - est;
-          this._syncLog('lock', { raw: +raw.toFixed(3), est: +est.toFixed(3), target: +this._mediaStartTarget.toFixed(3) });
+          // (the offset a song's start measures -- how far the recording's reported position runs behind what the
+          // clock knows is playing -- belongs to the playback chain, not the spot: a seek or a resume keeps it. Starting
+          // a seek at offset 0 put the clock that much behind the music for the rest of the song; user, Dec 16: "the
+          // track seems to rubber band back just a touch and then the key presses are late compared to the track")
           if (this._mediaSeekHold) {
-            this.songOffsetAtStart = raw;
+            this._mediaInitialOffset = this._baseMediaOffset ?? 0;
+            est = raw - this._mediaInitialOffset;
+            this.songOffsetAtStart = est;
             this.ctxTimeAtStart = now;
-            est = raw;
+          } else {
+            this._mediaInitialOffset = raw - est;
+            this._baseMediaOffset = this._mediaInitialOffset;
           }
+          this._syncLog('lock', { raw: +raw.toFixed(3), est: +est.toFixed(3), target: +this._mediaStartTarget.toFixed(3) });
           this._spinupRecorded = true;
           this.diag.spinupMs = Math.round(-this._mediaInitialOffset * 1000);
         } else {
