@@ -5451,14 +5451,42 @@ function applySequenceSteps(notes, lanes) {
       if (ia.some((x, j) => x > 0.6 || ib[j] > 0.6 || Math.abs(ib[j] - x) > 0.5 * Math.max(x, ib[j]) + 0.03)) continue;
       if (Math.abs(spanA - spanB) > 0.3 * Math.max(spanA, spanB)) continue;
       if (B[0].time - A[k - 1].time > 1.0) continue;
-      // (the first statement reads cleanly: a repeated pitch keeps its key)
-      if (A.some((x, j) => A.some((y, m) => m < j && y.midi === x.midi && y.lane !== x.lane))) continue;
+      // (the first statement reads cleanly: a repeated pitch keeps its key, and different pitches never share one)
+      if (A.some((x, j) => A.some((y, m) => m < j && (y.midi === x.midi) !== (y.lane === x.lane)))) continue;
       const sh = Math.sign(d);
       if (A.some((x) => x.lane + sh < 0 || x.lane + sh >= lanes)) continue;
       // (a one-off key a section copied from the full chart gives way; a key planned by the score doesn't)
       if (B.some((x) => (x.fixedLane && !x.localHint) || x.localPin)) continue;
       if (B.every((x, j) => x.lane === A[j].lane + sh)) { i += k - 1; break; }
+      // (never two different notes back to back on one key where the statements meet -- user, Dec 16, Mercury 3:15:
+      // "this puts two notes on the same key back-to-back, twice")
+      const last = A[k - 1];
+      if (B[0].midi !== last.midi && A[0].lane + sh === last.lane && B[0].time - last.time < 0.6) continue;
+      // (and the step into the shifted statement still reads its way)
+      if (B[0].midi !== last.midi && B[0].time - last.time < 0.6 && Math.sign(A[0].lane + sh - last.lane) !== Math.sign(B[0].midi - last.midi)) continue;
+      const saved = B.map((x) => x.lane);
       B.forEach((x, j) => { x.lane = A[j].lane + sh; });
+      // (and the step out of it still reads, unless the next note is the one the follow-on below moves)
+      {
+        const nx = prim[i + 2 * k];
+        const e = B[k - 1];
+        if (nx && nx.midi !== e.midi && nx.time - e.time < 0.6 && nx.lane !== e.lane && Math.sign(nx.lane - e.lane) !== Math.sign(nx.midi - e.midi)) {
+          B.forEach((x, j) => { x.lane = saved[j]; });
+          continue;
+        }
+      }
+      // (the note after the shifted statement, if it now lands on the statement's last key at another pitch, takes the
+      // first statement's last key instead, with its repeats -- Arabesque 2:20.8, the G's after A-flat on D go to F)
+      let q = i + 2 * k;
+      const endK = B[k - 1];
+      if (q < prim.length && prim[q].midi !== endK.midi && prim[q].lane === endK.lane && prim[q].time - endK.time < 0.6 &&
+          !(prim[q].fixedLane && !prim[q].localHint) && !prim[q].localPin) {
+        const m0 = prim[q].midi;
+        // (one key on, the way it moves; off the board, back to where the first statement ended)
+        const on = endK.lane + Math.sign(m0 - endK.midi);
+        const to = on >= 0 && on < lanes ? on : last.lane;
+        while (q < prim.length && prim[q].midi === m0 && !(prim[q].fixedLane && !prim[q].localHint)) { prim[q].lane = to; q++; }
+      }
       i += k - 1;
       break;
     }

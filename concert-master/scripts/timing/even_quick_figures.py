@@ -12,7 +12,8 @@ import os
 
 
 def run(ns):
-    if not os.environ.get("CM_SECTION") or os.environ.get("CM_SECTION") == "percussion":
+    # (full charts too when asked -- CM_EVEN_FIGURES=1 -- so a stored, approved full chart only changes on purpose)
+    if os.environ.get("CM_SECTION") == "percussion" or (not os.environ.get("CM_SECTION") and not os.environ.get("CM_EVEN_FIGURES")):
         return
     mo, warped = ns.get("melody_out"), ns.get("warped")
     if not isinstance(mo, list) or not isinstance(warped, list) or len(mo) != len(warped) or len(mo) < 4:
