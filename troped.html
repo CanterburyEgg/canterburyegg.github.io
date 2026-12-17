@@ -1301,6 +1301,29 @@
         return scored.slice(0, maxCount).map(x => x.name).sort((a, b) => a.localeCompare(b));
     }
 
+    // Hints: the show's major tropes, and its 3 most distinctive minor tropes (format tags left out)
+    function getLevelTropes(idx) {
+        const s = D.shows[idx];
+        const mj = new Set(s.mj || []);
+        if (!mj.size) {
+            const sig = getSignatureTropes(idx, 6, true);
+            return { major: sig.slice(0, 3), minor: sig.slice(3) };
+        }
+        const tIdf = D.tropeIdf;
+        const major = [], minor = [];
+        for (let k = 0; k < s.tp.length; k++) {
+            const tid = s.tp[k];
+            const name = D.tropes[tid];
+            if (mj.has(tid)) major.push(name);
+            else if (!FORMAT_HINT_TROPES.has(name)) minor.push({ name, val: (s.tw[k] / 100) * tIdf[tid] });
+        }
+        minor.sort((a, b) => b.val - a.val);
+        return {
+            major: major.sort((a, b) => a.localeCompare(b)),
+            minor: minor.slice(0, 3).map(x => x.name).sort((a, b) => a.localeCompare(b))
+        };
+    }
+
     function getHintGenres(s) {
         const fmt = D.formats[s.f];
         const gn = (s.gn || []).map(g => {
@@ -1493,13 +1516,14 @@
             if (s.s > 0) parts.push(`${s.s} ${s.s === 1 ? 'season' : 'seasons'}`);
             rows.push(`<div class="hint-row"><span class="hint-key">Era</span><span class="hint-val">${esc(parts.join(' · '))}</span></div>`);
         }
+        const { major, minor } = getLevelTropes(secretIdx);
         if (hintLevel >= 2) {
-            const genres = getHintGenres(s);
-            rows.push(`<div class="hint-row"><span class="hint-key">Genre</span><span class="hint-val">${esc(genres.join(' · '))}</span></div>`);
+            // A few shows have no minor tropes beyond their format; fall back to genre for them
+            if (minor.length) rows.push(`<div class="hint-row"><span class="hint-key">Minor tropes</span><span class="hint-val">${esc(minor.join(' · '))}</span></div>`);
+            else rows.push(`<div class="hint-row"><span class="hint-key">Genre</span><span class="hint-val">${esc(getHintGenres(s).join(' · '))}</span></div>`);
         }
         if (hintLevel >= 3) {
-            const sig = getSignatureTropes(secretIdx, 3, true);
-            rows.push(`<div class="hint-row"><span class="hint-key">Tropes</span><span class="hint-val">${esc(sig.join(' · '))}</span></div>`);
+            rows.push(`<div class="hint-row"><span class="hint-key">Major tropes</span><span class="hint-val">${esc(major.join(' · '))}</span></div>`);
         }
 
         box.innerHTML = rows.join('');
