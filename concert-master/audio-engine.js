@@ -6782,7 +6782,9 @@ function addEnsembleChordHits(notes, hits, lanes) {
  *  - A long run (>= 6 strikes without a 0.5s break) or a chain of fast strikes (>= 2 gaps under 145ms) is drum-like:
  *    it rocks between two neighbouring keys so it never turns into a jackhammer.
  */
-const MACHINE_GUN_GAP = 0.3;
+// (eighth notes around 0.28-0.29s apart stay on one key: user, Dec 17, Arabesque Upper Brass 2:19, "why does this
+// suddenly jump to J? it's all the same note", 4:37 "shouldn't this be one single key")
+const MACHINE_GUN_GAP = 0.27;
 
 function normalizeRepeatedPitchRuns(prim, lanes) {
   const n = prim.length;

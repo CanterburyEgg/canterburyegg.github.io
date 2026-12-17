@@ -1,1 +1,166 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "1. 1:41: horns in straight halves and quarters, with the low winds",
+  "start": 100.3,
+  "end": 106.6
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "2. 2:07: same",
+  "start": 124.0,
+  "end": 129.6
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "3. 2:19: the repeated F stays on one key (rule; left already shows it)",
+  "start": 136.8,
+  "end": 141.6
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "4. 2:26: trumpet line",
+  "start": 144.7,
+  "end": 148.3
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "5. 2:32: holds moved earlier, onto the attacks",
+  "start": 150.8,
+  "end": 156.6
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "6. 3:09: trumpet line",
+  "start": 187.8,
+  "end": 194.2
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "7. 3:42: retimed (quarter, eighths, quarter)",
+  "start": 220.5,
+  "end": 226.4
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "8. 4:15: no more F J F K",
+  "start": 253.8,
+  "end": 258.4
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "9. 4:24: straight horn rhythm",
+  "start": 263.3,
+  "end": 268.8
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "10. 4:37: one key (rule; left already shows it)",
+  "start": 277.3,
+  "end": 280.2
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "11. 4:48 and 4:53: extra notes out, the hold back in",
+  "start": 286.5,
+  "end": 296.2
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "12. 5:03: J is a hold",
+  "start": 301.8,
+  "end": 304.9
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "13. 5:07 and 5:09: four even sixteenths; extra K hold out",
+  "start": 306.8,
+  "end": 310.9
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "14. End: F J F D, taps",
+  "start": 344.8,
+  "end": 351.5
+ },
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec17b.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "15. Low Winds 2:33: same timing fix",
+  "start": 150.8,
+  "end": 156.6
+ },
+ {
+  "song": "arabesque",
+  "issue": "left: approved \u00b7 right: new rule",
+  "label": "16. LOCKED main chart 2:25: repeated F on one key",
+  "start": 144.6,
+  "end": 147.2
+ },
+ {
+  "song": "arabesque",
+  "issue": "left: approved \u00b7 right: new rule",
+  "label": "17. LOCKED main chart 4:37: repeated chord on one key",
+  "start": 276.0,
+  "end": 282.2
+ }
+]
