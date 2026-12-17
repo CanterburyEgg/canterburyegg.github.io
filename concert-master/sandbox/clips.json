@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec17a.cadenza.json",
+  "label": "1. 1:42: the flutes' held C",
+  "start": 100.6,
+  "end": 104.4,
+  "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec17a.cadenza.json",
+  "label": "2. 3:02: keys shifted a little as a side effect (D77 J76 F73 D72 instead of D77 K76 J73 F72). OK?",
+  "start": 181.6,
+  "end": 184.0,
+  "issue": "left: before \u00b7 right: now"
+ }
+]
