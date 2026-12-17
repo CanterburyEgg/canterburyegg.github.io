@@ -2901,7 +2901,10 @@
    "major": [
     "Game & Quiz Show"
    ],
-   "minor": []
+   "minor": [
+    "Educational",
+    "Franchise & Spinoff"
+   ]
   },
   "65494": {
    "major": [
@@ -8616,7 +8619,10 @@
    "major": [
     "Game & Quiz Show"
    ],
-   "minor": []
+   "minor": [
+    "Feel-Good & Heartfelt",
+    "Franchise & Spinoff"
+   ]
   },
   "604": {
    "major": [
@@ -9752,7 +9758,10 @@
    "major": [
     "Reality Competition"
    ],
-   "minor": []
+   "minor": [
+    "Game & Quiz Show",
+    "Rivalry & Ambition"
+   ]
   },
   "196322": {
    "major": [
@@ -9882,7 +9891,9 @@
    "major": [
     "Game & Quiz Show"
    ],
-   "minor": []
+   "minor": [
+    "Franchise & Spinoff"
+   ]
   },
   "4624": {
    "major": [
@@ -10012,7 +10023,10 @@
     "Reality Competition",
     "Kitchen & Culinary"
    ],
-   "minor": []
+   "minor": [
+    "Rivalry & Ambition",
+    "Franchise & Spinoff"
+   ]
   },
   "15819": {
    "major": [
@@ -14253,7 +14267,10 @@
     "Black-and-White Classic",
     "Panel Show & Improv"
    ],
-   "minor": []
+   "minor": [
+    "Showbiz & Hollywood",
+    "New York City"
+   ]
   },
   "32868": {
    "major": [
@@ -16675,7 +16692,10 @@
     "London & Britain",
     "Panel Show & Improv"
    ],
-   "minor": []
+   "minor": [
+    "Duos & Odd Couples",
+    "Surreal & Absurdist"
+   ]
   },
   "58981": {
    "major": [
@@ -19836,7 +19856,11 @@
     "Survival Stakes",
     "Animals & Wildlife"
    ],
-   "minor": []
+   "minor": [
+    "Island & Stranded",
+    "Mental Health & Grief",
+    "Franchise & Spinoff"
+   ]
   },
   "97": {
    "major": [
@@ -21607,7 +21631,11 @@
     "Reality Competition",
     "Game & Quiz Show"
    ],
-   "minor": []
+   "minor": [
+    "Animals & Wildlife",
+    "Rivalry & Ambition",
+    "Franchise & Spinoff"
+   ]
   },
   "61381": {
    "major": [
@@ -25534,7 +25562,8 @@
     "Slapstick Comedy"
    ],
    "minor": [
-    "Reality Competition"
+    "Reality Competition",
+    "Franchise & Spinoff"
    ]
   },
   "1615": {
@@ -27302,7 +27331,10 @@
     "Kitchen & Culinary",
     "Game & Quiz Show"
    ],
-   "minor": []
+   "minor": [
+    "Feel-Good & Heartfelt",
+    "Surreal & Absurdist"
+   ]
   },
   "62717": {
    "major": [
@@ -27811,7 +27843,11 @@
     "Satire & Parody",
     "Surreal & Absurdist"
    ],
-   "minor": []
+   "minor": [
+    "Duos & Odd Couples",
+    "Political Satire",
+    "Musical"
+   ]
   },
   "13841": {
    "major": [
@@ -27832,7 +27868,10 @@
     "Reality Competition",
     "Kitchen & Culinary"
    ],
-   "minor": []
+   "minor": [
+    "Rivalry & Ambition",
+    "Franchise & Spinoff"
+   ]
   },
   "6040": {
    "major": [
@@ -38418,7 +38457,11 @@
     "Feel-Good & Heartfelt",
     "London & Britain"
    ],
-   "minor": []
+   "minor": [
+    "Puppets",
+    "Animals & Wildlife",
+    "Educational"
+   ]
   },
   "10048": {
    "major": [
@@ -40607,7 +40650,9 @@
     "Sports World"
    ],
    "minor": [
-    "Reality Competition"
+    "Reality Competition",
+    "Rivalry & Ambition",
+    "Franchise & Spinoff"
    ]
   },
   "4244": {
@@ -40615,7 +40660,9 @@
     "Game & Quiz Show",
     "Panel Show & Improv"
    ],
-   "minor": []
+   "minor": [
+    "Slapstick Comedy"
+   ]
   },
   "4413": {
    "major": [
@@ -40963,7 +41010,10 @@
    "major": [
     "Game & Quiz Show"
    ],
-   "minor": []
+   "minor": [
+    "Thriller & Suspense",
+    "Franchise & Spinoff"
+   ]
   },
   "102321": {
    "major": [
