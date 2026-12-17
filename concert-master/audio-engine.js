@@ -7158,7 +7158,7 @@ export class ConcertAudioController {
         // bake that wait in and the keys would run ~0.5s ahead of the music until the next pause; user, Dec 6: "When I
         // click in the track, sometimes the audio and playback track desync ... the song was ~0.5s behind the keys.
         // Pausing/unpausing with escape fixes it". The song's start keeps its pre-roll clock.)
-        if (this._mediaSeekHold && (this.mediaEl.paused || this.mediaEl.seeking || raw < this._mediaStartTarget + 0.02)) {
+        if (this._mediaSeekHold && (this.mediaEl.paused || this.mediaEl.seeking || raw < this._mediaStartTarget + 0.05)) {
           this.songOffsetAtStart = this._mediaStartTarget;
           this.ctxTimeAtStart = now;
           est = this._mediaStartTarget;
