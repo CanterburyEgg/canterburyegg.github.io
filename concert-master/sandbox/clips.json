@@ -1,1 +1,82 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "1. Upper Winds 0:43-0:48: grace notes before the two held notes, and the rip up into the G (S D F J K). Pitches read by eye",
+  "start": 43.4,
+  "end": 48.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "2. Upper Winds 4:46: the rip's notes evenly spaced (the S was 0.14s ahead of the D, the rest 0.06-0.10s apart)",
+  "start": 285.6,
+  "end": 287.6,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.q417.cadenza.json",
+  "label": "3. QUESTION Upper Winds 4:16-4:18: left = the candidate (K F J F J F J F D: 79 F then 77 J reads the wrong way); right = the A's on L: K F L K L K J F D",
+  "start": 255.8,
+  "end": 258.4,
+  "issue": "left: candidate \u00b7 right: option"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.q444.cadenza.json",
+  "label": "4. QUESTION Upper Winds 4:44-4:46: left = candidate (C on J, then the wrap right after the turn: J F K); right = the turn as J K J, the wrap moved after A G A. Both need about three wraps over the whole run",
+  "start": 283.8,
+  "end": 286.1,
+  "issue": "left: candidate \u00b7 right: option"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "5. Fresh build drift, Upper Winds 3:13-3:17: reads better now (J F D falling; 88 89 91 92 rising F J K L)",
+  "start": 193.4,
+  "end": 197.2,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "6. Fresh build drift, Upper Winds 3:48: the held 72 moves D -> K, right after the 74 hold on K (looks worse to me)",
+  "start": 226.6,
+  "end": 229.6,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "7. Fresh build drift, Upper Winds 4:23-4:26: 81 now lands on F then K (worse); the walk 70 69 67 and the two 78s read better",
+  "start": 262.1,
+  "end": 266.6,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "8. Fresh build drift, Upper Winds 5:03.8: back to S, as you asked (the installed chart still had F baked in)",
+  "start": 302.8,
+  "end": 305.0,
+  "issue": "left: installed \u00b7 right: candidate (not installed)"
+ }
+]

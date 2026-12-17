@@ -7,6 +7,55 @@
    "to": 66.42,
    "keep_length": true,
    "why": "1:06 (m.14, beat 4): the flute's F6 after its flourish lands ahead of the percussion and low winds' hit at 1:07.1 (the F6 band peaks 1:06.40-1:06.68); moved to its first peak, 1:06.42 (user, Dec 16: 'the J at the end needs to be a touch earlier'); user, Dec 16: 'the flute hits earlier than the percussion / low winds, so this should be an earlier hit'."
+  },
+  {
+   "score_start": 280.695,
+   "midi": 72,
+   "to": 286.319,
+   "keep_length": true,
+   "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
+  },
+  {
+   "score_start": 280.763,
+   "midi": 74,
+   "to": 286.408,
+   "keep_length": true,
+   "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
+  },
+  {
+   "score_start": 280.831,
+   "midi": 75,
+   "to": 286.496,
+   "keep_length": true,
+   "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
+  },
+  {
+   "score_start": 280.899,
+   "midi": 77,
+   "to": 286.585,
+   "keep_length": true,
+   "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
+  },
+  {
+   "score_start": 280.967,
+   "midi": 79,
+   "to": 286.674,
+   "keep_length": true,
+   "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
+  },
+  {
+   "score_start": 281.036,
+   "midi": 81,
+   "to": 286.762,
+   "keep_length": true,
+   "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
+  },
+  {
+   "score_start": 281.104,
+   "midi": 82,
+   "to": 286.851,
+   "keep_length": true,
+   "why": "4:46 (m.107): the rip into 4:46.9 is written as even 32nds; its notes landed unevenly (the S 0.14s before the D, the rest 0.06-0.10s apart), so they're spaced evenly between its first note and its landing (user, Dec 16: 'is the S the same space away from the D ... timing between it and the next note')."
   }
  ],
  "taps": [
@@ -21,6 +70,33 @@
    "measures": "66-69",
    "part": "Flute 1, 2",
    "why": "3:08-3:18 (m.66-69): the flutes' line, two octaves over the horns; clarinet 1's turns there can't be heard in the recording (user, Dec 16: 'what I'm hearing doesn't have ANY woodwind in it', 'flute line')."
+  }
+ ],
+ "keys": [
+  {
+   "time": 46.55,
+   "key": "S",
+   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+  },
+  {
+   "time": 46.7,
+   "key": "D",
+   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+  },
+  {
+   "time": 46.85,
+   "key": "F",
+   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+  },
+  {
+   "time": 47.0,
+   "key": "J",
+   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
+  },
+  {
+   "time": 47.15,
+   "key": "K",
+   "why": "0:46.6 (m.10): the flute's rip into its G, added from the band score, reads S D F J K (the first layout gave F J F J K)."
   }
  ]
 }
