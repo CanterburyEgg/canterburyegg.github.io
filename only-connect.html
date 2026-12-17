@@ -1775,9 +1775,10 @@ function renderWall(stage, wallQ) {
     const solvedHtml = w.solvedGroupIdxs.map((gIdx, orderIdx) => {
         const g = wallQ.groups[gIdx];
         const itemsHtml = g.items.map(it => `<span>${escapeHtml(it)}</span>`).join('<span class="wall-solved-sep" aria-hidden="true">&middot;</span>');
+        // Connections stay hidden until every group is on the board
         const ansHtml = w.revealedAnswers[gIdx]
             ? `<div class="wall-solved-answer">${escapeHtml(g.answer)}</div>`
-            : `<button class="wall-reveal-btn" onclick="revealWallConnection(${gIdx})">Reveal Connection</button>`;
+            : (allSolved ? `<button class="wall-reveal-btn" onclick="revealWallConnection(${gIdx})">Reveal Connection</button>` : '');
         const fresh = !w.shownSolved.has(gIdx);
         return `
             <div class="wall-solved-row cat-${orderIdx % 4}${fresh ? ' fresh' : ''}">
