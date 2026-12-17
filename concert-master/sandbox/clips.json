@@ -53,43 +53,16 @@
  },
  {
   "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16e.cadenza.json",
-  "baseSkipRules": [
-   "ghostTapsStepBack"
-  ],
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16f.cadenza.json",
-  "label": "5. Upper Winds 5:03-5:05: the walking-pace start of the run steps back: F D F J K (was S D F J K)",
-  "start": 302.6,
-  "end": 305.0,
-  "issue": "left: installed \u00b7 right: candidate (not installed)"
- },
- {
-  "song": "arabesque",
-  "label": "6. LOCKED full Arabesque 0:27.9: after the trill, K (same rule as clip 1)",
+  "label": "5. LOCKED full Arabesque 0:27.9: after the trill, K (same rule as clip 1)",
   "start": 24.0,
   "end": 29.0,
   "issue": "left: approved \u00b7 right: with the new rules"
  },
  {
   "song": "arabesque",
-  "label": "7. LOCKED full Arabesque 0:38.9: J K J F D (same as clip 3)",
+  "label": "6. LOCKED full Arabesque 0:38.9: J K J F D (same as clip 3)",
   "start": 38.0,
   "end": 41.5,
-  "issue": "left: approved \u00b7 right: with the new rules"
- },
- {
-  "song": "arabesque",
-  "label": "8. LOCKED full Arabesque 1:47.8: a walking-pace start steps back, L -> J",
-  "start": 106.8,
-  "end": 109.0,
-  "issue": "left: approved \u00b7 right: with the new rules"
- },
- {
-  "song": "arabesque",
-  "label": "9. LOCKED full Arabesque 5:03.8: F D F J K (same as clip 5)",
-  "start": 302.6,
-  "end": 305.0,
   "issue": "left: approved \u00b7 right: with the new rules"
  }
 ]

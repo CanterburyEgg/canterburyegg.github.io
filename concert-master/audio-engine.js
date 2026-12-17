@@ -5332,7 +5332,12 @@ function applyGhostTapsStepBack(notes, lanes) {
     // user, Dec 16, Arabesque Upper Winds 0:39, the L before the flute's run down: "this L tap is the exact kind of
     // ghost key I wanted to eliminate")
     const nx = prim[i + 1];
-    const slowStart = apartBefore && nx && nx.time - x.time >= 0.18 && nx.time - x.time < 0.4 &&
+    // (set apart from the run: its gap into the run at least twice the run's own spacing -- Arabesque 0:39's L, 0.21s
+    // then 32nds; not 1:47.8's L or 5:03.8's S, which lead straight into theirs: "It should be an S still")
+    const n2 = prim[i + 2];
+    const runPace = nx && n2 ? n2.time - nx.time : 1;
+    const slowStart = apartBefore && nx && n2 && nx.time - x.time >= 0.18 && nx.time - x.time < 0.4 &&
+      nx.time - x.time >= 1.8 * runPace &&
       runLen(i + 1, Math.sign(nx.midi - x.midi)) >= 4 && Math.sign(nx.midi - x.midi) === (x.lane === S ? 1 : -1);
     if (slowStart) {
       x.lane = x.lane === S ? 1 : 2;
