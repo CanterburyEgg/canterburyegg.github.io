@@ -102,6 +102,11 @@
    "time": 275.36,
    "midi": 79,
    "why": "4:35.4 (m.103): the rip's top G is an eighth in every upper wind part (nobody holds it); the hold came from the full chart. User, Dec 16: 'the end of this rip is a hold here, but to my ear it should be a hit'."
+  },
+  {
+   "time": 188.4,
+   "midi": 84,
+   "why": "3:08.4 (m.65): the upper winds' C is a short accented note; nobody holds it (user, Dec 16: 'what holds the F here? I hear a hit')."
   }
  ],
  "parts": [
@@ -201,6 +206,31 @@
    "time": 43.86,
    "key": "F",
    "why": "0:43.9 (m.10): the grace note before the first hold sits on F, the key above the held G on D (user, Dec 16: 'the first grace note should be a F')."
+  },
+  {
+   "time": 139.69,
+   "key": "F",
+   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
+  },
+  {
+   "time": 139.92,
+   "key": "F",
+   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
+  },
+  {
+   "time": 140.0,
+   "key": "J",
+   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
+  },
+  {
+   "time": 140.2,
+   "key": "F",
+   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
+  },
+  {
+   "time": 140.41,
+   "key": "D",
+   "why": "2:19.7-2:20.4 (m.45): the second statement B-flat B-flat C B-flat A-flat, a step below the first (C C D-flat C B-flat = J J K J F), plays a key lower: F F J F D (user, Dec 16: 'the second should be F FJF D right?')."
   }
  ]
 }

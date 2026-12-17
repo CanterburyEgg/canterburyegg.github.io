@@ -1,1 +1,62 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
+  "label": "1. 2:19: second statement F F J F D",
+  "start": 137.9,
+  "end": 142.6,
+  "issue": "left: now \u00b7 right: new"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
+  "label": "2. 3:08: the C is a hit",
+  "start": 187.3,
+  "end": 189.4,
+  "issue": "left: now \u00b7 right: new"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
+  "label": "3. Straight flourishes: 0:36-0:41",
+  "start": 35.8,
+  "end": 41.6,
+  "issue": "left: now \u00b7 right: new"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
+  "label": "4. Straight flourishes: 1:44-1:46",
+  "start": 103.6,
+  "end": 106.0,
+  "issue": "left: now \u00b7 right: new"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
+  "label": "5. Straight flourishes: 2:21-2:23",
+  "start": 140.6,
+  "end": 143.2,
+  "issue": "left: now \u00b7 right: new"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16i.cadenza.json",
+  "label": "6. Straight flourishes: 2:24-2:27",
+  "start": 144.0,
+  "end": 147.0,
+  "issue": "left: now \u00b7 right: new"
+ }
+]
