@@ -1158,7 +1158,6 @@ async function openDeck(slug) {
         render();
     } catch (e) {
         console.error('Failed to load deck:', e);
-        showToast('Could not load deck');
     }
 }
 
@@ -1265,7 +1264,6 @@ function toggleAudio(clueIdx, url) {
     audio.play().catch(err => {
         if (err && err.name === 'AbortError') return;
         console.error('Audio play failed:', err);
-        showToast('Click again to play audio');
     });
     updateAudioUI(clueIdx);
 }
@@ -1355,14 +1353,12 @@ function checkWallSelection() {
         const gIdx = chosen[0].groupIdx;
         w.solvedGroupIdxs.push(gIdx);
         w.selectedIds = [];
-        // If 3 groups are solved, automatically lock in the 4th group too!
-        if (w.solvedGroupIdxs.length === 3) {
-            for (let i = 0; i < 4; i++) {
-                if (!w.solvedGroupIdxs.includes(i)) w.solvedGroupIdxs.push(i);
-            }
-            showToast('Wall solved!');
-        }
         render();
+        // Three groups found: the last one drops in on its own after a beat
+        if (w.solvedGroupIdxs.length === w.question.groups.length - 1) {
+            w.frozen = true;
+            revealRemainingGroupsSlowly(700);
+        }
     } else {
         // Wrong guess: 3-strike rule activates after 2 groups are found
         if (w.solvedGroupIdxs.length >= 2) {
@@ -1383,7 +1379,7 @@ function checkWallSelection() {
 }
 
 // Out of lives: pause, then drop in the remaining groups one at a time.
-function revealRemainingGroupsSlowly() {
+function revealRemainingGroupsSlowly(firstDelay = 1100) {
     const w = state.wall;
     const step = () => {
         if (state.wall !== w || state.view !== 'wall') return;
@@ -1393,7 +1389,7 @@ function revealRemainingGroupsSlowly() {
         render();
         setTimeout(step, 900);
     };
-    setTimeout(step, 1100);
+    setTimeout(step, firstDelay);
 }
 
 function shuffleWall() {
