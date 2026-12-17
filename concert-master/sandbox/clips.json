@@ -3,18 +3,36 @@
   "song": "arabesque",
   "part": "upper-winds",
   "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
-  "label": "1. 0:43: first grace note on F",
+  "label": "1. Upper Winds 0:43: first grace note on F",
   "start": 43.3,
   "end": 45.0,
   "issue": "left: before \u00b7 right: now"
  },
  {
   "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
-  "label": "2. 4:45: the climb ends on K: D F D F J K D F J K",
-  "start": 284.6,
-  "end": 286.2,
+  "label": "2. Main chart 0:43-0:48: the same grace notes and rip as Upper Winds",
+  "start": 43.3,
+  "end": 48.0,
   "issue": "left: before \u00b7 right: now"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "label": "3. Upper Winds 4:43-4:46, option A: F D F D, K J K F D, S, then D F J K S D F J K",
+  "start": 282.9,
+  "end": 286.1,
+  "issue": "left: now \u00b7 right: option A",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.q444a.cadenza.json"
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-winds",
+  "baseSidecar": "./audio/arabesque.upper-winds.cadenza.json",
+  "label": "4. Upper Winds 4:43-4:46, option B: F D F D, K D K J F D, then up in threes: F J D F J D F J K",
+  "start": 282.9,
+  "end": 286.1,
+  "issue": "left: now \u00b7 right: option B",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.q444b.cadenza.json"
  }
 ]
