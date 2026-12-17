@@ -2,51 +2,19 @@
  {
   "song": "arabesque",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
-  "label": "1. 0:43-0:48: grace before the first hold too; faster rip; the G lands later (0:47.20)",
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "1. 0:43: first grace note on F",
   "start": 43.3,
-  "end": 48.0,
-  "issue": "left: now \u00b7 right: new"
+  "end": 45.0,
+  "issue": "left: before \u00b7 right: now"
  },
  {
   "song": "arabesque",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
-  "label": "2. 4:16-4:18: the lone A goes to J: K F J K L K J F D",
-  "start": 255.8,
-  "end": 258.4,
-  "issue": "left: now \u00b7 right: new"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
-  "label": "3. 4:46: rip evenly spaced",
-  "start": 285.6,
-  "end": 287.6,
-  "issue": "left: now \u00b7 right: new"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
-  "label": "4. 3:48 and 4:23: put back how they were (4:25-4:26 keeps the better walk)",
-  "start": 226.6,
-  "end": 229.6,
-  "issue": "left: now \u00b7 right: new"
- },
- {
-  "song": "arabesque",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16g.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
-  "label": "5. 4:23-4:27",
-  "start": 262.1,
-  "end": 266.8,
-  "issue": "left: now \u00b7 right: new"
+  "baseSidecar": "./sandbox/parts-base/arabesque.upper-winds.dec16h.cadenza.json",
+  "label": "2. 4:45: the climb ends on K: D F D F J K D F J K",
+  "start": 284.6,
+  "end": 286.2,
+  "issue": "left: before \u00b7 right: now"
  }
 ]
