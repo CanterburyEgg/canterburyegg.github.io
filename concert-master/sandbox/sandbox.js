@@ -210,7 +210,7 @@ async function leftNotes(clip) {
   if (clip.baseSidecar) return clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, clip.baseSidecar, clip.baseSkipRules), clip);
   // (a locked section chart's approved version, from the baseline as "<song>.<section>")
   if (clip.part) {
-    const locked = refSnapshot()[`${clip.song}.${clip.part}`];
+    const locked = refSnapshot()[`${clip.song}.${clip.part}`] || (state.baseline || {})[`${clip.song}.${clip.part}`];
     return locked ? clipNotes(locked.notes, clip) : [];
   }
   const base = refSnapshot()[clip.song];
@@ -478,7 +478,7 @@ async function selectClip(i, autoplay) {
   els.issue.title = clip.issue || '';
 
   state.oldNotes = await leftNotes(clip);
-  const lockedPart = clip.part && !clip.baseSidecar && refSnapshot()[`${clip.song}.${clip.part}`];
+  const lockedPart = clip.part && !clip.baseSidecar && (refSnapshot()[`${clip.song}.${clip.part}`] || (state.baseline || {})[`${clip.song}.${clip.part}`]);
   if (clip.baseSidecar || clip.part) els.oldLabel.textContent = clip.baseSidecar ? 'Earlier build of this part' : lockedPart ? 'Locked baseline' : 'No earlier build';
   else renderRef();
   state.newNotes = clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, partSrc(clip)), clip);
