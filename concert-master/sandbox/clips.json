@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/arabesque.percussion.prev.cadenza.json",
+  "issue": "left: before this round \u00b7 right: now (in the game)",
+  "label": "1. 2:19-2:22: straight tempo in each bar",
+  "start": 138.0,
+  "end": 142.8
+ },
+ {
+  "song": "arabesque",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/arabesque.percussion.prev.cadenza.json",
+  "issue": "left: before this round \u00b7 right: now (in the game)",
+  "label": "2. 2:26: tambourine through the short roll",
+  "start": 144.4,
+  "end": 148.0
+ },
+ {
+  "song": "arabesque",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/arabesque.percussion.prev.cadenza.json",
+  "issue": "left: before this round \u00b7 right: now (in the game)",
+  "label": "3. 2:29-2:36: laid on the right downbeats",
+  "start": 149.5,
+  "end": 156.5
+ },
+ {
+  "song": "arabesque",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/arabesque.percussion.prev.cadenza.json",
+  "issue": "left: before this round \u00b7 right: now (in the game)",
+  "label": "4. 2:42: the bass drum's beat-4 sixteenths",
+  "start": 160.5,
+  "end": 165.8
+ },
+ {
+  "song": "arabesque",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/arabesque.percussion.prev.cadenza.json",
+  "issue": "left: before this round \u00b7 right: now (in the game)",
+  "label": "5. 3:16: the bass drum back in the gaps",
+  "start": 195.5,
+  "end": 199.8
+ },
+ {
+  "song": "arabesque",
+  "part": "percussion",
+  "baseSidecar": "./sandbox/parts-base/arabesque.percussion.prev.cadenza.json",
+  "issue": "left: before this round \u00b7 right: now (in the game)",
+  "label": "6. 5:35-5:42: the ending with the bass drum back",
+  "start": 335.5,
+  "end": 342.5
+ }
+]
