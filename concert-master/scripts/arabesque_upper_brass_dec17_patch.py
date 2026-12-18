@@ -69,6 +69,10 @@ if on("straight"):
     line([(101.38, 1.09, 65), (102.54, 0.55, 67), (103.09, 0.55, 65), (103.61, 0.55, 64), (104.21, 0.55, 65), (104.81, 0.55, 67), (105.37, 0.27, 72)], True)
     remove_window(124.5, 129.1)
     line([(124.56, 1.09, 65), (125.72, 0.55, 67), (126.28, 0.55, 65), (126.86, 0.55, 64), (127.45, 0.55, 65), (128.05, 0.55, 67), (128.67, 0.27, 72)], True)
+    # (2:04's quarters held like the same figure's at 1:40 and 4:23: the busier music around them put them just under
+    # the hold length, so they came out taps -- user, Dec 17, "why did this section stop being holds?")
+    for t, midi, nxt in [(125.72, 67, 126.28), (126.28, 65, 126.86), (126.86, 64, 127.45), (127.45, 65, 128.05), (128.05, 67, 128.67)]:
+        setn(t, midi, end=nxt - 0.015, hold=True)
     remove_window(263.6, 268.3)
     line([(263.71, 1.09, 67), (264.95, 0.55, 69), (265.55, 0.55, 67), (266.11, 0.55, 66), (266.62, 0.55, 67), (267.28, 0.55, 69), (267.87, 0.27, 74)], True)
     # (the last eighth of each is held into the next note: the flutes clip it, the brass hold -- user, Dec 17)
