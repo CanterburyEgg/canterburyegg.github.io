@@ -46,6 +46,8 @@ SONGS = {
     "maslanka4": "maslanka-symphony-4.cadenza.json",
 }
 
+SECTIONS = ("upper-winds", "upper-brass", "low-winds", "percussion", "strings")
+
 BANDS = [(4.5, 0), (8.0, 1), (11.0, 2), (14.5, 3), (18.0, 4)]
 
 
@@ -142,6 +144,16 @@ def main():
         out[song_id] = {"hard": hard, "easy": easy}
         stars = "♬♬♬♬" if hard["rating"] == 5 else ("♩" * hard["rating"] + "○" * (4 - hard["rating"]))
         print(f"{song_id:16s} HARD {hard['score']:6.2f} -> {hard['rating']} {stars:5s} | EASY {easy['score']:6.2f} -> {easy['rating']}")
+        # (each section chart rated on its own too, as "<song>:<section>" -- user, Dec 18: "please give each chart its own
+        # difficulty")
+        stem = fname[: -len(".cadenza.json")]
+        for part in SECTIONS:
+            sc = ROOT_DIR / "audio" / f"{stem}.{part}.cadenza.json"
+            if not sc.exists():
+                continue
+            ph, pe = rate_chart(sc, "more"), rate_chart(sc, "fewer")
+            out[f"{song_id}:{part}"] = {"hard": ph, "easy": pe}
+            print(f"  {part:14s} HARD {ph['score']:6.2f} -> {ph['rating']} | EASY {pe['score']:6.2f} -> {pe['rating']}")
     OUT_PATH.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"Wrote {OUT_PATH}")
 

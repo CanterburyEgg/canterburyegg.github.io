@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm454';
-import { StageRenderer } from './stage-renderer.js?v=cm454';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm454';
+} from './audio-engine.js?v=cm455';
+import { StageRenderer } from './stage-renderer.js?v=cm455';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm455';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -477,8 +477,9 @@ class ConcertMasterApp {
     return HIT_WINDOW[this.activeChart && this.activeChart.density === 'fewer' ? 'fewer' : 'more'];
   }
 
-  _ratingFor(trackId) {
-    const r = this.ratings[trackId];
+  // (a section chart has its own rating, "<song>:<section>"; the full chart's otherwise)
+  _ratingFor(trackId, part = 'full') {
+    const r = (part && part !== 'full' && this.ratings[`${trackId}:${part}`]) || this.ratings[trackId];
     return r && r.hard ? r.hard.rating : null;
   }
 
@@ -618,15 +619,14 @@ class ConcertMasterApp {
       document.getElementById('detail-title').textContent = t.title;
       document.getElementById('detail-ensemble').textContent = t.ensemble;
       document.getElementById('detail-length').textContent = sc ? this._formatTime(sc.duration) : '—';
-      const rating = this._ratingFor(t.id);
+      // (the Part row: Full, then the song's sections; hidden for songs without any)
+      const parts = t.parts || [];
+      if (!parts.includes(this.part)) this.part = 'full';
+      const rating = this._ratingFor(t.id, this.part);
       elRating.className = `rating-notes${rating >= 5 ? ' extra' : ''}`;
       elRating.innerHTML = this._ratingMarkup(rating);
       bestPanel.classList.remove('hidden');
       this.elDropZone.classList.add('hidden');
-
-      // (the Part row: Full, then the song's sections; hidden for songs without any)
-      const parts = t.parts || [];
-      if (!parts.includes(this.part)) this.part = 'full';
       const elPart = document.getElementById('part-switch');
       elPart.classList.toggle('hidden', !parts.length);
       elPart.style.gridTemplateColumns = `repeat(${parts.length + 1}, 1fr)`;
