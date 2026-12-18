@@ -17,13 +17,15 @@ The rules, as the user set them for Sevens:
     struck with it, else its hand partner), left hand first; a roll under ROLL_MIN is a hold;
   - big band drum chords: a bar where every line note is struck by three or more drums at once plays them all;
   - no chord on a key the line struck a sixteenth or less before;
+  - the tambourine fills the hand drums' groove (its hits off the groove's notes, on F);
+  - a chord whose line note repeats the key a sixteenth before moves that note one key in (D DJ K -> D FJ K);
   - by-ear corrections (<song>.percussion_corrections.json): 'line' (a family carries the line), 'add_hits',
     'interject' (one drum's hits between the line's notes), 'chords' (forced chord keys).
 """
 
 # (Arabesque's hand drums, user, Dec 15, "those keys work for me": darabuka low hit D, high slap J; congas low F, high J;
 # tambourine F, with the cymbal pattern)
-DRUM_LANE = {"BDi": 0, "BD": 0, "RC": 1, "CC": 3, "GG": 3, "SD": 2, "T2": 1, "T1": 3, "TL": 2, "TH": 3,
+DRUM_LANE = {"BDi": 0, "TBi": 1, "BD": 0, "RC": 1, "CC": 3, "GG": 3, "SD": 2, "T2": 1, "T1": 3, "TL": 2, "TH": 3,
              "DL": 0, "DH": 2, "CL": 1, "CH": 2, "TB": 1}
 PRIORITY = {"BD": 0, "SD": 1, "T1": 2, "T2": 2, "TH": 2, "TL": 2, "TIMP": 3, "CC": 4, "GG": 4, "RC": 5,
             "DL": 0, "DH": 1, "CL": 2, "CH": 2, "TB": 5}
@@ -187,6 +189,18 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
             notes_j.append((h[0], h[1], h[2], None))
         rolls_j = [(a_, b_) for a_, b_, c_, _ in notes_j if b_ - a_ > 0.3]
         notes_j = [n for n in notes_j if not any(a_ + 0.03 < n[0] < b_ - 0.03 for a_, b_ in rolls_j)]
+        # (the tambourine fills the hand drums' groove: wherever the darabuka leads a bar, the tambourine's hits that don't
+        # land on a groove note go in between, on its own key, sixteenths and rolls too -- user, Dec 18, Arabesque
+        # Percussion 1:09, "it feels really empty without it", "D J FFJ is a playable pattern"; 1:38, "a tamb fill in
+        # the dead space here that I'm definitely missing")
+        if lead == "p1" and j not in INTERJECT:
+            for h in hs:
+                if h[2] == "TB" and not any(abs(n[0] - h[0]) < 0.03 for n in notes_j) and \
+                        not any(a_ + 0.03 < h[0] < b_ - 0.03 for a_, b_ in rolls_j):
+                    notes_j.append((h[0], h[1], "TBi", None))
+                    if (round(h[0], 4), "TB") in ROLLS:
+                        ROLLS.add((round(h[0], 4), "TBi"))
+            notes_j.sort(key=lambda n: n[0])
         if j in INTERJECT:
             drum_i, beats_only = INTERJECT[j]
             m_ = G[j]
@@ -228,8 +242,9 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
             key_t = next((t for t in moments if abs(t - h[0]) < 0.03), h[0])
             moments.setdefault(key_t, set()).add(h[2])
         tutti = {t: c for t, c in moments.items() if len(c) >= 3}
-        if lead != "timb" and notes_j and all(any(abs(n[0] - t) < 0.03 for t in tutti) for n in notes_j):
-            for n in notes_j:
+        own = [n for n in notes_j if n[2] != "TBi"]  # (the tambourine's fills don't count against a band chord bar)
+        if lead != "timb" and own and all(any(abs(n[0] - t) < 0.03 for t in tutti) for n in own):
+            for n in own:
                 t = next(t for t in tutti if abs(n[0] - t) < 0.03)
                 TUTTI.append((n[0], sorted({lane_of(c) for c in tutti[t]})))
             TUTTI_BARS.append(j)
@@ -318,20 +333,32 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
     notes_prev = []
     CHORD_DROPS = []
     m_lanes = [r[4] for r in merged]
+    # (the line's own notes either side, for the chord checks -- the tambourine's fills in between don't move chords)
+    own_i = [i for i, r in enumerate(merged) if r[2] != "TBi"]
+    prev_own = {own_i[k]: own_i[k - 1] for k in range(1, len(own_i))}
+    next_own = {own_i[k]: own_i[k + 1] for k in range(len(own_i) - 1)}
     for mi, ((st, en, code, ch, lane), roll) in enumerate(zip(merged, merged_roll)):
+        pi, ni = prev_own.get(mi), next_own.get(mi)
         # (no chord on the key of the line's note right before or right after, within an eighth -- user, Dec 15, Ride
         # 0:21: "chords where the next note or previous note repeats a chord note ... VERY difficult to follow"; "lgtm")
         eighth = 2 * sixteenth(st)
         # (unless the chord is two keys on one hand -- J then J K plays, J then D J doesn't: user, Dec 15, Sevens 2:32)
         same_hand = ch is not None and (lane < 2) == (lane_of(ch) < 2)
         if ch is not None and not same_hand and (
-                (mi > 0 and st - merged[mi - 1][0] <= eighth + 0.01 and m_lanes[mi - 1] == lane_of(ch)) or
-                (mi + 1 < len(merged) and merged[mi + 1][0] - st <= eighth + 0.01 and m_lanes[mi + 1] == lane_of(ch))):
+                (pi is not None and st - merged[pi][0] <= eighth + 0.01 and m_lanes[pi] == lane_of(ch)) or
+                (ni is not None and merged[ni][0] - st <= eighth + 0.01 and m_lanes[ni] == lane_of(ch))):
             CHORD_DROPS.append(round(st, 2))
             ch = None
+        # (a chord whose line note repeats the key struck a sixteenth before moves that note one key in, D to F, K to J --
+        # user, Dec 18, Arabesque Percussion 2:15: "the D DJ K quick pattern is tough because of the repeated D ...
+        # more playable as D FJ K")
+        if ch is not None and lane in (0, 3) and pi is not None and 0 < st - merged[pi][0] <= SIXTEENTH + 0.01 \
+                and m_lanes[pi] == lane and lane_of(ch) != (1 if lane == 0 else 2):
+            lane = 1 if lane == 0 else 2
+            m_lanes[mi] = lane
         n = {"start": round(st, 4), "end": round(max(en, st + 0.05), 4), "midi": 60 + 3 * lane, "vel": 90,
              "trill": False, "local_hint": lane, "drum": code}
-        if ch is not None and lane_of(ch) != lane and not any(0 < st - p_[0] <= SIXTEENTH and p_[1] == lane_of(ch) for p_ in notes_prev[-3:]):
+        if ch is not None and lane_of(ch) != lane and not any(0 < st - p_[0] <= SIXTEENTH and p_[1] == lane_of(ch) for p_ in notes_prev[-3:] if not p_[2]):
             n["chord_lane"] = lane_of(ch)
             n["chord_drum"] = ch
         elif ch is not None and lane_of(ch) != lane:
@@ -357,7 +384,7 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
                     n["local_hint"] = lane
                     n["midi"] = 60 + 3 * lane
                 n["chord_lanes"] = [l for l in want if l != lane]
-        notes_prev.append((st, lane))
+        notes_prev.append((st, lane, code == "TBi"))
         if roll and en - st >= ROLL_MIN:
             partner = n.pop("chord_lane", None)
             n.pop("chord_drum", None)
