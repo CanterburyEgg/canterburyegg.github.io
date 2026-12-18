@@ -12,7 +12,7 @@ Plays each song's real chart through the live `audio-engine.js` (via macOS JavaS
      2 * log2(1 + longest unbroken stream seconds / 10)  (stream = consecutive notes < 0.36s apart).
 
 Final score -> rating:  < 4.5 = 0 (Warm-up)  |  4.5-8 = 1  |  8-11 = 2  |  11-14.5 = 3  |  14.5-18 = 4  |  >= 18 = 5 (extra-hard)
-Ghost floor: a chart with any ghost-key (S/L) notes rates at least 3.
+Ghost keys follow the rating: a full chart rated 3+ may use them; a section chart may when its full chart does.
 
 Usage:
   python3 concert-master/scripts/rate_difficulty.py          # rate every song and write concert-master/ratings.json
@@ -62,12 +62,11 @@ GHOST_FLOOR = 3
 
 
 def ghost_floor(rating: int, lanes) -> int:
-    """A chart that uses the ghost keys (S / L) rates at least 3: ratings 0-2 are four keys only, so the first song
-    that asks for S/L is also a step up the ladder (user, Nov 17 -- Jupiter scores like a 2 but has 15 ghost notes)."""
+    """(no longer used: the ghost keys follow the rating now, not the other way round -- see ghost_policy)"""
     return max(rating, GHOST_FLOOR) if any(ln >= 4 for ln in lanes) else rating
 
 
-def strain_curve(times, lanes, holds):
+def strain_curve(times, lanes, holds, chords=None):
     strain = 0.0
     last_t = None
     last_lane = {0: None, 1: None}
@@ -82,6 +81,11 @@ def strain_curve(times, lanes, holds):
             effort *= 1.35
         if hd:
             effort += 0.6
+        # (a chord is more than one note: each extra key struck with it adds half a note's effort -- the Percussion
+        # charts are mostly chords and rated far too low without it: user, Dec 18, "the arabesque percussion at a 2
+        # looks SHOCKING to me")
+        if chords is not None:
+            effort *= 1.0 + 0.5 * chords[len(curve)]
         strain += effort * 0.15
         curve.append(strain)
         last_t = t
@@ -90,18 +94,54 @@ def strain_curve(times, lanes, holds):
     return np.array(curve)
 
 
+def rolls_and_trills(sidecar: Path, density: str):
+    """[(start, end, lane_a, lane_b, rate)] for the chart's rolls and trills, from the live engine."""
+    import re
+    import subprocess
+    from verify_completed_songs import AUDIO_ENGINE_JS, JSC_BIN
+    js = re.sub(r"\bexport\s+", "", AUDIO_ENGINE_JS.read_text(encoding="utf-8"))
+    js += f"""
+const sc = JSON.parse(readFile({json.dumps(str(sidecar))}));
+const ch = buildChart(hydrateSidecarFeatures(sc, null), {{ keyMode: '4k', density: {json.dumps(density)} }});
+const out = [];
+for (const n of ch.notes) {{
+  if (n.roll) out.push([n.roll.start, n.roll.end, n.roll.lanes[0], n.roll.lanes[1], n.roll.rate]);
+  if (n.trill) out.push([n.trill.start || n.time, n.endTime, n.lane, n.trill.lane, n.trill.rate]);
+}}
+print(JSON.stringify(out));
+"""
+    tmp = Path("/tmp/cadenza_rate_rolls.js")
+    tmp.write_text(js, encoding="utf-8")
+    try:
+        res = subprocess.run([JSC_BIN, str(tmp)], capture_output=True, text=True, check=True)
+        return json.loads(res.stdout.strip().splitlines()[-1])
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def rate_chart(sidecar: Path, density: str) -> dict:
     dur = float(json.loads(sidecar.read_text())["duration"])
-    notes = sorted(
-        (n for n in build_chart_via_jsc(sidecar, key_mode="4k", density=density) if not n["isChordPartner"]),
-        key=lambda n: n["time"],
-    )
+    every = build_chart_via_jsc(sidecar, key_mode="4k", density=density)
+    notes = sorted((n for n in every if not n["isChordPartner"]), key=lambda n: n["time"])
+    partners = [n["time"] for n in every if n["isChordPartner"]]
+    # (a roll or a trill is many strikes, not one: its taps count, alternating its two keys at the game's rate -- the
+    # Percussion charts' rolls were each counted as a single note)
+    for st, en, la, lb, rate in rolls_and_trills(sidecar, density):
+        k, tt = 1, st + 1.0 / rate
+        while tt < en - 0.01:
+            notes.append({"time": tt, "lane": la if k % 2 == 0 else lb, "type": "tap", "isChordPartner": False})
+            k += 1
+            tt += 1.0 / rate
+    notes.sort(key=lambda n: n["time"])
     t = np.array([n["time"] for n in notes])
     lanes = [n["lane"] for n in notes]
     holds = [n["type"] == "hold" for n in notes]
     if len(t) < 10:
         return {"score": 0.0, "rating": 0, "notes": int(len(t))}
-    s = strain_curve(t, lanes, holds)
+    import bisect as _bs
+    partners.sort()
+    chords = [_bs.bisect_right(partners, x + 0.02) - _bs.bisect_left(partners, x - 0.02) for x in t]
+    s = strain_curve(t, lanes, holds, chords)
 
     per_sec = np.zeros(int(dur) + 2)
     for ti, si in zip(t, s):
@@ -126,7 +166,8 @@ def rate_chart(sidecar: Path, density: str) -> dict:
     score = 0.55 * burst + 0.45 * endurance
     return {
         "score": round(score, 2),
-        "rating": ghost_floor(score_to_rating(score), lanes),
+        "rating": score_to_rating(score),
+        "ghosts": int(sum(1 for ln in lanes if ln >= 4)),
         "burst": round(burst, 2),
         "endurance": round(endurance, 2),
         "notes": int(len(t)),
