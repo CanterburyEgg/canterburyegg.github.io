@@ -1,12 +1,1 @@
-[
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17f.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "1. 2:04: quarters held, like 1:40 and 4:23",
-  "start": 124.0,
-  "end": 129.6
- }
-]
+[]
