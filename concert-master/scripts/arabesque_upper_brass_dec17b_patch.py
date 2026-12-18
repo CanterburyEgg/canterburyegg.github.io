@@ -61,10 +61,12 @@ def line(notes, hold_first=False):
 GROUPS = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
 on = lambda g: GROUPS is None or g in GROUPS
 
-# 2:01 (m.37): the turn G A-flat G F evenly spaced, on the main chart's timing (it rushed at the end)
+# 2:01 (m.37): the turn G A-flat G F, evenly spaced where it's heard
 if on("m37"):
-    for t0, t1, midi in [(121.94, 121.96, 68), (122.04, 122.08, 67), (122.12, 122.19, 65)]:
-        setn(t0, midi, start=t1)
+    # (by ear: the user's taps, three passes, put the turn at 2:01.71-2:02.01; spaced exactly evenly between those, as
+    # written -- the transcription read the trumpets' bar a sixteenth long, so the turn drifted ~0.12s late)
+    for t0, t1, midi in [(121.8467, 121.709, 67), (121.94, 121.808, 68), (122.04, 121.908, 67), (122.12, 122.007, 65)]:
+        setn(t0, midi, start=t1, end=t1 + 0.085)
 
 # 2:37-2:41 (m.52-53): the trumpets' line, as the main chart plays it -- B-flat on beat 3 (not half a beat later), C, then
 # the D-flat scream on top of the held C, on the main chart's keys D F (+K)
