@@ -208,7 +208,11 @@ function partSrc(clip) {
 
 async function leftNotes(clip) {
   if (clip.baseSidecar) return clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, clip.baseSidecar, clip.baseSkipRules), clip);
-  if (clip.part) return [];
+  // (a locked section chart's approved version, from the baseline as "<song>.<section>")
+  if (clip.part) {
+    const locked = refSnapshot()[`${clip.song}.${clip.part}`];
+    return locked ? clipNotes(locked.notes, clip) : [];
+  }
   const base = refSnapshot()[clip.song];
   return base ? clipNotes(base.notes, clip) : [];
 }
@@ -474,7 +478,8 @@ async function selectClip(i, autoplay) {
   els.issue.title = clip.issue || '';
 
   state.oldNotes = await leftNotes(clip);
-  if (clip.baseSidecar || clip.part) els.oldLabel.textContent = clip.baseSidecar ? 'Earlier build of this part' : 'No earlier build';
+  const lockedPart = clip.part && !clip.baseSidecar && refSnapshot()[`${clip.song}.${clip.part}`];
+  if (clip.baseSidecar || clip.part) els.oldLabel.textContent = clip.baseSidecar ? 'Earlier build of this part' : lockedPart ? 'Locked baseline' : 'No earlier build';
   else renderRef();
   state.newNotes = clipNotes(await currentChart(clip.song, clip.rulesVersion, clip.tryRules, partSrc(clip)), clip);
   markDiffs(state.oldNotes, state.newNotes, Boolean(clip.keysOnly));
@@ -482,7 +487,7 @@ async function selectClip(i, autoplay) {
   state.tapClaimed = new Set();
   state.sel = state.pinMode ? primaryIdx(-1, 1) : -1;
   renderPinBar();
-  els.oldCount.textContent = clip.baseSidecar || (!clip.part && refSnapshot()[clip.song]) ? `· ${state.oldNotes.length} notes` : '· (not locked)';
+  els.oldCount.textContent = clip.baseSidecar || lockedPart || (!clip.part && refSnapshot()[clip.song]) ? `· ${state.oldNotes.length} notes` : '· (not locked)';
   els.newCount.textContent = `· ${state.newNotes.length} notes`;
   renderList(els.listOld, state.oldNotes);
   renderList(els.listNew, state.newNotes);
@@ -885,7 +890,7 @@ function setSide(side) {
 async function init() {
   const clips = await fetch(`./clips.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json());
   // (the locked baseline and the checkpoint, 1.7 MB each, only when a clip compares against them)
-  const needSnapshots = clips.some((c) => !c.part && !c.baseSidecar);
+  const needSnapshots = clips.some((c) => !c.baseSidecar);
   const [baseline, checkpoint] = needSnapshots
     ? await Promise.all([
         fetch(`../scripts/completed_songs_baseline.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()),

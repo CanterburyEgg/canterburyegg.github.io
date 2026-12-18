@@ -4637,13 +4637,15 @@ function applyFiveNoteClimbGhost(notes, lanes) {
     if (run.some((x, j) => (x.fixedLane && !(j === 4 && x.lane === seq[4])) || x.altRun || x.ghost || x.lane >= lanes)) continue;
     // only when four keys fail it: two neighbouring notes of the run share a key, or it wraps round and a step reads
     // the wrong way (Arabesque Low Winds 1:44, D F J K then the top note back on D)
-    const wrongWay = run.some((x, j) => j && x.lane !== run[j - 1].lane && Math.sign(x.lane - run[j - 1].lane) !== dir);
+    // (a jump back of two keys or more; one key back at the top, like Mercury 0:07's D F J K J, reads well enough)
+    const wrongWay = run.some((x, j) => j && Math.sign(x.lane - run[j - 1].lane) === -dir && Math.abs(x.lane - run[j - 1].lane) >= 2);
     if (!run.some((x, j) => j && x.lane === run[j - 1].lane) && !wrongWay) continue;
     if (run.some((x, j) => seq[j] >= lanes && x.type === 'hold')) continue;
     const reads = (p, q, lp, lq) => p.midi === q.midi ? kp(lp) === kp(lq) : kp(lp) !== kp(lq) && Math.sign(kp(lq) - kp(lp)) === Math.sign(q.midi - p.midi);
     // (a held note before it lets the run start fresh from its own bottom key: Arabesque Low Winds 2:08, a held B-flat
     // on D then C D-flat E-flat G C as S D F J K)
-    const pvHeld = pv && pv.type === 'hold' && pv.duration >= 0.4;
+    // -- only from D, one key up from S; from further up it's an awkward jump
+    const pvHeld = pv && pv.type === 'hold' && pv.duration >= 0.4 && pv.lane === 0;
     if (pv && !pvHeld && run[0].time - pv.time < 0.6 && !reads(pv, run[0], pv.lane, seq[0])) continue;
     if (nx && nx.time - run[4].time < 0.6 && !reads(run[4], nx, seq[4], nx.lane)) continue;
     run.forEach((x, j) => {

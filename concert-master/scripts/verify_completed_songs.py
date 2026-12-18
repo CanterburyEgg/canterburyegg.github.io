@@ -42,6 +42,18 @@ COMPLETED_SONGS = [
     ("gnome-village-2", "Gnome Village II (RuneScape)", ROOT_DIR / "audio" / "gnome-village-2.cadenza.json"),
     ("sea-shanty-2", "Sea Shanty II (RuneScape)", ROOT_DIR / "audio" / "sea-shanty-2.cadenza.json"),
 ]
+# (the locked section charts too -- scripts/locked_sections.json -- as "<song>.<section>", so engine changes that touch
+# them show up here and the sandbox can show their locked version on the left)
+_LOCKED_SECTIONS = ROOT_DIR / "scripts" / "locked_sections.json"
+if _LOCKED_SECTIONS.exists():
+    for _song, _secs in json.loads(_LOCKED_SECTIONS.read_text(encoding="utf-8")).items():
+        if _song.startswith("_"):
+            continue
+        _title = next((t for s, t, _ in COMPLETED_SONGS if s == _song), _song)
+        for _sec in _secs:
+            _path = ROOT_DIR / "audio" / f"{_song}.{_sec}.cadenza.json"
+            if _path.exists():
+                COMPLETED_SONGS.append((f"{_song}.{_sec}", f"{_title}: {_sec.replace('-', ' ')}", _path))
 
 KEY_LABELS_4K = {-1: "SPACE", 0: "D", 1: "F", 2: "J", 3: "K", 4: "S(ghost)", 5: "L(ghost)"}
 
