@@ -61,20 +61,14 @@ def line(notes, hold_first=False):
 GROUPS = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
 on = lambda g: GROUPS is None or g in GROUPS
 
-# 0:30-0:49: the held C from 0:30 carries through the flute solo -- no new attack at 0:34 (user, Dec 17: "there wasn't a
-# new attack at 0:34, where the chart has one"); the F at 0:49 holds its full length too, and as a new note takes the
-# key above the C (the C on F, the F on its pinned J)
+# 0:00-1:07, the flute solo: three sections, each starting on a hit and ending on one; the low notes hold from hit to
+# hit -- 0:00.5 to 0:27.85, 0:30.1 to 0:47.15, 0:49.2 to 1:07.13 (user, Dec 18: "three holds across the FULL flute
+# solo"; no new attack at 0:34). The F at 0:49 is a new note, so it takes the key above the C's (C on F, F on J).
 if on("drone"):
     remove(34.1914, 36)
-    # (the opening C on the same key as the 0:30 one, held through the solo to the percussion hit at 0:27.85 -- user,
-    # Dec 18: "the holds should end exactly at the percussion hit")
-    setn(0.4644, 36, end=16.48, hold=True, pin="F")
-    # (three holds through the flute solo, as heard: the low end swells again at 0:16.5 and from the percussion's roll
-    # at 0:25.1, the last ending on its hit at 0:27.85 -- user, Dec 18: "all three of the holds during the flute break")
-    add(16.50, 25.11, 36, hold=True, pin="F")
-    add(25.13, 27.85, 36, hold=True, pin="F")
-    setn(30.0961, 36, end=49.18, hold=True, pin="F")
-    setn(49.1972, 41, end=68.79, hold=True)
+    setn(0.4644, 36, end=27.85, hold=True, pin="F")
+    setn(30.0961, 36, end=47.15, hold=True, pin="F")
+    setn(49.1972, 41, end=67.13, hold=True)
 
 # 1:14-1:31: every figure's fourth note (the C after the two F's) is held, as the later ones are
 if on("fourths"):
