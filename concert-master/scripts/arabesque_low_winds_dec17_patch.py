@@ -66,7 +66,9 @@ on = lambda g: GROUPS is None or g in GROUPS
 # key above the C (the C on F, the F on its pinned J)
 if on("drone"):
     remove(34.1914, 36)
-    setn(0.4644, 36, pin="F")  # (the opening C on the same key as the 0:30 one)
+    # (the opening C on the same key as the 0:30 one, held through the solo to the percussion hit at 0:27.85 -- user,
+    # Dec 18: "the holds should end exactly at the percussion hit")
+    setn(0.4644, 36, end=27.85, hold=True, pin="F")
     setn(30.0961, 36, end=49.18, hold=True, pin="F")
     setn(49.1972, 41, end=68.79, hold=True)
 
