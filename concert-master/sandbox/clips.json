@@ -3,9 +3,9 @@
   "song": "arabesque",
   "part": "upper-brass",
   "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17e.cadenza.json",
   "issue": "left: now \u00b7 right: new",
-  "label": "1. UB 1:40: same-length notes all held (rule)",
+  "label": "1. 1:40: straight rhythm, held, last note held too",
   "start": 100.3,
   "end": 106.6
  },
@@ -13,9 +13,9 @@
   "song": "arabesque",
   "part": "upper-brass",
   "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17e.cadenza.json",
   "issue": "left: now \u00b7 right: new",
-  "label": "2. UB 2:04: all taps, by the same rule (most were taps)",
+  "label": "2. 2:04: same, last note held",
   "start": 124.0,
   "end": 129.6
  },
@@ -23,9 +23,9 @@
   "song": "arabesque",
   "part": "upper-brass",
   "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17e.cadenza.json",
   "issue": "left: now \u00b7 right: new",
-  "label": "3. UB 4:23: all held (rule)",
+  "label": "3. 4:23: same, last note held",
   "start": 263.3,
   "end": 268.8
  },
@@ -33,19 +33,9 @@
   "song": "arabesque",
   "part": "upper-brass",
   "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17e.cadenza.json",
   "issue": "left: now \u00b7 right: new",
-  "label": "4. UB 2:19.8: repeated notes in their written rhythm (rule)",
-  "start": 138.8,
-  "end": 141.2
- },
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "5. UB 3:07-3:27: trumpets through both statements",
+  "label": "4. 3:07-3:27: the lone S at the end is now F",
   "start": 187.8,
   "end": 208.6
  },
@@ -53,255 +43,10 @@
   "song": "arabesque",
   "part": "upper-brass",
   "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17e.cadenza.json",
   "issue": "left: now \u00b7 right: new",
-  "label": "6. UB 3:40: five-note figure, as the main chart",
-  "start": 220.5,
-  "end": 226.4
- },
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "7. UB 4:15: no pins; from 4:16.7 Upper Winds' keys (rule)",
+  "label": "5. 4:13-4:18: the missing sixteenth back; main chart's keys",
   "start": 253.8,
   "end": 258.4
- },
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "8. UB 4:46: F to G shows (rule)",
-  "start": 282.0,
-  "end": 287.6
- },
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "9. UB end: F J F D, held (rule)",
-  "start": 344.8,
-  "end": 351.5
- },
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17d.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "10. UB 1:35: Upper Winds' keys, same notes (rule)",
-  "start": 94.2,
-  "end": 96.2
- },
- {
-  "song": "arabesque",
-  "part": "low-winds",
-  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec17d.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "11. Low Winds 2:09-2:22: repeated notes in their written rhythm (rule)",
-  "start": 129.0,
-  "end": 142.0
- },
- {
-  "song": "arabesque",
-  "part": "low-winds",
-  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec17d.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "12. Low Winds 4:29-4:46: same",
-  "start": 269.0,
-  "end": 286.0
- },
- {
-  "song": "arabesque",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "13. LOCKED Arabesque 2:33-2:36",
-  "start": 152.8,
-  "end": 156.8
- },
- {
-  "song": "arabesque",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "14. LOCKED Arabesque 2:49",
-  "start": 168.6,
-  "end": 170.6
- },
- {
-  "song": "arabesque",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "15. LOCKED Arabesque 4:22",
-  "start": 261.3,
-  "end": 263.3
- },
- {
-  "song": "arabesque",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "16. LOCKED Arabesque 4:58-5:01",
-  "start": 297.6,
-  "end": 301.6
- },
- {
-  "song": "sevens",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "17. LOCKED Sevens 0:31",
-  "start": 30.8,
-  "end": 33.2
- },
- {
-  "song": "ride",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "18. LOCKED Ride 1:09",
-  "start": 68.1,
-  "end": 70.2
- },
- {
-  "song": "ride",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "19. LOCKED Ride 2:07",
-  "start": 126.5,
-  "end": 128.5
- },
- {
-  "song": "ride",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "20. LOCKED Ride 2:25",
-  "start": 144.5,
-  "end": 146.6
- },
- {
-  "song": "jupiter",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "21. LOCKED Jupiter 1:05-1:18",
-  "start": 64.2,
-  "end": 78.4
- },
- {
-  "song": "jupiter",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "22. LOCKED Jupiter 3:54",
-  "start": 233.6,
-  "end": 236.6
- },
- {
-  "song": "jupiter",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "23. LOCKED Jupiter 6:04",
-  "start": 363.6,
-  "end": 366.4
- },
- {
-  "song": "jupiter",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "24. LOCKED Jupiter 6:35",
-  "start": 394.2,
-  "end": 396.4
- },
- {
-  "song": "mars",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "25. LOCKED Mars 2:39",
-  "start": 158.9,
-  "end": 161.0
- },
- {
-  "song": "mars",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "26. LOCKED Mars 3:18",
-  "start": 197.5,
-  "end": 199.5
- },
- {
-  "song": "mars",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "27. LOCKED Mars 4:14",
-  "start": 253.5,
-  "end": 256.0
- },
- {
-  "song": "gnome-village-2",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "28. LOCKED Gnome Village II 0:07-0:44 (holds)",
-  "start": 6.5,
-  "end": 45.0
- },
- {
-  "song": "gnome-village-2",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "29. LOCKED Gnome Village II 1:17-1:37",
-  "start": 76.3,
-  "end": 97.3
- },
- {
-  "song": "gnome-village-2",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "30. LOCKED Gnome Village II 2:09-2:47",
-  "start": 128.8,
-  "end": 166.8
- },
- {
-  "song": "sea-shanty-2",
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "31. LOCKED Sea Shanty II 0:47-0:58",
-  "start": 46.0,
-  "end": 58.2
- },
- {
-  "song": "sevens",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/sevens.upper-brass.cadenza.json",
-  "baseSkipRules": [
-   "distinctNotesDistinctKeys",
-   "holdsAlikeInPhrase"
-  ],
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "32. LOCKED Sevens UB 0:31",
-  "start": 30.8,
-  "end": 33.0
- },
- {
-  "song": "sevens",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/sevens.upper-brass.cadenza.json",
-  "baseSkipRules": [
-   "distinctNotesDistinctKeys",
-   "holdsAlikeInPhrase"
-  ],
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "33. LOCKED Sevens UB 1:45",
-  "start": 104.8,
-  "end": 107.0
- },
- {
-  "song": "ride",
-  "part": "upper-winds",
-  "baseSidecar": "./audio/ride.upper-winds.cadenza.json",
-  "baseSkipRules": [
-   "distinctNotesDistinctKeys",
-   "holdsAlikeInPhrase"
-  ],
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "34. LOCKED Ride UW 0:40-0:46",
-  "start": 40.0,
-  "end": 46.2
- },
- {
-  "song": "ride",
-  "part": "upper-winds",
-  "baseSidecar": "./audio/ride.upper-winds.cadenza.json",
-  "baseSkipRules": [
-   "distinctNotesDistinctKeys",
-   "holdsAlikeInPhrase"
-  ],
-  "issue": "left: approved \u00b7 right: new rules",
-  "label": "35. LOCKED Ride UW 1:27-1:30",
-  "start": 86.4,
-  "end": 90.5
  }
 ]
