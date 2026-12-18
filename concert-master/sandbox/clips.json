@@ -1,32 +1,11 @@
 [
  {
   "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17h.cadenza.json",
+  "baseSidecar": "./audio/arabesque.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.dec17i.cadenza.json",
   "issue": "left: now \u00b7 right: new",
-  "label": "1. 2:00: the turn where you tapped it, evenly spaced",
+  "label": "1. LOCKED main chart 2:01: the turn where you tapped it, evenly spaced",
   "start": 120.8,
   "end": 123.9
- },
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17h.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "2. 2:36-2:41: the scream joins the held C",
-  "start": 155.4,
-  "end": 161.3
- },
- {
-  "song": "arabesque",
-  "part": "upper-brass",
-  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17h.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "3. 4:35: two half notes, A then B-flat",
-  "start": 274.4,
-  "end": 277.8
  }
 ]
