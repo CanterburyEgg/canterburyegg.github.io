@@ -68,7 +68,11 @@ if on("drone"):
     remove(34.1914, 36)
     # (the opening C on the same key as the 0:30 one, held through the solo to the percussion hit at 0:27.85 -- user,
     # Dec 18: "the holds should end exactly at the percussion hit")
-    setn(0.4644, 36, end=27.85, hold=True, pin="F")
+    setn(0.4644, 36, end=16.48, hold=True, pin="F")
+    # (three holds through the flute solo, as heard: the low end swells again at 0:16.5 and from the percussion's roll
+    # at 0:25.1, the last ending on its hit at 0:27.85 -- user, Dec 18: "all three of the holds during the flute break")
+    add(16.50, 25.11, 36, hold=True, pin="F")
+    add(25.13, 27.85, 36, hold=True, pin="F")
     setn(30.0961, 36, end=49.18, hold=True, pin="F")
     setn(49.1972, 41, end=68.79, hold=True)
 

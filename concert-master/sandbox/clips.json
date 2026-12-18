@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18a.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "1. 0:00-0:28: three holds through the flute solo, the last ending on the 0:27.85 hit",
+  "start": 0.0,
+  "end": 31.0
+ }
+]
