@@ -1,11 +1,1 @@
-[
- {
-  "song": "arabesque",
-  "part": "percussion",
-  "baseSidecar": "./sandbox/parts-base/arabesque.percussion.prev2.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. 2:29-2:41: the bells in pairs all through the break",
-  "start": 149.5,
-  "end": 159.5
- }
-]
+[]
