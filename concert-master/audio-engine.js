@@ -2002,6 +2002,7 @@ export const TRILL_RATE = 6;
 export const ROLL_RATE = 8;
 
 function setupRolls(notes, lanes) {
+  const starts = notes.filter((x) => !x.isChordPartner && x.lane >= 0).map((x) => x.time).sort((a, b) => a - b);
   for (const n of notes) {
     if (n.wantRoll === null || n.wantRoll === undefined || n.isChordPartner || n.lane < 0 || n.lane >= lanes) continue;
     // (9: a mallet roll on two notes -- the other key is on the other hand, two keys below the top note, or above it
@@ -2012,7 +2013,11 @@ function setupRolls(notes, lanes) {
     // (the first hit is always the left hand's key -- user, Dec 10: "the first hit should always be left hand on rolls")
     const half = lanes / 2;
     if (n.lane >= half && other < half) [n.lane, other] = [other, n.lane];
-    const end = Math.max(n.endTime, n.rollEnd || n.time);
+    let end = Math.max(n.endTime, n.rollEnd || n.time);
+    // (a roll lets go a touch before the next note, like a hold -- user, Dec 18, Arabesque Percussion: "rolls are
+    // extending into the next note a little too closely, they should probably be snipped like holds are")
+    const nextT = starts.find((t) => t > n.time + 0.02);
+    if (nextT !== undefined) end = Math.min(end, nextT - 0.1);
     const target = Math.floor((end - n.time) * ROLL_RATE);
     if (target < 2) continue;
     n.roll = { lanes: [n.lane, other], start: n.time, end, rate: ROLL_RATE, target };

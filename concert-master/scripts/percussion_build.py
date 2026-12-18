@@ -19,6 +19,8 @@ The rules, as the user set them for Sevens:
   - no chord on a key the line struck a sixteenth or less before;
   - the tambourine fills the hand drums' groove (its hits off the groove's notes, on F);
   - a chord whose line note repeats the key a sixteenth before moves that note one key in (D DJ K -> D FJ K);
+  - the darabuka carries the groove where it plays a figure, the bass drum only adding chords under it;
+  - a band chord inside a quick run goes on the run's first and last notes only;
   - by-ear corrections (<song>.percussion_corrections.json): 'line' (a family carries the line), 'add_hits',
     'interject' (one drum's hits between the line's notes), 'chords' (forced chord keys).
 """
@@ -176,6 +178,13 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
         if j in LINE_BARS and groups.get(LINE_BARS[j]):
             lead = LINE_BARS[j]
         main = groups[lead]
+        # (where the darabuka plays a figure, it carries the groove and the bass drum -- on the same D as its low hit --
+        # only adds chords under it: the two mixed put stray keys in the groove, user, Dec 18, Arabesque Percussion 2:29
+        # "this fill is a nightmare. It seems so random", 4:28 "really hard to find the groove")
+        bd_under = []
+        if lead == "p1" and sum(1 for h in main if h[2] in ("DL", "DH")) >= 3:
+            bd_under = [h for h in main if h[2] == "BD"]
+            main = [h for h in main if h[2] != "BD"]
         cnt = {}
         for h in main:
             cnt[h[2]] = cnt.get(h[2], 0) + 1
@@ -187,6 +196,10 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
                     notes_j[-1] = (notes_j[-1][0], notes_j[-1][1], notes_j[-1][2], h[2])
                 continue
             notes_j.append((h[0], h[1], h[2], None))
+        for h in bd_under:
+            on = next((i for i, n in enumerate(notes_j) if abs(n[0] - h[0]) < 0.03), None)
+            if on is not None and notes_j[on][3] is None and lane_of(notes_j[on][2]) != lane_of("BD"):
+                notes_j[on] = notes_j[on][:3] + ("BD",)
         rolls_j = [(a_, b_) for a_, b_, c_, _ in notes_j if b_ - a_ > 0.3]
         notes_j = [n for n in notes_j if not any(a_ + 0.03 < n[0] < b_ - 0.03 for a_, b_ in rolls_j)]
         # (the tambourine fills the hand drums' groove: wherever the darabuka leads a bar, the tambourine's hits that don't
@@ -364,6 +377,12 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
         elif ch is not None and lane_of(ch) != lane:
             CHORD_DROPS.append(round(st, 2))
         tk = next((k_ for t_, k_ in TUTTI if abs(t_ - st) < 0.02), None)
+        # (inside a quick run on one drum the band chord goes on its first and last notes only, and the run alternates
+        # hands between them -- a chord on every sixteenth is too fast: user, Dec 18, Arabesque Percussion 2:08)
+        in_run = (mi > 0 and merged[mi - 1][2] == code and st - merged[mi - 1][0] < STICK_GAP) and \
+            (mi + 1 < len(merged) and merged[mi + 1][2] == code and merged[mi + 1][0] - st < STICK_GAP)
+        if in_run:
+            tk = None
         if tk and len(tk) >= 2:
             n.pop("chord_lane", None)
             n.pop("chord_drum", None)

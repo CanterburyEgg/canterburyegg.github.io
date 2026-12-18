@@ -82,34 +82,53 @@ if on("m6"):
 if on("m11"):
     setn(49.687, 60, end=52.62)
 
-# 1:09-1:36 (m.15-26): the tambourine's pattern merged into the hand drums' groove where it fits -- its eighths that
-# fall between the groove's notes (beats 2, 3-and, 4-and), on F; its sixteenths are left out so it stays playable
-# (user, Dec 18: "it feels really empty without it. Any way to merge the two lines and still be playable?")
-if on("tamb"):
-    for b in range(15, 27):
-        for six in ([4, 10, 14] if b < 26 else [4, 10]):
-            t = at(b, six)
-            perc(t, t + 0.1, 65, "F")
+def mallet(t, end, midi):
+    ref = min(rows, key=lambda r: abs(r[0][0] - t))
+    m = [round(t, 4), round(end, 4), midi, 0.727, 1, 0.0]
+    rows.append([m, ref[1], round(t, 4), round(end, 4)])
 
-# 1:38 and 1:40 (m.27-28): the tambourine's roll on beat 4, F and J, into the next bar
-if on("rolls"):
-    for b in (27, 28):
-        t0, t1 = at(b, 12), at(b, 16) - 0.03
-        perc(t0, t1, 65, "F", roll=3)
 
-# 2:15 on (and wherever it comes): the darabuka's quick D then D with the J on top is D, F J -- the repeated low hit
-# moves to F under the chord (user, Dec 18: "the D DJ K quick pattern is tough because of the repeated D")
-if on("dfj"):
-    seq = sorted(rows, key=lambda r: r[0][0])
-    chords = {round(h[0], 3): h for h in d.get("chordHits", [])}
-    n = 0
-    for k in range(1, len(seq)):
-        m, p = seq[k][0], seq[k - 1][0]
-        h = chords.get(round(m[0], 3))
-        if len(m) > 6 and m[6] == 20 and len(p) > 6 and p[6] == 20 and 0.02 < m[0] - p[0] <= 0.16 and h and len(h) > 5 and h[5] == 2:
-            m[6] = 21
-            n += 1
-    print("D DJ -> D FJ:", n)
+# 3:57 (m.87): the eighths evenly spaced, as written (the first four came out uneven)
+if on("m87"):
+    T = [237.7839, 238.1681, 238.4109, 238.7766, 239.0842, 239.3836, 239.6708]
+    for k, t0 in enumerate(T[1:-1], 1):
+        to = T[0] + (T[-1] - T[0]) * k / 6
+        for r in rows:
+            if abs(r[0][0] - t0) < 0.003:
+                ln = r[0][1] - r[0][0]
+                old = r[0][0]
+                r[0][0] = round(to, 4); r[0][1] = round(to + ln, 4); r[2], r[3] = r[0][0], r[0][1]
+                for h in d.get("chordHits", []):
+                    if abs(h[0] - old) < 0.003:
+                        h[0] = round(to, 4)
+
+# 4:18 (m.97): the darabuka's held slap is half as long, then struck again at 4:18.51 (by ear)
+if on("m97"):
+    r = find(257.8692, 66)
+    setn(257.8692, 66, end=258.45)
+    perc(258.51, 258.61, 66, "J")
+
+# 4:57 (m.111): the timpani's note dies away by 4:57.5 -- not a long roll (by ear)
+if on("m111"):
+    r = min(rows, key=lambda r: abs(r[0][0] - 296.80) + (0 if r[0][2] == 53 else 9))
+    r[0][1] = 297.55
+    r[3] = 297.55
+
+# 5:05-5:08 (m.113): the bells take the line from 5:04.4 -- the timpani's note there isn't a roll (user, Dec 18: "I can
+# hop to the bells here, the hold isn't a roll so it's meaningless mostly")
+if on("m113"):
+    remove(304.4136, 63)
+    d["chordHits"] = [h for h in d.get("chordHits", []) if abs(h[0] - 304.41) > 0.03]
+    d["chordNotes"] = [h for h in d.get("chordNotes", []) if abs(h[0] - 304.41) > 0.03]
+    for t, end, midi in [(304.41, 305.80, 81), (305.84, 306.30, 74), (306.33, 306.78, 74), (306.81, 307.0, 74),
+                         (307.03, 307.24, 75), (307.27, 307.67, 74), (307.70, 308.15, 72)]:
+        mallet(t, end, midi)
+
+# 5:15 (m.115): the bells fill the gap after the cymbal's roll and its hit, up to the timpani at 5:16.16
+if on("m115"):
+    for t, end, midi, key in [(315.37, 315.65, 79, "J"), (315.68, 315.89, 78, "F"), (315.92, 316.13, 75, "D")]:
+        mallet(t, end, midi)
+        setn(t, midi, pin=key)  # (stepping down from the cymbal's K)
 
 rows.sort(key=lambda r: (r[0][0], r[0][2]))
 d["melodyNotes"] = [r[0] for r in rows]
