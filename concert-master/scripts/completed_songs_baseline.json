@@ -1,7 +1,7 @@
 {
   "arabesque": {
     "title": "Arabesque (Samuel R. Hazo)",
-    "sidecar_sha256": "96cacd7f340b87c155de851d236964192e36da7c8cbeae2a0516f694c3520799",
+    "sidecar_sha256": "985465e3ba126c32895b221fe765059c7f1eb1d38dcefa010221c17998770ded",
     "mode": "4k:more",
     "notes": [
       {
@@ -2858,8 +2858,8 @@
         "isChordPartner": false
       },
       {
-        "time": 121.8467,
-        "endTime": 121.8467,
+        "time": 121.709,
+        "endTime": 121.709,
         "type": "tap",
         "lane": 1,
         "midi": 67,
@@ -2867,8 +2867,8 @@
         "isChordPartner": false
       },
       {
-        "time": 121.9624,
-        "endTime": 121.9624,
+        "time": 121.808,
+        "endTime": 121.808,
         "type": "tap",
         "lane": 2,
         "midi": 68,
@@ -2876,8 +2876,8 @@
         "isChordPartner": false
       },
       {
-        "time": 122.0781,
-        "endTime": 122.0781,
+        "time": 121.908,
+        "endTime": 121.908,
         "type": "tap",
         "lane": 1,
         "midi": 67,
@@ -2885,8 +2885,8 @@
         "isChordPartner": false
       },
       {
-        "time": 122.1939,
-        "endTime": 122.1939,
+        "time": 122.007,
+        "endTime": 122.007,
         "type": "tap",
         "lane": 0,
         "midi": 65,

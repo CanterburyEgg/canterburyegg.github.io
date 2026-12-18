@@ -1,11 +1,1 @@
-[
- {
-  "song": "arabesque",
-  "baseSidecar": "./audio/arabesque.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.dec17i.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "1. LOCKED main chart 2:01: the turn where you tapped it, evenly spaced",
-  "start": 120.8,
-  "end": 123.9
- }
-]
+[]
