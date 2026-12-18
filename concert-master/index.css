@@ -1339,16 +1339,6 @@ kbd {
   50%      { opacity: 1; text-shadow: 0 0 18px hsla(44, 95%, 70%, 0.55); }
 }
 
-.title-footer {
-  position: absolute;
-  bottom: clamp(14px, 3vh, 30px);
-  margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 /* ---------- Main menu ---------- */
 
 .main-menu-layout {
