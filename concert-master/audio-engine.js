@@ -4820,10 +4820,17 @@ function applyRepeatAltOnlyQuick(notes, lanes) {
       const slow = gaps.filter((g) => g >= 0.2).length;
       // (mostly slow strikes with a quick burst or two in them -- a run that's mostly quick, like Sevens 2:36's mallet
       // 45s, keeps alternating all the way, as locked)
-      if (slow >= 3 && slow * 2 >= gaps.length && gaps.some((g) => g < 0.145)) {
+      // (only a burst of quick strikes -- two quick gaps in a row -- rocks between two keys; a lone sixteenth re-strike
+      // and plain eighths stay on the one key: user, Dec 17, Arabesque Low Winds 2:22 "don't think this should dip to
+      // J", 4:28 "do these notes really alternate?")
+      if (slow >= 3 && slow * 2 >= gaps.length) {
         const base = run[0].lane;
         const partner = run.find((x) => x.lane !== base)?.lane ?? (base >= lanes / 2 ? base - 1 : base + 1);
-        for (let j = 1; j < run.length; j++) run[j].lane = gaps[j - 1] < 0.145 && run[j - 1].lane === base ? partner : base;
+        const quick = (j) => j >= 0 && j < gaps.length && gaps[j] < 0.145;
+        for (let j = 1; j < run.length; j++) {
+          const burst = quick(j - 1) && (quick(j - 2) || quick(j));
+          run[j].lane = burst && run[j - 1].lane === base ? partner : base;
+        }
       }
     }
     s = e + 1;
@@ -6793,6 +6800,8 @@ function applyDistinctNotesDistinctKeys(notes, lanes) {
   const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes).sort((a, b) => a.time - b.time);
   const locked = (x) => x.fixedLane || x.localPin || x.wantTrill || x.ghost || x.altRun;
   const end = (x) => Math.max(x.time, x.endTime || x.time);
+  // (close: less than 0.6s of silence between them; a long hold counts when the next note follows it straight on --
+  // Arabesque Low Winds 0:50, the drone's C then a new held F, both on J)
   const near = (p, q) => q.time - end(p) <= 0.6 && q.time - p.time <= 1.5;
   const reads = (p, pl, q, ql) => (p.midi === q.midi ? pl === ql : pl !== ql && Math.sign(ql - pl) === Math.sign(q.midi - p.midi));
   for (let i = 1; i < prim.length; i++) {
