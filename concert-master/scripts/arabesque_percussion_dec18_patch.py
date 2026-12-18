@@ -107,9 +107,10 @@ if on("m50"):
 
 # 2:33.5 / 2:36 (m.51-52): the bells play in pairs, 2+2, all through the break; the cymbal roll had taken the first
 # note of a pair at each bar line (a roll tied over from the bar before isn't struck again) -- the bells' note goes back,
-# with the drums' downbeat as a chord under it at 2:33.5 (user, Dec 18: "do the bells really not consistently play 2+2?")
+# on its own: the bass drum only chords with the unpitched drums, never under the bells (user, Dec 18: "do the bells
+# really not consistently play 2+2?"; "the bass drum should only chord with unpitched drums")
 if on("pairs"):
-    for t0, midi, chord in [(153.5245, 79, True), (155.959, 80, False)]:
+    for t0, midi, chord in [(153.5245, 79, False), (155.959, 80, False)]:
         r = min(rows, key=lambda r: abs(r[0][0] - t0))
         assert abs(r[0][0] - t0) < 0.01, r[0][0]
         t = r[0][0]
