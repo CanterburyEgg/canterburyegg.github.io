@@ -1961,11 +1961,17 @@ def build_redaction_list(
                             has_proper_neighbor = False
                             if idx > 0 and (m.start() - tokens[idx - 1].end()) <= 2:
                                 pw = re.sub(r"'s$", "", tokens[idx - 1].group(0), flags=re.IGNORECASE)
-                                if pw[0].isupper() and (not is_in_dictionary(pw.lower(), dictionary) or pw.lower() in tmdb_char_tokens):
+                                pl = pw.lower()
+                                if (pw[0].isupper() and not pw.isupper() and pl not in SCREENPLAY_STOPWORDS
+                                        and pl not in NON_PROPER_ACRONYMS
+                                        and (not is_in_dictionary(pl, dictionary) or pl in tmdb_char_tokens)):
                                     has_proper_neighbor = True
                             if idx + 1 < len(tokens) and (tokens[idx + 1].start() - m.end()) <= 2:
                                 nw = re.sub(r"'s$", "", tokens[idx + 1].group(0), flags=re.IGNORECASE)
-                                if nw[0].isupper() and (not is_in_dictionary(nw.lower(), dictionary) or nw.lower() in tmdb_char_tokens):
+                                nl = nw.lower()
+                                if (nw[0].isupper() and not nw.isupper() and nl not in SCREENPLAY_STOPWORDS
+                                        and nl not in NON_PROPER_ACRONYMS
+                                        and (not is_in_dictionary(nl, dictionary) or nl in tmdb_char_tokens)):
                                     has_proper_neighbor = True
                             if has_proper_neighbor:
                                 add_term(w_clean)
