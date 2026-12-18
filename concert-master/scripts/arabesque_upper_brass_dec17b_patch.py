@@ -67,11 +67,13 @@ if on("m37"):
         setn(t0, midi, start=t1)
 
 # 2:37-2:41 (m.52-53): the trumpets' line, as the main chart plays it -- B-flat on beat 3 (not half a beat later), C, then
-# the D-flat scream -- an octave down, on the main chart's keys D F K
+# the D-flat scream on top of the held C, on the main chart's keys D F (+K)
 if on("m52"):
     setn(157.532, 70, start=157.14, end=158.29, pin="D")
-    setn(158.3137, 72, end=159.54, pin="F")
-    add(159.56, 160.79, 73, hold=True, pin="K")
+    setn(158.3137, 72, pin="F")
+    # (the scream joins the held C as a second key, it doesn't replace it -- user, Dec 17: "the scream should JOIN the
+    # chord, not replace it")
+    d.setdefault("chordNotes", []).append([159.56, 160.79, 85])
 
 # 3:35 (m.77): the horns' quarters on the recording's attacks (3:35.05, 3:35.60), not early
 if on("m77"):
@@ -88,11 +90,13 @@ if on("m83"):
             setn(m[0], m[2], pin="F" if m[2] == 69 else "J")
     setn(239.08, 69, pin="D")  # (the chord after them as before: A on D, the high partner on J)
 
-# 4:35.9 (m.103): no new note on beat 2 -- the horns hold the A from the bar line (official score: one long note)
+# 4:35.9 (m.103): no new note on beat 2 -- the horns hold the A from the bar line
 if on("m103"):
     r = find(275.36, 69)
-    setn(275.36, 69, end=277.02, hold=True)
+    setn(275.36, 69, end=276.485, hold=True)
     remove(275.90, 69)
+    # (and the B-flat comes in on beat 3: two half notes -- user, Dec 17, "I hear it as two half notes")
+    setn(277.04, 70, start=276.50, end=277.62)
 
 # (keep two approved spots as they were: the engine's hold and key choices there shift with the notes added above)
 if on("keep"):
