@@ -88,14 +88,5 @@
   "label": "9. End: holds, F J F D F",
   "start": 344.8,
   "end": 351.5
- },
- {
-  "song": "arabesque",
-  "baseSidecar": "./audio/arabesque.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.dec17c.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "10. Main chart 2:24: the repeated F after the rip on J",
-  "start": 144.5,
-  "end": 148.6
  }
 ]
