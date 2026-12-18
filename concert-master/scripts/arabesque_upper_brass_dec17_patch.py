@@ -58,43 +58,21 @@ def line(notes, hold_first=False):
         add(t, min(t + ln, nxt - 0.015), midi, hold=(hold_first and k == 0))
 
 
-GROUPS = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
-on = lambda g: GROUPS is None or g in GROUPS
-
-
-def line_holds(notes):
-    # (quarters and halves held, slurred as written; the last short note a tap -- user, Dec 17: "why are some of these
-    # not holds?", 4:23 "one random non-hold")
-    for k, (t, ln, midi) in enumerate(notes):
-        nxt = notes[k + 1][0] if k + 1 < len(notes) else t + ln + 1
-        add(t, min(t + ln, nxt - 0.015), midi, hold=ln >= 0.5)
-
+on = lambda g: True
 
 # 1:41, 2:07, 4:24 (m.29-30, 39-40, 98-99): the horns play straight half/quarter rhythms with the low winds and low
-# brass (official score), not the transcription's quintuplets -- the bassoon line, an octave up
-if on("straight"):
-    remove_window(101.3, 105.9)
-    line_holds([(101.38, 1.09, 65), (102.54, 0.55, 67), (103.09, 0.55, 65), (103.61, 0.55, 64), (104.21, 0.55, 65), (104.81, 0.55, 67), (105.37, 0.27, 72)])
-    remove_window(124.5, 129.1)
-    line_holds([(124.56, 1.09, 65), (125.72, 0.55, 67), (126.28, 0.55, 65), (126.86, 0.55, 64), (127.45, 0.55, 65), (128.05, 0.55, 67), (128.67, 0.27, 72)])
-    remove_window(263.6, 268.3)
-    line_holds([(263.71, 1.09, 67), (264.95, 0.55, 69), (265.55, 0.55, 67), (266.11, 0.55, 66), (266.62, 0.55, 67), (267.28, 0.55, 69), (267.87, 0.27, 74)])
+# brass (official score), not the transcription's quintuplets -- the bassoon line, an octave up (which of them hold is
+# the engine's holdsAlikeInPhrase rule)
+remove_window(101.3, 105.9)
+line([(101.38, 1.09, 65), (102.54, 0.55, 67), (103.09, 0.55, 65), (103.61, 0.55, 64), (104.21, 0.55, 65), (104.81, 0.55, 67), (105.37, 0.27, 72)], True)
+remove_window(124.5, 129.1)
+line([(124.56, 1.09, 65), (125.72, 0.55, 67), (126.28, 0.55, 65), (126.86, 0.55, 64), (127.45, 0.55, 65), (128.05, 0.55, 67), (128.67, 0.27, 72)], True)
+remove_window(263.6, 268.3)
+line([(263.71, 1.09, 67), (264.95, 0.55, 69), (265.55, 0.55, 67), (266.11, 0.55, 66), (266.62, 0.55, 67), (267.28, 0.55, 69), (267.87, 0.27, 74)], True)
 
-# 2:19.8 (m.45): the ostinato's three F's on the sixteenth grid (the third sat 0.13s early)
-if on("ostinato"):
-    setn(140.005, 65, start=140.13, end=140.39)
-
-# 2:26 (m.48): the trumpets' accented line, not the horns' hold (an octave down, in the horns' range)
-if on("tpt48"):
-    remove_window(145.3, 147.6)
-    line([(145.31, 0.27, 65), (145.60, 0.27, 65), (145.89, 0.14, 65), (146.03, 0.14, 65), (146.18, 0.27, 65), (146.46, 0.55, 65), (147.04, 0.55, 68)])
-
-# 2:32 (m.50-51): the holds sat ~0.4s late; on the recording's attacks (UW's approved m.51 downbeat, 2:33.52)
-if on("m50"):
-    setn(152.771, 70, start=152.34, end=153.50)
-    setn(153.914, 68, start=153.52, end=154.72)
-    setn(154.595, 70, start=154.74, end=155.37)
-    setn(155.616, 72, start=155.38, end=155.94)
+# 2:19.8 and 4:45: repeated notes in their written rhythm (the even_quick_figures rule, now for repeated notes too)
+for t, to, midi in [(139.83, 139.772, 65), (285.13, 285.147, 60), (285.27, 285.291, 60), (285.47, 285.567, 60)]:
+    setn(t, midi, start=to)
 
 # 3:09-3:27 (m.66-73): the trumpets' line, both statements with their flourishes (not doubled; trombones and baritone
 # double the horns), an octave down; m.74 is horns only
@@ -138,63 +116,23 @@ if on("m80"):
                             (224.897, 225.35, 62, True), (225.373, 225.91, 58, True)]:
         add(t, end, midi, hold=h)
 
-# 4:15-4:17 (m.94-95): the A B-flat C figure, the G A G turn ending on D; from 4:16.1 the upper winds join in unison
-# (official score) and the notes and keys are theirs: G E-flat A G A G F, K F J K L K J, walking down to D
-if on("m94"):
-    remove(256.59, 79)
-    setn(256.10, 75, pin="K")
-    setn(256.43, 78, pin="F")
-    for r in rows:
-        if abs(r[0][0] - 256.10) < 0.02 and r[0][6] == 23:
-            r[0][2] = 79
-        if abs(r[0][0] - 256.43) < 0.02 and r[0][6] == 21:
-            r[0][2] = 75
-    for t, midi, key in [(254.68, 81, "F"), (254.96, 82, "J"), (255.25, 79, "F"), (255.54, 79, "F"), (255.62, 81, "J"),
-                         (255.73, 79, "F"), (255.80, 78, "D"), (256.70, 81, "J"), (257.03, 79, "K"), (257.12, 81, "L"),
-                         (257.18, 79, "K"), (257.28, 77, "J"), (257.54, 75, "F"), (257.87, 74, "D")]:
-        setn(t, midi, pin=key)
-
-# 4:46 (m.107): the trumpets' step up from F to the big held G shows: the repeated D's on J, C's on F, then F J, G K
-if on("m107"):
-    for r in rows:
-        m = r[0]
-        if 283.1 <= m[0] < 284.3 and m[2] == 62:
-            setn(m[0], 62, pin="J")
-        if 284.4 <= m[0] < 285.8 and m[2] == 60:
-            setn(m[0], 60, pin="F")
-    setn(286.23, 65, pin="J")
-    setn(286.941, 67, pin="K")
-
-# 4:48 (m.108): dotted half, quarter -- the D C F under the held G aren't in any brass part
-if on("m108"):
-    remove(288.202, 62)
-    remove(288.623, 60)
-    remove(289.038, 65)
-    setn(286.941, 67, end=288.80, hold=True)
-    add(288.83, 289.40, 65)
-    # 4:53 (m.110): the horns' held B-flat into m.111 (no gap)
-    add(292.60, 294.68, 70, hold=True)
-
-# 5:03 (m.112): the top of the rip is held, as in the main chart
-if on("m112"):
-    setn(303.264, 72, end=303.78, hold=True)
-
-# 5:07 (m.113): four sixteenths on beat 4 (not a G then thirty-seconds), S D F J into the G on K
-if on("m113"):
-    remove(307.27, 67)
-    for t0, t1, midi, key in [(307.705, 307.24, 58, "S"), (307.823, 307.475, 60, "D"), (307.941, 307.71, 62, "F"), (308.059, 307.945, 63, "J")]:
-        setn(t0, midi, start=t1, end=t1 + 0.2, pin=key)
-    # 5:09 (m.114): G F then E-flat on beat 2; the F hold after it is trumpet 1's
-    remove(309.578, 65)
-    setn(309.293, 63, end=310.10, hold=True)
-
-# the end (m.126): A B-flat A G-flat A, held like the main chart's, on F J F D F
-if on("end"):
-    for t, midi, key in [(345.083, 69, "F"), (345.652, 70, "J"), (346.256, 69, "F"), (346.848, 66, "D"), (347.51, 69, "F")]:
-        setn(t, midi, pin=key)
+# 4:16 (m.95): the transcription's two notes that differ from the upper winds' unison line (official score: G, E-flat),
+# and its extra G; the keys there come from the locked Upper Winds chart (section_sibling_keys)
+remove(256.59, 79)
+for r in rows:
+    if abs(r[0][0] - 256.10) < 0.02 and r[0][2] == 75:
+        r[0][2] = 79
+    elif abs(r[0][0] - 256.43) < 0.02 and r[0][2] == 78:
+        r[0][2] = 75
 
 rows.sort(key=lambda r: (r[0][0], r[0][2]))
-d["melodyNotes"] = [r[0] for r in rows]
+mo = [r[0] for r in rows]
+sys.path.insert(0, "/Users/bmyersmorgan/Documents/GitHub/canterburyegg.github.io/concert-master/scripts")
+from pathlib import Path
+from timing.section_sibling_keys import sibling_pins
+CM = Path("/Users/bmyersmorgan/Documents/GitHub/canterburyegg.github.io/concert-master")
+print("sibling pins:", sibling_pins(mo, CM / "audio/arabesque.mp3", "upper-brass", CM / "audio-engine.js"))
+d["melodyNotes"] = mo
 d["beatLevels"] = [r[1] for r in rows]
 d["layoutTimes"] = [r[2] for r in rows]
 d["layoutEnds"] = [r[3] for r in rows]

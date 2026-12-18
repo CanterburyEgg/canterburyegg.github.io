@@ -25,6 +25,8 @@ def run(ns):
                 and not str(w.get("staff", "")).startswith("Restored"))
 
     evened = groups = 0
+    # (CM_FIGURES_LOG=<path>: write every move, for patching an approved chart with just one kind of move)
+    log = [] if os.environ.get("CM_FIGURES_LOG") else None
     i = 0
     n = len(mo)
     while i < n - 2:
@@ -44,11 +46,15 @@ def run(ns):
                     break
                 j += 1
         # (i..j: an evenly written quick figure -- its first and last notes stay where they are)
-        # (a repeated note isn't a flourish: those are rhythm hits, often half of a chord that has to stay together --
-        # Arabesque 2:14, the F and C pulses came apart and the C's dropped out)
+        # (repeated notes play their written rhythm too -- user, Dec 17, Arabesque Upper Brass 2:19.8, "this trio of Ds
+        # has the last two too close together"; a chord struck with them follows, since the ensemble hits are timed
+        # from these notes later in the build) -- unless they're already evenly spaced: then the recording's steady
+        # pulse stands (Arabesque 2:14, the F and C pulses sit right on the band's attacks)
         if j - i >= 2 and len({int(mo[k][2]) for k in range(i, j + 1)}) == 1:
-            i = j
-            continue
+            gaps_ = [float(mo[k + 1][0]) - float(mo[k][0]) for k in range(i, j)]
+            if max(gaps_) <= 1.25 * min(gaps_):
+                i = j
+                continue
         if j - i >= 2:
             t0, t1 = float(mo[i][0]), float(mo[j][0])
             s0, s1 = float(warped[i]["score_start"]), float(warped[j]["score_start"])
@@ -67,9 +73,16 @@ def run(ns):
                     mo[k][0] = round(to, 4)
                     mo[k][1] = round(to + dur, 4)
                     evened += 1
+                    if log is not None:
+                        log.append({"from": float(w["pre_rhythm_t"]), "to": round(to, 4), "midi": int(mo[k][2]),
+                                    "repeat": len({int(mo[q][2]) for q in range(i, j + 1)}) == 1})
             groups += 1
             i = j
         else:
             i += 1
+    if log is not None:
+        import json
+        with open(os.environ["CM_FIGURES_LOG"], "w") as f:
+            json.dump(log, f)
     if evened:
         print(f"    -> quick figures played straight: {evened} notes in {groups} figures")

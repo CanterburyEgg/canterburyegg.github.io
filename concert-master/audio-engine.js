@@ -1152,6 +1152,9 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
       rollEnd: tEnd,
       unpinnedLane,
       edgeReset,
+      writtenLen: tEnd - tStart, // (for holdsAlikeInPhrase)
+      holdRoom: Math.min(tEnd - tStart, gapToNext - releaseBuf),
+      wantHold,
       hit: false,
       missed: false,
       holding: false,
@@ -1201,6 +1204,9 @@ function buildChartFromSidecar(features, { keyMode = '4k', density = 'fewer' } =
     prevTime = tStart;
   }
 
+  // (skippable like a layout rule, so the sandbox can show a chart from before it)
+  const layoutSkip = (typeof globalThis !== 'undefined' && globalThis.CM_LAYOUT && globalThis.CM_LAYOUT.skip) || [];
+  if (features.section !== 'percussion' && !layoutSkip.includes('holdsAlikeInPhrase')) holdsAlikeInPhrase(notes);
   applyRepeatedPatternConsistency(notes, lanes, features.exactScore ? 60 : 0);
 
   // Score chords that enter UNDER a held melody note (e.g. Sevens 3:42: the low brass come in under the trumpets'
@@ -1522,6 +1528,7 @@ const LAYOUT_RULES = [
   ['valleyRuns', (n, l) => applyValleyRuns(n, l), 'ghosts'],
   ['sequenceSteps', (n, l) => applySequenceSteps(n, l)],
   ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
+  ['distinctNotesDistinctKeys', (n, l, c) => { if (!c.percussion) applyDistinctNotesDistinctKeys(n, l); }],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
   ['easyRoomToClimb', (n, l, c) => { if (!c.isDense) applyEasyRoomToClimb(n, l); }],
@@ -6773,6 +6780,92 @@ function addEnsembleChordHits(notes, hits, lanes) {
   if (!added.length) return;
   notes.push(...added);
   notes.sort((a, b) => a.time - b.time);
+}
+
+/**
+ * Two different notes in a row never share a key (user, Dec 17, Arabesque Upper Brass 4:46: the trumpets' F up to the
+ * big held G sat on K twice, so the move didn't show; the ending's A down to G-flat, both on D). The second note steps
+ * one key the way the tune goes; where it can't (it's on the edge), the notes leading into it step the other way
+ * instead -- back as far as they need to, keeping a repeated note on its one key and every step reading the right way.
+ * Only notes close together (less than 0.6s of silence between them) count.
+ */
+function applyDistinctNotesDistinctKeys(notes, lanes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes).sort((a, b) => a.time - b.time);
+  const locked = (x) => x.fixedLane || x.localPin || x.wantTrill || x.ghost || x.altRun;
+  const end = (x) => Math.max(x.time, x.endTime || x.time);
+  const near = (p, q) => q.time - end(p) <= 0.6 && q.time - p.time <= 1.5;
+  const reads = (p, pl, q, ql) => (p.midi === q.midi ? pl === ql : pl !== ql && Math.sign(ql - pl) === Math.sign(q.midi - p.midi));
+  for (let i = 1; i < prim.length; i++) {
+    const a = prim[i - 1];
+    const b = prim[i];
+    // (and the other way round: a repeated note that strayed off its key at the end of a run of repeats goes back --
+    // Arabesque Upper Brass 4:45, five C's on J then a sixth on D)
+    if (a.midi === b.midi && a.lane !== b.lane && i >= 2 && prim[i - 2].midi === a.midi && prim[i - 2].lane === a.lane &&
+        !locked(b) && !a.altRun && near(a, b)) {
+      b.lane = a.lane; // (a clash this makes with the next note is sorted out next, below)
+      continue;
+    }
+    if (a.midi === b.midi || a.lane !== b.lane || b.time - a.time < 0.02 || !near(a, b)) continue;
+    const dir = Math.sign(b.midi - a.midi);
+    const c = prim[i + 1];
+    const to = b.lane + dir;
+    if (!locked(b) && to >= 0 && to < lanes && (!c || !near(b, c) || reads(b, to, c, c.lane))) {
+      b.lane = to;
+      continue;
+    }
+    // the notes leading in step the other way
+    for (let s = i - 1; s >= Math.max(0, i - 16); s--) {
+      const seg = prim.slice(s, i);
+      if (seg.some((x) => locked(x) || x.lane - dir < 0 || x.lane - dir >= lanes)) break;
+      const p = prim[s - 1];
+      if (p && near(p, seg[0]) && (!reads(p, p.lane, seg[0], seg[0].lane - dir) || seg.some((x) => x.midi === p.midi))) continue;
+      for (const x of seg) x.lane -= dir;
+      break;
+    }
+  }
+}
+
+/**
+ * Notes of the same written length in one phrase are all held or all tapped (user, Dec 17, Arabesque Upper Brass
+ * 1:40: "why are some of these not holds?", 4:23 "one random non-hold"): whether a quarter note holds otherwise
+ * depends on how busy the music around it is, so a slurred line of quarters came out half held. Within a phrase (no
+ * rest longer than 0.35s), the notes about the same length (within 15%, at least 0.45s long) follow the majority; a
+ * tie holds. A note only takes a hold it has room for (0.35s before the next note).
+ */
+function holdsAlikeInPhrase(notes) {
+  const prim = notes.filter((x) => !x.isChordPartner && x.writtenLen !== undefined && !x.wantTrill && x.wantRoll == null);
+  let s = 0;
+  while (s < prim.length) {
+    let e = s;
+    while (e + 1 < prim.length && prim[e + 1].time - (prim[e].time + prim[e].writtenLen) <= 0.35) e++;
+    const phrase = prim.slice(s, e + 1).filter((x) => x.writtenLen >= 0.45);
+    const used = new Set();
+    for (const a of phrase) {
+      if (used.has(a)) continue;
+      const cls = phrase.filter((b) => !used.has(b) && Math.abs(b.writtenLen - a.writtenLen) <= 0.15 * Math.max(a.writtenLen, b.writtenLen));
+      cls.forEach((b) => used.add(b));
+      if (cls.length < 2) continue;
+      const holds = cls.filter((b) => b.type === 'hold');
+      const taps = cls.filter((b) => b.type !== 'hold');
+      if (!holds.length || !taps.length) continue;
+      if (holds.length >= taps.length) {
+        for (const b of taps) {
+          if (b.holdRoom < 0.35) continue; // (room for a real hold)
+          b.type = 'hold';
+          b.duration = b.holdRoom;
+          b.endTime = b.time + b.holdRoom;
+        }
+      } else {
+        for (const b of holds) {
+          if (b.wantHold) continue;
+          b.type = 'tap';
+          b.duration = 0;
+          b.endTime = b.time;
+        }
+      }
+    }
+    s = e + 1;
+  }
 }
 
 /**
