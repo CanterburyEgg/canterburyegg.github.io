@@ -105,6 +105,19 @@ if on("m50"):
             if key == "chordNotes" and len(h) > 1:
                 h[1] = round(remap(h[1]), 4)
 
+# 2:33.5 / 2:36 (m.51-52): the bells play in pairs, 2+2, all through the break; the cymbal roll had taken the first
+# note of a pair at each bar line (a roll tied over from the bar before isn't struck again) -- the bells' note goes back,
+# with the drums' downbeat as a chord under it at 2:33.5 (user, Dec 18: "do the bells really not consistently play 2+2?")
+if on("pairs"):
+    for t0, midi, chord in [(153.5245, 79, True), (155.959, 80, False)]:
+        r = min(rows, key=lambda r: abs(r[0][0] - t0))
+        assert abs(r[0][0] - t0) < 0.01, r[0][0]
+        t = r[0][0]
+        r[0][:] = [t, round(t + 0.12, 4), midi, 0.727, 1, r[0][5]]
+        r[3] = r[0][1]
+        if chord:
+            d.setdefault("chordHits", []).append([t, midi, 60, 0, None, 0])
+
 # 0:52 (m.11): the roll stops half a second before the flute comes back in (0:53.12)
 if on("m11"):
     setn(49.687, 60, end=52.62)
