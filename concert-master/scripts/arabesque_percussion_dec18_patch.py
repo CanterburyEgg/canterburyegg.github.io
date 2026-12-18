@@ -85,6 +85,26 @@ if on("m14"):
     r[0][0] = 64.5
     r[2] = 64.5
 
+# 2:29-2:36 (m.50-51): the bar line into the break sits at 2:33.52 in the recording (the other sections' approved
+# downbeat), not 2:33.91 -- the score's clock runs 0.4s late there, so m.50 and m.51 are laid back onto the right
+# downbeats (user, Dec 18, 2:31: "the timing is off. I think it's not finding the down beats properly")
+if on("m50"):
+    def remap(t):
+        if 149.95 <= t < 153.91:
+            return 149.95 + (t - 149.95) * (153.52 - 149.95) / (153.91 - 149.95)
+        if 153.91 <= t < 155.96:
+            return 153.52 + (t - 153.91) * (155.96 - 153.52) / (155.96 - 153.91)
+        return t
+    for r in rows:
+        r[0][0] = round(remap(r[0][0]), 4)
+        r[0][1] = round(max(r[0][0] + 0.04, remap(r[0][1])), 4)
+        r[2], r[3] = r[0][0], r[0][1]
+    for key in ("chordHits", "chordNotes"):
+        for h in d.get(key, []):
+            h[0] = round(remap(h[0]), 4)
+            if key == "chordNotes" and len(h) > 1:
+                h[1] = round(remap(h[1]), 4)
+
 # 0:52 (m.11): the roll stops half a second before the flute comes back in (0:53.12)
 if on("m11"):
     setn(49.687, 60, end=52.62)

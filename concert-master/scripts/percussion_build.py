@@ -182,10 +182,13 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
         # (where the darabuka plays a figure, it carries the groove and the bass drum -- on the same D as its low hit --
         # only adds chords under it: the two mixed put stray keys in the groove, user, Dec 18, Arabesque Percussion 2:29
         # "this fill is a nightmare. It seems so random", 4:28 "really hard to find the groove")
+        # (its own hits between the darabuka's stay in the line -- the bass drum's sixteenths on beat 4 and the like:
+        # user, Dec 18, 2:42 "REALLY audible. I'd like to catch that", 3:16 / 5:37 "I'm missing its hits")
         bd_under = []
         if lead == "p1" and sum(1 for h in main if h[2] in ("DL", "DH")) >= 3:
-            bd_under = [h for h in main if h[2] == "BD"]
-            main = [h for h in main if h[2] != "BD"]
+            dar = [h for h in main if h[2] in ("DL", "DH")]
+            bd_under = [h for h in main if h[2] == "BD" and any(abs(h[0] - q[0]) < 0.03 for q in dar)]
+            main = [h for h in main if h not in bd_under]
         cnt = {}
         for h in main:
             cnt[h[2]] = cnt.get(h[2], 0) + 1
@@ -208,13 +211,21 @@ def build(drum_hits, mallets, grid, corr=None, rolls=None, ghost_bars=frozenset(
         # Percussion 1:09, "it feels really empty without it", "D J FFJ is a playable pattern"; 1:38, "a tamb fill in
         # the dead space here that I'm definitely missing")
         if lead == "p1" and j not in INTERJECT:
+            # (a held drum note that isn't a full roll -- not written as one, or too short to play as one -- doesn't keep the tambourine out: it lets go at the tambourine's
+            # first hit inside it -- user, Dec 18, 2:26, "I hear tambs through this J hold")
+            real_rolls = [(a_, b_) for a_, b_, c_, _ in notes_j if b_ - a_ >= ROLL_MIN and (round(a_, 4), c_) in ROLLS]
             for h in hs:
                 if h[2] == "TB" and not any(abs(n[0] - h[0]) < 0.03 for n in notes_j) and \
-                        not any(a_ + 0.03 < h[0] < b_ - 0.03 for a_, b_ in rolls_j):
+                        not any(a_ + 0.03 < h[0] < b_ - 0.03 for a_, b_ in real_rolls):
                     notes_j.append((h[0], h[1], "TBi", None))
                     if (round(h[0], 4), "TB") in ROLLS:
                         ROLLS.add((round(h[0], 4), "TBi"))
             notes_j.sort(key=lambda n: n[0])
+            for k_ in range(len(notes_j) - 1):
+                a_, b_, c_, ch_ = notes_j[k_]
+                nxt = notes_j[k_ + 1][0]
+                if c_ != "TBi" and b_ > nxt and not ((round(a_, 4), c_) in ROLLS and b_ - a_ >= ROLL_MIN):
+                    notes_j[k_] = (a_, max(a_ + 0.05, nxt - 0.05), c_, ch_)
         if j in INTERJECT:
             drum_i, beats_only = INTERJECT[j]
             m_ = G[j]
