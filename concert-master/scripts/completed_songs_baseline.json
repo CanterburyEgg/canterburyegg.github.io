@@ -41605,7 +41605,7 @@
         "time": 157.95,
         "endTime": 157.95,
         "type": "tap",
-        "lane": 1,
+        "lane": 0,
         "midi": 73,
         "isPercussionSolo": false,
         "isChordPartner": false

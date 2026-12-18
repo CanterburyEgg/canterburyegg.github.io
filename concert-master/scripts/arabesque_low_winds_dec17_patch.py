@@ -61,13 +61,13 @@ def line(notes, hold_first=False):
 GROUPS = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
 on = lambda g: GROUPS is None or g in GROUPS
 
-# 0:00-0:49: the drone holds all the way through the flute solo, not re-struck at 0:30 (user, Dec 17: "DEFINITELY not
-# re-hit"; the score's breath at m.7 isn't heard), and the F at 0:49 holds its full length too; the F is a new note,
-# so it takes the key above the C (the C on F, the F on its pinned J)
+# 0:30-0:49: the held C from 0:30 carries through the flute solo -- no new attack at 0:34 (user, Dec 17: "there wasn't a
+# new attack at 0:34, where the chart has one"); the F at 0:49 holds its full length too, and as a new note takes the
+# key above the C (the C on F, the F on its pinned J)
 if on("drone"):
-    remove(30.0961, 36)
     remove(34.1914, 36)
-    setn(0.4644, 36, end=49.18, hold=True, pin="F")
+    setn(0.4644, 36, pin="F")  # (the opening C on the same key as the 0:30 one)
+    setn(30.0961, 36, end=49.18, hold=True, pin="F")
     setn(49.1972, 41, end=68.79, hold=True)
 
 # 1:14-1:31: every figure's fourth note (the C after the two F's) is held, as the later ones are
@@ -97,23 +97,28 @@ if on("m58"):
         r = find(t, [x[0][2] for x in rows if abs(x[0][0] - t) < 0.01][0])
         setn(t, r[0][2], pin=key)
 
-# 3:27-3:31 (m.73-75): the low winds re-strike the C on m.74's downbeat; then F on 2-and, F, F; m.75 C on 1-and, C, F
-# (official score), on the recording's beat
+# 3:27-3:31 (m.73-75): the low winds re-strike the C on m.74's downbeat, then the same beats as the second time
+# through (m.76-77, 3:32-3:36): four F's, the last held, then C C F, all held -- on the recording's attacks
 if on("m74"):
     setn(207.16, 48, end=207.66, hold=True)
-    add(207.70, 208.25, 48, hold=True)
-    remove_window(208.2, 211.5)
-    line([(208.55, 0.27, 53), (208.83, 0.55, 53), (209.41, 0.55, 53), (210.25, 0.27, 48), (210.53, 0.55, 48), (211.10, 0.55, 53)])
+    add(207.70, 208.23, 48, hold=True)
+    for t0, t1, midi, h in [(208.2714, 208.25, 53, False), (208.70, 208.55, 53, False), (209.42, 209.11, 53, False),
+                            (209.70, 209.41, 53, True), (209.98, 209.94, 48, True), (210.54, 210.50, 48, True),
+                            (211.13, 211.10, 53, True)]:
+        r = find(t0, midi, tol=0.05)
+        ln = 0.5 if h else 0.25
+        setn(r[0][0], midi, start=t1, end=t1 + ln, hold=h)
 
 # 3:35 (m.77): the last two quarters on the recording's attacks, as in Upper Brass
 if on("m77"):
     setn(214.9587, 48, start=215.05, end=215.58)
     setn(215.4928, 53, start=215.60)
 
-# 3:59 (m.87): no trill in the low winds (only the upper woodwinds and xylophone trill)
+# 3:58 (m.87): no trill in the low winds (only the upper woodwinds and xylophone trill)
 if on("m87"):
     r = find(239.1423, 50)
     r[0][9] = 0
+    setn(239.1423, 50, start=239.08)  # (and on the attack, with Upper Brass)
 
 # 5:31 (m.122): the bass clarinet's held C, then D C on beat 4 -- not the trombones' notes
 if on("m122"):
