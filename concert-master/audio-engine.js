@@ -6836,11 +6836,24 @@ function applyFiveNoteRunsNoGhosts(notes, lanes) {
       // (F D F J K going up, J K J F D going down: the top note lands on the end key -- user, Dec 18: "I'd just use
       // FDFJK ... and see how it plays")
       let seq = dir > 0 ? [1, 0, 1, 2, 3] : [2, 3, 2, 1, 0];
-      // (unless the note before it would then read the wrong way into it -- coming down onto its first note: then
-      // D F J K J / K J F D F, Jupiter 0:10)
-      const rd = (p, pl, q, ql) => (p.midi === q.midi ? pl === ql : pl !== ql && Math.sign(ql - pl) === Math.sign(q.midi - p.midi));
-      if (pv && run[0].time - Math.max(pv.time, pv.endTime || pv.time) < 0.6 && !rd(pv, pv.lane, run[0], seq[0])) {
-        seq = dir > 0 ? [0, 1, 2, 3, 2] : [3, 2, 1, 0, 1];
+      // (if the note just before sits on the run's first key -- a different note -- the notes coming down into the run
+      // move up a key to make room, Jupiter 0:10's B A then G A C E G: K J, F D F J K -- user, Dec 18, "could 0:09
+      // not just go KJ down rather than JF down?"; only if they can't does the run play D F J K J / K J F D F)
+      if (pv && pv.midi !== run[0].midi && pv.lane === seq[0] && run[0].time - Math.max(pv.time, pv.endTime || pv.time) < 0.6) {
+        const lead = [];
+        for (let q = a - 1; q >= 0 && lead.length < 4; q--) {
+          const x = prim[q];
+          const after = q === a - 1 ? run[0] : prim[q + 1];
+          if (after.time - Math.max(x.time, x.endTime || x.time) >= 0.6 || Math.sign(after.midi - x.midi) !== -dir) break;
+          lead.unshift(x);
+        }
+        const to = (l) => l + dir;
+        const fits = lead.length && lead.every((x) => !x.fixedLane && !x.altRun && to(x.lane) >= 0 && to(x.lane) < lanes);
+        const before = fits ? prim[a - 1 - lead.length] : null;
+        const rd = (p, pl, q, ql) => (p.midi === q.midi ? pl === ql : pl !== ql && Math.sign(ql - pl) === Math.sign(q.midi - p.midi));
+        const joins = fits && (!before || lead[0].time - Math.max(before.time, before.endTime || before.time) >= 0.6 || rd(before, before.lane, lead[0], to(lead[0].lane)));
+        if (joins) lead.forEach((x) => (x.lane = to(x.lane)));
+        else seq = dir > 0 ? [0, 1, 2, 3, 2] : [3, 2, 1, 0, 1];
       }
       run.forEach((x, j) => (x.lane = seq[j]));
       // (a repeat of its top note straight after keeps the key)

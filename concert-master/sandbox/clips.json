@@ -2,16 +2,9 @@
  {
   "song": "jupiter",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "1. Jupiter 0:09-0:21: both figures D F J K J (the note before comes down onto the run)",
+  "label": "1. Jupiter 0:09-0:21: K J down into F D F J K, both figures",
   "start": 9.5,
   "end": 21.3
- },
- {
-  "song": "jupiter",
-  "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "2. Jupiter 1:07-1:09 (five-note runs)",
-  "start": 67.2,
-  "end": 69.4
  },
  {
   "song": "jupiter",
@@ -40,13 +33,6 @@
   "label": "6. Jupiter 5:25-5:28",
   "start": 324.9,
   "end": 328.7
- },
- {
-  "song": "jupiter",
-  "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "7. Jupiter 6:07",
-  "start": 366.8,
-  "end": 368.7
  },
  {
   "song": "jupiter",
