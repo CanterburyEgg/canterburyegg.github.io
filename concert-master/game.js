@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm450';
-import { StageRenderer } from './stage-renderer.js?v=cm450';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm450';
+} from './audio-engine.js?v=cm451';
+import { StageRenderer } from './stage-renderer.js?v=cm451';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm451';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -35,8 +35,11 @@ const NOTE_POINTS = 50;
 const HOLD_POINTS_PER_SEC = 25;
 const STREAK_STEP = 24; // (user, Dec 8: x3 at 32 in a row came "a bit too fast"; now x2 at 24, x3 at 48)
 const MAX_MULTIPLIER = 3;
-const STAR_RATIOS = [0.4, 0.8, 1.2, 1.7, 2.2];
-const VIRTUOSO_RATIO = 2.75;
+// (the first star comes quickly, then each gap is wider than the last, Virtuoso's too -- user, Dec 18: "the first star
+// should come quickly, then the gaps between stars should increase as you go along. That includes the 5+ rating."
+// Gaps 0.3, 0.4, 0.5, 0.6, 0.7; a perfect run scores 2.76-2.96x the base, so Virtuoso stays in reach on every chart)
+const STAR_RATIOS = [0.2, 0.5, 0.9, 1.4, 2.0];
+const VIRTUOSO_RATIO = 2.7;
 const KEY_BOUNCE = 0.05; // a repeat press this soon after a hit on the same key is ignored
 const BESTS_KEY = 'concertmaster_bests_v2'; // (v2: the new scoring; v1 bests were on the old scale and are dropped)
 
@@ -1055,6 +1058,12 @@ class ConcertMasterApp {
     elSub.appendChild(elDiff);
     if (this.activePart && this.activePart !== 'full') elSub.appendChild(document.createTextNode(` · ${PART_LABELS[this.activePart]}`));
     this._restShown = null;
+    // (the bar lines, for counting rests in bars: the downbeats among the chart's notes -- user, Dec 18, rests should
+    // count measures, not seconds)
+    const mel = features.melodyNotes || [];
+    const lv = features.beatLevels || [];
+    this._downbeats = mel.map((n, i) => (lv[i] === 0 ? n[0] : null)).filter((t) => t !== null).sort((a, b) => a - b)
+      .filter((t, i, a) => !i || t - a[i - 1] > 0.3);
     document.getElementById('hud-rest').classList.remove('show');
     document.getElementById('time-total').textContent = this._formatTime(features.duration);
 
@@ -1530,7 +1539,7 @@ class ConcertMasterApp {
   }
 
   // Rest marker (section charts rest, sometimes for long stretches): during a rest of REST_MIN+ seconds, a quiet "Rest"
-  // and a count of seconds to the next entry, so the track never looks stalled (user, Dec 8)
+  // and a count of bars to the next entry, so the track never looks stalled (user, Dec 8; bars, Dec 18)
   _updateRest(judgedTime) {
     const notes = this.activeChart.notes;
     let next = null;
@@ -1547,7 +1556,13 @@ class ConcertMasterApp {
     const el = document.getElementById('hud-rest');
     const left = next === null ? Infinity : next - judgedTime;
     const resting = next !== null && next - Math.max(lastEnd, 0) >= REST_MIN && judgedTime - lastEnd > 0.6 && left > 1.2;
-    const label = resting ? `Rest · ${Math.ceil(left)}` : null;
+    // (counted in bars where the bar length is known from the downbeats before the rest; else in seconds)
+    const db = (this._downbeats || []).filter((t) => t <= judgedTime + 0.05).slice(-7);
+    const gaps = db.slice(1).map((t, i) => t - db[i]).filter((g) => g > 0.8 && g < 8);
+    gaps.sort((a, b) => a - b);
+    const barLen = gaps.length >= 2 ? gaps[gaps.length >> 1] : null;
+    const count = barLen ? Math.max(1, Math.ceil(left / barLen - 0.15)) : Math.ceil(left);
+    const label = resting ? `Rest · ${count}` : null;
     if (label !== this._restShown) {
       this._restShown = label;
       if (label) el.textContent = label;
