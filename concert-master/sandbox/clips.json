@@ -1,1 +1,52 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17g.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "1. 2:01: the turn evenly spaced (main chart's timing)",
+  "start": 120.8,
+  "end": 122.9
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17g.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "2. 2:36-2:41: trumpet line: B-flat on beat 3, C, the D-flat scream",
+  "start": 155.4,
+  "end": 161.3
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17g.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "3. 3:35: quarters on the attacks",
+  "start": 213.5,
+  "end": 216.5
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17g.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "4. 3:48-3:59: horns' held C back in; the A B-flat swaps move up a key",
+  "start": 224.8,
+  "end": 239.6
+ },
+ {
+  "song": "arabesque",
+  "part": "upper-brass",
+  "baseSidecar": "./audio/arabesque.upper-brass.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.upper-brass.dec17g.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "5. 4:35: one long A, no new note on beat 2",
+  "start": 274.4,
+  "end": 277.8
+ }
+]
