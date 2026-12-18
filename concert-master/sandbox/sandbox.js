@@ -906,7 +906,7 @@ async function init() {
   renderRef();
   renderClipList();
   renderSide();
-  els.status.textContent = `Play with D F J K (+ ghost S/L) · Space = start over · P or Esc = pause / resume · scroll speed from your game settings · offset adjustable at the top ([ / ]) · Grey = unchanged · Red (baseline) / Green (current) = changed · White outline = chord partner · Dashed lines = audited window`;
+  els.status.textContent = `Grey = unchanged · Red (baseline) / Green (current) = changed · White outline = chord partner · Dashed lines = audited window`;
   // (the first clip first; the other clips' change counts fill in after)
   await selectClip(0, false);
   requestAnimationFrame(loop);
