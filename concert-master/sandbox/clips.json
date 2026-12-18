@@ -1,1 +1,91 @@
-[]
+[
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18c.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "1. 1:44: S D F J into the K (rule; left already shows it)",
+  "start": 103.8,
+  "end": 106.6
+ },
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18c.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "2. 2:08: S D F J K (rule)",
+  "start": 126.0,
+  "end": 129.6
+ },
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18c.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "3. 2:50-3:27: the four statements on the same keys",
+  "start": 169.8,
+  "end": 207.5
+ },
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18c.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "4. 4:29: first figure spaced like the rest",
+  "start": 266.8,
+  "end": 272.6
+ },
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18c.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "5. 5:12: held",
+  "start": 310.8,
+  "end": 313.6
+ },
+ {
+  "song": "arabesque",
+  "part": "low-winds",
+  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
+  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18c.cadenza.json",
+  "issue": "left: now \u00b7 right: new",
+  "label": "6. 5:34: held",
+  "start": 333.6,
+  "end": 335.6
+ },
+ {
+  "song": "ride",
+  "issue": "left: approved \u00b7 right: new rule",
+  "label": "7. LOCKED Ride 1:20 (same run rule)",
+  "start": 79.0,
+  "end": 80.8
+ },
+ {
+  "song": "jupiter",
+  "issue": "left: approved \u00b7 right: new rule",
+  "label": "8. LOCKED Jupiter 1:16-1:24 (same run rule)",
+  "start": 76.0,
+  "end": 84.6
+ },
+ {
+  "song": "mercury",
+  "issue": "left: approved \u00b7 right: new rule",
+  "label": "9. LOCKED Mercury 0:07 (same run rule)",
+  "start": 6.8,
+  "end": 8.8
+ },
+ {
+  "song": "sevens",
+  "part": "upper-brass",
+  "issue": "right: new rule (old keys in my message)",
+  "label": "10. LOCKED Sevens Upper Brass 3:11 and 3:19 (same run rule)",
+  "start": 191.0,
+  "end": 201.2
+ }
+]

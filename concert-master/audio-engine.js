@@ -4630,15 +4630,21 @@ function applyFiveNoteClimbGhost(notes, lanes) {
     const nx = a + 5 < n ? prim[a + 5] : null;
     if (pv && Math.sign(run[0].midi - pv.midi) === dir && run[0].time - pv.time < 0.4) continue;
     if (nx && Math.sign(nx.midi - run[4].midi) === dir && nx.time - run[4].time < 0.4) continue;
-    if (run.some((x) => x.fixedLane || x.altRun || x.ghost || x.lane >= lanes)) continue;
-    // only when four keys fail it: two neighbouring notes of the run share a key
-    if (!run.some((x, j) => j && x.lane === run[j - 1].lane)) continue;
     // (at a walking pace -- median gap 0.18s+ -- it steps back once at the start instead: F D F J K / J K J F D)
     const medG = [...gaps].sort((x, y) => x - y)[2];
     const seq = medG >= 0.18 ? (dir > 0 ? [1, 0, 1, 2, 3] : [2, 3, 2, 1, 0]) : dir > 0 ? [S, 0, 1, 2, 3] : [L, 3, 2, 1, 0];
+    // (a landing already pinned to the key the run would give it doesn't stop it: Arabesque Low Winds 2:08)
+    if (run.some((x, j) => (x.fixedLane && !(j === 4 && x.lane === seq[4])) || x.altRun || x.ghost || x.lane >= lanes)) continue;
+    // only when four keys fail it: two neighbouring notes of the run share a key, or it wraps round and a step reads
+    // the wrong way (Arabesque Low Winds 1:44, D F J K then the top note back on D)
+    const wrongWay = run.some((x, j) => j && x.lane !== run[j - 1].lane && Math.sign(x.lane - run[j - 1].lane) !== dir);
+    if (!run.some((x, j) => j && x.lane === run[j - 1].lane) && !wrongWay) continue;
     if (run.some((x, j) => seq[j] >= lanes && x.type === 'hold')) continue;
     const reads = (p, q, lp, lq) => p.midi === q.midi ? kp(lp) === kp(lq) : kp(lp) !== kp(lq) && Math.sign(kp(lq) - kp(lp)) === Math.sign(q.midi - p.midi);
-    if (pv && run[0].time - pv.time < 0.6 && !reads(pv, run[0], pv.lane, seq[0])) continue;
+    // (a held note before it lets the run start fresh from its own bottom key: Arabesque Low Winds 2:08, a held B-flat
+    // on D then C D-flat E-flat G C as S D F J K)
+    const pvHeld = pv && pv.type === 'hold' && pv.duration >= 0.4;
+    if (pv && !pvHeld && run[0].time - pv.time < 0.6 && !reads(pv, run[0], pv.lane, seq[0])) continue;
     if (nx && nx.time - run[4].time < 0.6 && !reads(run[4], nx, seq[4], nx.lane)) continue;
     run.forEach((x, j) => {
       x.lane = seq[j];
