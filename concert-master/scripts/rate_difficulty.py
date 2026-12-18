@@ -11,7 +11,7 @@ Plays each song's real chart through the live `audio-engine.js` (via macOS JavaS
   2. ENDURANCE (45%): 2 x mean strain across the hardest 60-second window, plus a long-stream bonus
      2 * log2(1 + longest unbroken stream seconds / 10)  (stream = consecutive notes < 0.36s apart).
 
-Final score -> rating:  < 4.5 = 0 (Warm-up)  |  4.5-8 = 1  |  8-11 = 2  |  11-14.5 = 3  |  14.5-18 = 4  |  >= 18 = 5 (extra-hard)
+Final score -> rating:  < 10 = 0 (Warm-up)  |  10-13 = 1  |  13-18.5 = 2  |  18.5-27 = 3  |  27-33 = 4  |  >= 33 = 5 (extra-hard)
 Ghost keys follow the rating: a full chart rated 3+ may use them; a section chart may when its full chart does.
 
 Usage:
@@ -48,7 +48,9 @@ SONGS = {
 
 SECTIONS = ("upper-winds", "upper-brass", "low-winds", "percussion", "strings")
 
-BANDS = [(4.5, 0), (8.0, 1), (11.0, 2), (14.5, 3), (18.0, 4)]
+# (re-set Dec 18 with the density and rhythm terms, so the full songs keep their places: Guthix / Gnome Village 0,
+# Sea Shanty / Sevens / Jupiter 2, What We Do / Mars / Ride 3, Mercury / Arabesque 4)
+BANDS = [(10.0, 0), (13.0, 1), (18.5, 2), (27.0, 3), (33.0, 4)]
 
 
 def score_to_rating(score: float) -> int:
@@ -59,6 +61,9 @@ def score_to_rating(score: float) -> int:
 
 
 GHOST_FLOOR = 3
+RATE_CHORD = 1.0
+RATE_IRREGULAR = 1.3
+RATE_DENSITY = 0.5
 
 
 def ghost_floor(rating: int, lanes) -> int:
@@ -69,6 +74,7 @@ def ghost_floor(rating: int, lanes) -> int:
 def strain_curve(times, lanes, holds, chords=None):
     strain = 0.0
     last_t = None
+    prev_gap = None
     last_lane = {0: None, 1: None}
     last_hand_t = {0: -9.0, 1: -9.0}
     curve = []
@@ -77,6 +83,10 @@ def strain_curve(times, lanes, holds, chords=None):
             strain *= 0.5 ** ((t - last_t) / 1.0)
         hand = 0 if ln <= 1 else 1
         effort = 1.0 / max(0.06, t - last_hand_t[hand])
+        # (and the sheer density of notes, whichever hand: hands that take turns still have to keep up with every
+        # note -- the Percussion charts' grooves)
+        if last_t is not None:
+            effort += RATE_DENSITY / max(0.06, t - last_t)
         if last_lane[hand] == ln:
             effort *= 1.35
         if hd:
@@ -85,7 +95,18 @@ def strain_curve(times, lanes, holds, chords=None):
         # charts are mostly chords and rated far too low without it: user, Dec 18, "the arabesque percussion at a 2
         # looks SHOCKING to me")
         if chords is not None:
-            effort *= 1.0 + 0.5 * chords[len(curve)]
+            effort *= 1.0 + RATE_CHORD * chords[len(curve)]
+        # (a change of rhythm -- the gap to this note not the same as, or double / half, the one before -- is harder to
+        # read than a steady stream: the Percussion charts' syncopated grooves, user, Dec 18: "sheer density of notes
+        # and rhythm is more important")
+        if prev_gap is not None and last_t is not None:
+            g = t - last_t
+            if g > 0.02 and prev_gap > 0.02:
+                r = abs(math.log2(g / prev_gap))
+                if min(r, abs(r - 1.0)) > 0.25:
+                    effort *= RATE_IRREGULAR
+        if last_t is not None:
+            prev_gap = t - last_t
         strain += effort * 0.15
         curve.append(strain)
         last_t = t
@@ -124,15 +145,8 @@ def rate_chart(sidecar: Path, density: str) -> dict:
     every = build_chart_via_jsc(sidecar, key_mode="4k", density=density)
     notes = sorted((n for n in every if not n["isChordPartner"]), key=lambda n: n["time"])
     partners = [n["time"] for n in every if n["isChordPartner"]]
-    # (a roll or a trill is many strikes, not one: its taps count, alternating its two keys at the game's rate -- the
-    # Percussion charts' rolls were each counted as a single note)
-    for st, en, la, lb, rate in rolls_and_trills(sidecar, density):
-        k, tt = 1, st + 1.0 / rate
-        while tt < en - 0.01:
-            notes.append({"time": tt, "lane": la if k % 2 == 0 else lb, "type": "tap", "isChordPartner": False})
-            k += 1
-            tt += 1.0 / rate
-    notes.sort(key=lambda n: n["time"])
+    # (rolls and trills count as one note each: they aren't hard -- user, Dec 18: "the rolls ... are not difficult and
+    # should not factor in")
     t = np.array([n["time"] for n in notes])
     lanes = [n["lane"] for n in notes]
     holds = [n["type"] == "hold" for n in notes]
