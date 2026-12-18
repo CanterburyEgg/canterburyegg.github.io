@@ -191,6 +191,12 @@ def percussion_lead(lead_staves, band_staves, grid):
             ml = [n for n in ml if n["staff"] == pick]
             prev_m = pick
         what = "drums" if dr else "rest"
+        # (a bar where only the timpani play under the mallets' line: the mallets -- what's heard there is the bells, not
+        # the timpani's held notes: user, Dec 18, Arabesque Percussion 5:05, "I can hop to the bells here, the hold isn't
+        # a roll so it's meaningless"; 3:41, "this hold on K and the following notes don't match anything I'm hearing")
+        timp_only = bool(dr) and all(str(n.get("drum", "")).startswith("TIMP") or n.get("staff", "") in [t["name"] for t in timp] for n in dr)
+        if timp_only and ml and len(ml) >= 3 and len({int(n["midi"]) for n in ml}) >= 2:
+            dr = []
         if not dr and ml:
             notes, what = ml, "mallets (drums resting)"
         elif len(dr) <= 1 and len(ml) >= 3 and len({int(n["midi"]) for n in ml}) >= 2 and \

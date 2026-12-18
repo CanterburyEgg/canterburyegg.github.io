@@ -78,6 +78,13 @@ def perc(t, end, midi, key, roll=None):
 if on("m6"):
     setn(27.8539, 66, end=27.95)
 
+# 1:04.5 (m.14): the roll only comes in audibly at 1:04.5 -- it starts there (by ear), still ending on the timpani
+if on("m14"):
+    r = min(rows, key=lambda r: abs(r[0][0] - 62.57))
+    ln_end = r[0][1]
+    r[0][0] = 64.5
+    r[2] = 64.5
+
 # 0:52 (m.11): the roll stops half a second before the flute comes back in (0:53.12)
 if on("m11"):
     setn(49.687, 60, end=52.62)
