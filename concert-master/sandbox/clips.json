@@ -1,12 +1,1 @@
-[
- {
-  "song": "arabesque",
-  "part": "low-winds",
-  "baseSidecar": "./audio/arabesque.low-winds.cadenza.json",
-  "sidecar": "./sandbox/parts-base/arabesque.low-winds.dec18b.cadenza.json",
-  "issue": "left: now \u00b7 right: new",
-  "label": "1. 0:00-1:07: three holds, hit to hit",
-  "start": 0.0,
-  "end": 70.0
- }
-]
+[]
