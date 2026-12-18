@@ -1476,7 +1476,6 @@ const LAYOUT_RULES = [
   ['turnRoomBeyond', (n, l) => applyTurnRoomBeyond(n, l)],
   ['sixNoteRips', (n, l) => applySixNoteRips(n, l), 'ghosts'],
   ['fiveNoteClimbGhost', (n, l) => applyFiveNoteClimbGhost(n, l), 'ghosts'],
-  ['fiveNoteRunsNoGhosts', (n, l, c) => { if (!c.ghosts && !c.percussion) applyFiveNoteRunsNoGhosts(n, l); }],
   ['repeatedFigureMajority', (n, l) => applyRepeatedFigureMajority(n, l)],
   ['backToBackRepeat', (n, l) => applyBackToBackRepeat(n, l)],
   ['fourPitchPhrases', (n, l) => applyFourPitchPhrases(n, l)],
@@ -1529,6 +1528,8 @@ const LAYOUT_RULES = [
   ['valleyRuns', (n, l) => applyValleyRuns(n, l), 'ghosts'],
   ['sequenceSteps', (n, l) => applySequenceSteps(n, l)],
   ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
+  // (late, so the walk and step rules before it don't fold the run back: Jupiter 0:10)
+  ['fiveNoteRunsNoGhosts', (n, l, c) => { if (!c.ghosts && !c.percussion) applyFiveNoteRunsNoGhosts(n, l); }],
   ['distinctNotesDistinctKeys', (n, l, c) => { if (!c.percussion) applyDistinctNotesDistinctKeys(n, l); }],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
@@ -6806,9 +6807,8 @@ function addEnsembleChordHits(notes, hits, lanes) {
 /**
  * Five-note runs where there are no ghost keys (user, Dec 18, Sevens 1:51: "pretty sure this is clearly supposed to be
  * DFJKJ"; Upper Brass 0:23: "this rip should just drop the front note"): a run of five different notes one way that
- * four keys can't lay cleanly plays D F J K J going up (K J F D F going down) -- the top note turns back one key, the
- * least wrong way to fit five; F J K J K when the line turns straight back after it -- and a quick rip of five (every gap
- * under 0.1s) drops its first note, D F J K.
+ * four keys can't lay cleanly plays F D F J K going up (J K J F D going down), and a quick rip of five (every gap under
+ * 0.1s) drops its first note, D F J K.
  */
 function applyFiveNoteRunsNoGhosts(notes, lanes) {
   if (lanes !== 4) return;
@@ -6833,11 +6833,15 @@ function applyFiveNoteRunsNoGhosts(notes, lanes) {
       drop.add(run[0]);
       run.slice(1).forEach((x, j) => (x.lane = dir > 0 ? j : lanes - 1 - j));
     } else {
-      // (where the line turns straight back after the run, its top note stays on the end key and the turn back comes
-      // one note early -- F J K J K, then down: Sevens Upper Winds 1:04, D F J K J would put the next note back on J)
-      // (only a step straight back, within 0.4s -- a leap away, or a turn after a held top note, keeps D F J K J)
-      const peak = nearNx && Math.sign(nearNx.midi - run[4].midi) === -dir && Math.abs(nearNx.midi - run[4].midi) <= 2 && nearNx.time - run[4].time < 0.4;
-      const seq = peak ? (dir > 0 ? [1, 2, 3, 2, 3] : [2, 1, 0, 1, 0]) : dir > 0 ? [0, 1, 2, 3, 2] : [3, 2, 1, 0, 1];
+      // (F D F J K going up, J K J F D going down: the top note lands on the end key -- user, Dec 18: "I'd just use
+      // FDFJK ... and see how it plays")
+      let seq = dir > 0 ? [1, 0, 1, 2, 3] : [2, 3, 2, 1, 0];
+      // (unless the note before it would then read the wrong way into it -- coming down onto its first note: then
+      // D F J K J / K J F D F, Jupiter 0:10)
+      const rd = (p, pl, q, ql) => (p.midi === q.midi ? pl === ql : pl !== ql && Math.sign(ql - pl) === Math.sign(q.midi - p.midi));
+      if (pv && run[0].time - Math.max(pv.time, pv.endTime || pv.time) < 0.6 && !rd(pv, pv.lane, run[0], seq[0])) {
+        seq = dir > 0 ? [0, 1, 2, 3, 2] : [3, 2, 1, 0, 1];
+      }
       run.forEach((x, j) => (x.lane = seq[j]));
       // (a repeat of its top note straight after keeps the key)
       if (nearNx && nearNx.midi === run[4].midi) nearNx.lane = run[4].lane;

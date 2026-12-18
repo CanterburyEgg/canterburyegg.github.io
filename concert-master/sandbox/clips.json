@@ -2,56 +2,84 @@
  {
   "song": "jupiter",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "1. Jupiter 0:09-0:21: both figures D F J K J",
+  "label": "1. Jupiter 0:09-0:21: both figures D F J K J (the note before comes down onto the run)",
   "start": 9.5,
   "end": 21.3
  },
  {
   "song": "jupiter",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "2. Jupiter 1:44-2:26: the turn phrases (J K, F J K, J K J F, F J F D, F D F J, K)",
+  "label": "2. Jupiter 1:07-1:09 (five-note runs)",
+  "start": 67.2,
+  "end": 69.4
+ },
+ {
+  "song": "jupiter",
+  "issue": "left: approved \u00b7 right: now (in the game)",
+  "label": "3. Jupiter 1:16-1:21",
+  "start": 76.0,
+  "end": 80.8
+ },
+ {
+  "song": "jupiter",
+  "issue": "left: approved \u00b7 right: now (in the game)",
+  "label": "4. Jupiter 1:44-2:26: the turn phrases",
   "start": 104.0,
   "end": 146.0
  },
  {
   "song": "jupiter",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "3. Jupiter 2:55",
+  "label": "5. Jupiter 2:55",
   "start": 175.0,
   "end": 177.0
  },
  {
   "song": "jupiter",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "4. Jupiter 5:25-5:28",
+  "label": "6. Jupiter 5:25-5:28",
   "start": 324.9,
   "end": 328.7
  },
  {
   "song": "jupiter",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "5. Jupiter 6:43-6:52",
+  "label": "7. Jupiter 6:07",
+  "start": 366.8,
+  "end": 368.7
+ },
+ {
+  "song": "jupiter",
+  "issue": "left: approved \u00b7 right: now (in the game)",
+  "label": "8. Jupiter 6:43-6:52",
   "start": 403.0,
   "end": 412.0
  },
  {
   "song": "mars",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "6. LOCKED Mars 2:40 (five-note run rule)",
+  "label": "9. LOCKED Mars 2:40",
   "start": 159.8,
-  "end": 162.6
+  "end": 161.6
+ },
+ {
+  "song": "mars",
+  "issue": "left: approved \u00b7 right: now (in the game)",
+  "label": "10. LOCKED Mars 3:22",
+  "start": 201.9,
+  "end": 203.7
  },
  {
   "song": "mercury",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "7. LOCKED Mercury 2:50 (five-note run rule)",
-  "start": 169.8,
+  "label": "11. LOCKED Mercury 2:50",
+  "start": 169.6,
   "end": 171.4
  },
  {
   "song": "mercury",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "8. LOCKED Mercury 3:23 (five-note run rule)",
+  "label": "12. LOCKED Mercury 3:23",
   "start": 202.6,
   "end": 204.6
  },
@@ -59,7 +87,7 @@
   "song": "sevens",
   "part": "upper-winds",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "9. Sevens Upper Winds 1:04: F J K J K, then down",
+  "label": "13. Sevens Upper Winds 1:04: F D F J K",
   "start": 63.5,
   "end": 66.2
  },
@@ -67,7 +95,7 @@
   "song": "sevens",
   "part": "upper-winds",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "10. Sevens Upper Winds 1:52: D F J K J",
+  "label": "14. Sevens Upper Winds 1:52: F D F J K",
   "start": 111.4,
   "end": 113.2
  },
@@ -75,7 +103,7 @@
   "song": "sevens",
   "part": "upper-brass",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "11. Sevens Upper Brass 0:24 and 0:26: rips drop the front note",
+  "label": "15. Sevens Upper Brass 0:24 and 0:26: rips drop the front note",
   "start": 23.6,
   "end": 27.3
  },
@@ -83,7 +111,7 @@
   "song": "sevens",
   "part": "upper-brass",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "12. Sevens Upper Brass 1:19-1:22",
+  "label": "16. Sevens Upper Brass 1:19-1:22",
   "start": 79.1,
   "end": 82.4
  },
@@ -91,7 +119,7 @@
   "song": "sevens",
   "part": "upper-brass",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "13. Sevens Upper Brass 3:11: D F J K J",
+  "label": "17. Sevens Upper Brass 3:11: F D F J K",
   "start": 191.3,
   "end": 194.3
  },
@@ -99,7 +127,7 @@
   "song": "sevens",
   "part": "upper-brass",
   "issue": "left: approved \u00b7 right: now (in the game)",
-  "label": "14. Sevens Upper Brass 3:18: D F J K J",
+  "label": "18. Sevens Upper Brass 3:18: F D F J K",
   "start": 198.2,
   "end": 201.2
  }
