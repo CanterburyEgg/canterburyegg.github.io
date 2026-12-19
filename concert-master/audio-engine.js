@@ -6375,7 +6375,10 @@ function applyBackToBackFourShift(notes, lanes) {
       if (!groupAt(i, base)) { i++; continue; }
       const groups = [i];
       let k = i;
-      while (groupAt(k + 4, base) && prim[k + 4].time - prim[k + 3].time < 0.2) {
+      // (not the same four notes played again -- a figure repeated, Jupiter 5:25's G A C E | G A C E, isn't a run going
+      // on: user, Dec 18, "going the wrong way inside a LONG run up")
+      const onward = (j) => [0, 1, 2, 3].some((q) => prim[j + q].midi !== prim[j - 4 + q].midi);
+      while (groupAt(k + 4, base) && prim[k + 4].time - prim[k + 3].time < 0.2 && onward(k + 4)) {
         k += 4;
         groups.push(k);
       }
@@ -6825,6 +6828,13 @@ function applyFiveNoteRunsNoGhosts(notes, lanes) {
     const nx = a + 5 < prim.length ? prim[a + 5] : null;
     if (pv && Math.sign(run[0].midi - pv.midi) === dir && run[0].time - pv.time < 0.4) continue;
     if (nx && Math.sign(nx.midi - run[4].midi) === dir && nx.time - run[4].time < 0.4) continue;
+    // (not five notes picked out of a longer run: one that turns back a step on its way up still runs on -- the
+    // notes either side as quick as the run's own -- user, Dec 18, Jupiter 5:24 / Mars 3:21, "going the wrong way
+    // inside a LONG run up")
+    const quick = 1.5 * Math.max(...gaps) + 0.02;
+    const pv2 = a > 1 ? prim[a - 2] : null;
+    if (pv && pv2 && run[0].time - pv.time <= quick && pv.time - pv2.time <= quick && Math.abs(run[0].midi - pv.midi) <= 2 &&
+        Math.sign(pv.midi - pv2.midi) === dir) continue;
     if (run.some((x) => x.fixedLane || x.altRun || x.type === 'hold' && x !== run[4])) continue;
     const nearNx = nx && nx.time - Math.max(run[4].time, run[4].endTime || run[4].time) < 0.6 && !nx.fixedLane ? nx : null;
     const clean = run.every((x, j) => !j || Math.sign(x.lane - run[j - 1].lane) === dir);
@@ -6856,8 +6866,22 @@ function applyFiveNoteRunsNoGhosts(notes, lanes) {
         else seq = dir > 0 ? [0, 1, 2, 3, 2] : [3, 2, 1, 0, 1];
       }
       run.forEach((x, j) => (x.lane = seq[j]));
-      // (a repeat of its top note straight after keeps the key)
-      if (nearNx && nearNx.midi === run[4].midi) nearNx.lane = run[4].lane;
+      // (a repeat of its top note straight after keeps the key; if the line then carries on the same way, it starts
+      // again from the far end -- Jupiter 5:26, G A C E G, G, then A B on D F, as approved)
+      if (nearNx && nearNx.midi === run[4].midi) {
+        nearNx.lane = run[4].lane;
+        let q = a + 6;
+        let l = dir > 0 ? 0 : lanes - 1;
+        // (only where it would otherwise just step back off the end key -- K J K -- not where it already starts again
+        // lower down: Jupiter 0:11's F J stays)
+        if (q < prim.length && Math.abs(prim[q].lane - run[4].lane) > 1) q = prim.length;
+        while (q < prim.length && Math.sign(prim[q].midi - prim[q - 1].midi) === dir && prim[q].time - prim[q - 1].time < 0.6 &&
+               !prim[q].fixedLane && l >= 0 && l < lanes) {
+          prim[q].lane = l;
+          l += dir;
+          q++;
+        }
+      }
     }
     a += 4;
   }
