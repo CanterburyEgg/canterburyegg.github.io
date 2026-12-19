@@ -39,8 +39,8 @@
     "hard": {
       "score": 15.64,
       "rating": 2,
-      "ghosts": 2,
-      "burst": 12.82,
+      "ghosts": 0,
+      "burst": 12.81,
       "endurance": 19.09,
       "notes": 561
     },
@@ -55,12 +55,12 @@
   },
   "sevens:upper-brass": {
     "hard": {
-      "score": 11.18,
+      "score": 11.02,
       "rating": 1,
-      "ghosts": 4,
-      "burst": 11.06,
-      "endurance": 11.33,
-      "notes": 359
+      "ghosts": 0,
+      "burst": 10.79,
+      "endurance": 11.3,
+      "notes": 355
     },
     "easy": {
       "score": 1.49,
@@ -307,37 +307,37 @@
   },
   "jupiter": {
     "hard": {
-      "score": 16.9,
+      "score": 16.76,
       "rating": 2,
-      "ghosts": 15,
-      "burst": 16.16,
-      "endurance": 17.8,
+      "ghosts": 0,
+      "burst": 16.0,
+      "endurance": 17.69,
       "notes": 1264
     },
     "easy": {
-      "score": 4.7,
+      "score": 4.8,
       "rating": 0,
       "ghosts": 0,
-      "burst": 3.06,
-      "endurance": 6.7,
+      "burst": 3.11,
+      "endurance": 6.87,
       "notes": 734
     }
   },
   "mars": {
     "hard": {
-      "score": 24.19,
+      "score": 24.4,
       "rating": 3,
       "ghosts": 0,
-      "burst": 20.0,
+      "burst": 20.39,
       "endurance": 29.3,
-      "notes": 936
+      "notes": 937
     },
     "easy": {
       "score": 2.91,
       "rating": 0,
       "ghosts": 0,
       "burst": 2.43,
-      "endurance": 3.5,
+      "endurance": 3.51,
       "notes": 518
     }
   },

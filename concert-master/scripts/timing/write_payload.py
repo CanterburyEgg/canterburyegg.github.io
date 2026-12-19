@@ -98,6 +98,14 @@ def run(ns):
         payload["beatLevels"] = ns["beat_levels"]  # (beat_levels: index-aligned with melodyNotes, for Easy)
     if ns.get("song_end") is not None:
         payload["songEnd"] = round(float(ns["song_end"]), 3)  # (corrections_song_end: the game stops here)
+    # (the ghost key policy rate_difficulty.py set -- no ghost keys below a 3 -- carries over a rebuild)
+    try:
+        _prev = json.load(open(out_path, encoding="utf-8")) if Path(out_path).exists() else {}
+    except Exception:
+        _prev = {}
+    if _prev.get("ghostPolicy"):
+        payload["ghostNotes"] = False
+        payload["ghostPolicy"] = _prev["ghostPolicy"]
     lt = _layout_times(melody_out, ns.get("warped"))
     if lt is None and isinstance(ns.get("warped"), list) and len(ns["warped"]) != len(melody_out):
         print(f"    !! layout clock: melody {len(melody_out)} vs score rows {len(ns['warped'])}, laid out as played")

@@ -188,13 +188,57 @@ def rate_chart(sidecar: Path, density: str) -> dict:
     }
 
 
+GHOST_EXEMPT = {"maslanka4"}  # (not one of the charts being tuned)
+
+
+def _set_ghost_policy(sidecar: Path, off: bool) -> bool:
+    """Turn the ghost keys off (ghostNotes: false, marked ghostPolicy so a rebuild keeps it) or lift a policy-set
+    false. A false set by hand, for taste (Mars, Percussion), is never lifted. True when the sidecar changed."""
+    d = json.loads(sidecar.read_text(encoding="utf-8"))
+    if off:
+        if d.get("ghostNotes") is False:
+            return False
+        d["ghostNotes"], d["ghostPolicy"] = False, "rating"
+    else:
+        if not d.get("ghostPolicy"):
+            return False
+        d.pop("ghostNotes", None)
+        d.pop("ghostPolicy", None)
+    sidecar.write_text(json.dumps(d, separators=(",", ":")), encoding="utf-8")
+    return True
+
+
+def ghost_policy(song_id: str, sidecar: Path, hard: dict) -> dict:
+    """The ghost keys follow the rating (user, Dec 18): a full chart may use them only when rated 3 or higher. Applied
+    automatically: below 3 the sidecar gets ghostNotes: false and the chart is rated again; at 3+ a policy-set false
+    is lifted. Returns the (re-)rating."""
+    if song_id in GHOST_EXEMPT:
+        return hard
+    if hard["rating"] < 3 and hard.get("ghosts", 0) > 0 and _set_ghost_policy(sidecar, True):
+        print(f"  ghost keys off: {song_id} is rated {hard['rating']}")
+        return rate_chart(sidecar, "more")
+    if hard["rating"] >= 3 and _set_ghost_policy(sidecar, False):
+        print(f"  ghost keys back on: {song_id} is rated {hard['rating']}")
+        return rate_chart(sidecar, "more")
+    return hard
+
+
+def section_ghost_policy(song_id: str, part: str, sc: Path, full_has_ghosts: bool):
+    """A section chart follows its full chart, whatever its own rating: ghost keys when the full chart has them, none
+    when it doesn't. (Percussion never uses them.) True when the sidecar changed."""
+    if song_id in GHOST_EXEMPT or part == "percussion":
+        return False
+    return _set_ghost_policy(sc, not full_has_ghosts)
+
+
 def main():
     out = {}
     for song_id, fname in SONGS.items():
         sidecar = ROOT_DIR / "audio" / fname
         if not sidecar.exists():
             continue
-        hard = rate_chart(sidecar, "more")
+        hard = ghost_policy(song_id, sidecar, rate_chart(sidecar, "more"))
+        full_has_ghosts = hard.get("ghosts", 0) > 0
         easy = rate_chart(sidecar, "fewer")
         out[song_id] = {"hard": hard, "easy": easy}
         stars = "♬♬♬♬" if hard["rating"] == 5 else ("♩" * hard["rating"] + "○" * (4 - hard["rating"]))
@@ -206,6 +250,8 @@ def main():
             sc = ROOT_DIR / "audio" / f"{stem}.{part}.cadenza.json"
             if not sc.exists():
                 continue
+            if section_ghost_policy(song_id, part, sc, full_has_ghosts):
+                print(f"  ghost keys {'on' if full_has_ghosts else 'off'}: {song_id} {part} (follows the full chart)")
             ph, pe = rate_chart(sc, "more"), rate_chart(sc, "fewer")
             out[f"{song_id}:{part}"] = {"hard": ph, "easy": pe}
             print(f"  {part:14s} HARD {ph['score']:6.2f} -> {ph['rating']} | EASY {pe['score']:6.2f} -> {pe['rating']}")
