@@ -651,10 +651,14 @@ TITLE_PAGE_META_RE = re.compile(
 
 RUNNING_HEADER_RE = re.compile(
     r"(?:"
-    r"(?:shooting|production|final|revised|first|second|blue|pink|yellow|green|goldenrod|white)\s+(?:script|draft|rev\.?)|"
+    r"(?:shooting|production|final|revised|first|second|full\s+)?(?:blue|pink|yellow|green|goldenrod|white|cherry|lavender)\s*(?:script|draft|rev\.?|-|\d)|"
+    r"(?:shooting|production|final|revised|first|second)\s+(?:script|draft|rev\.?)|"
     r"\b\d{1,2}/\d{1,2}/\d{2,4}\b.*\b\d{1,3}\.?$|"
     r"^\s*\d{1,3}\.\s*$|"
-    r"\brev(?:ision)?\.?\s*\d{1,2}/\d{1,2}"
+    r"\brev(?:ision)?\.?\s*(?:\d{1,2}/\d{1,2}|\([A-Za-z]+\s+\d+)|"
+    r"©|PRIVILEGED\s+AND\s+CONFIDENTIAL|SCRIPTED\s+EDIT|https?://|"
+    r"^\s*[\dA-Z.]*\s*[\(\{]?CONTINUED:?[\)\}]?|"
+    r"^\s*OMITTED\b"
     r")",
     re.IGNORECASE,
 )
@@ -685,6 +689,9 @@ def normalize_text(s: str) -> str:
                 chars.append(c)
         s = "".join(chars)
     s = html_lib.unescape(s)
+    # Decode literal [U+XXXX] ligature/unicode escapes emitted by some PDF text layers
+    if "[U+" in s:
+        s = re.sub(r"\[U\+([0-9A-Fa-f]{4})\]", lambda m: chr(int(m.group(1), 16)), s)
     s = s.replace("\ufb00", "ff").replace("\ufb01", "fi").replace("\ufb02", "fl").replace("\ufb03", "ffi").replace("\ufb04", "ffl")
     s = s.replace("\u2018", "'").replace("\u2019", "'")
     s = s.replace("\u201c", '"').replace("\u201d", '"')
@@ -720,11 +727,28 @@ def is_title_page_pdf(page_lines: list, title: str) -> bool:
     # If there's an explicit scene heading, it's NOT a title page
     if any(SCENE_HEADING_RE.match(strip_scene_numbers(t)) for t in non_empty):
         return False
+    # Cast, glossary, lexicon, sets, chronology, and writer-note frontmatter pages (even when long)
+    head_lines = " ".join(non_empty[:5]).upper()
+    head_compact = re.sub(r"(?<=\b[A-Z])\s+(?=[A-Z]\b)", "", head_lines)
+    if re.search(
+        r"\b(?:PREFACE|LEXICON|GLOSSARY|CAST\s+OF\s+CHARACTERS|DRAMATIS\s+PERSONAE|CHRONOLOGY|NON-SPEAKING|INTERIORS\s+LOCATION|EXTERIORS\s+LOCATION|SUPPLEMENTARY\s+GUIDE|SETTING:|LOCATIONS:|LIV'?S\s+VISIONS)\b"
+        r"|\b(?:CAST|CHARACTERS|SETS)\b(?:\s|$)",
+        head_compact,
+    ):
+        return True
+    # Continuation of bulleted glossary or roman-numeral frontmatter (e.g. Pacific Rim pg 3, Northman pg 2-4)
+    if any(re.match(r"^(?:ii|iii|iv|v)\.\s*$", t, re.I) for t in non_empty[:3]):
+        return True
+    if sum(t.count("•") for t in non_empty) >= 4:
+        return True
+    joined = " ".join(non_empty)
+    # Explicit title-page / copyright / "Written by" metadata (since there is no scene heading on this page)
+    if TITLE_PAGE_META_RE.search(joined) and len(non_empty) <= 35:
+        return True
     # If there's a long prose paragraph (4+ consecutive lines of 40+ chars), it's story
     long_lines = sum(1 for t in non_empty if len(t) >= 45)
     if long_lines >= 6:
         return False
-    joined = " ".join(non_empty)
     if TITLE_PAGE_META_RE.search(joined):
         return True
     if len(non_empty) <= 8:
@@ -805,6 +829,9 @@ def extract_lines_from_pdf(pdf_path: Path, title: str):
                 continue
 
             if merged and abs(sp["y0"] - merged[-1]["y0"]) <= 2.8:
+                # Skip duplicate fake-bold spans drawn at nearly the same x/y (e.g. Speed, Saving Private Ryan)
+                if abs(sp["x0"] - merged[-1]["x0"]) <= 4.0 and sp["text"].strip() == merged[-1]["text"].strip():
+                    continue
                 # Same visual line: join if close horizontally, else space
                 gap = sp["x0"] - merged[-1]["x1"]
                 sep = " " if gap > 2.5 and not merged[-1]["text"].endswith(" ") and not sp["text"].startswith(" ") else ""
@@ -908,7 +935,11 @@ def extract_lines_from_pdf(pdf_path: Path, title: str):
 
 def extract_lines_from_imsdb(html_path: Path):
     """Extract structured line dicts from an IMSDb HTML file."""
-    raw = html_path.read_text(encoding="utf-8", errors="replace")
+    raw_bytes = html_path.read_bytes()
+    try:
+        raw = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        raw = raw_bytes.decode("cp1252", errors="replace")
     soup = BeautifulSoup(raw, "html.parser")
     body = soup.find("pre") or soup.find("td", class_="scrtext")
     if not body:
