@@ -4,3 +4,5 @@
 [upper-brass]
 1: rest        # the C the piccolo, horns, trumpets and timpani hold through bar 1 of the score file: not in the recording (user, Dec 21: "this first chord feels random and I don't hear it")
 28-30: tune    # 0:25-0:27.6, the back-and-forth A C# E / A-flat figure (user, Dec 21: "at 0:26, this back-and-forth pattern is in the trumpets")
+47-51.2: tune  # 0:41.5-0:44.9, the oboes' G E C A melody under the high violins (band: piccolo trumpet) into the tutti E E F# E D (user, Dec 21: "I think the picc trumpet plays this melody here, underneath the high piccolo part. Then every instrument joins for the pattern at ~0:43.5")
+53-57.2: tune  # 0:46.5-0:49.9, the flutes' and piccolo's statement of it (band: trumpet, muted?) into the tutti figure again (user: "then there's a rest, and it's trumpet again (muted?) at 0:49~")
