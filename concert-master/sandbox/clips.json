@@ -2,82 +2,19 @@
  {
   "song": "mercury",
   "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.51e5107.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Upper Brass 0:21 starts on the C# (no stray J)",
-  "start": 19,
-  "end": 24.5
+  "label": "1. Mercury Upper Brass 0:54 tutti in the horns too",
+  "start": 52.5,
+  "end": 56.5
  },
  {
   "song": "mercury",
   "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.51e5107.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "2. Mercury Upper Brass 0:25 starts on the A, three sets of four only",
-  "start": 23.5,
-  "end": 28.5
- },
- {
-  "song": "mercury",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "3. Mercury Upper Brass 0:41.5 melody + tutti; 0:46.5-0:49 woodwinds only; 0:49 tutti with the last note up; 0:51 not trumpet",
-  "start": 40,
-  "end": 58
- },
- {
-  "song": "mercury",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "4. Mercury Upper Brass 0:59 horn licks without the low notes after",
-  "start": 57.5,
-  "end": 65
- },
- {
-  "song": "mercury",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "5. Mercury Upper Brass 1:42 tune starts on the G (no F pickup)",
-  "start": 100,
-  "end": 106
- },
- {
-  "song": "mercury",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "6. Mercury Upper Brass 2:39 three sets of four",
-  "start": 157,
-  "end": 162
- },
- {
-  "song": "mercury",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "7. Mercury Upper Brass 2:57.6 no trill or the two notes after",
+  "label": "2. Mercury Upper Brass 2:57.6 twelve notes through the pattern, no trill",
   "start": 175.5,
-  "end": 183
- },
- {
-  "song": "mercury",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "8. Mercury Upper Brass 3:38 the hold and supporting figure (oboe 1's line), not the theme",
-  "start": 216,
-  "end": 225
- },
- {
-  "song": "mercury",
-  "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.cd3c092.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "9. Mercury Upper Brass 3:48.8 ends on the F",
-  "start": 227,
-  "end": 231
+  "end": 181
  }
 ]
