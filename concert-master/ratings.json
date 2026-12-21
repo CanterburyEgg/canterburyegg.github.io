@@ -20,7 +20,7 @@
   "sevens": {
     "hard": {
       "score": 16.14,
-      "rating": 2,
+      "rating": 3,
       "ghosts": 0,
       "burst": 13.73,
       "endurance": 19.08,
@@ -74,7 +74,7 @@
   "sevens:low-winds": {
     "hard": {
       "score": 9.25,
-      "rating": 0,
+      "rating": 1,
       "ghosts": 0,
       "burst": 8.33,
       "endurance": 10.37,
@@ -236,7 +236,7 @@
   "arabesque:upper-winds": {
     "hard": {
       "score": 34.17,
-      "rating": 5,
+      "rating": 4,
       "ghosts": 37,
       "burst": 29.57,
       "endurance": 39.79,
@@ -272,7 +272,7 @@
   "arabesque:low-winds": {
     "hard": {
       "score": 12.44,
-      "rating": 1,
+      "rating": 2,
       "ghosts": 10,
       "burst": 10.06,
       "endurance": 15.34,
@@ -308,7 +308,7 @@
   "jupiter": {
     "hard": {
       "score": 16.76,
-      "rating": 2,
+      "rating": 3,
       "ghosts": 0,
       "burst": 16.0,
       "endurance": 17.69,
@@ -362,7 +362,7 @@
   "gnome-village-2": {
     "hard": {
       "score": 9.14,
-      "rating": 0,
+      "rating": 1,
       "ghosts": 0,
       "burst": 8.18,
       "endurance": 10.3,

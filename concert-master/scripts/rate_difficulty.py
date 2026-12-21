@@ -11,7 +11,7 @@ Plays each song's real chart through the live `audio-engine.js` (via macOS JavaS
   2. ENDURANCE (45%): 2 x mean strain across the hardest 60-second window, plus a long-stream bonus
      2 * log2(1 + longest unbroken stream seconds / 10)  (stream = consecutive notes < 0.36s apart).
 
-Final score -> rating:  < 10 = 0 (Warm-up)  |  10-13 = 1  |  13-18.5 = 2  |  18.5-27 = 3  |  27-33 = 4  |  >= 33 = 5 (extra-hard)
+Final score -> rating:  < 8 = 0 (Warm-up)  |  8-12 = 1  |  12-16 = 2  |  16-27 = 3  |  27-36 = 4  |  >= 36 = 5 (extra-hard)
 Ghost keys follow the rating: a full chart rated 3+ may use them; a section chart may when its full chart does.
 
 Usage:
@@ -48,9 +48,11 @@ SONGS = {
 
 SECTIONS = ("upper-winds", "upper-brass", "low-winds", "percussion", "strings")
 
-# (re-set Dec 18 with the density and rhythm terms, so the full songs keep their places: Guthix / Gnome Village 0,
-# Sea Shanty / Sevens / Jupiter 2, What We Do / Mars / Ride 3, Mercury / Arabesque 4)
-BANDS = [(10.0, 0), (13.0, 1), (18.5, 2), (27.0, 3), (33.0, 4)]
+# (re-fit Dec 20 to five blind reviewers' ratings of all 22 charts -- they agreed with the order but put only Guthix at
+# 0, Jupiter and Sevens at 3, and no chart clearly at 5: Guthix 0; Gnome Village, Sevens Low Winds / Upper Brass 1;
+# Sea Shanty and most brass / low winds sections 2; Sevens, Jupiter, Ride, What We Do, Mars, the Percussion charts 3;
+# Mercury, Arabesque and its Upper Winds 4. Weighting ghost keys in quick runs was tried and fit them worse.)
+BANDS = [(8.0, 0), (12.0, 1), (16.0, 2), (27.0, 3), (36.0, 4)]
 
 
 def score_to_rating(score: float) -> int:
