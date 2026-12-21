@@ -2,10 +2,37 @@
  {
   "song": "mercury",
   "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.0731568.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.5453982.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Upper Brass 2:00.8 horn hold E then F (F then J)",
-  "start": 118.0,
-  "end": 127.0
+  "label": "1. Mercury Upper Brass 0:51.6 piccolo trumpet D B A-flat F twice, into the tutti",
+  "start": 49.5,
+  "end": 56.5
+ },
+ {
+  "song": "mercury",
+  "part": "upper-brass",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.5453982.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "2. Mercury Upper Brass 2:42.5 piccolo trumpet E-flat G B-flat D x4",
+  "start": 160,
+  "end": 166
+ },
+ {
+  "song": "mercury",
+  "part": "upper-brass",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.5453982.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "3. Mercury Upper Brass 3:10 Holst's three downbeat notes, not the fall",
+  "start": 188,
+  "end": 193
+ },
+ {
+  "song": "mercury",
+  "part": "upper-brass",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.5453982.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "4. Mercury Upper Brass 3:22 trumpet stops; Holst's horns carry on",
+  "start": 198,
+  "end": 207
  }
 ]

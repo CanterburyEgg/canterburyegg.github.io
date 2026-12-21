@@ -8,9 +8,9 @@ import {
   hydrateSidecarFeatures,
   buildChart,
   ConcertAudioController,
-} from './audio-engine.js?v=cm479';
-import { StageRenderer } from './stage-renderer.js?v=cm479';
-import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm479';
+} from './audio-engine.js?v=cm480';
+import { StageRenderer } from './stage-renderer.js?v=cm480';
+import { BUILTIN_REPERTOIRE } from './repertoire.js?v=cm480';
 
 
 const DIFFICULTY_LABELS = { fewer: 'Easy', more: 'Hard' };
@@ -942,6 +942,7 @@ class ConcertMasterApp {
       let isExternalStream = false;
       let streamUrl = null;
 
+      this._barSidecar = null;
       if (this.selectedSource.type === 'builtin') {
         const t = this.selectedSource.track;
         title = t.title;
@@ -960,6 +961,19 @@ class ConcertMasterApp {
             sidecarJson = await sidecarResp.json().catch(() => null);
             if (sidecarJson) this.sidecarCache.set(cacheKey, sidecarJson);
           }
+        }
+        // (the bar lines for the Rest count come from the full chart, whose notes fall on nearly every downbeat; a
+        // sparse section's own downbeats can be bars apart -- user, Dec 21, Mercury Upper Brass 1:08: "this says
+        // 'REST - 2' for like five straight seconds")
+        this._barSidecar = null;
+        if (part !== 'full') {
+          let full = this.sidecarCache.get(t.id) || null;
+          if (!full) {
+            const fr = await fetch(`${(t.sidecarUrl || t.url.replace(/\.[^/.]+$/, '.cadenza.json')).split('?')[0]}?v=${Date.now()}`, { cache: 'no-store' }).catch(() => null);
+            if (fr && fr.ok) full = await fr.json().catch(() => null);
+            if (full) this.sidecarCache.set(t.id, full);
+          }
+          this._barSidecar = full;
         }
 
         if (/^https?:\/\//i.test(t.url) && sidecarJson) {
@@ -1060,8 +1074,9 @@ class ConcertMasterApp {
     this._restShown = null;
     // (the bar lines, for counting rests in bars: the downbeats among the chart's notes -- user, Dec 18, rests should
     // count measures, not seconds)
-    const mel = features.melodyNotes || [];
-    const lv = features.beatLevels || [];
+    const barSrc = this._barSidecar && this._barSidecar.melodyNotes ? this._barSidecar : features;
+    const mel = barSrc.melodyNotes || [];
+    const lv = barSrc.beatLevels || [];
     this._downbeats = mel.map((n, i) => (lv[i] === 0 ? n[0] : null)).filter((t) => t !== null).sort((a, b) => a - b)
       .filter((t, i, a) => !i || t - a[i - 1] > 0.3);
     document.getElementById('hud-rest').classList.remove('show');
@@ -1558,7 +1573,7 @@ class ConcertMasterApp {
     const resting = next !== null && next - Math.max(lastEnd, 0) >= REST_MIN && judgedTime - lastEnd > 0.6 && left > 1.2;
     // (counted in bars where the bar length is known from the downbeats before the rest; else in seconds)
     const db = (this._downbeats || []).filter((t) => t <= judgedTime + 0.05).slice(-7);
-    const gaps = db.slice(1).map((t, i) => t - db[i]).filter((g) => g > 0.8 && g < 8);
+    const gaps = db.slice(1).map((t, i) => t - db[i]).filter((g) => g > 0.6 && g < 8);
     gaps.sort((a, b) => a - b);
     const barLen = gaps.length >= 2 ? gaps[gaps.length >> 1] : null;
     const count = barLen ? Math.max(1, Math.ceil(left / barLen - 0.15)) : Math.ceil(left);
