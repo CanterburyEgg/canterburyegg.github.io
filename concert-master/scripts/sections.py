@@ -663,11 +663,18 @@ def apply_plan(section, stem, staves, lead, tune=None):
             lead += [dict(n, by_ear=True) for n in tune if s0 <= float(n["start"]) < s1]
             continue
         words = part.split()
+        # ("... every other": every other note of the part, from the first -- a band arranger thinning a woodwind run
+        # for the brass; Mercury 3:01, user, Dec 21: "the trumpets are playing solo eighth notes there, or every other
+        # note in the pattern")
+        alternate = words[-2:] == ["every", "other"]
+        if alternate:
+            words = words[:-2]
         src = next((st for st in mine if all(w in st["name"].lower() for w in words)), None) or \
             next((st for st in staves if all(w in st["name"].lower() for w in words)), None)
         if src is None:
             raise SystemExit(f"section plan: no {section} part matching '{part}' (parts: {', '.join(st['name'] for st in mine)})")
-        lead += [dict(n, staff=src["name"], by_ear=True) for n in src["notes"] if s0 <= float(n["start"]) < s1]
+        picked = [n for n in src["notes"] if s0 <= float(n["start"]) < s1]
+        lead += [dict(n, staff=src["name"], by_ear=True) for n in (picked[::2] if alternate else picked)]
     lead.sort(key=lambda n: float(n["start"]))
     return lead, True
 
