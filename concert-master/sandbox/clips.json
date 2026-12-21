@@ -4,9 +4,9 @@
   "part": "upper-brass",
   "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.38f89d6.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Upper Brass 2:39-2:41 trumpet line four notes longer (E F# A-flat A)",
+  "label": "1. Mercury Upper Brass 2:42.5 piccolo trumpet figure plus four notes (G B-flat E-flat G); 2:39 back to three sets",
   "start": 157.5,
-  "end": 162.5
+  "end": 166.5
  },
  {
   "song": "mercury",
