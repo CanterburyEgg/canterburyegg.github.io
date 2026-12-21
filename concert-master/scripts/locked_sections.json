@@ -1,21 +1,24 @@
 {
- "_about": "Section charts the user has locked. Other sections playing the same notes at the same moment take these charts' keys (timing/section_sibling_keys.py).",
- "sevens": [
-  "upper-winds",
-  "upper-brass",
-  "low-winds",
-  "percussion"
- ],
- "ride": [
-  "upper-winds",
-  "upper-brass",
-  "low-winds",
-  "percussion"
- ],
- "arabesque": [
-  "upper-winds",
-  "upper-brass",
-  "low-winds",
-  "percussion"
- ]
+  "_about": "Section charts the user has locked. Other sections playing the same notes at the same moment take these charts' keys (timing/section_sibling_keys.py).",
+  "sevens": [
+    "upper-winds",
+    "upper-brass",
+    "low-winds",
+    "percussion"
+  ],
+  "ride": [
+    "upper-winds",
+    "upper-brass",
+    "low-winds",
+    "percussion"
+  ],
+  "arabesque": [
+    "upper-winds",
+    "upper-brass",
+    "low-winds",
+    "percussion"
+  ],
+  "mercury": [
+    "upper-brass"
+  ]
 }
