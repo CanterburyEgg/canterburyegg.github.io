@@ -137,7 +137,17 @@ function seekFromCanvas(cv, ev, t0, t1) {
 
 async function loadSong() {
   const track = BUILTIN_REPERTOIRE.find((t) => t.id === els.song.value);
-  audio.src = resolveUrl(track.url);
+  // (the whole file first, as the sandbox does: the local server doesn't serve byte ranges, so seeking a streamed file
+  // jumps back to 0)
+  els.status.textContent = 'Loading…';
+  try {
+    const blob = await (await fetch(resolveUrl(track.url))).blob();
+    if (audio.src.startsWith('blob:')) URL.revokeObjectURL(audio.src);
+    audio.src = URL.createObjectURL(blob);
+  } catch (_e) {
+    audio.src = resolveUrl(track.url);
+  }
+  els.status.textContent = '';
   marks = loadAll()[storeKey()] || [];
   renderList();
   noteTimes = [];
