@@ -1,0 +1,6 @@
+# Mercury section plan by ear (sections.load_plan). The recording is Merlin Patterson's band transcription; our score is
+# Holst's orchestral one, so where the band gives a line to another section than the orchestra does, it goes here.
+
+[upper-brass]
+1: rest        # the C the piccolo, horns, trumpets and timpani hold through bar 1 of the score file: not in the recording (user, Dec 21: "this first chord feels random and I don't hear it")
+28-30: tune    # 0:25-0:27.6, the back-and-forth A C# E / A-flat figure (user, Dec 21: "at 0:26, this back-and-forth pattern is in the trumpets")

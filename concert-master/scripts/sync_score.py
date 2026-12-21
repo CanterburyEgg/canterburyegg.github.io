@@ -1484,11 +1484,13 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
     _run_after_pick(_ctx)
     lead_score_notes, drum_passages = _ctx.lead_notes, _ctx.drum_passages
     if section:
-        # (a section plan by ear, scripts/<song>_sections.txt, decides the line where it has one; else the rules)
-        lead_score_notes, _planned = _sections.apply_plan(section, score_path.stem.split(".")[0], lead_staves, lead_score_notes)
+        # (a section plan by ear, scripts/<song>_sections.txt, decides the line in the measures it lists; the rules give
+        # the rest -- the plan is laid over the rules' line below)
+        _planned = bool(_sections.load_plan(score_path.stem.split(".")[0]).get(section))
         _shared = []
         _from_parts = None
-        if not _planned:
+        _tune = None
+        if True:
             # (build the section from its parts, measure by measure -- the band parts read separately where a song has
             # them (Sevens), else the score's own staves (Ride: a full score))
             import meter_grid as _mg
@@ -1538,9 +1540,10 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
                 lead_score_notes = _from_parts
                 for m0_, m1_, (p_, r_) in _runs:
                     print(f"    -> m.{m0_}-{m1_}: {r_} ({p_ or '-'})")
-        if not _planned and _from_parts is None:
+        if _from_parts is None:
             lead_score_notes, _shared = _sections.share_tunes(section, sec_staves, score_dur, score_path, lead_score_notes, conduct_lead_melody_from_score)
-        else:
+        if _planned:
+            lead_score_notes, _ = _sections.apply_plan(section, score_path.stem.split(".")[0], sec_staves, lead_score_notes, _tune)
             print(f"    -> section plan by ear: {section}")
         for s0_, s1_, oth_, what_ in _shared:
             print(f"    -> tune sharing {s0_:7.2f}-{s1_:7.2f} (score s) with {oth_}: {what_}")

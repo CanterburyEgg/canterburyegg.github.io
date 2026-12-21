@@ -609,6 +609,9 @@ SECTIONS_ORDER = list(SECTIONS)
 #   17: alto
 #   18.3-20: flugel 1      (a measure.beat start or end: from beat 3 of m.18)
 #   21-24: rest            (nothing)
+#   25-27: tune            (the full chart's line: a band transcription giving another section's tune to this one --
+#                           Mercury 0:26, user, Dec 21: "this back-and-forth pattern is in the trumpets")
+#   28: flute 1            (a part from another section works too, when no part of this one matches)
 #   # comments
 # Measures not listed keep what the rules give.
 def load_plan(stem: str):
@@ -640,7 +643,7 @@ def _pos_to_sec(pos: str, grid, end=False):
     return s0 + (s1 - s0) * (float(beat) - 1) / max(1, num)
 
 
-def apply_plan(section, stem, staves, lead):
+def apply_plan(section, stem, staves, lead, tune=None):
     """Returns (lead, applied?) -- the section's planned parts replacing its lead measure by measure."""
     import meter_grid
     entries = load_plan(stem).get(section)
@@ -654,8 +657,14 @@ def apply_plan(section, stem, staves, lead):
         lead = [n for n in lead if not (s0 <= float(n["start"]) < s1)]
         if part == "rest":
             continue
+        if part == "tune":
+            if tune is None:
+                raise SystemExit("section plan: 'tune' needs the full chart's line")
+            lead += [dict(n, by_ear=True) for n in tune if s0 <= float(n["start"]) < s1]
+            continue
         words = part.split()
-        src = next((st for st in mine if all(w in st["name"].lower() for w in words)), None)
+        src = next((st for st in mine if all(w in st["name"].lower() for w in words)), None) or \
+            next((st for st in staves if all(w in st["name"].lower() for w in words)), None)
         if src is None:
             raise SystemExit(f"section plan: no {section} part matching '{part}' (parts: {', '.join(st['name'] for st in mine)})")
         lead += [dict(n, staff=src["name"], by_ear=True) for n in src["notes"] if s0 <= float(n["start"]) < s1]
