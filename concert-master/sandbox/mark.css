@@ -17,6 +17,8 @@
 }
 .mark button:hover, .mark select:hover { border-color: var(--gold); }
 .mark-clock { font-family: 'JetBrains Mono', monospace; min-width: 7ch; text-align: center; color: var(--gold); }
+.mark-timeline { height: 72px; }
+.mark-zoom { height: 56px; }
 .mark-timeline, .mark-zoom { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; display: block; }
 .mark-status { color: var(--muted); font-size: 0.9rem; min-height: 1.2em; }
 .mark-list { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); columns: 3; margin: 0; padding-left: 2.5em; }

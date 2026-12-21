@@ -87,8 +87,13 @@ function renderList() {
 function sizeCanvas(cv) {
   const r = cv.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
-  if (cv.width !== Math.round(r.width * dpr)) cv.width = Math.round(r.width * dpr);
-  cv.height = Math.round(Number(cv.getAttribute('height')) * dpr);
+  // (the CSS height is fixed; the canvas's own size is set once per change -- reading the height attribute back after
+  // setting it doubled it every frame on a 2x screen until the tab crashed)
+  cv.dataset.h ||= cv.getAttribute('height');
+  const w = Math.round(r.width * dpr);
+  const h = Math.round(Number(cv.dataset.h) * dpr);
+  if (cv.width !== w) cv.width = w;
+  if (cv.height !== h) cv.height = h;
   return dpr;
 }
 
