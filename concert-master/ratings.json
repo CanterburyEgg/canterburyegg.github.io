@@ -379,20 +379,20 @@
   },
   "mercury:upper-brass": {
     "hard": {
-      "score": 11.22,
-      "rating": 1,
+      "score": 16.08,
+      "rating": 3,
       "ghosts": 0,
-      "burst": 6.36,
-      "endurance": 17.15,
-      "notes": 91
+      "burst": 11.84,
+      "endurance": 21.26,
+      "notes": 333
     },
     "easy": {
-      "score": 1.43,
+      "score": 1.96,
       "rating": 0,
       "ghosts": 0,
-      "burst": 0.93,
-      "endurance": 2.05,
-      "notes": 53
+      "burst": 1.61,
+      "endurance": 2.39,
+      "notes": 138
     }
   },
   "mercury:low-winds": {
