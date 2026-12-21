@@ -14,7 +14,6 @@
 56.2.756-57.1.488: tune   # 49.3-49.9s, marked by ear (main)
 68.2.756-69.1.488: tune   # 59.5-60.1s, marked by ear (main)
 72.2.756-73.1.488: tune   # 62.8-63.5s, marked by ear (main)
-118.6.824-148.5.451: tune   # 102.6-128.5s, marked by ear (main)
 180.6.756-182.6.488: tune   # 159.0-160.4s, marked by ear (main)
 202.6.756-205.4.488: flute 2   # 177.6-179.8s, marked by ear (main)
 207.1.756-207.6.488: clarinet 1 in a   # 181.2-181.8s, marked by ear (main)
@@ -29,3 +28,4 @@
 202.6.428-204.6.750: english horn   # 177.60-179.25s: 12 trumpet notes following the pattern through, no trill (user, Dec 21, 2:55.5: 'I hear 12 notes total from the trumpet here, starting where we start but following through the pattern after'); the cor anglais has it whole
 204.6.369-206.1.411: rest   # 179.30-180.20s: nothing after the 12 notes (user, Dec 21, 2:58: no trill, nor the two notes after)
 207.1.326-207.6.958: clarinet 1 in a every other   # 181.15-181.85s: solo eighths, every other note of the woodwinds' run (user, Dec 21, 3:01: 'the trumpets are playing solo eighth notes there, or every other note in the pattern')
+145.6.420-148.5.802: oboe 1   # 125.95-128.50s: Holst's brass up to 2:06, then the trumpets join the lick, in the oboe's octave (user, Dec 21: 'Holst is correct up until 2:06. The trumpets join the lick there')
