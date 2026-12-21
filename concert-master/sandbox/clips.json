@@ -2,10 +2,10 @@
  {
   "song": "mercury",
   "part": "upper-brass",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.d25a5c8.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Upper Brass 3:01.2 every other note (F# A F#)",
-  "start": 178.5,
-  "end": 183.5
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.d273811.cadenza.json",
+  "issue": "left: first build (Holst's horns and trumpets only) \u00b7 right: now (in the game)",
+  "label": "1. Mercury Upper Brass 1:38-2:12, the tune section",
+  "start": 98.0,
+  "end": 132.0
  }
 ]
