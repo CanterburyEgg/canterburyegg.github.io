@@ -208,27 +208,52 @@ def _set_ghost_policy(sidecar: Path, off: bool) -> bool:
     return True
 
 
+GHOST_MIN = 6  # (five or fewer ghost keys in a whole chart: off -- user, Dec 20: Mars had just two)
+
+
+def _few_ghosts(r: dict) -> bool:
+    return 0 < r.get("ghosts", 0) < GHOST_MIN
+
+
 def ghost_policy(song_id: str, sidecar: Path, hard: dict) -> dict:
-    """The ghost keys follow the rating (user, Dec 18): a full chart may use them only when rated 3 or higher. Applied
-    automatically: below 3 the sidecar gets ghostNotes: false and the chart is rated again; at 3+ a policy-set false
-    is lifted. Returns the (re-)rating."""
+    """The ghost keys follow the rating (user, Dec 18): a full chart may use them only when rated 3 or higher, and
+    (Dec 20) only when it has more than five of them -- "if there are five or fewer ghost keys across the whole chart,
+    re-trigger the switch off". Applied automatically: the sidecar gets ghostNotes: false and the chart is rated
+    again; a policy-set false is lifted when both hold again. Returns the (re-)rating."""
     if song_id in GHOST_EXEMPT:
         return hard
-    if hard["rating"] < 3 and hard.get("ghosts", 0) > 0 and _set_ghost_policy(sidecar, True):
-        print(f"  ghost keys off: {song_id} is rated {hard['rating']}")
-        return rate_chart(sidecar, "more")
+    if (hard["rating"] < 3 and hard.get("ghosts", 0) > 0) or _few_ghosts(hard):
+        if _set_ghost_policy(sidecar, True):
+            print(f"  ghost keys off: {song_id} (rated {hard['rating']}, {hard.get('ghosts', 0)} ghost keys)")
+            return rate_chart(sidecar, "more")
+        return hard
     if hard["rating"] >= 3 and _set_ghost_policy(sidecar, False):
-        print(f"  ghost keys back on: {song_id} is rated {hard['rating']}")
-        return rate_chart(sidecar, "more")
+        tried = rate_chart(sidecar, "more")
+        if _few_ghosts(tried) or tried["rating"] < 3:
+            _set_ghost_policy(sidecar, True)  # (still too few: back off, no flip-flopping between runs)
+            return hard
+        print(f"  ghost keys back on: {song_id} is rated {tried['rating']}, {tried['ghosts']} ghost keys")
+        return tried
     return hard
 
 
 def section_ghost_policy(song_id: str, part: str, sc: Path, full_has_ghosts: bool):
     """A section chart follows its full chart, whatever its own rating: ghost keys when the full chart has them, none
-    when it doesn't. (Percussion never uses them.) True when the sidecar changed."""
+    when it doesn't -- and none when it would only have five or fewer of its own. (Percussion never uses them.) True
+    when the sidecar changed."""
     if song_id in GHOST_EXEMPT or part == "percussion":
         return False
-    return _set_ghost_policy(sc, not full_has_ghosts)
+    if not full_has_ghosts:
+        return _set_ghost_policy(sc, True)
+    d = json.loads(sc.read_text(encoding="utf-8"))
+    was_off = d.get("ghostNotes") is False
+    lifted = _set_ghost_policy(sc, False)
+    if d.get("ghostNotes") is False and not d.get("ghostPolicy"):
+        return False  # (a false set by hand stays)
+    if _few_ghosts(rate_chart(sc, "more")):
+        _set_ghost_policy(sc, True)
+        return not was_off
+    return lifted
 
 
 def main():
