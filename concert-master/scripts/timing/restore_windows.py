@@ -46,7 +46,9 @@ def run(ns):
             hit = sum(1 for mm in mine if any(abs(float(mm[0]) - float(r_[0])) < 0.15 and int(mm[2]) % 12 == int(r_[2]) % 12 for r_ in theirs))
             same = sum(1 for mm in mine if any(abs(float(mm[0]) - float(r_[0])) < 0.15 and int(mm[2]) == int(r_[2]) for r_ in theirs))
             # (and in the same register, mostly: Low Winds doubling the horns' 3:27 figure two octaves down isn't the line)
-            if len(mine) >= 4 and hit >= 0.6 * len(mine) and same >= 0.5 * hit:
+            # (and about as busy as the restored line: a few held horn notes in Mercury's minute-long 1:20-2:20 window
+            # matched its dense run by chance and took it all -- Mercury Upper Brass, Dec 21)
+            if len(mine) >= 4 and hit >= 0.6 * len(mine) and same >= 0.5 * hit and len(mine) >= 0.5 * len(theirs):
                 take_w.append([a0, a1])
                 take_n += theirs
                 print(f"    -> section plays the full chart's restored line at {a0:.1f}-{a1:.1f}s: {len(theirs)} notes")

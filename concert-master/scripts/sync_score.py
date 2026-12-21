@@ -1452,6 +1452,12 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
             sec_staves = [st for st in staves if _sections.section_of(st["name"]) == "percussion"] + [
                 st for st in cps if _sections.section_of(st["name"]) != "percussion"]
             print(f"    -> using {len(cps)} concert parts from {cp_path.name}")
+        if score_path.stem.lower() in _sections.BAND_STRINGS:
+            import meter_grid as _mg0
+            _sb = _sections.strings_to_band(sec_staves, _mg0.grid())
+            sec_staves = sec_staves + _sb
+            _sb_desc = ", ".join("%s (%d)" % (st["name"], len(st["notes"])) for st in _sb)
+            print(f"    -> strings to band: {_sb_desc}")
         # (the strings aren't a section: in Arabesque's score they nearly all double the band, 0-9% of their notes their
         # own -- user, Dec 15: "I'm not sure it's true that the strings carry a lot of Arabesque"; "yes, go ahead")
         sec_staves = [st for st in sec_staves if _sections.section_of(st["name"]) != "strings"]

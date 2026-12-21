@@ -278,7 +278,8 @@ def main():
             if not sc.exists():
                 continue
             if section_ghost_policy(song_id, part, sc, full_has_ghosts):
-                print(f"  ghost keys {'on' if full_has_ghosts else 'off'}: {song_id} {part} (follows the full chart)")
+                now_off = json.loads(sc.read_text(encoding="utf-8")).get("ghostNotes") is False
+                print(f"  ghost keys {'off' if now_off else 'on'}: {song_id} {part}")
             ph, pe = rate_chart(sc, "more"), rate_chart(sc, "fewer")
             out[f"{song_id}:{part}"] = {"hard": ph, "easy": pe}
             print(f"  {part:14s} HARD {ph['score']:6.2f} -> {ph['rating']} | EASY {pe['score']:6.2f} -> {pe['rating']}")

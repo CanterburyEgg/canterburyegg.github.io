@@ -21,7 +21,7 @@ SECTIONS = {
 
 # (checked in this order: the first match wins, so "English horn" is a wind, not brass, and "bass clarinet" is low)
 _RULES = [
-    ("strings", r"violin|viola|cello|contrabass|double bass|^strings"),
+    ("strings", r"violin|viola|cello|contrabass(?!oon)|double bass|^strings"),
     ("percussion", r"timpani|mallet|glock|xylo|marimba|celesta|harp|percussion|drum|cymbal|vibraphone|chimes|bells"),
     ("upper-winds", r"english horn"),
     ("upper-brass", r"horn"),
@@ -49,6 +49,59 @@ def filter_staves(staves: list[dict], section: str) -> list[dict]:
 def sections_for(staves: list[dict]) -> list[str]:
     have = {section_of(st["name"]) for st in staves}
     return [s for s in SECTIONS if s in have]
+
+
+# Songs whose recording is a concert band transcription of the orchestral score we read (the Holst planets: the US Air
+# Force Heritage of America Band plays Merlin Patterson's transcription). The band has no strings, so their lines go to
+# the winds (plan agreed with the user, Dec 20; two other band transcriptions checked in strings_to_band.md):
+#   violins / violas: bars no wind already plays -> Upper Winds when high (clarinets take the violins' place in a band),
+#     Low Winds when low (Mars's col legno ostinato on G); bars a wind already doubles are left to that wind
+#   cellos / basses -> Low Winds (both transcriptions put them on the band's bass line)
+BAND_STRINGS = {"jupiter", "mars", "mercury"}
+STRINGS_SPLIT = 60  # (median pitch, middle C and up = high)
+
+
+def strings_to_band(staves: list[dict], grid) -> list[dict]:
+    """New wind staves carrying the string lines (for BAND_STRINGS songs), named so section_of files them."""
+    winds = [n for st in staves if section_of(st["name"]) in ("upper-winds", "low-winds", "upper-brass") for n in st["notes"]]
+    wind_idx = sorted((float(n["start"]), int(n["midi"]) % 12) for n in winds)
+    starts = [w[0] for w in wind_idx]
+
+    def has_wind(n):
+        t, pc = float(n["start"]), int(n["midi"]) % 12
+        i = bisect.bisect_left(starts, t - 0.03)
+        while i < len(wind_idx) and wind_idx[i][0] <= t + 0.03:
+            if wind_idx[i][1] == pc:
+                return True
+            i += 1
+        return False
+
+    bars = [(float(g[0]), float(g[1])) for g in grid] or [(0.0, 1e9)]
+    out = []
+    for st in staves:
+        if section_of(st["name"]) != "strings":
+            continue
+        nm = st["name"].lower()
+        abbr = "Vn2" if re.search(r"violins? (ii|2)\b", nm) else "Vn1" if "violin" in nm else \
+            "Vla" if "viola" in nm else "Vc" if "cello" in nm else "Cb"
+        notes = sorted(st["notes"], key=lambda x: float(x["start"]))
+        up, lo = [], []
+        for b0, b1 in bars:
+            ns = [n for n in notes if b0 - 1e-6 <= float(n["start"]) < b1 - 1e-6]
+            if not ns:
+                continue
+            if abbr in ("Vc", "Cb"):
+                lo.extend(ns)
+                continue
+            if sum(1 for n in ns if has_wind(n)) >= 0.7 * len(ns):
+                continue  # (a wind already plays it)
+            med = sorted(int(n["midi"]) for n in ns)[len(ns) // 2]
+            (up if med >= STRINGS_SPLIT else lo).extend(ns)
+        if up:
+            out.append({"name": f"Clarinet from {abbr}", "notes": up})
+        if lo:
+            out.append({"name": f"Bass Clarinet from {abbr}", "notes": lo})
+    return out
 
 
 # Drums in the Percussion chart go by instrument, each drum on its own key the whole way through (user, Dec 8: "By
