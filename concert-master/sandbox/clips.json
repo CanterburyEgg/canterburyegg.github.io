@@ -34,5 +34,61 @@
   "label": "4. Mercury Upper Brass 3:22 trumpet stops; Holst's horns carry on",
   "start": 198,
   "end": 207
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "issue": "question: who plays this background line? (current chart)",
+  "label": "5. Mercury 0:10 walking eighths: bassoons + harp (Low Winds)",
+  "start": 8,
+  "end": 13
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "issue": "question: who plays this background line? (current chart)",
+  "label": "6. Mercury 1:32 background chords: bassoon holds (Low Winds)",
+  "start": 90.5,
+  "end": 96
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "issue": "question: who plays this background line? (current chart)",
+  "label": "7. Mercury 2:16 held B-flat: strings chord (Low Winds has the B-flat)",
+  "start": 133.5,
+  "end": 139
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "issue": "question: who plays this background line? (current chart)",
+  "label": "8. Mercury 2:16 held E: strings chord (Upper Winds has the E)",
+  "start": 133.5,
+  "end": 139
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "issue": "question: who plays this background line? (current chart)",
+  "label": "9. Mercury 2:30 downbeat chords: bassoons (Low Winds)",
+  "start": 147.5,
+  "end": 153
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "issue": "question: who plays this background line? (current chart)",
+  "label": "10. Mercury 4:10 four notes under the high hold (Low Winds)",
+  "start": 247.5,
+  "end": 253
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "issue": "question: who plays this background line? (current chart)",
+  "label": "11. Mercury 4:10 four notes under the high hold (Upper Winds)",
+  "start": 247.5,
+  "end": 253
  }
 ]
