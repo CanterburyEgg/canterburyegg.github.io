@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concert Master — Mark</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./mark.css?v=2" />
+</head>
+<body class="mark-page">
+  <main class="mark">
+    <h1>Mark</h1>
+    <div class="mark-row">
+      <select id="song" aria-label="Song"></select>
+      <select id="part" aria-label="Part">
+        <option value="upper-brass">Upper Brass</option>
+        <option value="upper-winds">Upper Winds</option>
+        <option value="low-winds">Low Winds</option>
+        <option value="percussion">Percussion</option>
+      </select>
+      <button type="button" id="play">Play</button>
+      <span id="clock" class="mark-clock">0:00.0</span>
+    </div>
+    <canvas id="timeline" class="mark-timeline" height="72"></canvas>
+    <canvas id="zoom" class="mark-zoom" height="56"></canvas>
+    <div class="mark-row">
+      <button type="button" id="copy">Copy</button>
+      <button type="button" id="clear">Clear</button>
+      <span id="status" class="mark-status"></span>
+    </div>
+    <ol id="list" class="mark-list"></ol>
+  </main>
+  <script type="module" src="./mark.js?v=3"></script>
+</body>
+</html>

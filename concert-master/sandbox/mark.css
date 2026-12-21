@@ -1,0 +1,26 @@
+:root {
+  --bg: hsl(222, 30%, 5%);
+  --panel: hsl(222, 26%, 9%);
+  --line: hsla(40, 45%, 75%, 0.14);
+  --gold: hsl(44, 90%, 72%);
+  --ivory: hsl(40, 30%, 94%);
+  --muted: hsl(220, 12%, 55%);
+  --removed: hsl(4, 80%, 64%);
+}
+.mark-page { background: var(--bg); color: var(--ivory); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+.mark { max-width: 1100px; margin: 0 auto; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+.mark h1 { font-family: 'Cinzel', serif; color: var(--gold); margin: 0; font-size: 1.6rem; text-align: center; }
+.mark-row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.mark select, .mark button {
+  background: var(--panel); color: var(--ivory); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 14px; font: inherit; cursor: pointer;
+}
+.mark button:hover, .mark select:hover { border-color: var(--gold); }
+.mark-clock { font-family: 'JetBrains Mono', monospace; min-width: 7ch; text-align: center; color: var(--gold); }
+.mark-timeline, .mark-zoom { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; display: block; }
+.mark-status { color: var(--muted); font-size: 0.9rem; min-height: 1.2em; }
+.mark-list { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); columns: 3; margin: 0; padding-left: 2.5em; }
+.mark-list li { break-inside: avoid; padding: 1px 0; }
+.mark-list li.main { color: var(--ivory); }
+.mark-list button { background: none; border: none; color: var(--muted); padding: 0 6px; cursor: pointer; }
+.mark-list button:hover { color: var(--removed); }
