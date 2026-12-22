@@ -1131,6 +1131,13 @@ def build_from_parts(section, sec_staves, tune_lead, grid, overrides=None, landi
             seg = [n for n in nxt[0] if not n.get("is_grace")]
             ends_held = seg and float(seg[-1]["end"]) - float(seg[-1]["start"]) >= 0.4
             rests_after = j + 2 >= M or info[p][j + 2][1] == "rest"
+            # (but not when all the figure has left is one long note and the section has a moving line of its own
+            # there: Mercury Upper Winds 0:19.9, m.22, oboe 1's counterline ends on a long E while clarinet 1's
+            # eighth-note figure carries on; user, Dec 21: "what is the argument for the places where it's empty?")
+            nc = choice[x][j + 1]
+            if not _os.environ.get("CM_NO_CARRY_ON") and nxt[1] == "held" and nc[0] and nc[1] in ("counter", "melody") \
+                    and len([n for n in info[nc[0]][j + 1][0] if not n.get("is_grace")]) >= 4:
+                continue
             if ends_held or rests_after:
                 choice[x][j + 1] = (p, nxt[1])
     # 3. a lone part's figure, mirrored in another section, while the rest of this section rests: rest

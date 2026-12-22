@@ -30,3 +30,6 @@
 145.6.420-148.5.802: oboe 1   # 125.95-128.50s: Holst's brass up to 2:06, then the trumpets join the lick, in the oboe's octave (user, Dec 21: 'Holst is correct up until 2:06. The trumpets join the lick there')
 139.6.201-143.1.071: horn 1   # 120.70-123.40s: the horn hold goes up, E to F, on horn 1 (user, Dec 21, 2:05: 'to my ear it goes up')
 184.6.460-188.2.744: tune   # 162.45-165.12s: the piccolo trumpet plays the E-flat G B-flat D figure through, and four notes more (user, Dec 21, 2:42; 'this trumpet line lasts four more notes')
+
+[upper-winds]
+1: rest        # the C held through bar 1 of the score file (piccolos, flutes, oboe): not in the recording, as in Upper Brass (user, Dec 21)

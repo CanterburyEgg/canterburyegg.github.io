@@ -1,9 +1,36 @@
 [
  {
   "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.d273811.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "1. Mercury Upper Winds 0:00-0:06: no bar 1 chord, starts at 0:02.7",
+  "start": 0,
+  "end": 6
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.d273811.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "2. Mercury Upper Winds 0:19.9 clarinet 1's eighth-note figure instead of oboe 1's held E",
+  "start": 17.5,
+  "end": 23.5
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.d273811.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "3. Mercury Upper Winds 4:05.6 the run carries on up (same rule) instead of one note",
+  "start": 243.5,
+  "end": 248.5
+ },
+ {
+  "song": "mercury",
   "part": "low-winds",
   "issue": "question: who plays this background line? (current chart)",
-  "label": "1. Mercury 0:10 walking eighths: bassoons + harp (Low Winds)",
+  "label": "4. Mercury 0:10 walking eighths: bassoons + harp (Low Winds)",
   "start": 8,
   "end": 13
  },
@@ -11,7 +38,7 @@
   "song": "mercury",
   "part": "low-winds",
   "issue": "question: who plays this background line? (current chart)",
-  "label": "2. Mercury 1:32 background chords: bassoon holds (Low Winds)",
+  "label": "5. Mercury 1:32 background chords: bassoon holds (Low Winds)",
   "start": 90.5,
   "end": 96
  },
@@ -19,7 +46,7 @@
   "song": "mercury",
   "part": "low-winds",
   "issue": "question: who plays this background line? (current chart)",
-  "label": "3. Mercury 2:16 held B-flat: strings chord (Low Winds has the B-flat)",
+  "label": "6. Mercury 2:16 held B-flat: strings chord (Low Winds has the B-flat)",
   "start": 133.5,
   "end": 139
  },
@@ -27,7 +54,7 @@
   "song": "mercury",
   "part": "upper-winds",
   "issue": "question: who plays this background line? (current chart)",
-  "label": "4. Mercury 2:16 held E: strings chord (Upper Winds has the E)",
+  "label": "7. Mercury 2:16 held E: strings chord (Upper Winds has the E)",
   "start": 133.5,
   "end": 139
  },
@@ -35,7 +62,7 @@
   "song": "mercury",
   "part": "low-winds",
   "issue": "question: who plays this background line? (current chart)",
-  "label": "5. Mercury 2:30 downbeat chords: bassoons (Low Winds)",
+  "label": "8. Mercury 2:30 downbeat chords: bassoons (Low Winds)",
   "start": 147.5,
   "end": 153
  },
@@ -43,7 +70,7 @@
   "song": "mercury",
   "part": "low-winds",
   "issue": "question: who plays this background line? (current chart)",
-  "label": "6. Mercury 4:10 four notes under the high hold (Low Winds)",
+  "label": "9. Mercury 4:10 four notes under the high hold (Low Winds)",
   "start": 247.5,
   "end": 253
  },
@@ -51,7 +78,7 @@
   "song": "mercury",
   "part": "upper-winds",
   "issue": "question: who plays this background line? (current chart)",
-  "label": "7. Mercury 4:10 four notes under the high hold (Upper Winds)",
+  "label": "10. Mercury 4:10 four notes under the high hold (Upper Winds)",
   "start": 247.5,
   "end": 253
  }
