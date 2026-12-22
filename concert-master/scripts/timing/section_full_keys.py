@@ -151,6 +151,16 @@ def run(ns):
                 if (e == k and not tail_fits(e)) or e - k < 2:
                     joins_with = False
                     e = e0
+        # (a section coming in from a rest where the full chart's keys wrap -- its line carried on from notes this
+        # section doesn't play, so its first step goes the wrong way on the keys -- lays its own keys out: Mercury Upper
+        # Winds 0:02.7, the woodwinds' first run, K D F after the bassoons' figure in the full chart; user, Dec 21: "why
+        # does the first run start KDF and not DFJ?")
+        if joins_with and e > k and not os.environ.get("CM_NO_WRAP_ENTRY") and \
+                (k == 0 or float(mo[k][0]) - float(mo[k - 1][1]) >= 0.3):
+            iv0 = int(mo[k + 1][2]) - int(mo[k][2])
+            dl0 = int(fk[hits[k + 1]][1]) - int(fk[hits[k]][1])
+            if iv0 * dl0 < 0 and max(int(fk[hits[k]][1]), int(fk[hits[k + 1]][1])) <= 3:
+                joins_with = False
         if joins_with:
             for kk in range(k, e + 1):
                 r = mo[kk]
