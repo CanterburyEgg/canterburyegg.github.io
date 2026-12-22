@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.2cf60f0.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "1. Mercury Upper Winds 1:09 the flute's first B held",
+  "start": 67.5,
+  "end": 73
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.2cf60f0.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "2. Mercury Upper Winds 1:27 the bells' figure left out; the woodwinds hold C B C B",
+  "start": 85.5,
+  "end": 93
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.2cf60f0.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "3. Mercury Upper Winds 1:42.6 the statement on J J K J F D J K J F D",
+  "start": 100.5,
+  "end": 106
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.2cf60f0.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "4. Mercury Upper Winds 1:58 the flutes' long C B-flat A-flat under the horns' melody",
+  "start": 116.5,
+  "end": 123.5
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.2cf60f0.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "5. Mercury Upper Winds 2:03.5-2:08.7 woodwinds drop out",
+  "start": 122.5,
+  "end": 130
+ }
+]

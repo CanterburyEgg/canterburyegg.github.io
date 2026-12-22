@@ -52,7 +52,7 @@ def _place(mo, warped, tm_pairs, full):
             # the same clock as its start -- the section's own alignment can squeeze a long hold
             # where nothing else moves -- Mercury Upper Winds 0:34.5, the high E held to 0:41.5 came out 4.9 s instead
             # of 7; user, Dec 21: "THIS is where the piccolo hold should end")
-            if not os.environ.get("CM_NO_LONG_HOLD") and (str(w.get("staff", "")).endswith(" (held)") or (str(w.get("staff", "")).split(" from ")[0] in ("Clarinet", "Bass Clarinet") and " from " in str(w.get("staff", "")))) and w.get("score_dur") and float(w["score_dur"]) >= 2.0:
+            if not os.environ.get("CM_NO_LONG_HOLD") and (str(w.get("staff", "")).endswith(" (held)") or (str(w.get("staff", "")).split(" from ")[0] in ("Clarinet", "Bass Clarinet") and " from " in str(w.get("staff", "")))) and w.get("score_dur") and (float(w["score_dur"]) >= 2.0 or str(w.get("staff", "")).endswith(" (held)")):
                 e = clock(float(w["score_start"]) + float(w["score_dur"]))
                 if os.environ.get("CM_HOLD_DEBUG"):
                     print("HOLDDBG", w.get("staff"), w["score_start"], w["score_dur"], r[:2], e)
@@ -109,8 +109,8 @@ def _place(mo, warped, tm_pairs, full):
                 # 0:39.4; user, Dec 21: "THIS is where the piccolo hold should end")
                 _st = str(warped[k].get("staff", "")) if isinstance(warped, list) and len(warped) == len(mo) else ""
                 _ph = isinstance(warped, list) and len(warped) == len(mo) and str(warped[k].get("staff", "")).endswith(" (held)")
-                if not os.environ.get("CM_NO_LONG_HOLD") and (_ph or (" from " in _st and _st.split(" from ")[0] in ("Clarinet", "Bass Clarinet"))) \
-                        and float(f[1]) - float(f[0]) >= 1.0 and own_end > float(f[1]) + 0.5:
+                if not os.environ.get("CM_NO_LONG_HOLD") and own_end > float(f[1]) + 0.2 and (_ph or (
+                        " from " in _st and _st.split(" from ")[0] in ("Clarinet", "Bass Clarinet") and float(f[1]) - float(f[0]) >= 1.0)):
                     lim = float(nxt[0]) - 0.1 if nxt is not None else own_end
                     if k + 1 < len(mo) and not _ph:
                         lim = min(lim, float(mo[k + 1][0]) - 0.1)

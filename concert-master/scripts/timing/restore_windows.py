@@ -53,6 +53,46 @@ def run(ns):
                 take_n += theirs
                 print(f"    -> section plays the full chart's restored line at {a0:.1f}-{a1:.1f}s: {len(theirs)} notes")
         if take_w:
+            # (but not over the section's plan by ear: its planned bars keep the plan -- Mercury Upper Winds 1:27 / 1:59 /
+            # 2:04, inside the 1:20-2:20 window; user, Dec 22: the bells-only figure, the flutes' long notes, the drop-out)
+            try:
+                import sections as _sec
+                import meter_grid as _mg
+                _song = score_path.stem.lower().split(".")[0]
+                _plan = _sec.load_plan(_song).get(_os.environ.get("CM_SECTION"), [])
+                _ap = ns.get("audio_path")
+                _tmf = Path(str(_ap)).with_suffix(".timemap.json") if _ap is not None else None
+                _tmf = _tmf if _tmf is not None and _tmf.exists() else None
+                _pairs = json.loads(_tmf.read_text(encoding="utf-8")) if _tmf else []
+                _S = [p_[0] for p_ in _pairs]
+                _A = [p_[1] for p_ in _pairs]
+                _grid = _mg.grid()
+                spans = []
+                if _plan and _pairs and _grid:
+                    for pa, pb, _part in _plan:
+                        sa = _sec._pos_to_sec(pa, _grid) - 0.02
+                        sb = _sec._pos_to_sec(pb, _grid, end="." not in pb) - 0.02
+                        spans.append((float(np.interp(sa, _S, _A)), float(np.interp(sb, _S, _A))))
+                if spans:
+                    cut_w = []
+                    for a0, a1 in take_w:
+                        segs = [[a0, a1]]
+                        for sa, sb in spans:
+                            nxt = []
+                            for x0, x1 in segs:
+                                if sb <= x0 or sa >= x1:
+                                    nxt.append([x0, x1])
+                                    continue
+                                if sa > x0:
+                                    nxt.append([x0, sa])
+                                if sb < x1:
+                                    nxt.append([sb, x1])
+                            segs = nxt
+                        cut_w += [s_ for s_ in segs if s_[1] - s_[0] > 0.05]
+                    take_n = [r_ for r_ in take_n if any(x0 <= float(r_[0]) < x1 for x0, x1 in cut_w)]
+                    take_w = cut_w
+            except Exception as _e:  # noqa: BLE001
+                print(f"    !! restore windows vs plan: {_e}")
             own = json.loads(restore_path.read_text(encoding="utf-8")) if restore_path.exists() else {"windows": [], "notes": []}
             merged = dict(own, windows=own.get("windows", []) + take_w, notes=own.get("notes", []) + take_n)
             import tempfile as _tf
