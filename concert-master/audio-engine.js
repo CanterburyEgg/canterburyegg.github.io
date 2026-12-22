@@ -6361,23 +6361,37 @@ function applySteppingThreesAlternate(notes, lanes) {
 function applyWalkDownNeighbourKeys(notes, lanes) {
   if (lanes !== 4) return;
   const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  // (same notes, same keys: a walk moves only if every statement of those three notes in the chart can -- user, Dec 22,
+  // Ride 0:09.8: "doesn't this override the 'same notes, same pattern, same keys' rule in this spot?")
+  const walks = new Map();
   for (let i = 0; i + 2 < prim.length; i++) {
     const [a, b, c] = [prim[i], prim[i + 1], prim[i + 2]];
     if (b.time - a.time >= 0.25 || c.time - b.time >= 0.25) continue;
     const d1 = a.midi - b.midi, d2 = b.midi - c.midi;
     if (d1 <= 0 || d2 <= 0 || d1 > 4 || d2 > 4) continue;
-    if (a.lane < 2 || (b.lane === a.lane - 1 && c.lane === a.lane - 2)) continue;
-    if (!(b.lane < a.lane && c.lane < b.lane)) continue; // (only a walk that skips a key, not one that turns)
-    if ([b, c].some((x) => x.fixedLane || x.localPin || x.ghost || x.type === 'hold')) continue;
-    const nb = a.lane - 1, nc = a.lane - 2;
+    const key = `${a.midi},${b.midi},${c.midi}`;
+    if (!walks.has(key)) walks.set(key, []);
+    const list = walks.get(key);
+    if (a.lane >= 2 && b.lane === a.lane - 1 && c.lane === a.lane - 2) { list.push({ i, ok: true, move: false }); continue; }
+    let ok = a.lane >= 2 && b.lane < a.lane && c.lane < b.lane &&
+      ![b, c].some((x) => x.fixedLane || x.localPin || x.ghost || x.type === 'hold');
+    const nc = a.lane - 2;
     const d = prim[i + 3];
-    if (d && d.time - c.time < 0.3) {
-      if (d.midi < c.midi && nc === 0) continue;
-      if (d.midi === c.midi && d.lane !== nc) continue;
-      if (d.midi !== c.midi && d.lane === nc) continue;
+    if (ok && d && d.time - c.time < 0.3) {
+      if (d.midi < c.midi && nc === 0) ok = false;
+      if (d.midi === c.midi && d.lane !== nc) ok = false;
+      if (d.midi !== c.midi && d.lane === nc) ok = false;
     }
-    b.lane = nb;
-    c.lane = nc;
+    list.push({ i, ok, move: true });
+  }
+  for (const list of walks.values()) {
+    if (!list.every((w) => w.ok)) continue;
+    for (const w of list) {
+      if (!w.move) continue;
+      const a = prim[w.i];
+      prim[w.i + 1].lane = a.lane - 1;
+      prim[w.i + 2].lane = a.lane - 2;
+    }
   }
 }
 
