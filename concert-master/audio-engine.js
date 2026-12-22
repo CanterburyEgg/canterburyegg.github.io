@@ -1530,8 +1530,6 @@ const LAYOUT_RULES = [
   ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
   // (late, so the walk and step rules before it don't fold the run back: Jupiter 0:10)
   ['fiveNoteRunsNoGhosts', (n, l, c) => { if (!c.ghosts && !c.percussion) applyFiveNoteRunsNoGhosts(n, l); }],
-  ['heldStepsFollowPitch', (n, l, c) => { if (!c.percussion) applyHeldStepsFollowPitch(n, l, c.chordHits); }],
-  ['walkOffStuckKey', (n, l, c) => { if (!c.percussion) applyWalkOffStuckKey(n, l); }],
   ['walkDownNeighbourKeys', (n, l, c) => { if (!c.percussion) applyWalkDownNeighbourKeys(n, l); }],
   ['repeatedThreesShift', (n, l, c) => { if (!c.percussion) applyRepeatedThreesShift(n, l); }],
   ['distinctNotesDistinctKeys', (n, l, c) => { if (!c.percussion) applyDistinctNotesDistinctKeys(n, l); }],
@@ -6352,69 +6350,6 @@ function applySteppingThreesAlternate(notes, lanes) {
       cells.forEach((c, n) => [0, 1, 2].forEach((q) => (prim[c + q].lane = (n % 2 ? B : A)[q])));
       i = k + 3;
     } else i++;
-  }
-}
-
-/**
- * Held steps follow the pitch: one held note stepping to the next (a 3rd or less, within 1.5s) moves the way the pitch
- * moves on the keys -- down to a lower key, up to a higher one; at the edge the first note makes room (user, Dec 22,
- * Mercury Upper Winds 1:25, the woodwinds' long C B C B had gone D F D F: "both patterns I hear go down, so it'd be Fh
- * Dh for both").
- */
-function applyHeldStepsFollowPitch(notes, lanes, chordHits = []) {
-  const hitT = (chordHits || []).map((h) => (Array.isArray(h) ? +h[0] : +(h.time ?? h.t ?? h.start)));
-  if (lanes !== 4) return;
-  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
-  for (let i = 0; i + 1 < prim.length; i++) {
-    const a = prim[i], b = prim[i + 1];
-    if (a.type !== 'hold' || b.type !== 'hold' || b.time - (a.endTime || a.time) > 0.4) continue;
-    // (long, slow holds -- a line of held notes, not a held note in a moving figure)
-    if ((a.endTime || a.time) - a.time < 0.6 || (b.endTime || b.time) - b.time < 0.6) continue;
-    // (single held notes: a held chord keeps its voicing)
-    if (notes.some((x) => x.isChordPartner && (Math.abs(x.time - a.time) < 0.03 || Math.abs(x.time - b.time) < 0.03))) continue;
-    if (hitT.some((t) => Math.abs(t - a.time) < 0.06 || Math.abs(t - b.time) < 0.06)) continue;
-    const dp = b.midi - a.midi;
-    if (!dp || Math.abs(dp) > 4) continue;
-    const dir = Math.sign(dp);
-    if (Math.sign(b.lane - a.lane) === dir) continue;
-    if (b.fixedLane || b.localPin || b.ghost) continue;
-    const want = a.lane + dir;
-    if (want >= 0 && want < lanes) { b.lane = want; continue; }
-    if (a.fixedLane || a.localPin || a.ghost) continue;
-    // (no room past the edge: the first note steps back one, the second takes the edge)
-    b.lane = dir < 0 ? 0 : lanes - 1;
-    a.lane = b.lane - dir;
-  }
-}
-
-/**
- * Walk off a stuck key: a walk of three stepping one way (a 2nd each, under 0.8s apart) whose middle note is stuck on
- * the first note's key moves on -- the middle note to the next key, the last note (and its repeats straight after) to
- * the one after -- even if that takes the first statement of a figure off its usual keys, as long as the note after
- * still moves the right way (user, Dec 22, Mercury Upper Winds 1:11.7, B B B A G G: "Kh into J into F F for the first
- * two notes that are currently Js. It breaks our previous pattern, but it's the cleanest way to get the walk down";
- * "allow the first instance of a figure to move off its keys if it otherwise would break a walk up or down").
- */
-function applyWalkOffStuckKey(notes, lanes) {
-  if (lanes !== 4) return;
-  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
-  for (let i = 0; i + 2 < prim.length; i++) {
-    const [a, b, c] = [prim[i], prim[i + 1], prim[i + 2]];
-    if (b.time - a.time >= 0.8 || c.time - b.time >= 0.8) continue;
-    const d1 = b.midi - a.midi, d2 = c.midi - b.midi;
-    if (!d1 || Math.sign(d1) !== Math.sign(d2) || Math.abs(d1) > 2 || Math.abs(d2) > 2) continue;
-    if (b.lane !== a.lane) continue;
-    const dir = Math.sign(d1);
-    const nb = a.lane + dir, nc = a.lane + 2 * dir;
-    if (nb < 0 || nb >= lanes || nc < 0 || nc >= lanes) continue;
-    let k = i + 2;
-    while (k + 1 < prim.length && prim[k + 1].midi === c.midi && prim[k + 1].time - prim[k].time < 0.6) k++;
-    const run = prim.slice(i + 1, k + 1);
-    if (run.some((x) => x.fixedLane || x.localPin || x.ghost)) continue;
-    const w = prim[k + 1];
-    if (w && w.time - prim[k].time < 0.8 && w.midi !== c.midi && Math.sign(w.lane - nc) !== Math.sign(w.midi - c.midi)) continue;
-    b.lane = nb;
-    for (let q = i + 2; q <= k; q++) prim[q].lane = nc;
   }
 }
 
