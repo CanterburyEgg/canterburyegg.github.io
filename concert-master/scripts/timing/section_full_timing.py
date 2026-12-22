@@ -48,9 +48,21 @@ def _place(mo, warped, tm_pairs, full):
                 r[0] = round(to, 4)
                 r[1] = round(max(to + 0.04, float(r[1]) + d), 4)
                 moved += 1
+            # (a band transcription's string line, sustained in the winds (sections.strings_to_band): a long note's end on
+            # the same clock as its start -- the section's own alignment can squeeze a long hold
+            # where nothing else moves -- Mercury Upper Winds 0:34.5, the high E held to 0:41.5 came out 4.9 s instead
+            # of 7; user, Dec 21: "THIS is where the piccolo hold should end")
+            if not os.environ.get("CM_NO_LONG_HOLD") and str(w.get("staff", "")).split(" from ")[0] in ("Clarinet", "Bass Clarinet") and " from " in str(w.get("staff", "")) and w.get("score_dur") and float(w["score_dur"]) >= 2.0:
+                e = clock(float(w["score_start"]) + float(w["score_dur"]))
+                if e > float(r[1]) + 0.3:
+                    r[1] = round(e, 4)
+                    w["_ext"] = True
         order = sorted(range(len(mo)), key=lambda k: float(mo[k][0]))
         mo[:] = [mo[k] for k in order]
         warped[:] = [warped[k] for k in order]
+        for k in range(len(mo)):
+            if warped[k].pop("_ext", None) and k + 1 < len(mo):
+                mo[k][1] = round(max(float(mo[k][0]) + 0.04, min(float(mo[k][1]), float(mo[k + 1][0]) - 0.1)), 4)
     else:
         moved = None
     ft = [float(r[0]) for r in full]
@@ -87,6 +99,18 @@ def _place(mo, warped, tm_pairs, full):
                 r[0] = round(to, 4)
                 if cut:
                     r[1] = round(own_end, 4)
+                    continue
+                # (and where both are long holds and the section's runs on after the full chart lets go, with nothing in
+                # the full chart in between, the section keeps holding up to the full chart's next note -- Mercury
+                # Upper Winds 0:34.5, the high E: the band's piccolo holds to 0:41.5 where the full chart's piccolo stops at
+                # 0:39.4; user, Dec 21: "THIS is where the piccolo hold should end")
+                _st = str(warped[k].get("staff", "")) if isinstance(warped, list) and len(warped) == len(mo) else ""
+                if not os.environ.get("CM_NO_LONG_HOLD") and " from " in _st and _st.split(" from ")[0] in ("Clarinet", "Bass Clarinet") \
+                        and float(f[1]) - float(f[0]) >= 1.0 and own_end > float(f[1]) + 0.5:
+                    lim = float(nxt[0]) - 0.1 if nxt is not None else own_end
+                    if k + 1 < len(mo):
+                        lim = min(lim, float(mo[k + 1][0]) - 0.1)
+                    r[1] = round(max(float(f[1]), min(own_end, lim)), 4)
                     continue
                 r[1] = round(float(f[1]), 4)
                 if len(r) > 8 and len(f) <= 8:

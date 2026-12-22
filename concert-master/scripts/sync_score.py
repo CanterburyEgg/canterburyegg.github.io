@@ -1540,7 +1540,8 @@ def process_pair(audio_path: Path, score_path: Path, out_path: Path | None = Non
                 lead_score_notes = _from_parts
                 for m0_, m1_, (p_, r_) in _runs:
                     print(f"    -> m.{m0_}-{m1_}: {r_} ({p_ or '-'})")
-                lead_score_notes, _snap = _sections.snap_to_tune(section, sec_staves, lead_score_notes, _tune, _grid)
+                lead_score_notes, _snap = _sections.snap_to_tune(section, sec_staves, lead_score_notes, _tune, _grid,
+                                                                  score_path.stem.split('.')[0].lower() in _sections.BAND_STRINGS)
                 if _snap:
                     print(f"    -> the full chart's line, this section's alone: m.{', m.'.join(map(str, _snap))}")
         if _from_parts is None:

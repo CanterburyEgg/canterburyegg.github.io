@@ -61,6 +61,25 @@ BAND_STRINGS = {"jupiter", "mars", "mercury"}
 STRINGS_SPLIT = 60  # (median pitch, middle C and up = high)
 
 
+def _merge_repeats(ns):
+    """(a violin or viola line hammering one pitch -- six or more repeats or a tremolo -- is one long note in the band:
+    Mercury 0:34.5-0:41.5, the first violins' repeated high E is the piccolo's hold; user, Dec 21: "THIS is where the
+    piccolo hold should end")"""
+    ns = sorted(ns, key=lambda n: float(n["start"]))
+    res, i = [], 0
+    while i < len(ns):
+        k = i
+        while k + 1 < len(ns) and int(ns[k + 1]["midi"]) == int(ns[i]["midi"]) and \
+                float(ns[k + 1]["start"]) - float(ns[k]["end"]) < 0.35:
+            k += 1
+        if k - i + 1 >= 6:
+            res.append(dict(ns[i], end=ns[k]["end"], merged=True))
+        else:
+            res.extend(ns[i:k + 1])
+        i = k + 1
+    return res
+
+
 def strings_to_band(staves: list[dict], grid) -> list[dict]:
     """New wind staves carrying the string lines (for BAND_STRINGS songs), named so section_of files them."""
     winds = [n for st in staves if section_of(st["name"]) in ("upper-winds", "low-winds", "upper-brass") for n in st["notes"]]
@@ -85,6 +104,8 @@ def strings_to_band(staves: list[dict], grid) -> list[dict]:
         abbr = "Vn2" if re.search(r"violins? (ii|2)\b", nm) else "Vn1" if "violin" in nm else \
             "Vla" if "viola" in nm else "Vc" if "cello" in nm else "Cb"
         notes = sorted(st["notes"], key=lambda x: float(x["start"]))
+        if abbr not in ("Vc", "Cb"):
+            notes = _merge_repeats(notes)
         up, lo = [], []
         for b0, b1 in bars:
             ns = [n for n in notes if b0 - 1e-6 <= float(n["start"]) < b1 - 1e-6]
@@ -602,7 +623,7 @@ def share_tunes(section, staves, score_dur, score_path, lead, conduct_fn):
     return lines[section], report
 
 
-def snap_to_tune(section, sec_staves, lead, tune, grid):
+def snap_to_tune(section, sec_staves, lead, tune, grid, song_band=False):
     """Where the full chart's line is this section's alone -- most of a bar's tune notes played by this section's parts
     and hardly any by another section's -- and the section is already on it with holes, it fills the holes (user, Dec 21, Mercury Upper
     Winds: "if the chart matches the main line in the full chart, and no other instrument is playing that part, the
@@ -633,6 +654,17 @@ def snap_to_tune(section, sec_staves, lead, tune, grid):
         ow = [owners(n) for n in tn]
         mine = sum(1 for o in ow if section in o)
         theirs = sum(1 for o in ow if o and section not in o)  # (another section's alone; doubling it doesn't take it away)
+        cur = [n for n in out if a <= float(n["start"]) < b]
+        tk0 = {(round(float(n["start"]) * 50) + d, int(n["midi"]) % 12) for n in tn for d in (-1, 0, 1)}
+        on0 = sum(1 for n in cur if (round(float(n["start"]) * 50), int(n["midi"]) % 12) in tk0)
+        # (somebody always plays the tune: in a band transcription, where the full chart's line is this section's
+        # instruments' alone and the section is on another line, it takes the tune -- user, Dec 21, Mercury Upper Winds
+        # 0:14-0:21, the violins' high tune: "SOMEONE should be playing the tune at all times. In this case it's the upper
+        # winds")
+        if song_band and mine >= 0.8 * len(tn) and theirs == 0 and on0 < 0.5 * max(1, len(cur)):
+            out = [n for n in out if not (a <= float(n["start"]) < b)] + [dict(n, snapped=True) for n in tn]
+            snapped.append(j + 1)
+            continue
         if os.environ.get("CM_SNAP_DEBUG"):
             cur0 = [n for n in out if a <= float(n["start"]) < b]
             print(f"    [snap] m.{j+1} tune {len(tn)} mine {mine} theirs {theirs} cur {len(cur0)}")
