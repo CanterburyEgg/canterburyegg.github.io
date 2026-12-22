@@ -1350,6 +1350,11 @@
       "time": 7.99,
       "key": "F",
       "why": "0:07.4: the bass clarinet's run keeps its approved D F J K J F (the 0:02.7 pins had moved it onto S)"
+    },
+    {
+      "time": 196.94,
+      "key": "J",
+      "why": "3:16.9: the first violins' zigzag climb stays on J and K to the top instead of dropping back to F for the A (user, Dec 22: 'why does this drop back down to F? is that in the score?'; 'okay to change the full chart')"
     }
   ]
 }
