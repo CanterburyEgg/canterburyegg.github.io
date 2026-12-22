@@ -56,3 +56,8 @@
 279.4.125-280.1.155: flute 1   # 242.62-242.95s: the first flute's B A-flat E finishing its run (missing)
 282.6.216-284.6.786: piccolo 1   # 245.50-247.20s: the run carries on up in the piccolo to its top E, as in the full chart (it dropped an octave onto a ghost key)
 234.3.317-235.2.355: piccolo 1   # 204.80-205.40s: the climb ends up on the piccolo's C C-sharp E-flat E, as in the full chart, not the clarinet's repeated A-flat (user, Dec 22, 3:25: 'this ends on a JJ which is clearly wrong')
+244.3.353-247.1.185: tune   # 213.20-215.30s: the flutes' figure as the full chart plays it, one note at a time (user, Dec 22, 3:33: 'WHY is this a chord?? shouldn't this follow the main chart to a T?')
+263.2.325-264.1.846: clarinet from vn1   # 228.75-229.50s: the first violins' fall under the trumpets' G G A G F (user, Dec 22, 3:48: 'the main line is in the trumpet so I'd like to catch that fall')
+280.5.787-281.1.073: tune   # 243.72-243.80s: the climb comes in on its A, on D, as in the full chart (user, Dec 22, 4:03: 'need that first D')
+282.5.657-283.1.088: tune   # 245.42-245.52s: the climb's A before the piccolo takes over (user, Dec 22, 4:05: 'why does this skip a note')
+284.3.668-288.2.311: piccolo 1 hold   # 246.85-250.00s: the top E holds until the next figure at 4:10 (user, Dec 22, 4:09: 'this should hold all the way until the next pattern interjects')
