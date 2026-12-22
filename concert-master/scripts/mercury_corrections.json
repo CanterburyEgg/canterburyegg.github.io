@@ -437,11 +437,11 @@
       "why": "m.160: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Flute 1 here."
     },
     {
-      "staff": "Clarinet 3 in B♭",
+      "staff": "Clarinet 3 in B\u266d",
       "start": 118.013,
       "end": 118.382,
       "late": true,
-      "why": "m.161: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 3 in B♭ here."
+      "why": "m.161: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 3 in B\u266d here."
     },
     {
       "staff": "Clarinet 2 in A",
@@ -528,11 +528,11 @@
       "why": "m.169: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 1 in A here."
     },
     {
-      "staff": "Clarinet 3 in B♭",
+      "staff": "Clarinet 3 in B\u266d",
       "start": 124.283,
       "end": 124.652,
       "late": true,
-      "why": "m.169: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 3 in B♭ here."
+      "why": "m.169: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 3 in B\u266d here."
     },
     {
       "staff": "Clarinet 1 in A",
@@ -542,11 +542,11 @@
       "why": "m.170: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 1 in A here."
     },
     {
-      "staff": "Clarinet 3 in B♭",
+      "staff": "Clarinet 3 in B\u266d",
       "start": 125.021,
       "end": 125.39,
       "late": true,
-      "why": "m.170: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 3 in B♭ here."
+      "why": "m.170: the user's part-by-part plan from the score, m.156-188 (Nov 24): the line goes to Clarinet 3 in B\u266d here."
     },
     {
       "staff": "Clarinet 1 in A",
@@ -798,11 +798,11 @@
       "why": "m.243: the user's measure-by-measure plan for m.241-296 (Nov 26), m.243: 'cl 1': the line goes to Clarinet 1 in A here."
     },
     {
-      "staff": "Clarinet 3 in B♭",
+      "staff": "Clarinet 3 in B\u266d",
       "start": 179.242,
       "end": 179.61,
       "late": true,
-      "why": "m.244: the user's measure-by-measure plan for m.241-296 (Nov 26), m.244: 'cl 3 + fl 1': the line goes to Clarinet 3 in B♭ here."
+      "why": "m.244: the user's measure-by-measure plan for m.241-296 (Nov 26), m.244: 'cl 3 + fl 1': the line goes to Clarinet 3 in B\u266d here."
     },
     {
       "staff": "Flute 1",
@@ -1071,11 +1071,11 @@
       "why": "m.276: the user's measure-by-measure plan for m.241-296 (Nov 26), m.276: 'fl 1': the line goes to Flute 1 here."
     },
     {
-      "staff": "Clarinet 3 in B♭",
+      "staff": "Clarinet 3 in B\u266d",
       "start": 203.587,
       "end": 203.955,
       "late": true,
-      "why": "m.277: the user's measure-by-measure plan for m.241-296 (Nov 26), m.277: 'cl 3 + cl 1': the line goes to Clarinet 3 in B♭ here."
+      "why": "m.277: the user's measure-by-measure plan for m.241-296 (Nov 26), m.277: 'cl 3 + cl 1': the line goes to Clarinet 3 in B\u266d here."
     },
     {
       "staff": "Clarinet 1 in A",
@@ -1085,11 +1085,11 @@
       "why": "m.277: the user's measure-by-measure plan for m.241-296 (Nov 26), m.277: 'cl 3 + cl 1': the line goes to Clarinet 1 in A here."
     },
     {
-      "staff": "Clarinet 3 in B♭",
+      "staff": "Clarinet 3 in B\u266d",
       "start": 204.324,
       "end": 204.693,
       "late": true,
-      "why": "m.278: the user's measure-by-measure plan for m.241-296 (Nov 26), m.278: 'cl 3 + cl 1': the line goes to Clarinet 3 in B♭ here."
+      "why": "m.278: the user's measure-by-measure plan for m.241-296 (Nov 26), m.278: 'cl 3 + cl 1': the line goes to Clarinet 3 in B\u266d here."
     },
     {
       "staff": "Clarinet 1 in A",
@@ -1258,6 +1258,98 @@
       "start": 216.89,
       "midi": 56,
       "why": "m.295: the bassoons' 56 joins the contrabassoon's held 28 as a second hold, a chord (user, Nov 26, measure-by-measure plan: 'm. 295: cbsn + bsn 1 (joined chord)')."
+    }
+  ],
+  "keys": [
+    {
+      "time": 2.46,
+      "key": "J",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 2.6,
+      "key": "F",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 2.73,
+      "key": "D",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 2.87,
+      "key": "F",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 3.0,
+      "key": "J",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 3.14,
+      "key": "K",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 3.28,
+      "key": "J",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 3.41,
+      "key": "F",
+      "why": "0:02.5-0:03.4: the woodwinds' first run starts D F J like the cells after it (F B-flat D E B A-flat on D F J K J F), the bassoons' figure before it ending J F so it doesn't wrap K D F (user, Dec 22: 'fixing the wraparound KDF in the main chart')"
+    },
+    {
+      "time": 4.11,
+      "key": "J",
+      "why": "0:04.1: the third F B-flat D E B A-flat cell ends J F like the others (D F J K J F)"
+    },
+    {
+      "time": 4.25,
+      "key": "F",
+      "why": "0:04.1: the third F B-flat D E B A-flat cell ends J F like the others (D F J K J F)"
+    },
+    {
+      "time": 5.81,
+      "key": "J",
+      "why": "0:05.8: the fourth F B-flat D E B A-flat cell ends J F like the others (D F J K J F), as it was"
+    },
+    {
+      "time": 5.95,
+      "key": "F",
+      "why": "0:05.8: the fourth F B-flat D E B A-flat cell ends J F like the others (D F J K J F), as it was"
+    },
+    {
+      "time": 7.41,
+      "key": "D",
+      "why": "0:07.4: the bass clarinet's run keeps its approved D F J K J F (the 0:02.7 pins had moved it onto S)"
+    },
+    {
+      "time": 7.52,
+      "key": "F",
+      "why": "0:07.4: the bass clarinet's run keeps its approved D F J K J F (the 0:02.7 pins had moved it onto S)"
+    },
+    {
+      "time": 7.63,
+      "key": "J",
+      "why": "0:07.4: the bass clarinet's run keeps its approved D F J K J F (the 0:02.7 pins had moved it onto S)"
+    },
+    {
+      "time": 7.74,
+      "key": "K",
+      "why": "0:07.4: the bass clarinet's run keeps its approved D F J K J F (the 0:02.7 pins had moved it onto S)"
+    },
+    {
+      "time": 7.85,
+      "key": "J",
+      "why": "0:07.4: the bass clarinet's run keeps its approved D F J K J F (the 0:02.7 pins had moved it onto S)"
+    },
+    {
+      "time": 7.99,
+      "key": "F",
+      "why": "0:07.4: the bass clarinet's run keeps its approved D F J K J F (the 0:02.7 pins had moved it onto S)"
     }
   ]
 }
