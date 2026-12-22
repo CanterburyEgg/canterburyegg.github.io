@@ -361,56 +361,56 @@
   },
   "mercury:upper-winds": {
     "hard": {
-      "score": 22.76,
+      "score": 26.05,
       "rating": 3,
-      "ghosts": 16,
-      "burst": 16.93,
-      "endurance": 29.89,
-      "notes": 1135
+      "ghosts": 12,
+      "burst": 20.74,
+      "endurance": 32.55,
+      "notes": 1219
     },
     "easy": {
-      "score": 2.76,
+      "score": 2.82,
       "rating": 0,
       "ghosts": 0,
-      "burst": 2.36,
-      "endurance": 3.25,
-      "notes": 331
+      "burst": 2.41,
+      "endurance": 3.32,
+      "notes": 349
     }
   },
   "mercury:upper-brass": {
     "hard": {
-      "score": 15.49,
+      "score": 13.82,
       "rating": 2,
       "ghosts": 0,
-      "burst": 10.88,
-      "endurance": 21.12,
-      "notes": 226
+      "burst": 10.22,
+      "endurance": 18.22,
+      "notes": 242
     },
     "easy": {
-      "score": 1.76,
+      "score": 1.61,
       "rating": 0,
       "ghosts": 0,
-      "burst": 1.41,
-      "endurance": 2.19,
-      "notes": 103
+      "burst": 1.36,
+      "endurance": 1.91,
+      "notes": 114
     }
   },
   "mercury:low-winds": {
     "hard": {
-      "score": 19.84,
+      "score": 20.23,
       "rating": 3,
-      "ghosts": 9,
-      "burst": 14.64,
-      "endurance": 26.19,
-      "notes": 495
+      "ghosts": 6,
+      "burst": 15.12,
+      "endurance": 26.46,
+      "notes": 510
     },
     "easy": {
-      "score": 2.52,
+      "score": 2.53,
       "rating": 0,
       "ghosts": 0,
-      "burst": 1.95,
+      "burst": 1.97,
       "endurance": 3.2,
-      "notes": 217
+      "notes": 223
     }
   },
   "mercury:percussion": {

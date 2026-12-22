@@ -94,7 +94,11 @@ def strings_to_band(staves: list[dict], grid) -> list[dict]:
                 lo.extend(ns)
                 continue
             if sum(1 for n in ns if has_wind(n)) >= 0.7 * len(ns):
-                continue  # (a wind already plays it)
+                # (a wind already plays the bar; but the notes no wind plays still go -- a run the strings and winds
+                # pass between them, Mercury 0:12.6, the violins' F-sharp A-flat A between the woodwinds' notes)
+                ns = [n for n in ns if not has_wind(n)]
+                if not ns:
+                    continue
             med = sorted(int(n["midi"]) for n in ns)[len(ns) // 2]
             (up if med >= STRINGS_SPLIT else lo).extend(ns)
         if up:
@@ -596,6 +600,72 @@ def share_tunes(section, staves, score_dur, score_path, lead, conduct_fn):
         )
         report.append((s0, s1, keeper, f"plays {alt[1]} (interest {alt[0]:.1f})"))
     return lines[section], report
+
+
+def snap_to_tune(section, sec_staves, lead, tune, grid):
+    """Where the full chart's line is this section's alone -- most of a bar's tune notes played by this section's parts
+    and hardly any by another section's -- and the section is already on it with holes, it fills the holes (user, Dec 21, Mercury Upper
+    Winds: "if the chart matches the main line in the full chart, and no other instrument is playing that part, the
+    chart snaps to that part"). Catches lines the parts pass between them inside a bar (a run split between flutes,
+    clarinets and violins) that the bar-by-bar part pick can't follow. Percussion doubling (celesta, harp) doesn't count
+    as another section. Returns (lead, bars snapped)."""
+    if section == "percussion" or not tune or os.environ.get("CM_NO_TUNE_SNAP"):
+        return lead, []
+    idx = {}
+    for st in sec_staves:
+        sec = section_of(st["name"])
+        if sec in (None, "percussion", "strings"):
+            continue
+        for n in st["notes"]:
+            idx.setdefault(round(float(n["start"]) * 50), set()).add((int(n["midi"]) % 12, sec))
+
+    def owners(n):
+        k = round(float(n["start"]) * 50)
+        pc = int(n["midi"]) % 12
+        return {s for d in (-1, 0, 1) for (q, s) in idx.get(k + d, ()) if q == pc}
+    snapped = []
+    out = list(lead)
+    for j, g in enumerate(grid):
+        a, b = float(g[0]) - 0.02, float(g[1]) - 0.02
+        tn = [n for n in tune if a <= float(n["start"]) < b]
+        if len(tn) < 3:
+            continue
+        ow = [owners(n) for n in tn]
+        mine = sum(1 for o in ow if section in o)
+        theirs = sum(1 for o in ow if o and section not in o)  # (another section's alone; doubling it doesn't take it away)
+        if os.environ.get("CM_SNAP_DEBUG"):
+            cur0 = [n for n in out if a <= float(n["start"]) < b]
+            print(f"    [snap] m.{j+1} tune {len(tn)} mine {mine} theirs {theirs} cur {len(cur0)}")
+        if mine < 0.6 * len(tn) or theirs > 0.2 * len(tn):
+            continue
+        cur = [n for n in out if a <= float(n["start"]) < b]
+        sig = lambda ns: sorted((round(float(n["start"]) * 50), int(n["midi"])) for n in ns)  # noqa: E731
+        if sig(cur) == sig(tn):
+            continue
+        # (only where the section is already on that line -- most of its notes in the bar are the line's -- and has holes
+        # in it: "if the chart matches the main line")
+        tk = {(round(float(n["start"]) * 50) + d, int(n["midi"]) % 12) for n in tn for d in (-1, 0, 1)}
+        on = sum(1 for n in cur if (round(float(n["start"]) * 50), int(n["midi"]) % 12) in tk)
+        if not cur or on < 0.7 * len(cur) or len(cur) >= len(tn):
+            continue
+        # (the holes only: the line's notes between the section's first and last in the bar -- not a stray note from the
+        # phrase before; Mercury Upper Brass 0:59.2, Arabesque Upper Brass 5:31.8)
+        t0, t1 = min(float(n["start"]) for n in cur) - 0.01, max(float(n["start"]) for n in cur) + 0.01
+        # (a run that carries on into the next bar: its holes at the bar's end count too -- the section's next note
+        # comes right after the bar line)
+        nxt = next((float(n["start"]) for n in out if float(n["start"]) >= b), None)
+        if nxt is not None and nxt - b < 0.5 * (b - a):
+            t1 = b
+        have = {(round(float(n["start"]) * 50) + d, int(n["midi"]) % 12) for n in cur for d in (-1, 0, 1)}
+        fill = [dict(n, snapped=True) for n in tn if t0 < float(n["start"]) < t1
+                and (round(float(n["start"]) * 50), int(n["midi"]) % 12) not in have]
+        # (two notes or more: a run's missing stretch, not one stray note -- Arabesque Upper Winds 1:27.2 stays as locked)
+        if len(fill) < 2:
+            continue
+        out = out + fill
+        snapped.append(j + 1)
+    out.sort(key=lambda n: float(n["start"]))
+    return out, snapped
 
 
 SECTIONS_ORDER = list(SECTIONS)
