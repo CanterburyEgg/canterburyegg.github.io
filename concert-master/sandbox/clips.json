@@ -24,5 +24,14 @@
   "label": "3. Mercury Upper Winds 3:16.9 the same",
   "start": 194,
   "end": 199.5
+ },
+ {
+  "song": "mercury",
+  "part": "upper-brass",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-brass.4bc0424.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "4. Mercury Upper Brass 3:18.5 the trumpets on the high line, G A B A G F-sharp",
+  "start": 197,
+  "end": 203.5
  }
 ]
