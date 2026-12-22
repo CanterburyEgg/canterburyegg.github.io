@@ -77,6 +77,11 @@ def run(ns):
         _downbeats = [float(g[0]) for g in meter_grid.grid()]
     except Exception:
         _downbeats = []
+    _fk_windows = []
+    _sp = ns.get("score_path")
+    _cf = Path(__file__).resolve().parents[1] / f"{_sp.stem.lower()}_corrections.json" if _sp is not None else None
+    if _cf is not None and _cf.exists():
+        _fk_windows = [tuple(w) for w in json.loads(_cf.read_text(encoding="utf-8")).get("full_keys", [])]
     n = 0
     k = 0
     while k < len(mo):
@@ -161,6 +166,12 @@ def run(ns):
             dl0 = int(fk[hits[k + 1]][1]) - int(fk[hits[k]][1])
             if iv0 * dl0 < 0 and max(int(fk[hits[k]][1]), int(fk[hits[k + 1]][1])) <= 3:
                 joins_with = False
+        # (a section's 'full_keys' corrections, [[from, to], ...] audio seconds: there the section takes the full chart's
+        # keys for every note it shares, whatever the rules above say -- Mercury Upper Winds 2:50 / 3:04, the woodwinds'
+        # lines keyed apart from the full chart's; user, Dec 22: "the key jump in a run early on, etc. Just go through and
+        # clean that up")
+        if _fk_windows and any(a0 <= float(mo[k][0]) < a1 for a0, a1 in _fk_windows):
+            joins_with = True
         if joins_with:
             for kk in range(k, e + 1):
                 r = mo[kk]

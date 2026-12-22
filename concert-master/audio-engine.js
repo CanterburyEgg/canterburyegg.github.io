@@ -5516,7 +5516,17 @@ function applySequenceSteps(notes, lanes) {
         // (one key on, the way it moves; off the board, back to where the first statement ended)
         const on = endK.lane + Math.sign(m0 - endK.midi);
         const to = on >= 0 && on < lanes ? on : last.lane;
-        while (q < prim.length && prim[q].midi === m0 && !(prim[q].fixedLane && !prim[q].localHint)) { prim[q].lane = to; q++; }
+        const q0 = q;
+        const was = [];
+        while (q < prim.length && prim[q].midi === m0 && !(prim[q].fixedLane && !prim[q].localHint)) { was.push(prim[q].lane); prim[q].lane = to; q++; }
+        // (and the note after those, a different pitch pinned to its key, mustn't then share their key -- Mercury Upper
+        // Winds 3:23.9, the C then C-sharp both on J; an unpinned one is left to the rules after, as at Arabesque 3:25)
+        const nq = prim[q];
+        if (nq && q > q0 && nq.fixedLane && nq.midi !== m0 && nq.lane === to && nq.time - prim[q - 1].time < 0.6) {
+          was.forEach((ln, j) => { prim[q0 + j].lane = ln; });
+          B.forEach((x, j) => { x.lane = saved[j]; });
+          continue;
+        }
       }
       i += k - 1;
       break;

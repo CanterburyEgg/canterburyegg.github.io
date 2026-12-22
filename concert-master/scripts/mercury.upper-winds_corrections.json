@@ -125,5 +125,24 @@
       "key": "D",
       "why": "1:27: the woodwinds' C B C B holds go down each time, F then D (user, Dec 22, 1:25)"
     }
-  ]
+  ],
+  "full_keys": [
+    [
+      169.9,
+      176.0
+    ],
+    [
+      183.6,
+      188.3
+    ],
+    [
+      201.5,
+      204.8
+    ],
+    [
+      213.2,
+      215.3
+    ]
+  ],
+  "full_keys_why": "2:50-2:56 and 3:03.6-3:08.3: the woodwinds' lines take the full chart's keys (they'd been keyed apart, with a doubled key and a ghost L in a run) -- user, Dec 22: clean up the section's key jumps"
 }

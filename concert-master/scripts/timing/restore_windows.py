@@ -37,7 +37,15 @@ def run(ns):
     # times"; "this run feels jumpy ... I don't think it lines up properly")
     import os as _os
     song_rp = Path(__file__).with_name(f"{score_path.stem.lower().split('.')[0]}_restore.json")
-    if _os.environ.get("CM_SECTION") and song_rp.exists() and song_rp != restore_path and len(warped) == len(melody_out):
+    # (not for a band transcription's sections: the full chart's restored line is the orchestra's, approved on old timing,
+    # and a minute-long window copied whole brought another section's figure and stale times in -- Mercury Upper Winds
+    # 2:14, the bassoons' figure, and 2:18, "horridly mis-timed"; user, Dec 22)
+    try:
+        import sections as _sec0
+        _band = score_path.stem.lower().split(".")[0] in _sec0.BAND_STRINGS
+    except Exception:  # noqa: BLE001
+        _band = False
+    if _os.environ.get("CM_SECTION") and not _band and song_rp.exists() and song_rp != restore_path and len(warped) == len(melody_out):
         srest = json.loads(song_rp.read_text(encoding="utf-8"))
         take_w, take_n = [], []
         for a0, a1 in srest.get("windows", []):

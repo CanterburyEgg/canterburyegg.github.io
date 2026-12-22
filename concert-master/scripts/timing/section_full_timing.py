@@ -17,7 +17,7 @@ def _is_drum(r):
         int(r[2]) in (60, 63, 66, 69)
 
 
-def _place(mo, warped, tm_pairs, full):
+def _place(mo, warped, tm_pairs, full, windows=(), real_windows=()):
     """Puts the section's notes on the full chart's clock (tm_pairs: (score, audio)) and its note times (full)."""
     if tm_pairs and isinstance(warped, list) and len(warped) == len(mo):
         xs, ys = [], []
@@ -69,6 +69,59 @@ def _place(mo, warped, tm_pairs, full):
     else:
         moved = None
     ft = [float(r[0]) for r in full]
+    # (inside the song's restore windows the full chart's notes were restored from an earlier approved chart, off the
+    # score clock, so a section's notes can land up to 0.6s from them: each phrase of the section (notes under 0.6s
+    # apart) moves by its notes' common offset to the full chart's same notes, where most of them have one and agree.
+    # Mercury Upper Winds 2:17; user, Dec 22: "these notes are horridly mis-timed")
+    if windows and not os.environ.get("CM_NO_WINDOW_SNAP"):
+        inw = [k for k, r in enumerate(mo) if windows == "all" or any(a0 <= float(r[0]) < a1 for a0, a1 in windows)]
+        phrases, cur = [], []
+        for k in inw:
+            if cur and (k != cur[-1] + 1 or float(mo[k][0]) - float(mo[cur[-1]][0]) >= 0.6):
+                phrases.append(cur)
+                cur = []
+            cur.append(k)
+        if cur:
+            phrases.append(cur)
+        for ph in phrases:
+            if len(ph) < 3:
+                continue
+            seq = [int(mo[k][2]) for k in ph]
+            # (the full chart playing a stretch of the phrase's very notes in order (the whole phrase, or failing that
+            # its stretches of 4+ notes), starting nearest: each of those notes takes the full note's time.
+            # Mercury Upper Winds 2:40, a run whose phrase carries one extra note the full chart doesn't)
+            p = 0
+            while p < len(ph):
+                t0 = float(mo[ph[p]][0])
+                # (0.8s of reach only inside a restore window; elsewhere 0.25s, so a repeated figure never snaps onto
+                # its neighbouring statement -- Mercury Upper Winds 0:26, the A C-sharp E figure)
+                reach = 0.8 if windows != "all" or any(a0 <= t0 < a1 for a0, a1 in real_windows) else 0.25
+                i = bisect.bisect_left(ft, t0 - reach)
+                best = None
+                while i < len(full) and float(full[i][0]) <= t0 + reach:
+                    n = 0
+                    while p + n < len(seq) and i + n < len(full) and int(full[i + n][2]) == seq[p + n]:
+                        n += 1
+                    d0 = abs(float(full[i][0]) - t0)
+                    if n >= min(4, len(ph)) and (best is None or (-d0, n) > (-best[1], best[0])):
+                        best = (n, d0, i)
+                    i += 1
+                if best is None or best[0] < min(4, len(ph)):
+                    p += 1
+                    continue
+                for q in range(best[0]):
+                    k = ph[p + q]
+                    to = float(full[best[2] + q][0])
+                    d = to - float(mo[k][0])
+                    mo[k][0] = round(to, 4)
+                    mo[k][1] = round(max(to + 0.04, float(mo[k][1]) + d), 4)
+                    if isinstance(warped, list) and len(warped) == len(mo):
+                        warped[k]["full_snapped"] = True  # (even_quick_figures leaves these on the full chart's times)
+                p += best[0]
+        order = sorted(range(len(mo)), key=lambda k: float(mo[k][0]))
+        if isinstance(warped, list) and len(warped) == len(mo):
+            warped[:] = [warped[k] for k in order]
+        mo[:] = [mo[k] for k in order]
     same = beat = 0
     for k, r in enumerate(mo):
         t = float(r[0])
@@ -173,7 +226,27 @@ def run(ns):
         full_l = [[lt[i], le[i]] + list(r[2:]) for i, r in enumerate(full)]
         _place(mo_l, w_l, [(p[0], p[2] if len(p) > 2 else p[1]) for p in tm], full_l)
         lay = {w["_sft"]: (float(r[0]), float(r[1])) for r, w in zip(mo_l, w_l)}
-    moved, same, beat = _place(mo, warped, [(p[0], p[1]) for p in tm], full)
+    _wins = []
+    _srp = Path(__file__).resolve().parents[1] / f"{audio_path.stem.lower()}_restore.json"
+    if _srp.exists():
+        _wins = [tuple(w) for w in json.loads(_srp.read_text(encoding="utf-8")).get("windows", [])]
+    # (a band transcription's sections: everywhere, a phrase playing the full chart's very notes takes their times -- the
+    # section's own clock drifts 0.1s off them in places; Mercury Upper Winds 2:42, the E-flat G B-flat D figure)
+    _real_wins = list(_wins)
+    try:
+        import sections as _sec
+        if audio_path.stem.lower() in _sec.BAND_STRINGS:
+            _wins = "all"
+    except Exception:  # noqa: BLE001
+        pass
+    # (a locked section keeps the times it was approved with: Mercury Upper Brass, locked Dec 21, would shift up to 0.1s)
+    try:
+        _lk = json.loads((Path(__file__).resolve().parents[1] / "locked_sections.json").read_text(encoding="utf-8"))
+        if os.environ.get("CM_SECTION") in _lk.get(audio_path.stem.lower(), []):
+            _wins, _real_wins = [], []
+    except Exception:  # noqa: BLE001
+        pass
+    moved, same, beat = _place(mo, warped, [(p[0], p[1]) for p in tm], full, _wins, _real_wins)
     if moved is not None:
         print(f"    -> section notes on the full chart's clock: {moved} moved")
     if lay is not None:

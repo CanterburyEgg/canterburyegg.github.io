@@ -21,7 +21,7 @@ def run(ns):
 
     def ok(k):
         w = warped[k]
-        return (w.get("score_start") is not None and not w.get("audio_moved") and not w.get("is_grace")
+        return (w.get("score_start") is not None and not w.get("audio_moved") and not w.get("is_grace") and not w.get("full_snapped")
                 and not str(w.get("staff", "")).startswith("Restored"))
 
     evened = groups = 0
