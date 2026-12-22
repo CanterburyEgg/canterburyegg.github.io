@@ -1355,6 +1355,11 @@
       "time": 196.94,
       "key": "J",
       "why": "3:16.9: the first violins' zigzag climb stays on J and K to the top instead of dropping back to F for the A (user, Dec 22: 'why does this drop back down to F? is that in the score?'; 'okay to change the full chart')"
+    },
+    {
+      "time": 215.07,
+      "key": "J",
+      "why": "3:35.1: the second E-flat B-flat G takes the first one's keys, K J D (it had the B-flat on F; user, Dec 22, 3:31: 'is it correct on when notes go down and up?')"
     }
   ]
 }

@@ -1,38 +1,19 @@
 [
  {
   "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.92f98ab.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.b98cb06.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Upper Winds 3:33 one note at a time, as in the full chart",
-  "start": 211.5,
-  "end": 216.5
+  "label": "1. Mercury (full) 3:35.1 the second E-flat B-flat G on K J D, like the first",
+  "start": 212,
+  "end": 217
  },
  {
   "song": "mercury",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.92f98ab.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.b98cb06.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "2. Mercury Upper Winds 3:48 the violins' fall under the trumpets",
-  "start": 226.5,
-  "end": 231
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.92f98ab.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "3. Mercury Upper Winds 4:03 the climb comes in on its A on D; 4:05 the A no longer skipped",
-  "start": 241.5,
-  "end": 247.5
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.92f98ab.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "4. Mercury Upper Winds 4:09 the top E held until the next figure",
-  "start": 245.5,
-  "end": 251.5
+  "label": "2. Mercury Upper Winds 3:35.1 the same",
+  "start": 212,
+  "end": 217
  }
 ]

@@ -172,8 +172,16 @@ def run(ns):
         # clean that up")
         if _fk_windows and any(a0 <= float(mo[k][0]) < a1 for a0, a1 in _fk_windows):
             joins_with = True
+        # (a stretch that starts before a window still takes the full chart's keys inside it -- Mercury Upper Winds
+        # 3:35.1, the second E-flat B-flat G inside one long shared stretch from 3:30.7)
+        _only_win = False
+        if not joins_with and _fk_windows and any(any(a0 <= float(mo[kk][0]) < a1 for a0, a1 in _fk_windows)
+                                                  for kk in range(k, e + 1)):
+            joins_with = _only_win = True
         if joins_with:
             for kk in range(k, e + 1):
+                if _only_win and not any(a0 <= float(mo[kk][0]) < a1 for a0, a1 in _fk_windows):
+                    continue
                 r = mo[kk]
                 if len(r) > 6 and r[6]:
                     continue  # (a key the section already pins -- its restore pins -- stays)
