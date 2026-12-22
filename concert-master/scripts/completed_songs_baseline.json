@@ -57740,7 +57740,7 @@
   },
   "mercury": {
     "title": "Mercury, the Winged Messenger (Gustav Holst)",
-    "sidecar_sha256": "16c62e00dce5894275bf1df7d00dcb19db0b4dee10370062c06c773189a9f115",
+    "sidecar_sha256": "4d462b81b7c0cee05ba8a7f53cc1130ea0977aaafa66790da7519b8fe6bff6ac",
     "mode": "4k:more",
     "notes": [
       {
@@ -57783,7 +57783,7 @@
         "time": 2.4595,
         "endTime": 2.4595,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 47,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -57792,7 +57792,7 @@
         "time": 2.5948,
         "endTime": 2.5948,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 44,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -57801,7 +57801,7 @@
         "time": 2.7305,
         "endTime": 2.7305,
         "type": "tap",
-        "lane": 3,
+        "lane": 0,
         "midi": 53,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -57810,7 +57810,7 @@
         "time": 2.8665,
         "endTime": 2.8665,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 58,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -57819,7 +57819,7 @@
         "time": 3.0029,
         "endTime": 3.0029,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 62,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -57891,7 +57891,7 @@
         "time": 4.1072,
         "endTime": 4.1072,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 71,
         "isPercussionSolo": false,
         "isChordPartner": false
@@ -57900,7 +57900,7 @@
         "time": 4.2469,
         "endTime": 4.2469,
         "type": "tap",
-        "lane": 0,
+        "lane": 1,
         "midi": 68,
         "isPercussionSolo": false,
         "isChordPartner": false
