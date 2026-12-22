@@ -1,11 +1,21 @@
 [
  {
   "song": "mercury",
+  "issue": "left: locked \u00b7 right: now (in the game)",
+  "label": "1. Mercury (full chart) 0:05.7-0:07.3 repeated threes: K J F K J F J F D K J F",
+  "start": 3.5,
+  "end": 9.0
+ },
+ {
+  "song": "mercury",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.0739836.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Upper Winds 0:02.7 first run starts D F J K",
-  "start": 0.5,
-  "end": 7.0
+  "baseSidecar": "./audio/mercury.upper-winds.cadenza.json",
+  "baseSkipRules": [
+   "repeatedThreesShift"
+  ],
+  "issue": "left: without the rule \u00b7 right: now (in the game)",
+  "label": "2. Mercury Upper Winds 0:05.7-0:07.3 repeated threes: K J F K J F J F D K J F",
+  "start": 3.5,
+  "end": 9.0
  }
 ]

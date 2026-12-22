@@ -1530,6 +1530,7 @@ const LAYOUT_RULES = [
   ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
   // (late, so the walk and step rules before it don't fold the run back: Jupiter 0:10)
   ['fiveNoteRunsNoGhosts', (n, l, c) => { if (!c.ghosts && !c.percussion) applyFiveNoteRunsNoGhosts(n, l); }],
+  ['repeatedThreesShift', (n, l, c) => { if (!c.percussion) applyRepeatedThreesShift(n, l); }],
   ['distinctNotesDistinctKeys', (n, l, c) => { if (!c.percussion) applyDistinctNotesDistinctKeys(n, l); }],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
   ['quickRipsFourKeys', (n, l, c) => { if (c.exactScore && !c.ghosts && c.isDense && !c.ghostWindow) applyQuickRipsFourKeys(n, l); }],
@@ -6348,6 +6349,52 @@ function applySteppingThreesAlternate(notes, lanes) {
       cells.forEach((c, n) => [0, 1, 2].forEach((q) => (prim[c + q].lane = (n % 2 ? B : A)[q])));
       i = k + 3;
     } else i++;
+  }
+}
+
+/**
+ * Repeated threes shift: where the same three-key line (K J F, J F D, D F J or F J K -- three notes stepping one way on
+ * three neighbouring keys) comes four or more times in a row, every other group from the third moves over one key --
+ * down where there's room, else up: K J F K J F J F D K J F, J F D J F D K J F J F D -- so a long figure doesn't hammer
+ * the same three keys (user, Dec 22, Mercury Upper Winds: "if I have the same pattern of notes directly up or directly
+ * down in 3s ... four times+ in a row, starting on the third, shift it up/down one"). Not where the score repeats the
+ * very same three notes each time.
+ */
+function applyRepeatedThreesShift(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  const LINES = [[3, 2, 1], [2, 1, 0], [0, 1, 2], [1, 2, 3]];
+  const lineAt = (i) => {
+    if (i + 2 >= prim.length) return -1;
+    const [a, b, c] = [prim[i], prim[i + 1], prim[i + 2]];
+    if (b.time - a.time >= 0.25 || c.time - b.time >= 0.25) return -1;
+    if ([a, b, c].some((x) => x.ghost || x.type === 'hold')) return -1;
+    const L = LINES.findIndex((ln) => ln[0] === a.lane && ln[1] === b.lane && ln[2] === c.lane);
+    if (L < 0) return -1;
+    const up = LINES[L][2] > LINES[L][0];
+    // (the notes step the way the keys do)
+    if ((b.midi - a.midi) * (up ? 1 : -1) <= 0 || (c.midi - b.midi) * (up ? 1 : -1) <= 0) return -1;
+    return L;
+  };
+  for (let i = 0; i < prim.length; ) {
+    const L = lineAt(i);
+    if (L < 0) { i++; continue; }
+    const groups = [i];
+    let k = i;
+    while (lineAt(k + 3) === L && prim[k + 3].time - prim[k + 2].time < 0.3) {
+      k += 3;
+      groups.push(k);
+    }
+    const same = groups.every((g) => [0, 1, 2].every((q) => prim[g + q].midi === prim[groups[0] + q].midi));
+    if (groups.length >= 4 && !same) {
+      const ln = LINES[L];
+      const down = Math.min(...ln) > 0;
+      const d = down ? -1 : 1;
+      for (let g = 2; g < groups.length; g += 2) {
+        for (let q = 0; q < 3; q++) prim[groups[g] + q].lane = ln[q] + d;
+      }
+    }
+    i = k + 3;
   }
 }
 
