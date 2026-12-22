@@ -1530,6 +1530,7 @@ const LAYOUT_RULES = [
   ['figureNotesKeepKey', (n, l, c) => { if (!c.percussion) applyFigureNotesKeepKey(n, l); }],
   // (late, so the walk and step rules before it don't fold the run back: Jupiter 0:10)
   ['fiveNoteRunsNoGhosts', (n, l, c) => { if (!c.ghosts && !c.percussion) applyFiveNoteRunsNoGhosts(n, l); }],
+  ['walkDownNeighbourKeys', (n, l, c) => { if (!c.percussion) applyWalkDownNeighbourKeys(n, l); }],
   ['repeatedThreesShift', (n, l, c) => { if (!c.percussion) applyRepeatedThreesShift(n, l); }],
   ['distinctNotesDistinctKeys', (n, l, c) => { if (!c.percussion) applyDistinctNotesDistinctKeys(n, l); }],
   ['noGhostHolds', (n, l) => n.forEach((x) => { if (x.type === 'hold' && !x.isChordPartner && (x.ghost || x.lane >= l)) { x.lane = x.ghost === 'S' || x.lane === l ? 0 : l - 1; x.ghost = null; } })],
@@ -6349,6 +6350,34 @@ function applySteppingThreesAlternate(notes, lanes) {
       cells.forEach((c, n) => [0, 1, 2].forEach((q) => (prim[c + q].lane = (n % 2 ? B : A)[q])));
       i = k + 3;
     } else i++;
+  }
+}
+
+/**
+ * A walk down of three steps on neighbouring keys: a quick top note and two steps down (each a 3rd or less) that skip a
+ * key -- K F D -- play K J F (J F D from J), as long as the note after still reads (user, Dec 22, Mercury 0:02.5: "if
+ * it's a walk down of three and it can go on JFD, put it there").
+ */
+function applyWalkDownNeighbourKeys(notes, lanes) {
+  if (lanes !== 4) return;
+  const prim = notes.filter((x) => !x.isChordPartner && x.lane >= 0 && x.lane < lanes && !x.isPercussionSolo);
+  for (let i = 0; i + 2 < prim.length; i++) {
+    const [a, b, c] = [prim[i], prim[i + 1], prim[i + 2]];
+    if (b.time - a.time >= 0.25 || c.time - b.time >= 0.25) continue;
+    const d1 = a.midi - b.midi, d2 = b.midi - c.midi;
+    if (d1 <= 0 || d2 <= 0 || d1 > 4 || d2 > 4) continue;
+    if (a.lane < 2 || (b.lane === a.lane - 1 && c.lane === a.lane - 2)) continue;
+    if (!(b.lane < a.lane && c.lane < b.lane)) continue; // (only a walk that skips a key, not one that turns)
+    if ([b, c].some((x) => x.fixedLane || x.localPin || x.ghost || x.type === 'hold')) continue;
+    const nb = a.lane - 1, nc = a.lane - 2;
+    const d = prim[i + 3];
+    if (d && d.time - c.time < 0.3) {
+      if (d.midi < c.midi && nc === 0) continue;
+      if (d.midi === c.midi && d.lane !== nc) continue;
+      if (d.midi !== c.midi && d.lane === nc) continue;
+    }
+    b.lane = nb;
+    c.lane = nc;
   }
 }
 
