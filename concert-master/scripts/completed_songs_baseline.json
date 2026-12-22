@@ -57740,7 +57740,7 @@
   },
   "mercury": {
     "title": "Mercury, the Winged Messenger (Gustav Holst)",
-    "sidecar_sha256": "c2b9b9f27c3f3fef538fa1b2dce3dc5d7043f5d0a238add2e6a6ced4e2b81576",
+    "sidecar_sha256": "bfa8d2146fec9b9a67b5bb7311ffc4380dfe0d00c549ff7f1bc31c201da91dc7",
     "mode": "4k:more",
     "notes": [
       {
@@ -67485,7 +67485,7 @@
         "time": 215.0658,
         "endTime": 215.0658,
         "type": "tap",
-        "lane": 1,
+        "lane": 2,
         "midi": 82,
         "isPercussionSolo": false,
         "isChordPartner": false
