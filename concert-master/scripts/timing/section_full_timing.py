@@ -52,11 +52,14 @@ def _place(mo, warped, tm_pairs, full):
             # the same clock as its start -- the section's own alignment can squeeze a long hold
             # where nothing else moves -- Mercury Upper Winds 0:34.5, the high E held to 0:41.5 came out 4.9 s instead
             # of 7; user, Dec 21: "THIS is where the piccolo hold should end")
-            if not os.environ.get("CM_NO_LONG_HOLD") and str(w.get("staff", "")).split(" from ")[0] in ("Clarinet", "Bass Clarinet") and " from " in str(w.get("staff", "")) and w.get("score_dur") and float(w["score_dur"]) >= 2.0:
+            if not os.environ.get("CM_NO_LONG_HOLD") and (str(w.get("staff", "")).endswith(" (held)") or (str(w.get("staff", "")).split(" from ")[0] in ("Clarinet", "Bass Clarinet") and " from " in str(w.get("staff", "")))) and w.get("score_dur") and float(w["score_dur"]) >= 2.0:
                 e = clock(float(w["score_start"]) + float(w["score_dur"]))
+                if os.environ.get("CM_HOLD_DEBUG"):
+                    print("HOLDDBG", w.get("staff"), w["score_start"], w["score_dur"], r[:2], e)
                 if e > float(r[1]) + 0.3:
                     r[1] = round(e, 4)
-                    w["_ext"] = True
+                    if not str(w.get("staff", "")).endswith(" (held)"):
+                        w["_ext"] = True  # (a plan's hold is held to the plan's end, whatever the build passes under it)
         order = sorted(range(len(mo)), key=lambda k: float(mo[k][0]))
         mo[:] = [mo[k] for k in order]
         warped[:] = [warped[k] for k in order]
@@ -105,11 +108,14 @@ def _place(mo, warped, tm_pairs, full):
                 # Upper Winds 0:34.5, the high E: the band's piccolo holds to 0:41.5 where the full chart's piccolo stops at
                 # 0:39.4; user, Dec 21: "THIS is where the piccolo hold should end")
                 _st = str(warped[k].get("staff", "")) if isinstance(warped, list) and len(warped) == len(mo) else ""
-                if not os.environ.get("CM_NO_LONG_HOLD") and " from " in _st and _st.split(" from ")[0] in ("Clarinet", "Bass Clarinet") \
+                _ph = isinstance(warped, list) and len(warped) == len(mo) and str(warped[k].get("staff", "")).endswith(" (held)")
+                if not os.environ.get("CM_NO_LONG_HOLD") and (_ph or (" from " in _st and _st.split(" from ")[0] in ("Clarinet", "Bass Clarinet"))) \
                         and float(f[1]) - float(f[0]) >= 1.0 and own_end > float(f[1]) + 0.5:
                     lim = float(nxt[0]) - 0.1 if nxt is not None else own_end
-                    if k + 1 < len(mo):
+                    if k + 1 < len(mo) and not _ph:
                         lim = min(lim, float(mo[k + 1][0]) - 0.1)
+                    if _ph:
+                        lim = own_end
                     r[1] = round(max(float(f[1]), min(own_end, lim)), 4)
                     continue
                 r[1] = round(float(f[1]), 4)

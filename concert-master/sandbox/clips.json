@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.36b583f.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "1. Mercury Upper Winds 0:19 stays on the main melody",
+  "start": 17.5,
+  "end": 22.5
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.36b583f.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "2. Mercury Upper Winds 0:29.2 comes in on the A on D (D F J F J K)",
+  "start": 27.5,
+  "end": 31
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.36b583f.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "3. Mercury Upper Winds 0:32.3-0:46.4 the piccolo holds its top E (K) until the woodwinds' statement",
+  "start": 31,
+  "end": 48
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.36b583f.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "4. Mercury Upper Winds 0:49 the A added; 0:49.3 and 0:54.4 tutti figures left to the brass",
+  "start": 47.5,
+  "end": 56
+ },
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.36b583f.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "5. Mercury Upper Winds 1:09 the flute's theme comes in on the held B",
+  "start": 66,
+  "end": 72
+ }
+]

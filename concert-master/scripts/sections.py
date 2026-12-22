@@ -83,14 +83,17 @@ def _merge_repeats(ns):
 def strings_to_band(staves: list[dict], grid) -> list[dict]:
     """New wind staves carrying the string lines (for BAND_STRINGS songs), named so section_of files them."""
     winds = [n for st in staves if section_of(st["name"]) in ("upper-winds", "low-winds", "upper-brass") for n in st["notes"]]
-    wind_idx = sorted((float(n["start"]), int(n["midi"]) % 12) for n in winds)
+    wind_idx = sorted((float(n["start"]), int(n["midi"])) for n in winds)
     starts = [w[0] for w in wind_idx]
 
+    # (a wind doubles a string note only in the same octave: the second violins' tune at Mercury 0:19.9 is doubled by
+    # the bassoon an octave down, which leaves the band's upper winds to play it -- user, Dec 21: "shouldn't it still be
+    # on the main melody?")
     def has_wind(n):
-        t, pc = float(n["start"]), int(n["midi"]) % 12
+        t, m = float(n["start"]), int(n["midi"])
         i = bisect.bisect_left(starts, t - 0.03)
         while i < len(wind_idx) and wind_idx[i][0] <= t + 0.03:
-            if wind_idx[i][1] == pc:
+            if wind_idx[i][1] == m:
                 return True
             i += 1
         return False
@@ -771,12 +774,20 @@ def apply_plan(section, stem, staves, lead, tune=None):
         alternate = words[-2:] == ["every", "other"]
         if alternate:
             words = words[:-2]
+        # ("... hold": the part's first note in the span, held to the span's end -- a band piccolo holding one note
+        # where the orchestra's line breaks it up or drops an octave; Mercury 0:32.3-0:46.5, user, Dec 21: "the piccolo
+        # should hold the same note all the way through here")
+        hold = words[-1] == "hold"
+        if hold:
+            words = words[:-1]
         src = next((st for st in mine if all(w in st["name"].lower() for w in words)), None) or \
             next((st for st in staves if all(w in st["name"].lower() for w in words)), None)
         if src is None:
             raise SystemExit(f"section plan: no {section} part matching '{part}' (parts: {', '.join(st['name'] for st in mine)})")
         picked = [n for n in src["notes"] if s0 <= float(n["start"]) < s1]
-        lead += [dict(n, staff=src["name"], by_ear=True) for n in (picked[::2] if alternate else picked)]
+        if hold and picked:
+            picked = [dict(picked[0], end=s1 - 0.05, plan_hold=True)]
+        lead += [dict(n, staff=src["name"] + (" (held)" if hold else ""), by_ear=True) for n in (picked[::2] if alternate else picked)]
     lead.sort(key=lambda n: float(n["start"]))
     return lead, True
 

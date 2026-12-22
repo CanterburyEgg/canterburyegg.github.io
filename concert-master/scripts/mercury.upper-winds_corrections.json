@@ -1,0 +1,10 @@
+{
+  "keys": [
+    {"time": 29.18, "key": "D", "why": "0:29.2: the run comes in on its A on D, as in the full chart (user, Dec 21: 'coming in on just the FJ here is very strange. Why don't I have the starting D?')"},
+    {"time": 29.28, "key": "F", "why": "0:29.2 run, the full chart's keys"},
+    {"time": 29.39, "key": "J", "why": "0:29.2 run, the full chart's keys"},
+    {"time": 29.50, "key": "F", "why": "0:29.2 run, the full chart's keys"},
+    {"time": 29.60, "key": "J", "why": "0:29.2 run, the full chart's keys"},
+    {"time": 29.71, "key": "K", "why": "0:29.2 run, the full chart's keys"}
+  ]
+}

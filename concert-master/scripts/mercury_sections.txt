@@ -32,7 +32,12 @@
 184.6.460-188.2.744: tune   # 162.45-165.12s: the piccolo trumpet plays the E-flat G B-flat D figure through, and four notes more (user, Dec 21, 2:42; 'this trumpet line lasts four more notes')
 
 [upper-winds]
-39-46: clarinet from vn1   # 0:34.5-0:41.5, the high E held through to the next phrase -- the piccolo's written hold stops at 0:39.4 and the first violins' repeated E carry it on; the band's piccolo holds it all (user, Dec 21, 0:41: 'THIS is where the piccolo hold should end')
 1: rest        # the C held through bar 1 of the score file (piccolos, flutes, oboe): not in the recording, as in Upper Brass (user, Dec 21)
 28.3.501-28.4.652: tune   # 25.42-25.48s: the A-flat on D ending the first set of the back-and-forth (user, Dec 21, 0:25: 'I think I'm missing the D at the end of the first pattern here')
 31.5.510-31.6.811: tune   # 28.28-28.36s: the low F-sharp on D ending the figure (user, Dec 21, 0:28: 'and the last')
+32.5.874-32.6.890: tune   # 29.16-29.20s: the run comes in on its A on D (user, Dec 21, 0:29: 'Why don't I have the starting D?')
+36.3.527-52.6.806: piccolo 1 hold   # 32.25-46.45s: the piccolo holds its top E right through to the woodwinds' statement at 0:46.5; the brass carries the lines in between (user, Dec 21, 0:34 and 0:46)
+55.6.437-56.1.869: tune   # 49.00-49.10s: the A ending the statement (user, Dec 21, 0:49: 'missing note here')
+56.2.189-57.4.487: rest   # 49.25-50.30s: the tutti figure is brass only (user, Dec 21, 0:49.5: 'I only hear brass on this figure')
+62.2.277-63.4.194: rest   # 54.30-55.30s: the tutti figure is brass only (user, Dec 21: 'Same at 0:54')
+79.3.212-81.1.296: tune   # 69.05-70.50s: the flute enters with the main theme on the held B (user, Dec 21, 1:09)
