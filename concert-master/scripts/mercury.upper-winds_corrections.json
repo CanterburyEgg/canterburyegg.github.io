@@ -89,6 +89,41 @@
       "time": 104.71,
       "key": "D",
       "why": "1:42.6: the G G A G F E F G F E D statement on its usual J J K J F D J K J F D (user, Dec 22: 'why does this suddenly start on K?')"
+    },
+    {
+      "time": 87.27,
+      "key": "F",
+      "why": "1:27: the woodwinds' C B C B holds go down each time, F then D (user, Dec 22, 1:25: 'both patterns I hear go down, so it'd be Fh Dh for both')"
+    },
+    {
+      "time": 88.11,
+      "key": "D",
+      "why": "1:27 holds, F D"
+    },
+    {
+      "time": 89.79,
+      "key": "F",
+      "why": "1:27 holds, F D"
+    },
+    {
+      "time": 90.63,
+      "key": "D",
+      "why": "1:27 holds, F D"
+    },
+    {
+      "time": 71.68,
+      "key": "J",
+      "why": "1:11.7: the A walks down off the B's K (user, Dec 22: 'Kh into J into F F for the first two notes that are currently Js')"
+    },
+    {
+      "time": 72.12,
+      "key": "F",
+      "why": "1:11.7 walk down: K J F F"
+    },
+    {
+      "time": 72.41,
+      "key": "F",
+      "why": "1:11.7 walk down: K J F F"
     }
   ]
 }
