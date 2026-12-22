@@ -54,3 +54,4 @@
 209.6.442-210.4.068: tune   # 183.60-184.05s: E D B G (missing)
 279.4.125-280.1.155: flute 1   # 242.62-242.95s: the first flute's B A-flat E finishing its run (missing)
 282.6.216-284.6.786: piccolo 1   # 245.50-247.20s: the run carries on up in the piccolo to its top E, as in the full chart (it dropped an octave onto a ghost key)
+234.3.317-235.2.355: piccolo 1   # 204.80-205.40s: the climb ends up on the piccolo's C C-sharp E-flat E, as in the full chart, not the clarinet's repeated A-flat (user, Dec 22, 3:25: 'this ends on a JJ which is clearly wrong')

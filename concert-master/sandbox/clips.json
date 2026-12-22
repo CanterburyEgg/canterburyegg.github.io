@@ -2,73 +2,10 @@
  {
   "song": "mercury",
   "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.7c2d5f5.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Upper Winds 1:41-1:58 timing on the full chart's notes; 1:46.4 and 1:54.2 F on J like the other statements",
-  "start": 100.5,
-  "end": 119
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "2. Mercury Upper Winds 2:12-2:20 bassoon figure gone; 2:17 run on the full chart's timing, ending B A-flat",
-  "start": 131.5,
-  "end": 140.5
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "3. Mercury Upper Winds 2:39-2:46 runs on the full chart's timing; the E-flat G B-flat D figure complete",
-  "start": 158.5,
-  "end": 166.5
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "4. Mercury Upper Winds 2:48-2:57 G D added; keys follow the full chart (no L ghost)",
-  "start": 167.5,
-  "end": 177.5
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "5. Mercury Upper Winds 3:03-3:11 E D B G added; keys follow the full chart",
-  "start": 182.5,
-  "end": 192
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "6. Mercury Upper Winds 3:19-3:26 keys follow the full chart (no S ghost, no doubled J)",
-  "start": 199,
-  "end": 206.5
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "7. Mercury Upper Winds 3:32-3:36 keys follow the full chart",
-  "start": 211.5,
-  "end": 216.5
- },
- {
-  "song": "mercury",
-  "part": "upper-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.82a6b33.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "8. Mercury Upper Winds 4:00-4:07 the flute's B A-flat E; the run carries on up in the piccolo to its top E",
-  "start": 239.5,
-  "end": 248
+  "label": "1. Mercury Upper Winds 3:25 the climb ends on the piccolo's C C-sharp E-flat E: D F J K",
+  "start": 201.5,
+  "end": 207
  }
 ]
