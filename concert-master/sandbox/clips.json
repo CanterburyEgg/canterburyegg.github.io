@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "song": "mercury",
+  "part": "upper-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.upper-winds.c056e1f.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "1. Mercury Upper Winds 2:12 the flutes' E ends at 2:15",
+  "start": 130.5,
+  "end": 138.5
+ }
+]
