@@ -1,6 +1,6 @@
 {
-  "title": "Casey OnlyConnect",
-  "slug": "casey-onlyconnect",
+  "title": "Family Connect (Casey Edition)",
+  "slug": "family-connect-casey-edition",
   "rounds": [
     {
       "type": "connections",
@@ -173,16 +173,16 @@
           "name": "Oryx with irrigation system",
           "clues": [
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q3_c1_e21d4c20.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q3_c1_e21d4c20.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q3_c2_dbf067b8.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q3_c2_dbf067b8.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q3_c3_aa3d4cc6.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q3_c3_aa3d4cc6.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q3_c4_fec1227c.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q3_c4_fec1227c.png"
             }
           ],
           "answer": "BTS ship names (Mount Taegi, V. Cook, Soap, Cookie Monster)"
@@ -337,16 +337,16 @@
           "name": "Crocodile on shrine",
           "clues": [
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q10_c1_7818dc69.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q10_c1_7818dc69.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q10_c2_6f89121b.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q10_c2_6f89121b.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q10_c3_1b5a6d1f.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q10_c3_1b5a6d1f.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r1_q10_c4_c6df59ad.png"
+              "image": "img/family_connect/family-connect-casey-edition/r1_q10_c4_c6df59ad.png"
             }
           ],
           "answer": "Members of Bill Cipher’s gang (Amorphous Shape, Keyhole, 8 Ball, Teeth)"
@@ -461,16 +461,16 @@
           "name": "Horned viper escaping enclosure",
           "clues": [
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q4_c1_f1c3898c.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q4_c1_f1c3898c.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q4_c2_4a66ed13.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q4_c2_4a66ed13.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q4_c3_d306d7e6.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q4_c3_d306d7e6.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q4_c4_ae6f2db0.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q4_c4_ae6f2db0.png"
             }
           ],
           "answer": "UOIEA actor initials (Una O’Connor; Oscar Isaac; Idris Elba; Ed Asner)"
@@ -499,16 +499,16 @@
           "name": "Sacred cow",
           "clues": [
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q6_c1_991dfd47.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q6_c1_991dfd47.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q6_c2_55afbb88.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q6_c2_55afbb88.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q6_c3_c581a286.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q6_c3_c581a286.png"
             },
             {
-              "image": "img/only_connect/casey-onlyconnect/r2_q6_c4_0ed074a9.png"
+              "image": "img/family_connect/family-connect-casey-edition/r2_q6_c4_0ed074a9.png"
             }
           ],
           "answer": "Fairly OddParents theme"

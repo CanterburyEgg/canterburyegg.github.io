@@ -1,4 +1,4 @@
-# Family OnlyConnect (Spring Edition) Review
+# Family Connect (Spring Edition) Review
 
 - Images extracted: 16
 - Music clues: 8/8 previews found
@@ -20,10 +20,10 @@
 - **Answer:** Middle initial doesn’t represent a name
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q3_c1_e6998d01.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q3_c2_d5c9b1af.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q3_c3_5d603dda.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q3_c4_42e16074.png`
+- Clue 1: [Image] `img/family_connect/family-connect-spring-edition/r1_q3_c1_e6998d01.png`
+- Clue 2: [Image] `img/family_connect/family-connect-spring-edition/r1_q3_c2_d5c9b1af.png`
+- Clue 3: [Image] `img/family_connect/family-connect-spring-edition/r1_q3_c3_5d603dda.png`
+- Clue 4: [Image] `img/family_connect/family-connect-spring-edition/r1_q3_c4_42e16074.png`
 - **Answer:** All DJs (Djibouti, Steve Aoki, Derek Jeter, DJ Tanner)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -69,10 +69,10 @@
 - **Answer:** Fonts and their namesakes
 
 ### 10. 𓆋 Crocodile on shrine
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q10_c1_dabca8d4.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q10_c2_35265c8d.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q10_c3_e704705e.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-spring-edition/r1_q10_c4_94e7cd60.png`
+- Clue 1: [Image] `img/family_connect/family-connect-spring-edition/r1_q10_c1_dabca8d4.png`
+- Clue 2: [Image] `img/family_connect/family-connect-spring-edition/r1_q10_c2_35265c8d.png`
+- Clue 3: [Image] `img/family_connect/family-connect-spring-edition/r1_q10_c3_e704705e.png`
+- Clue 4: [Image] `img/family_connect/family-connect-spring-edition/r1_q10_c4_94e7cd60.png`
 - **Answer:** Periodic Table elements (NEON Trees, TINTIN, Freddie MERCURY, IRON)
 
 ## Sequences (sequences, 10 questions)
@@ -99,10 +99,10 @@
 - **Answer:** Planets by non-planet counterpart God, Neptune inwards
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q4_c1_c051c776.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q4_c2_1a5f2950.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q4_c3_9f5c33d7.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q4_c4_7ef1f6c1.png`
+- Clue 1: [Image] `img/family_connect/family-connect-spring-edition/r2_q4_c1_c051c776.png`
+- Clue 2: [Image] `img/family_connect/family-connect-spring-edition/r2_q4_c2_1a5f2950.png`
+- Clue 3: [Image] `img/family_connect/family-connect-spring-edition/r2_q4_c3_9f5c33d7.png`
+- Clue 4: [Image] `img/family_connect/family-connect-spring-edition/r2_q4_c4_7ef1f6c1.png`
 - **Answer:** AB CD EF GH (Antonio Brown, Celine Dion, Elsie Fisher, George Howard)
 
 ### 5. 𓈓 Three grains
@@ -113,10 +113,10 @@
 - **Answer:** Countries by number of capital cities
 
 ### 6. 𓃕 Sacred cow
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q6_c1_4d1d7f84.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q6_c2_03aa07ce.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q6_c3_bef8b010.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-spring-edition/r2_q6_c4_4efa24aa.png`
+- Clue 1: [Image] `img/family_connect/family-connect-spring-edition/r2_q6_c1_4d1d7f84.png`
+- Clue 2: [Image] `img/family_connect/family-connect-spring-edition/r2_q6_c2_03aa07ce.png`
+- Clue 3: [Image] `img/family_connect/family-connect-spring-edition/r2_q6_c3_bef8b010.png`
+- Clue 4: [Image] `img/family_connect/family-connect-spring-edition/r2_q6_c4_4efa24aa.png`
 - **Answer:** Spelling FLAG with flags (France, Lebanon, Algeria, Germany)
 
 ### 7. 𓈝 Pool with legs

@@ -1,4 +1,4 @@
-# Family OnlyConnect Review
+# Family Connect Review
 
 - Images extracted: 8
 - Music clues: 8/8 previews found
@@ -20,10 +20,10 @@
 - **Answer:** All drive vehicles with steering mechanism on right side
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/family-onlyconnect/r1_q3_c1_cbb65d76.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect/r1_q3_c2_4152ef5b.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect/r1_q3_c3_d3175b58.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect/r1_q3_c4_0c743c0b.png`
+- Clue 1: [Image] `img/family_connect/family-connect/r1_q3_c1_cbb65d76.png`
+- Clue 2: [Image] `img/family_connect/family-connect/r1_q3_c2_4152ef5b.png`
+- Clue 3: [Image] `img/family_connect/family-connect/r1_q3_c3_d3175b58.png`
+- Clue 4: [Image] `img/family_connect/family-connect/r1_q3_c4_0c743c0b.png`
 - **Answer:** Parks (Channel Island National Park, Fenway Park, Park Jimin, car park)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -99,10 +99,10 @@
 - **Answer:** Books by author with most copies sold in history, 4th up to 1st
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/family-onlyconnect/r2_q4_c1_14a06a42.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect/r2_q4_c2_030768c3.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect/r2_q4_c3_e3971ca1.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect/r2_q4_c4_c9f5c6e3.png`
+- Clue 1: [Image] `img/family_connect/family-connect/r2_q4_c1_14a06a42.png`
+- Clue 2: [Image] `img/family_connect/family-connect/r2_q4_c2_030768c3.png`
+- Clue 3: [Image] `img/family_connect/family-connect/r2_q4_c3_e3971ca1.png`
+- Clue 4: [Image] `img/family_connect/family-connect/r2_q4_c4_c9f5c6e3.png`
 - **Answer:** Crosby, Stills, Nash & Young (Bing Crosby, still lifes, Steve Nash, (e.g.) Michael Young)
 
 ### 5. 𓈓 Three grains

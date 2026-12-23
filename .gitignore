@@ -46,8 +46,8 @@ scripts/movie-ranker/.cache/
 # Draft Zero script download cache
 scripts/draft_zero/.cache/
 
-# Only Connect source decks (Google Slides exports) stay local
-lists/only-connect/*.pptx
+# Family Connect source decks (Google Slides exports) stay local
+lists/family-connect/*.pptx
 
 # Troped raw TMDB / Wikipedia fetch cache
 scripts/troped/.cache/

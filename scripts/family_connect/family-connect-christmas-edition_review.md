@@ -1,4 +1,4 @@
-# Family OnlyConnect (Christmas Edition) Review
+# Family Connect (Christmas Edition) Review
 
 - Images extracted: 8
 - Music clues: 4/4 previews found
@@ -20,10 +20,10 @@
 - **Answer:** Dragons
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c1_54a9efd7.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c2_192e09e8.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c3_da285663.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c4_968ec794.png`
+- Clue 1: [Image] `img/family_connect/family-connect-christmas-edition/r1_q3_c1_54a9efd7.png`
+- Clue 2: [Image] `img/family_connect/family-connect-christmas-edition/r1_q3_c2_192e09e8.png`
+- Clue 3: [Image] `img/family_connect/family-connect-christmas-edition/r1_q3_c3_da285663.png`
+- Clue 4: [Image] `img/family_connect/family-connect-christmas-edition/r1_q3_c4_968ec794.png`
 - **Answer:** Palindromes (Anna, nun, racecar, level)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -99,10 +99,10 @@
 - **Answer:** nth/yy: Oscar-winning best picture, 1989-2019
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c1_c051c776.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c2_9e1d4345.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c3_4dcff094.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c4_5d9d0af4.png`
+- Clue 1: [Image] `img/family_connect/family-connect-christmas-edition/r2_q4_c1_c051c776.png`
+- Clue 2: [Image] `img/family_connect/family-connect-christmas-edition/r2_q4_c2_9e1d4345.png`
+- Clue 3: [Image] `img/family_connect/family-connect-christmas-edition/r2_q4_c3_4dcff094.png`
+- Clue 4: [Image] `img/family_connect/family-connect-christmas-edition/r2_q4_c4_5d9d0af4.png`
 - **Answer:** African-American contestants on Masked Singer season 1, in order of elimination
 
 ### 5. 𓈓 Three grains

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Import Only Connect .pptx decks from lists/only-connect/ into:
-  - jsons/only_connect/<deck-slug>.json
-  - jsons/only_connect/index.json
-  - img/only_connect/<deck-slug>/*
-  - scripts/only_connect/<deck-slug>_review.md
+Import Family Connect .pptx decks from lists/family-connect/ into:
+  - jsons/family_connect/<deck-slug>.json
+  - jsons/family_connect/index.json
+  - img/family_connect/<deck-slug>/*
+  - scripts/family_connect/<deck-slug>_review.md
 
 Uses only Python stdlib (zipfile + xml.etree.ElementTree + urllib).
 """
@@ -25,10 +25,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PPTX_DIR = ROOT / "lists" / "only-connect"
-JSON_DIR = ROOT / "jsons" / "only_connect"
-IMG_DIR = ROOT / "img" / "only_connect"
-REVIEW_DIR = ROOT / "scripts" / "only_connect"
+PPTX_DIR = ROOT / "lists" / "family-connect"
+JSON_DIR = ROOT / "jsons" / "family_connect"
+IMG_DIR = ROOT / "img" / "family_connect"
+REVIEW_DIR = ROOT / "scripts" / "family_connect"
 CACHE_PATH = REVIEW_DIR / "spotify_cache.json"
 SPOTIFY_CREDS_PATH = Path.home() / "Documents" / "GitHub" / "melodle" / "spotify-creds.json"
 
@@ -516,7 +516,7 @@ def save_image(z: zipfile.ZipFile, rels: dict, rid: str, slug: str, prefix: str)
     fname = f"{prefix}_{short_hash}{ext}"
     out_path = out_dir / fname
     out_path.write_bytes(data)
-    return f"img/only_connect/{slug}/{fname}"
+    return f"img/family_connect/{slug}/{fname}"
 
 
 def parse_wall_solution(elems) -> list[dict]:
@@ -833,10 +833,9 @@ def occasion_from_title(title: str) -> str:
     m = re.match(r"^(.+?)\s*\((.+?)\)\s*$", title)
     if m:
         return m.group(2).strip()
-    if re.match(r"^family\s+only\s*connect$", title.strip(), re.I):
+    if re.match(r"^family\s+connect$", title.strip(), re.I):
         return "Original Edition"
-    base = re.sub(r"\s*only\s*connect\s*$", "", title, flags=re.I).strip() or title.strip()
-    return f"{base} Edition"
+    return title.strip()
 
 
 def assign_deck_names(decks: list[dict]) -> dict:
@@ -887,7 +886,7 @@ def main():
             "name": deck["name"],
             "glyph": deck["glyph"],
             "occasion": deck["occasion"],
-            "file": f"jsons/only_connect/{deck['slug']}.json",
+            "file": f"jsons/family_connect/{deck['slug']}.json",
             "rounds": [{"type": r["type"], "label": r["label"], "count": len(r["questions"])} for r in deck["rounds"]],
         })
         all_stats.append(stats)

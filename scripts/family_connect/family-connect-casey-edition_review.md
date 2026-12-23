@@ -1,4 +1,4 @@
-# Casey OnlyConnect Review
+# Family Connect (Casey Edition) Review
 
 - Images extracted: 16
 - Music clues: 4/4 previews found
@@ -20,10 +20,10 @@
 - **Answer:** BTS music videos colored by Maknaeline hair color
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/casey-onlyconnect/r1_q3_c1_e21d4c20.png`
-- Clue 2: [Image] `img/only_connect/casey-onlyconnect/r1_q3_c2_dbf067b8.png`
-- Clue 3: [Image] `img/only_connect/casey-onlyconnect/r1_q3_c3_aa3d4cc6.png`
-- Clue 4: [Image] `img/only_connect/casey-onlyconnect/r1_q3_c4_fec1227c.png`
+- Clue 1: [Image] `img/family_connect/family-connect-casey-edition/r1_q3_c1_e21d4c20.png`
+- Clue 2: [Image] `img/family_connect/family-connect-casey-edition/r1_q3_c2_dbf067b8.png`
+- Clue 3: [Image] `img/family_connect/family-connect-casey-edition/r1_q3_c3_aa3d4cc6.png`
+- Clue 4: [Image] `img/family_connect/family-connect-casey-edition/r1_q3_c4_fec1227c.png`
 - **Answer:** BTS ship names (Mount Taegi, V. Cook, Soap, Cookie Monster)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -69,10 +69,10 @@
 - **Answer:** AU
 
 ### 10. 𓆋 Crocodile on shrine
-- Clue 1: [Image] `img/only_connect/casey-onlyconnect/r1_q10_c1_7818dc69.png`
-- Clue 2: [Image] `img/only_connect/casey-onlyconnect/r1_q10_c2_6f89121b.png`
-- Clue 3: [Image] `img/only_connect/casey-onlyconnect/r1_q10_c3_1b5a6d1f.png`
-- Clue 4: [Image] `img/only_connect/casey-onlyconnect/r1_q10_c4_c6df59ad.png`
+- Clue 1: [Image] `img/family_connect/family-connect-casey-edition/r1_q10_c1_7818dc69.png`
+- Clue 2: [Image] `img/family_connect/family-connect-casey-edition/r1_q10_c2_6f89121b.png`
+- Clue 3: [Image] `img/family_connect/family-connect-casey-edition/r1_q10_c3_1b5a6d1f.png`
+- Clue 4: [Image] `img/family_connect/family-connect-casey-edition/r1_q10_c4_c6df59ad.png`
 - **Answer:** Members of Bill Cipher’s gang (Amorphous Shape, Keyhole, 8 Ball, Teeth)
 
 ## Sequences (sequences, 10 questions)
@@ -99,10 +99,10 @@
 - **Answer:** Top 4 most-streamed Agust D songs
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/casey-onlyconnect/r2_q4_c1_f1c3898c.png`
-- Clue 2: [Image] `img/only_connect/casey-onlyconnect/r2_q4_c2_4a66ed13.png`
-- Clue 3: [Image] `img/only_connect/casey-onlyconnect/r2_q4_c3_d306d7e6.png`
-- Clue 4: [Image] `img/only_connect/casey-onlyconnect/r2_q4_c4_ae6f2db0.png`
+- Clue 1: [Image] `img/family_connect/family-connect-casey-edition/r2_q4_c1_f1c3898c.png`
+- Clue 2: [Image] `img/family_connect/family-connect-casey-edition/r2_q4_c2_4a66ed13.png`
+- Clue 3: [Image] `img/family_connect/family-connect-casey-edition/r2_q4_c3_d306d7e6.png`
+- Clue 4: [Image] `img/family_connect/family-connect-casey-edition/r2_q4_c4_ae6f2db0.png`
 - **Answer:** UOIEA actor initials (Una O’Connor; Oscar Isaac; Idris Elba; Ed Asner)
 
 ### 5. 𓈓 Three grains
@@ -113,10 +113,10 @@
 - **Answer:** Last words of lines of JK’s verse in Dynamite
 
 ### 6. 𓃕 Sacred cow
-- Clue 1: [Image] `img/only_connect/casey-onlyconnect/r2_q6_c1_991dfd47.png`
-- Clue 2: [Image] `img/only_connect/casey-onlyconnect/r2_q6_c2_55afbb88.png`
-- Clue 3: [Image] `img/only_connect/casey-onlyconnect/r2_q6_c3_c581a286.png`
-- Clue 4: [Image] `img/only_connect/casey-onlyconnect/r2_q6_c4_0ed074a9.png`
+- Clue 1: [Image] `img/family_connect/family-connect-casey-edition/r2_q6_c1_991dfd47.png`
+- Clue 2: [Image] `img/family_connect/family-connect-casey-edition/r2_q6_c2_55afbb88.png`
+- Clue 3: [Image] `img/family_connect/family-connect-casey-edition/r2_q6_c3_c581a286.png`
+- Clue 4: [Image] `img/family_connect/family-connect-casey-edition/r2_q6_c4_0ed074a9.png`
 - **Answer:** Fairly OddParents theme
 
 ### 7. 𓈝 Pool with legs

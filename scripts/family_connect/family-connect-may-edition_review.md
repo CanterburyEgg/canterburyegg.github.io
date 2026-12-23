@@ -1,4 +1,4 @@
-# Family OnlyConnect (May Edition) Review
+# Family Connect (May Edition) Review
 
 - Images extracted: 16
 - Music clues: 4/4 previews found
@@ -20,10 +20,10 @@
 - **Answer:** All the tallest (man, mountain in the solar system, roller coaster, building)
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q3_c1_f7695d80.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q3_c2_dcc16fc9.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q3_c3_9b2988d8.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q3_c4_e5dc3d8d.png`
+- Clue 1: [Image] `img/family_connect/family-connect-may-edition/r1_q3_c1_f7695d80.png`
+- Clue 2: [Image] `img/family_connect/family-connect-may-edition/r1_q3_c2_dcc16fc9.png`
+- Clue 3: [Image] `img/family_connect/family-connect-may-edition/r1_q3_c3_9b2988d8.png`
+- Clue 4: [Image] `img/family_connect/family-connect-may-edition/r1_q3_c4_e5dc3d8d.png`
 - **Answer:** DC super heroes (Shazam, Green Arrow, Flash, Robin)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -69,10 +69,10 @@
 - **Answer:** Description of “(font color) velvet”
 
 ### 10. 𓆋 Crocodile on shrine
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q10_c1_2716617c.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q10_c2_51a2b30c.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q10_c3_71d4d16d.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-may-edition/r1_q10_c4_398212a1.png`
+- Clue 1: [Image] `img/family_connect/family-connect-may-edition/r1_q10_c1_2716617c.png`
+- Clue 2: [Image] `img/family_connect/family-connect-may-edition/r1_q10_c2_51a2b30c.png`
+- Clue 3: [Image] `img/family_connect/family-connect-may-edition/r1_q10_c3_71d4d16d.png`
+- Clue 4: [Image] `img/family_connect/family-connect-may-edition/r1_q10_c4_398212a1.png`
 - **Answer:** Share first names with U.S. presidents
 
 ## Sequences (sequences, 10 questions)
@@ -99,10 +99,10 @@
 - **Answer:** Countries with most populated [#990000]**C**[/#990000]apital cities
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q4_c1_ae1632b0.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q4_c2_abb866f3.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q4_c3_d4a2cd50.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q4_c4_bc0a99f7.png`
+- Clue 1: [Image] `img/family_connect/family-connect-may-edition/r2_q4_c1_ae1632b0.png`
+- Clue 2: [Image] `img/family_connect/family-connect-may-edition/r2_q4_c2_abb866f3.png`
+- Clue 3: [Image] `img/family_connect/family-connect-may-edition/r2_q4_c3_d4a2cd50.png`
+- Clue 4: [Image] `img/family_connect/family-connect-may-edition/r2_q4_c4_bc0a99f7.png`
 - **Answer:** Heads, shoulders, knees, toes
 
 ### 5. 𓈓 Three grains
@@ -120,10 +120,10 @@
 - **Answer:** Presidents on Mount Rushmore
 
 ### 7. 𓈝 Pool with legs
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q7_c1_a984f538.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q7_c2_bc5ca0a8.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q7_c3_0b7d3528.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-may-edition/r2_q7_c4_00d469cb.png`
+- Clue 1: [Image] `img/family_connect/family-connect-may-edition/r2_q7_c1_a984f538.png`
+- Clue 2: [Image] `img/family_connect/family-connect-may-edition/r2_q7_c2_bc5ca0a8.png`
+- Clue 3: [Image] `img/family_connect/family-connect-may-edition/r2_q7_c3_0b7d3528.png`
+- Clue 4: [Image] `img/family_connect/family-connect-may-edition/r2_q7_c4_00d469cb.png`
 - **Answer:** Vowel pattern (_A_A_A, …)
 
 ### 8. 𓊜 Boat upside down

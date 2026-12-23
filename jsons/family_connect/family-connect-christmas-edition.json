@@ -1,6 +1,6 @@
 {
-  "title": "Family OnlyConnect (Christmas Edition)",
-  "slug": "family-onlyconnect-christmas-edition",
+  "title": "Family Connect (Christmas Edition)",
+  "slug": "family-connect-christmas-edition",
   "rounds": [
     {
       "type": "connections",
@@ -91,16 +91,16 @@
           "name": "Oryx with irrigation system",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c1_54a9efd7.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r1_q3_c1_54a9efd7.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c2_192e09e8.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r1_q3_c2_192e09e8.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c3_da285663.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r1_q3_c3_da285663.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r1_q3_c4_968ec794.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r1_q3_c4_968ec794.png"
             }
           ],
           "answer": "Palindromes (Anna, nun, racecar, level)"
@@ -417,16 +417,16 @@
           "name": "Horned viper escaping enclosure",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c1_c051c776.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r2_q4_c1_c051c776.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c2_9e1d4345.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r2_q4_c2_9e1d4345.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c3_4dcff094.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r2_q4_c3_4dcff094.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-edition/r2_q4_c4_5d9d0af4.png"
+              "image": "img/family_connect/family-connect-christmas-edition/r2_q4_c4_5d9d0af4.png"
             }
           ],
           "answer": "African-American contestants on Masked Singer season 1, in order of elimination"

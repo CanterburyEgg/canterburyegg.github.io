@@ -8,7 +8,7 @@
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
 
-    /* --- ONLY CONNECT SLIDE DECK PALETTE --- */
+    /* --- FAMILY CONNECT SLIDE DECK PALETTE --- */
     :root {
         color-scheme: dark;
         --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -1133,7 +1133,7 @@ function closeLightbox() {
 
 async function init() {
     try {
-        const res = await fetch('jsons/only_connect/index.json');
+        const res = await fetch('jsons/family_connect/index.json');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         state.decks = data.decks || [];
@@ -1141,7 +1141,7 @@ async function init() {
     } catch (e) {
         console.error('Failed to load deck index:', e);
         document.getElementById('stage').innerHTML =
-            '<div class="load-error">Could not load decks. Make sure jsons/only_connect/index.json exists.</div>';
+            '<div class="load-error">Could not load decks. Make sure jsons/family_connect/index.json exists.</div>';
     }
 }
 
@@ -1525,7 +1525,7 @@ function parseDeckDisplay(title) {
     if (m) {
         return { eyebrow: m[1].trim(), mainTitle: m[2].trim() };
     }
-    if (/^family\s+only\s*connect$/i.test(title.trim())) {
+    if (/^family\s+connect$/i.test(title.trim())) {
         return { eyebrow: title.trim(), mainTitle: 'Original Edition' };
     }
     return { eyebrow: 'Special Edition', mainTitle: title.trim() };
@@ -1533,13 +1533,13 @@ function parseDeckDisplay(title) {
 
 function sortDecks(decks) {
     const order = {
-        'family-onlyconnect': 1,
-        'family-onlyconnect-2023-edition': 2,
-        'family-onlyconnect-spring-edition': 3,
-        'family-onlyconnect-may-edition': 4,
-        'family-onlyconnect-christmas-edition': 5,
-        'family-onlyconnect-christmas-day-edition': 6,
-        'casey-onlyconnect': 7,
+        'family-connect': 1,
+        'family-connect-2023-edition': 2,
+        'family-connect-spring-edition': 3,
+        'family-connect-may-edition': 4,
+        'family-connect-christmas-edition': 5,
+        'family-connect-christmas-day-edition': 6,
+        'family-connect-casey-edition': 7,
     };
     return [...decks].sort((a, b) => {
         const oa = order[a.slug] ?? 99;

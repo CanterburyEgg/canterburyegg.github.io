@@ -1,6 +1,6 @@
 {
-  "title": "Family OnlyConnect (Christmas Day Edition)",
-  "slug": "family-onlyconnect-christmas-day-edition",
+  "title": "Family Connect (Christmas Day Edition)",
+  "slug": "family-connect-christmas-day-edition",
   "rounds": [
     {
       "type": "connections",
@@ -95,16 +95,16 @@
           "name": "Oryx with irrigation system",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c1_3098ec44.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r1_q3_c1_3098ec44.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c2_cfc5dda4.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r1_q3_c2_cfc5dda4.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c3_633a688f.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r1_q3_c3_633a688f.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c4_e05c6ede.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r1_q3_c4_e05c6ede.png"
             }
           ],
           "answer": "Birds (rail, cardinal, teal, crane)"
@@ -398,16 +398,16 @@
           "name": "Horned viper escaping enclosure",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c1_410d2ae9.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r2_q4_c1_410d2ae9.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c2_eabbb83d.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r2_q4_c2_eabbb83d.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c3_86669880.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r2_q4_c3_86669880.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c4_a8866fec.png"
+              "image": "img/family_connect/family-connect-christmas-day-edition/r2_q4_c4_a8866fec.png"
             }
           ],
           "answer": "Freddi Fish (Kelp Seeds, Haunted Schoolhouse, Missing Conch, Hogfish Rustlers)"

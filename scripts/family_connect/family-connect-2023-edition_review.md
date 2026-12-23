@@ -1,4 +1,4 @@
-# Family OnlyConnect (2023 Edition) Review
+# Family Connect (2023 Edition) Review
 
 - Images extracted: 16
 - Music clues: 8/8 previews found
@@ -20,10 +20,10 @@
 - **Answer:** G.W. Carver’s peanut inventions
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-2023-edition/r1_q3_c1_71f03d17.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-2023-edition/r1_q3_c2_869fd1fd.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-2023-edition/r1_q3_c3_da2821e4.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-2023-edition/r1_q3_c4_d8d9a7b0.png`
+- Clue 1: [Image] `img/family_connect/family-connect-2023-edition/r1_q3_c1_71f03d17.png`
+- Clue 2: [Image] `img/family_connect/family-connect-2023-edition/r1_q3_c2_869fd1fd.png`
+- Clue 3: [Image] `img/family_connect/family-connect-2023-edition/r1_q3_c3_da2821e4.png`
+- Clue 4: [Image] `img/family_connect/family-connect-2023-edition/r1_q3_c4_d8d9a7b0.png`
 - **Answer:** Paintings by the Ninja Turtles (Donatello, Raphael, Leonardo, Michelangelo)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -99,10 +99,10 @@
 - **Answer:** Best-selling TCGs of 2023
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-2023-edition/r2_q4_c1_5e55587b.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-2023-edition/r2_q4_c2_f35af163.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-2023-edition/r2_q4_c3_c7e06951.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-2023-edition/r2_q4_c4_b457e2e4.png`
+- Clue 1: [Image] `img/family_connect/family-connect-2023-edition/r2_q4_c1_5e55587b.png`
+- Clue 2: [Image] `img/family_connect/family-connect-2023-edition/r2_q4_c2_f35af163.png`
+- Clue 3: [Image] `img/family_connect/family-connect-2023-edition/r2_q4_c3_c7e06951.png`
+- Clue 4: [Image] `img/family_connect/family-connect-2023-edition/r2_q4_c4_b457e2e4.png`
 - **Answer:** PINTO => PINT => PIN => PI
 
 ### 5. 𓈓 Three grains
@@ -164,10 +164,10 @@
 - **Answer:** WWI Central Powers
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-2023-edition/r3_q3_c1_7da83a50.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-2023-edition/r3_q3_c2_f193029e.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-2023-edition/r3_q3_c3_8f936672.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-2023-edition/r3_q3_c4_e3482a64.png`
+- Clue 1: [Image] `img/family_connect/family-connect-2023-edition/r3_q3_c1_7da83a50.png`
+- Clue 2: [Image] `img/family_connect/family-connect-2023-edition/r3_q3_c2_f193029e.png`
+- Clue 3: [Image] `img/family_connect/family-connect-2023-edition/r3_q3_c3_8f936672.png`
+- Clue 4: [Image] `img/family_connect/family-connect-2023-edition/r3_q3_c4_e3482a64.png`
 - **Answer:** When doubled, clothing items (glasses / shorts / pants / clogs)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -243,10 +243,10 @@
 - **Answer:** Beatles solo writing credits
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-2023-edition/r4_q4_c1_075dfd8e.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-2023-edition/r4_q4_c2_2fd13afa.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-2023-edition/r4_q4_c3_d5ca89d8.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-2023-edition/r4_q4_c4_8834e075.png`
+- Clue 1: [Image] `img/family_connect/family-connect-2023-edition/r4_q4_c1_075dfd8e.png`
+- Clue 2: [Image] `img/family_connect/family-connect-2023-edition/r4_q4_c2_2fd13afa.png`
+- Clue 3: [Image] `img/family_connect/family-connect-2023-edition/r4_q4_c3_d5ca89d8.png`
+- Clue 4: [Image] `img/family_connect/family-connect-2023-edition/r4_q4_c4_8834e075.png`
 - **Answer:** This Land is Your Land
 
 ### 5. 𓈓 Three grains

@@ -1,6 +1,6 @@
 {
-  "title": "Family OnlyConnect",
-  "slug": "family-onlyconnect",
+  "title": "Family Connect",
+  "slug": "family-connect",
   "rounds": [
     {
       "type": "connections",
@@ -95,16 +95,16 @@
           "name": "Oryx with irrigation system",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect/r1_q3_c1_cbb65d76.png"
+              "image": "img/family_connect/family-connect/r1_q3_c1_cbb65d76.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect/r1_q3_c2_4152ef5b.png"
+              "image": "img/family_connect/family-connect/r1_q3_c2_4152ef5b.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect/r1_q3_c3_d3175b58.png"
+              "image": "img/family_connect/family-connect/r1_q3_c3_d3175b58.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect/r1_q3_c4_0c743c0b.png"
+              "image": "img/family_connect/family-connect/r1_q3_c4_0c743c0b.png"
             }
           ],
           "answer": "Parks (Channel Island National Park, Fenway Park, Park Jimin, car park)"
@@ -442,16 +442,16 @@
           "name": "Horned viper escaping enclosure",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect/r2_q4_c1_14a06a42.png"
+              "image": "img/family_connect/family-connect/r2_q4_c1_14a06a42.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect/r2_q4_c2_030768c3.png"
+              "image": "img/family_connect/family-connect/r2_q4_c2_030768c3.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect/r2_q4_c3_e3971ca1.png"
+              "image": "img/family_connect/family-connect/r2_q4_c3_e3971ca1.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect/r2_q4_c4_c9f5c6e3.png"
+              "image": "img/family_connect/family-connect/r2_q4_c4_c9f5c6e3.png"
             }
           ],
           "answer": "Crosby, Stills, Nash & Young (Bing Crosby, still lifes, Steve Nash, (e.g.) Michael Young)"

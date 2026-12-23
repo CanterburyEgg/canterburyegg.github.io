@@ -1,4 +1,4 @@
-# Family OnlyConnect (Christmas Day Edition) Review
+# Family Connect (Christmas Day Edition) Review
 
 - Images extracted: 8
 - Music clues: 8/8 previews found
@@ -20,10 +20,10 @@
 - **Answer:** Countries where capital is <Country> City
 
 ### 3. 𓃳 Oryx with irrigation system
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c1_3098ec44.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c2_cfc5dda4.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c3_633a688f.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r1_q3_c4_e05c6ede.png`
+- Clue 1: [Image] `img/family_connect/family-connect-christmas-day-edition/r1_q3_c1_3098ec44.png`
+- Clue 2: [Image] `img/family_connect/family-connect-christmas-day-edition/r1_q3_c2_cfc5dda4.png`
+- Clue 3: [Image] `img/family_connect/family-connect-christmas-day-edition/r1_q3_c3_633a688f.png`
+- Clue 4: [Image] `img/family_connect/family-connect-christmas-day-edition/r1_q3_c4_e05c6ede.png`
 - **Answer:** Birds (rail, cardinal, teal, crane)
 
 ### 4. 𓆒 Horned viper escaping enclosure
@@ -99,10 +99,10 @@
 - **Answer:** Rainbow colors
 
 ### 4. 𓆒 Horned viper escaping enclosure
-- Clue 1: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c1_410d2ae9.png`
-- Clue 2: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c2_eabbb83d.png`
-- Clue 3: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c3_86669880.png`
-- Clue 4: [Image] `img/only_connect/family-onlyconnect-christmas-day-edition/r2_q4_c4_a8866fec.png`
+- Clue 1: [Image] `img/family_connect/family-connect-christmas-day-edition/r2_q4_c1_410d2ae9.png`
+- Clue 2: [Image] `img/family_connect/family-connect-christmas-day-edition/r2_q4_c2_eabbb83d.png`
+- Clue 3: [Image] `img/family_connect/family-connect-christmas-day-edition/r2_q4_c3_86669880.png`
+- Clue 4: [Image] `img/family_connect/family-connect-christmas-day-edition/r2_q4_c4_a8866fec.png`
 - **Answer:** Freddi Fish (Kelp Seeds, Haunted Schoolhouse, Missing Conch, Hogfish Rustlers)
 
 ### 5. 𓈓 Three grains

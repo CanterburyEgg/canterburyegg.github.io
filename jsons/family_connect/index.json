@@ -1,9 +1,9 @@
 {
   "decks": [
     {
-      "slug": "casey-onlyconnect",
-      "title": "Casey OnlyConnect",
-      "file": "jsons/only_connect/casey-onlyconnect.json",
+      "slug": "family-connect-casey-edition",
+      "title": "Family Connect (Casey Edition)",
+      "file": "jsons/family_connect/family-connect-casey-edition.json",
       "rounds": [
         {
           "type": "connections",
@@ -21,9 +21,9 @@
       "occasion": "Casey Edition"
     },
     {
-      "slug": "family-onlyconnect-2023-edition",
-      "title": "Family OnlyConnect (2023 Edition)",
-      "file": "jsons/only_connect/family-onlyconnect-2023-edition.json",
+      "slug": "family-connect-2023-edition",
+      "title": "Family Connect (2023 Edition)",
+      "file": "jsons/family_connect/family-connect-2023-edition.json",
       "rounds": [
         {
           "type": "connections",
@@ -51,9 +51,9 @@
       "occasion": "2023 Edition"
     },
     {
-      "slug": "family-onlyconnect-christmas-day-edition",
-      "title": "Family OnlyConnect (Christmas Day Edition)",
-      "file": "jsons/only_connect/family-onlyconnect-christmas-day-edition.json",
+      "slug": "family-connect-christmas-day-edition",
+      "title": "Family Connect (Christmas Day Edition)",
+      "file": "jsons/family_connect/family-connect-christmas-day-edition.json",
       "rounds": [
         {
           "type": "connections",
@@ -71,9 +71,9 @@
       "occasion": "Christmas Day Edition"
     },
     {
-      "slug": "family-onlyconnect-christmas-edition",
-      "title": "Family OnlyConnect (Christmas Edition)",
-      "file": "jsons/only_connect/family-onlyconnect-christmas-edition.json",
+      "slug": "family-connect-christmas-edition",
+      "title": "Family Connect (Christmas Edition)",
+      "file": "jsons/family_connect/family-connect-christmas-edition.json",
       "rounds": [
         {
           "type": "connections",
@@ -91,9 +91,9 @@
       "occasion": "Christmas Edition"
     },
     {
-      "slug": "family-onlyconnect-may-edition",
-      "title": "Family OnlyConnect (May Edition)",
-      "file": "jsons/only_connect/family-onlyconnect-may-edition.json",
+      "slug": "family-connect-may-edition",
+      "title": "Family Connect (May Edition)",
+      "file": "jsons/family_connect/family-connect-may-edition.json",
       "rounds": [
         {
           "type": "connections",
@@ -111,9 +111,9 @@
       "occasion": "May Edition"
     },
     {
-      "slug": "family-onlyconnect-spring-edition",
-      "title": "Family OnlyConnect (Spring Edition)",
-      "file": "jsons/only_connect/family-onlyconnect-spring-edition.json",
+      "slug": "family-connect-spring-edition",
+      "title": "Family Connect (Spring Edition)",
+      "file": "jsons/family_connect/family-connect-spring-edition.json",
       "rounds": [
         {
           "type": "connections",
@@ -131,9 +131,9 @@
       "occasion": "Spring Edition"
     },
     {
-      "slug": "family-onlyconnect",
-      "title": "Family OnlyConnect",
-      "file": "jsons/only_connect/family-onlyconnect.json",
+      "slug": "family-connect",
+      "title": "Family Connect",
+      "file": "jsons/family_connect/family-connect.json",
       "rounds": [
         {
           "type": "connections",

@@ -1,6 +1,6 @@
 {
-  "title": "Family OnlyConnect (May Edition)",
-  "slug": "family-onlyconnect-may-edition",
+  "title": "Family Connect (May Edition)",
+  "slug": "family-connect-may-edition",
   "rounds": [
     {
       "type": "connections",
@@ -91,16 +91,16 @@
           "name": "Oryx with irrigation system",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c1_f7695d80.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q3_c1_f7695d80.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c2_dcc16fc9.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q3_c2_dcc16fc9.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c3_9b2988d8.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q3_c3_9b2988d8.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q3_c4_e5dc3d8d.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q3_c4_e5dc3d8d.png"
             }
           ],
           "answer": "DC super heroes (Shazam, Green Arrow, Flash, Robin)"
@@ -304,16 +304,16 @@
           "name": "Crocodile on shrine",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c1_2716617c.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q10_c1_2716617c.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c2_51a2b30c.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q10_c2_51a2b30c.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c3_71d4d16d.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q10_c3_71d4d16d.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r1_q10_c4_398212a1.png"
+              "image": "img/family_connect/family-connect-may-edition/r1_q10_c4_398212a1.png"
             }
           ],
           "answer": "Share first names with U.S. presidents"
@@ -496,16 +496,16 @@
           "name": "Horned viper escaping enclosure",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c1_ae1632b0.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q4_c1_ae1632b0.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c2_abb866f3.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q4_c2_abb866f3.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c3_d4a2cd50.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q4_c3_d4a2cd50.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q4_c4_bc0a99f7.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q4_c4_bc0a99f7.png"
             }
           ],
           "answer": "Heads, shoulders, knees, toes"
@@ -553,16 +553,16 @@
           "name": "Pool with legs",
           "clues": [
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c1_a984f538.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q7_c1_a984f538.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c2_bc5ca0a8.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q7_c2_bc5ca0a8.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c3_0b7d3528.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q7_c3_0b7d3528.png"
             },
             {
-              "image": "img/only_connect/family-onlyconnect-may-edition/r2_q7_c4_00d469cb.png"
+              "image": "img/family_connect/family-connect-may-edition/r2_q7_c4_00d469cb.png"
             }
           ],
           "answer": "Vowel pattern (_A_A_A, …)"

@@ -1,35 +1,35 @@
 {
- "family-onlyconnect": {
+ "family-connect": {
   "name": "Ankh",
   "glyph": "𓋹",
   "occasion": "Original Edition"
  },
- "family-onlyconnect-2023-edition": {
+ "family-connect-2023-edition": {
   "name": "Scarab",
   "glyph": "𓆣",
   "occasion": "2023 Edition"
  },
- "family-onlyconnect-spring-edition": {
+ "family-connect-spring-edition": {
   "name": "Lotus",
   "glyph": "𓆸",
   "occasion": "Spring Edition"
  },
- "family-onlyconnect-may-edition": {
+ "family-connect-may-edition": {
   "name": "Reed",
   "glyph": "𓇋",
   "occasion": "May Edition"
  },
- "family-onlyconnect-christmas-edition": {
+ "family-connect-christmas-edition": {
   "name": "Star",
   "glyph": "𓇼",
   "occasion": "Christmas Edition"
  },
- "family-onlyconnect-christmas-day-edition": {
+ "family-connect-christmas-day-edition": {
   "name": "Sun Disk",
   "glyph": "𓇳",
   "occasion": "Christmas Day Edition"
  },
- "casey-onlyconnect": {
+ "family-connect-casey-edition": {
   "name": "Eye of Horus",
   "glyph": "𓂀",
   "occasion": "Casey Edition"
