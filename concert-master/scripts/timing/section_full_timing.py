@@ -239,10 +239,11 @@ def run(ns):
             _wins = "all"
     except Exception:  # noqa: BLE001
         pass
-    # (a locked section keeps the times it was approved with: Mercury Upper Brass, locked Dec 21, would shift up to 0.1s)
+    # (a section approved before this snap existed keeps the times it was approved with: its corrections file says
+    # "no_full_snap" -- Mercury Upper Brass, locked Dec 21, would shift up to 0.1s)
     try:
-        _lk = json.loads((Path(__file__).resolve().parents[1] / "locked_sections.json").read_text(encoding="utf-8"))
-        if os.environ.get("CM_SECTION") in _lk.get(audio_path.stem.lower(), []):
+        _cfs = Path(__file__).resolve().parents[1] / f"{audio_path.stem.lower()}.{os.environ.get('CM_SECTION')}_corrections.json"
+        if _cfs.exists() and json.loads(_cfs.read_text(encoding="utf-8")).get("no_full_snap"):
             _wins, _real_wins = [], []
     except Exception:  # noqa: BLE001
         pass
