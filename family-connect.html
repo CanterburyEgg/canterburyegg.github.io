@@ -699,7 +699,7 @@
         opacity: 0.35;
         cursor: not-allowed;
     }
-    .audio-play-btn svg { width: 30px; height: 30px; }
+    .audio-play-btn svg { width: 30px; height: 30px; pointer-events: none; }
     .audio-caption {
         font-family: var(--font-display);
         font-size: clamp(18px, 2vw, 24px);
@@ -1274,7 +1274,13 @@ function updateAudioUI(activeIdx) {
         const btn = el.querySelector('.audio-play-btn');
         const ring = el.querySelector('.audio-ring-fg');
         const isThis = state.audio && state.playingClueIdx === idx && !state.audio.paused;
-        if (btn) btn.innerHTML = isThis ? ICON_PAUSE : ICON_PLAY;
+        // Only swap the icon when the state actually changes. Replacing it on every timeupdate (~4x/sec)
+        // could remove the svg between mousedown and mouseup, which swallowed the click.
+        const want = isThis ? 'pause' : 'play';
+        if (btn && btn.dataset.icon !== want) {
+            btn.innerHTML = isThis ? ICON_PAUSE : ICON_PLAY;
+            btn.dataset.icon = want;
+        }
         if (ring) {
             let pct = 0;
             if (state.audio && state.playingClueIdx === idx && state.audio.duration > 0) {
@@ -1707,7 +1713,7 @@ function renderQuestion(stage, round, q) {
                                 stroke-dasharray="${RING_CIRC}"
                                 stroke-dashoffset="${dashOffset}"></circle>
                         </svg>
-                        <button class="audio-play-btn" ${hasPrev ? '' : 'disabled'}
+                        <button class="audio-play-btn" data-icon="${isPlaying ? 'pause' : 'play'}" ${hasPrev ? '' : 'disabled'}
                             onclick="toggleAudio(${ci}, '${escapeHtml(c.audio.preview)}')"
                             aria-label="Play audio clue ${num}">
                             ${isPlaying ? ICON_PAUSE : ICON_PLAY}
