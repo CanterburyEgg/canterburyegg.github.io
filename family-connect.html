@@ -1140,7 +1140,7 @@ function closeLightbox() {
 
 async function init() {
     try {
-        const res = await fetch('jsons/family_connect/index.json');
+        const res = await fetch('jsons/family_connect/index.json', { cache: 'no-cache' });  // always revalidate, so new decks show up right away
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         state.decks = data.decks || [];
@@ -1157,7 +1157,7 @@ async function openDeck(slug) {
     const entry = state.decks.find(d => d.slug === slug);
     if (!entry) return;
     try {
-        const res = await fetch(entry.file);
+        const res = await fetch(entry.file, { cache: 'no-cache' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         state.deck = await res.json();
         state.roundIdx = 0;
