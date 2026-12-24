@@ -2,37 +2,10 @@
  {
   "song": "mercury",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.bd194ee.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.03687c4.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Low Winds 2:11.4 the held G a touch earlier; 2:14.4 the bassoons' lick D F J K F D",
-  "start": 129.5,
-  "end": 136.5
- },
- {
-  "song": "mercury",
-  "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.bd194ee.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "2. Mercury Low Winds 2:23 the bassoons' downbeat E; 2:24 E B A-flat between the runs in the bassoons' octave",
-  "start": 141,
-  "end": 147
- },
- {
-  "song": "mercury",
-  "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.bd194ee.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "3. Mercury Low Winds 2:42.8 the cor anglais' figure from its start; 2:45.8 the cellos' run from its start",
-  "start": 161.5,
-  "end": 168
- },
- {
-  "song": "mercury",
-  "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.bd194ee.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "4. Mercury Low Winds 2:48-3:24 no ghost keys, no doubled notes",
-  "start": 168,
-  "end": 206
+  "label": "1. Mercury Low Winds 3:07.4 the violas' line climbing with the main chart (no repeated G); keys into 3:11 follow the notes",
+  "start": 185.5,
+  "end": 193.5
  }
 ]
