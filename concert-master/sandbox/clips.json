@@ -2,10 +2,28 @@
  {
   "song": "mercury",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.8386962.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ade825d.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Low Winds 0:25 the violas' back-and-forth from its start, into the falling pairs (K F J D twice)",
-  "start": 23.5,
-  "end": 30
+  "label": "1. Mercury Low Winds 1:11 the cellos' G B runs on to 1:11.9",
+  "start": 68.5,
+  "end": 73
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ade825d.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "2. Mercury Low Winds 1:44 single holds, no chords; 1:48 the cellos' whole arpeggio, the climb S D F J K",
+  "start": 103,
+  "end": 113
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ade825d.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "3. Mercury Low Winds 2:02 the low B-flat G B-flat G under the horns and trumpets; 2:08.7 E on F",
+  "start": 121.5,
+  "end": 131.5
  }
 ]

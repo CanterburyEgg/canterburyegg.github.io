@@ -54,6 +54,52 @@
       "time": 28.32,
       "key": "D",
       "why": "0:27.3-0:28.3: the violas' and cellos' falling pairs read K F J D twice; the last pair's B ends on D, not F (user, Dec 23, 0:25)"
+    },
+    {
+      "time": 111.17,
+      "key": "S",
+      "why": "1:51: the cellos' climb G D G B-flat D on S D F J K (D G had read J F, the wrong way)"
+    },
+    {
+      "time": 111.38,
+      "key": "D",
+      "why": "1:51: the cellos' climb G D G B-flat D on S D F J K (D G had read J F, the wrong way)"
+    },
+    {
+      "time": 111.59,
+      "key": "F",
+      "why": "1:51: the cellos' climb G D G B-flat D on S D F J K (D G had read J F, the wrong way)"
+    },
+    {
+      "time": 111.82,
+      "key": "J",
+      "why": "1:51: the cellos' climb G D G B-flat D on S D F J K (D G had read J F, the wrong way)"
+    },
+    {
+      "time": 112.04,
+      "key": "K",
+      "why": "1:51: the cellos' climb G D G B-flat D on S D F J K (D G had read J F, the wrong way)"
+    },
+    {
+      "time": 128.7,
+      "key": "F",
+      "why": "2:08.7: the bassoon's E, struck twice, sits on F above the G on D before it (it had stayed on D, a step up on the same key)"
+    },
+    {
+      "time": 129.63,
+      "key": "F",
+      "why": "2:08.7: the bassoon's E, struck twice, sits on F above the G on D before it (it had stayed on D, a step up on the same key)"
     }
-  ]
+  ],
+  "no_chord_hits": [
+    [
+      104.0,
+      108.0
+    ],
+    [
+      122.4,
+      128.65
+    ]
+  ],
+  "no_chord_hits_why": "1:44-1:48 and 2:02-2:08: single held notes, no chords (user, Dec 23, 1:48 'whattttt is this lol'; 2:04 'I should be on the low notes below them')"
 }
