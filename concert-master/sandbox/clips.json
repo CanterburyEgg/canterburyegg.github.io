@@ -31,7 +31,7 @@
   "part": "low-winds",
   "baseSidecar": "./sandbox/parts-base/mercury.low-winds.bd194ee.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "4. Mercury Low Winds 2:48-3:24 no ghost keys (the main chart's no-ghost stretch)",
+  "label": "4. Mercury Low Winds 2:48-3:24 no ghost keys, no doubled notes",
   "start": 168,
   "end": 206
  }

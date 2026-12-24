@@ -115,7 +115,11 @@ def _place(mo, warped, tm_pairs, full, windows=(), real_windows=()):
                     # anglais' lick an octave down: Mercury Low Winds 2:14, user, Dec 24: "is this not the bassoon lick")
                     off = int(full[i][2]) - seq[p]
                     n = 0
-                    if (off == 0 or (_octave_ok and off % 12 == 0 and abs(off) <= 24)):
+                    # (octave matches only inside a restore window, where the section's clock can be far off the
+                    # full chart's: elsewhere a scale run an octave away matches one note over and every note slides
+                    # onto its neighbour's time -- Mercury Low Winds 2:52, the cellos' D E F-sharp doubled a note)
+                    _in_rw = any(a0 <= t0 < a1 for a0, a1 in real_windows)
+                    if (off == 0 or (_octave_ok and _in_rw and off % 12 == 0 and abs(off) <= 24)):
                         while p + n < len(seq) and i + n < len(full) and int(full[i + n][2]) - seq[p + n] == off:
                             n += 1
                     d0 = abs(float(full[i][0]) - t0)
