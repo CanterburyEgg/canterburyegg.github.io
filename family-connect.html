@@ -408,6 +408,13 @@
         grid-template-columns: repeat(2, minmax(220px, 340px));
         justify-content: center;
     }
+    /* Three tiles: two on top, the third centered underneath */
+    .glyph-board.compact-3 {
+        grid-template-columns: repeat(4, minmax(110px, 170px));
+        justify-content: center;
+    }
+    .glyph-board.compact-3 .glyph-tile { grid-column: span 2; }
+    .glyph-board.compact-3 .glyph-tile:nth-child(3) { grid-column: 2 / span 2; }
     .glyph-board.compact-2 {
         grid-template-columns: repeat(2, minmax(240px, 360px));
         justify-content: center;
@@ -1633,7 +1640,7 @@ function renderBoard(stage, round) {
     `).join('<span class="round-sep" aria-hidden="true">&middot;</span>');
 
     const qCount = round.questions.length;
-    const gridClass = qCount <= 2 ? 'compact-2' : (qCount <= 4 ? 'compact-4' : '');
+    const gridClass = qCount <= 2 ? 'compact-2' : (qCount === 3 ? 'compact-3' : (qCount <= 4 ? 'compact-4' : ''));
 
     const tiles = round.questions.map((q, qi) => {
         const used = !!state.used[`${state.deck.slug}:${state.roundIdx}:${qi}`];

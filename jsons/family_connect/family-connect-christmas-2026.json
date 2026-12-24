@@ -568,6 +568,10 @@
         {
           "glyph": "𓅇",
           "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
         }
       ],
       "questions": [
@@ -622,6 +626,48 @@
         {
           "glyph": "𓅇",
           "name": "Falcon in boat",
+          "groups": [
+            {
+              "answer": "They have cases",
+              "items": [
+                "Lawyer",
+                "Phone",
+                "Grammar",
+                "Guitar"
+              ]
+            },
+            {
+              "answer": "Village People costumes",
+              "items": [
+                "Cop",
+                "Cowboy",
+                "Soldier",
+                "Construction worker"
+              ]
+            },
+            {
+              "answer": "Ends with alcohol",
+              "items": [
+                "Drum",
+                "Noggin",
+                "Swine",
+                "Keepsake"
+              ]
+            },
+            {
+              "answer": "Synonyms for plan",
+              "items": [
+                "Engineer",
+                "Orchestrate",
+                "Construct",
+                "Design"
+              ]
+            }
+          ]
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
           "groups": [
             {
               "answer": "Lost in ___",

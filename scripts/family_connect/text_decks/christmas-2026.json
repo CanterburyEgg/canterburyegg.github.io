@@ -368,6 +368,46 @@
         {
           "groups": [
             {
+              "answer": "They have cases",
+              "items": [
+                "Lawyer",
+                "Phone",
+                "Grammar",
+                "Guitar"
+              ]
+            },
+            {
+              "answer": "Village People costumes",
+              "items": [
+                "Cop",
+                "Cowboy",
+                "Soldier",
+                "Construction worker"
+              ]
+            },
+            {
+              "answer": "Ends with alcohol",
+              "items": [
+                "Drum",
+                "Noggin",
+                "Swine",
+                "Keepsake"
+              ]
+            },
+            {
+              "answer": "Synonyms for plan",
+              "items": [
+                "Engineer",
+                "Orchestrate",
+                "Construct",
+                "Design"
+              ]
+            }
+          ]
+        },
+        {
+          "groups": [
+            {
               "answer": "Lost in ___",
               "items": [
                 "Space",
