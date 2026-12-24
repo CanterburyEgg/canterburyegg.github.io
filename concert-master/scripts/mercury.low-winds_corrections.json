@@ -49,6 +49,11 @@
       "time": 65.87,
       "key": "K",
       "why": "1:05.6-1:07.7: the violas' back-and-forth plays C-sharp on J, the E-flat above it on K, the G below on D, all the way (the first C-sharps had gone to F, the rest to K; user, Dec 23, 1:06)"
+    },
+    {
+      "time": 28.32,
+      "key": "D",
+      "why": "0:27.3-0:28.3: the violas' and cellos' falling pairs read K F J D twice; the last pair's B ends on D, not F (user, Dec 23, 0:25)"
     }
   ]
 }
