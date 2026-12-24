@@ -132,8 +132,8 @@
     },
     {
       "time": 144.75,
-      "key": "J",
-      "why": "2:24.3: the run B-flat C D E-flat E can't start on F (the A-flat before it is there), so it plays the run-up D F J K J (user, Dec 24: 'should likely just be our DFJKJ run-up rule, for when it can't start on F')"
+      "key": "L",
+      "why": "2:24.3: the run-up B-flat C D E-flat E rises the whole way, D F J K and the top E on the L ghost key (user, Dec 24: 'if so this run can end on L')"
     }
   ],
   "audio_moves": [

@@ -2,10 +2,19 @@
  {
   "song": "mercury",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.84ee544.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.5dfb4a1.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Low Winds 2:24.3 the run-up D F J K J",
+  "label": "1. Mercury Low Winds 2:24.3 the run-up D F J K, top E on L",
   "start": 142,
   "end": 147
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.5dfb4a1.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "2. Mercury Low Winds 2:44.7 comes in on the cor anglais' B-flat E-flat, the whole arpeggio",
+  "start": 162.5,
+  "end": 167
  }
 ]
