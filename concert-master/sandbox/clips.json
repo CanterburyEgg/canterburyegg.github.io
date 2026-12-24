@@ -1,11 +1,1 @@
-[
- {
-  "song": "mercury",
-  "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.7cf0e4e.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Low Winds 4:05.6 the climb tops out on L",
-  "start": 241.5,
-  "end": 247
- }
-]
+[]
