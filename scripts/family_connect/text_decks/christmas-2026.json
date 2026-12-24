@@ -1,0 +1,417 @@
+{
+  "title": "Family Connect (Christmas 2026)",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "questions": [
+        {
+          "clues": [
+            {
+              "text": "🦏🦏🦏 (2004)",
+              "solution": "🦏🦏🦏 (2004) = Crash"
+            },
+            {
+              "text": "The 🦦🦦🦦 (2018)",
+              "solution": "The 🦦🦦🦦 (2018) = The Raft"
+            },
+            {
+              "text": "The Dark 🦒🦒🦒 (2017)",
+              "solution": "The Dark 🦒🦒🦒 (2017) = The Dark Tower"
+            },
+            {
+              "text": "🐦‍⬛🐦‍⬛🐦‍⬛ on the Orient Express (2017)",
+              "solution": "🐦‍⬛🐦‍⬛🐦‍⬛ on the Orient Express (2017) = Murder on the Orient Express"
+            }
+          ],
+          "answer": "Movies with emoji animal groups (a crash, a raft, a tower, a murder)"
+        },
+        {
+          "clues": [
+            "Italy: Onions & garlic",
+            "Poland: Small tree branches",
+            "Iceland: Rotten potatoes",
+            "USA: Coal"
+          ],
+          "answer": "Things naughty children get at Christmastime"
+        },
+        {
+          "music": true,
+          "clues": [
+            {
+              "title": "God's Gonna Cut You Down",
+              "artist": "Johnny Cash"
+            },
+            {
+              "title": "God's Country",
+              "artist": "Blake Shelton"
+            },
+            {
+              "title": "God's Plan",
+              "artist": "Drake"
+            },
+            {
+              "title": "God's Menu",
+              "artist": "Stray Kids"
+            }
+          ],
+          "answer": "Hymns"
+        },
+        {
+          "clues": [
+            "Shanks (One Piece)",
+            "Cantilever desk lamp",
+            "Bethany Hamilton",
+            "Slot machine"
+          ],
+          "answer": "One arm"
+        },
+        {
+          "clues": [
+            {
+              "image": "1_wands.jpg"
+            },
+            {
+              "image": "2_cups.jpg"
+            },
+            {
+              "image": "3_swords.jpg"
+            },
+            {
+              "image": "4_tokens.jpg"
+            }
+          ],
+          "answer": "Tarot suits (wands, cups, swords, pentacles)"
+        },
+        {
+          "clues": [
+            "Brazilian free-tailed bat (horizontal flight)",
+            "Black marlin (swimming)",
+            "Peregrine falcon (diving)",
+            "Cheetah (sprinting)"
+          ],
+          "answer": "Fastest animals in various categories"
+        },
+        {
+          "clues": [
+            "Teqball",
+            "Waka Flocka Flame",
+            "Bobbing for apples",
+            "Soccer (unless you're the goalie)"
+          ],
+          "answer": "No hands"
+        },
+        {
+          "clues": [
+            {
+              "text": "Los Angeles football (3/21 - 4/19)",
+              "solution": "Los Angeles football (3/21 - 4/19) = Rams / Aries"
+            },
+            {
+              "text": "Chicago basketball (4/20 - 5/20)",
+              "solution": "Chicago basketball (4/20 - 5/20) = Bulls / Taurus"
+            },
+            {
+              "text": "Minnesota baseball (5/21 - 6/20)",
+              "solution": "Minnesota baseball (5/21 - 6/20) = Twins / Gemini"
+            },
+            {
+              "text": "Detroit football (7/23 - 8/22)",
+              "solution": "Detroit football (7/23 - 8/22) = Lions / Leo"
+            }
+          ],
+          "answer": "Sports teams + zodiac signs"
+        },
+        {
+          "clues": [
+            {
+              "text": "B is for boat",
+              "solution": "B is for boat (BATEAU)"
+            },
+            {
+              "text": "G is for cake",
+              "solution": "G is for cake (GATEAU)"
+            },
+            {
+              "text": "CH is for manor",
+              "solution": "CH is for manor (CHATEAU)"
+            },
+            {
+              "text": "PL is for elevated plain",
+              "solution": "PL is for elevated plain (PLATEAU)"
+            }
+          ],
+          "answer": "_ATEAU"
+        },
+        {
+          "clues": [
+            "Guy",
+            "Pikachu",
+            "Green Lantern",
+            "Deadpool"
+          ],
+          "answer": "Ryan Reynolds roles"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "questions": [
+        {
+          "music": true,
+          "clues": [
+            {
+              "title": "Marley",
+              "artist": "Kenny Chesney"
+            },
+            {
+              "title": "past life",
+              "artist": "Ariana Grande"
+            },
+            {
+              "title": "Present Without a Bow",
+              "artist": "Kacey Musgraves"
+            },
+            {
+              "title": "Yet To Come",
+              "artist": "BTS"
+            }
+          ],
+          "answer": "Ghosts that visit Scrooge (Marley, Past, Present, Yet to Come)"
+        },
+        {
+          "clues": [
+            "2023: Cricket (Australia)",
+            "2024: Futsal (Brazil)",
+            "2025: Women's Cricket (India)",
+            "2026: Soccer (Spain)"
+          ],
+          "answer": "Years / sport / winners of that sport's World Cup in that year"
+        },
+        {
+          "clues": [
+            "Right, right, right, right",
+            "Left, left, left, left",
+            "Kick, kick, kick, kick",
+            "Walk it by yourself (walk it by yourself)"
+          ],
+          "answer": "Cupid Shuffle"
+        },
+        {
+          "clues": [
+            "Byzantium",
+            "New Rome",
+            "Constantinople",
+            "Istanbul"
+          ],
+          "answer": "Names of the city"
+        },
+        {
+          "clues": [
+            {
+              "text": "Daughters of Triton",
+              "solution": "Daughters of Triton (Aquata, Andrina, Arista, Attina, Adella, Alana, Ariel)"
+            },
+            {
+              "text": "Powerpuff Girls",
+              "solution": "Powerpuff Girls (Blossom, Bubbles, Buttercup)"
+            },
+            {
+              "text": "UK king and queen (2026)",
+              "solution": "UK king and queen (2026) (Charles, Camilla)"
+            },
+            {
+              "text": "(e.g.) The Endless",
+              "solution": "(e.g.) The Endless (Destiny, Death, Dream, Destruction, Despair, Desire, Delirium)",
+              "eg": true
+            }
+          ],
+          "answer": "Groups where every member starts with A / B / C / D"
+        },
+        {
+          "clues": [
+            "The Cook",
+            "The Reeve",
+            "The Miller",
+            "The Knight"
+          ],
+          "answer": "First four Canterbury Tales, in reverse order"
+        },
+        {
+          "clues": [
+            {
+              "text": "Tokyo",
+              "solution": "Tokyo (1983)"
+            },
+            {
+              "text": "Paris",
+              "solution": "Paris (1992)"
+            },
+            {
+              "text": "Hong Kong",
+              "solution": "Hong Kong (2005)"
+            },
+            {
+              "text": "Shanghai",
+              "solution": "Shanghai (2016)"
+            }
+          ],
+          "answer": "Disney resorts outside the US, by opening year"
+        },
+        {
+          "music": true,
+          "clues": [
+            {
+              "title": "The Box",
+              "artist": "Roddy Ricch"
+            },
+            {
+              "title": "What Does the Fox Say?",
+              "artist": "Ylvis"
+            },
+            {
+              "title": "Our House",
+              "artist": "Crosby, Stills, Nash & Young"
+            },
+            {
+              "title": "Mouse",
+              "artist": "cala",
+              "eg": true
+            }
+          ],
+          "answer": "Green Eggs and Ham (box, fox, house, mouse)"
+        },
+        {
+          "clues": [
+            {
+              "text": "Arabian Jersey",
+              "solution": "Arabian (horse) Jersey (cow)"
+            },
+            {
+              "text": "Fainting Portuguese water",
+              "solution": "Fainting (goat) Portuguese water (dog)"
+            },
+            {
+              "text": "Pallas's Mocking",
+              "solution": "Pallas's (cat) Mocking (bird)"
+            },
+            {
+              "text": "(e.g.) Wolf House",
+              "solution": "(e.g.) Wolf (spider) House (fly)",
+              "eg": true
+            }
+          ],
+          "answer": "Species of the animals the old lady swallowed, two at a time"
+        },
+        {
+          "clues": [
+            "Compass",
+            "Gunpowder",
+            "Papermaking",
+            "Printing"
+          ],
+          "answer": "Four Great Inventions of China, alphabetically"
+        }
+      ]
+    },
+    {
+      "type": "wall",
+      "label": "The Wall",
+      "questions": [
+        {
+          "topRow": [
+            "Little",
+            "Teapot",
+            "Short",
+            "Stout"
+          ],
+          "groups": [
+            {
+              "answer": "Synonyms for small",
+              "items": [
+                "Little",
+                "Short",
+                "Minute",
+                "Compact"
+              ]
+            },
+            {
+              "answer": "Beauty and the Beast",
+              "items": [
+                "Teapot",
+                "Teacup",
+                "Candelabra",
+                "Clock"
+              ]
+            },
+            {
+              "answer": "Rebracketed words",
+              "items": [
+                "Alcohol",
+                "Alcoholic",
+                "Helicopter",
+                "Hamburger"
+              ]
+            },
+            {
+              "answer": "Dark beers",
+              "items": [
+                "Stout",
+                "Porter",
+                "Bock",
+                "Schwarzbier"
+              ]
+            }
+          ]
+        },
+        {
+          "groups": [
+            {
+              "answer": "Lost in ___",
+              "items": [
+                "Space",
+                "Translation",
+                "Thought",
+                "“The Sauce”"
+              ]
+            },
+            {
+              "answer": "Ford models starting with E",
+              "items": [
+                "Escape",
+                "Expedition",
+                "Edge",
+                "Explorer"
+              ]
+            },
+            {
+              "answer": "Animals backwards",
+              "items": [
+                "Tab",
+                "God",
+                "Flow",
+                "Reed"
+              ]
+            },
+            {
+              "answer": "NFL nicknames",
+              "items": [
+                "“The Juice”",
+                "Sauce",
+                "Megatron",
+                "“Night Train”"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    "1_wands.jpg: \"Handheld Metal Detector - Extra Sensitive Setting7\", MetalDetector55 (Flickr), Public Domain Mark 1.0",
+    "2_cups.jpg: \"Protective cup.jpg\", Wikimedia Commons, CC BY-SA 3.0",
+    "3_swords.jpg: \"Albion Hospitaller Medieval Sword 1 (6092737619) (II).jpg\", Wikimedia Commons, CC BY 2.0",
+    "4_tokens.jpg: \"NW Pinball and Arcade Show Token.jpg\", Wikimedia Commons, CC0"
+  ]
+}

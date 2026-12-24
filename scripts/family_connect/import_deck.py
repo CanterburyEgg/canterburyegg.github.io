@@ -891,7 +891,15 @@ def main():
         })
         all_stats.append(stats)
 
-    (JSON_DIR / "index.json").write_text(json.dumps({"decks": index_entries}, indent=2, ensure_ascii=False), encoding="utf-8")
+    # Keep decks built from text sources (build_text_deck.py); they have no slides to re-import from.
+    index_path = JSON_DIR / "index.json"
+    if index_path.exists():
+        built = {e["slug"] for e in index_entries}
+        for e in json.loads(index_path.read_text(encoding="utf-8")).get("decks", []):
+            f = ROOT / e["file"]
+            if e["slug"] not in built and f.exists() and json.loads(f.read_text(encoding="utf-8")).get("source") == "text":
+                index_entries.append(e)
+    index_path.write_text(json.dumps({"decks": index_entries}, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print("\n=== IMPORT SUMMARY ===")
     total_img = 0

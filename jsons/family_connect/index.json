@@ -154,6 +154,31 @@
       "name": "Ankh",
       "glyph": "𓋹",
       "occasion": "Original Edition"
+    },
+    {
+      "slug": "family-connect-christmas-2026",
+      "title": "Family Connect (Christmas 2026)",
+      "name": "Owl",
+      "glyph": "𓅓",
+      "occasion": "Christmas 2026",
+      "file": "jsons/family_connect/family-connect-christmas-2026.json",
+      "rounds": [
+        {
+          "type": "connections",
+          "label": "Connections",
+          "count": 10
+        },
+        {
+          "type": "sequences",
+          "label": "Sequences",
+          "count": 10
+        },
+        {
+          "type": "wall",
+          "label": "The Wall",
+          "count": 2
+        }
+      ]
     }
   ]
 }

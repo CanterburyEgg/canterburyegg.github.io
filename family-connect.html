@@ -1302,9 +1302,15 @@ function initWall(wallQ) {
             tiles.push({ id: `${gi}_${ii}`, text: item, groupIdx: gi });
         });
     });
+    // Optional fixed opening row (e.g. a joke across the top); the other tiles shuffle as usual
+    let ordered = shuffleArray(tiles);
+    if (Array.isArray(wallQ.topRow) && wallQ.topRow.length) {
+        const top = wallQ.topRow.map(t => ordered.find(x => x.text === t)).filter(Boolean);
+        ordered = [...top, ...ordered.filter(x => !top.includes(x))];
+    }
     state.wall = {
         question: wallQ,
-        tiles: shuffleArray(tiles),
+        tiles: ordered,
         selectedIds: [],
         solvedGroupIdxs: [],
         revealedAnswers: {},

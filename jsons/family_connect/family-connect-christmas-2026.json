@@ -1,0 +1,670 @@
+{
+  "title": "Family Connect (Christmas 2026)",
+  "slug": "family-connect-christmas-2026",
+  "source": "text",
+  "rounds": [
+    {
+      "type": "connections",
+      "label": "Connections",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "text": "🦏🦏🦏 (2004)",
+              "solutionText": "🦏🦏🦏 (2004) = Crash"
+            },
+            {
+              "text": "The 🦦🦦🦦 (2018)",
+              "solutionText": "The 🦦🦦🦦 (2018) = The Raft"
+            },
+            {
+              "text": "The Dark 🦒🦒🦒 (2017)",
+              "solutionText": "The Dark 🦒🦒🦒 (2017) = The Dark Tower"
+            },
+            {
+              "text": "🐦‍⬛🐦‍⬛🐦‍⬛ on the Orient Express (2017)",
+              "solutionText": "🐦‍⬛🐦‍⬛🐦‍⬛ on the Orient Express (2017) = Murder on the Orient Express"
+            }
+          ],
+          "answer": "Movies with emoji animal groups (a crash, a raft, a tower, a murder)"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "Italy: Onions & garlic"
+            },
+            {
+              "text": "Poland: Small tree branches"
+            },
+            {
+              "text": "Iceland: Rotten potatoes"
+            },
+            {
+              "text": "USA: Coal"
+            }
+          ],
+          "answer": "Things naughty children get at Christmastime"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "audio": {
+                "title": "God's Gonna Cut You Down",
+                "artist": "Johnny Cash",
+                "preview": "https://p.scdn.co/mp3-preview/8613f224f6c696bd2ec353ba814321cdf16a48d2"
+              }
+            },
+            {
+              "audio": {
+                "title": "God's Country",
+                "artist": "Blake Shelton",
+                "preview": "https://p.scdn.co/mp3-preview/77798f08cede0e71a670c671dc92af0ecf62480c"
+              }
+            },
+            {
+              "audio": {
+                "title": "God's Plan",
+                "artist": "Drake",
+                "preview": "https://p.scdn.co/mp3-preview/a90a7912992fdfd494c99027c31eb9002b592ed3"
+              }
+            },
+            {
+              "audio": {
+                "title": "God's Menu",
+                "artist": "Stray Kids",
+                "preview": "https://p.scdn.co/mp3-preview/a557e8b8f343091a1dd24d7b397a5c01493a2c22"
+              }
+            }
+          ],
+          "answer": "Hymns",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Shanks (One Piece)"
+            },
+            {
+              "text": "Cantilever desk lamp"
+            },
+            {
+              "text": "Bethany Hamilton"
+            },
+            {
+              "text": "Slot machine"
+            }
+          ],
+          "answer": "One arm"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "image": "img/family_connect/family-connect-christmas-2026/1_wands.jpg"
+            },
+            {
+              "image": "img/family_connect/family-connect-christmas-2026/2_cups.jpg"
+            },
+            {
+              "image": "img/family_connect/family-connect-christmas-2026/3_swords.jpg"
+            },
+            {
+              "image": "img/family_connect/family-connect-christmas-2026/4_tokens.jpg"
+            }
+          ],
+          "answer": "Tarot suits (wands, cups, swords, pentacles)"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "Brazilian free-tailed bat (horizontal flight)"
+            },
+            {
+              "text": "Black marlin (swimming)"
+            },
+            {
+              "text": "Peregrine falcon (diving)"
+            },
+            {
+              "text": "Cheetah (sprinting)"
+            }
+          ],
+          "answer": "Fastest animals in various categories"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Teqball"
+            },
+            {
+              "text": "Waka Flocka Flame"
+            },
+            {
+              "text": "Bobbing for apples"
+            },
+            {
+              "text": "Soccer (unless you're the goalie)"
+            }
+          ],
+          "answer": "No hands"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "text": "Los Angeles football (3/21 - 4/19)",
+              "solutionText": "Los Angeles football (3/21 - 4/19) = Rams / Aries"
+            },
+            {
+              "text": "Chicago basketball (4/20 - 5/20)",
+              "solutionText": "Chicago basketball (4/20 - 5/20) = Bulls / Taurus"
+            },
+            {
+              "text": "Minnesota baseball (5/21 - 6/20)",
+              "solutionText": "Minnesota baseball (5/21 - 6/20) = Twins / Gemini"
+            },
+            {
+              "text": "Detroit football (7/23 - 8/22)",
+              "solutionText": "Detroit football (7/23 - 8/22) = Lions / Leo"
+            }
+          ],
+          "answer": "Sports teams + zodiac signs"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "B is for boat",
+              "solutionText": "B is for boat (BATEAU)"
+            },
+            {
+              "text": "G is for cake",
+              "solutionText": "G is for cake (GATEAU)"
+            },
+            {
+              "text": "CH is for manor",
+              "solutionText": "CH is for manor (CHATEAU)"
+            },
+            {
+              "text": "PL is for elevated plain",
+              "solutionText": "PL is for elevated plain (PLATEAU)"
+            }
+          ],
+          "answer": "_ATEAU"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Guy"
+            },
+            {
+              "text": "Pikachu"
+            },
+            {
+              "text": "Green Lantern"
+            },
+            {
+              "text": "Deadpool"
+            }
+          ],
+          "answer": "Ryan Reynolds roles"
+        }
+      ]
+    },
+    {
+      "type": "sequences",
+      "label": "Sequences",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "oryx with irrigation system"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "horned viper escaping enclosure"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "three grains"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "sacred cow"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "pool with legs"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "boat upside down"
+        },
+        {
+          "glyph": "𓅜",
+          "name": "northern bald ibis"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "crocodile on shrine"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "clues": [
+            {
+              "audio": {
+                "title": "Marley",
+                "artist": "Kenny Chesney",
+                "preview": "https://p.scdn.co/mp3-preview/2c5b3762e624aee31cd93c18c996992f87ea74c6"
+              }
+            },
+            {
+              "audio": {
+                "title": "past life",
+                "artist": "Ariana Grande",
+                "preview": "https://p.scdn.co/mp3-preview/4087add782ea10f293edc5e6a6046cc7bc30dec6"
+              }
+            },
+            {
+              "audio": {
+                "title": "Present Without a Bow",
+                "artist": "Kacey Musgraves",
+                "preview": "https://p.scdn.co/mp3-preview/9c3da5dfc1aed189fc6b0ba55258216e49808b48"
+              }
+            },
+            {
+              "audio": {
+                "title": "Yet To Come",
+                "artist": "BTS",
+                "preview": "https://p.scdn.co/mp3-preview/4cf5bfb6edab3acf59f370972492b813e2b07d60"
+              }
+            }
+          ],
+          "answer": "Ghosts that visit Scrooge (Marley, Past, Present, Yet to Come)",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "clues": [
+            {
+              "text": "2023: Cricket (Australia)"
+            },
+            {
+              "text": "2024: Futsal (Brazil)"
+            },
+            {
+              "text": "2025: Women's Cricket (India)"
+            },
+            {
+              "text": "2026: Soccer (Spain)"
+            }
+          ],
+          "answer": "Years / sport / winners of that sport's World Cup in that year"
+        },
+        {
+          "glyph": "𓃳",
+          "name": "Oryx with irrigation system",
+          "clues": [
+            {
+              "text": "Right, right, right, right"
+            },
+            {
+              "text": "Left, left, left, left"
+            },
+            {
+              "text": "Kick, kick, kick, kick"
+            },
+            {
+              "text": "Walk it by yourself (walk it by yourself)"
+            }
+          ],
+          "answer": "Cupid Shuffle"
+        },
+        {
+          "glyph": "𓆒",
+          "name": "Horned viper escaping enclosure",
+          "clues": [
+            {
+              "text": "Byzantium"
+            },
+            {
+              "text": "New Rome"
+            },
+            {
+              "text": "Constantinople"
+            },
+            {
+              "text": "Istanbul"
+            }
+          ],
+          "answer": "Names of the city"
+        },
+        {
+          "glyph": "𓈓",
+          "name": "Three grains",
+          "clues": [
+            {
+              "text": "Daughters of Triton",
+              "solutionText": "Daughters of Triton (Aquata, Andrina, Arista, Attina, Adella, Alana, Ariel)"
+            },
+            {
+              "text": "Powerpuff Girls",
+              "solutionText": "Powerpuff Girls (Blossom, Bubbles, Buttercup)"
+            },
+            {
+              "text": "UK king and queen (2026)",
+              "solutionText": "UK king and queen (2026) (Charles, Camilla)"
+            },
+            {
+              "text": "(e.g.) The Endless",
+              "solutionText": "(e.g.) The Endless (Destiny, Death, Dream, Destruction, Despair, Desire, Delirium)",
+              "eg": true
+            }
+          ],
+          "answer": "Groups where every member starts with A / B / C / D"
+        },
+        {
+          "glyph": "𓃕",
+          "name": "Sacred cow",
+          "clues": [
+            {
+              "text": "The Cook"
+            },
+            {
+              "text": "The Reeve"
+            },
+            {
+              "text": "The Miller"
+            },
+            {
+              "text": "The Knight"
+            }
+          ],
+          "answer": "First four Canterbury Tales, in reverse order"
+        },
+        {
+          "glyph": "𓈝",
+          "name": "Pool with legs",
+          "clues": [
+            {
+              "text": "Tokyo",
+              "solutionText": "Tokyo (1983)"
+            },
+            {
+              "text": "Paris",
+              "solutionText": "Paris (1992)"
+            },
+            {
+              "text": "Hong Kong",
+              "solutionText": "Hong Kong (2005)"
+            },
+            {
+              "text": "Shanghai",
+              "solutionText": "Shanghai (2016)"
+            }
+          ],
+          "answer": "Disney resorts outside the US, by opening year"
+        },
+        {
+          "glyph": "𓊜",
+          "name": "Boat upside down",
+          "clues": [
+            {
+              "audio": {
+                "title": "The Box",
+                "artist": "Roddy Ricch",
+                "preview": "https://p.scdn.co/mp3-preview/c2e26475d5f9c9ab6556cbd7ccb793d5ddb60378"
+              }
+            },
+            {
+              "audio": {
+                "title": "What Does the Fox Say?",
+                "artist": "Ylvis",
+                "preview": "https://p.scdn.co/mp3-preview/d3a46e6cb83d8d4f29dfbc75d2f92d244e9c7171"
+              }
+            },
+            {
+              "audio": {
+                "title": "Our House",
+                "artist": "Crosby, Stills, Nash & Young",
+                "preview": "https://p.scdn.co/mp3-preview/15cf544c181b5282259659a0d49cf0bd94b7640a"
+              }
+            },
+            {
+              "audio": {
+                "title": "Mouse",
+                "artist": "cala",
+                "preview": "https://p.scdn.co/mp3-preview/9b591f1076929bb0427744a6afca84e30bf5c779"
+              },
+              "eg": true
+            }
+          ],
+          "answer": "Green Eggs and Ham (box, fox, house, mouse)",
+          "isMusic": true
+        },
+        {
+          "glyph": "𓅜",
+          "name": "Northern bald ibis",
+          "clues": [
+            {
+              "text": "Arabian Jersey",
+              "solutionText": "Arabian (horse) Jersey (cow)"
+            },
+            {
+              "text": "Fainting Portuguese water",
+              "solutionText": "Fainting (goat) Portuguese water (dog)"
+            },
+            {
+              "text": "Pallas's Mocking",
+              "solutionText": "Pallas's (cat) Mocking (bird)"
+            },
+            {
+              "text": "(e.g.) Wolf House",
+              "solutionText": "(e.g.) Wolf (spider) House (fly)",
+              "eg": true
+            }
+          ],
+          "answer": "Species of the animals the old lady swallowed, two at a time"
+        },
+        {
+          "glyph": "𓆋",
+          "name": "Crocodile on shrine",
+          "clues": [
+            {
+              "text": "Compass"
+            },
+            {
+              "text": "Gunpowder"
+            },
+            {
+              "text": "Papermaking"
+            },
+            {
+              "text": "Printing"
+            }
+          ],
+          "answer": "Four Great Inventions of China, alphabetically"
+        }
+      ]
+    },
+    {
+      "type": "wall",
+      "label": "The Wall",
+      "board": [
+        {
+          "glyph": "𓊛",
+          "name": "boat"
+        },
+        {
+          "glyph": "𓅇",
+          "name": "falcon in boat"
+        }
+      ],
+      "questions": [
+        {
+          "glyph": "𓊛",
+          "name": "Boat",
+          "groups": [
+            {
+              "answer": "Synonyms for small",
+              "items": [
+                "Little",
+                "Short",
+                "Minute",
+                "Compact"
+              ]
+            },
+            {
+              "answer": "Beauty and the Beast",
+              "items": [
+                "Teapot",
+                "Teacup",
+                "Candelabra",
+                "Clock"
+              ]
+            },
+            {
+              "answer": "Rebracketed words",
+              "items": [
+                "Alcohol",
+                "Alcoholic",
+                "Helicopter",
+                "Hamburger"
+              ]
+            },
+            {
+              "answer": "Dark beers",
+              "items": [
+                "Stout",
+                "Porter",
+                "Bock",
+                "Schwarzbier"
+              ]
+            }
+          ],
+          "topRow": [
+            "Little",
+            "Teapot",
+            "Short",
+            "Stout"
+          ]
+        },
+        {
+          "glyph": "𓅇",
+          "name": "Falcon in boat",
+          "groups": [
+            {
+              "answer": "Lost in ___",
+              "items": [
+                "Space",
+                "Translation",
+                "Thought",
+                "“The Sauce”"
+              ]
+            },
+            {
+              "answer": "Ford models starting with E",
+              "items": [
+                "Escape",
+                "Expedition",
+                "Edge",
+                "Explorer"
+              ]
+            },
+            {
+              "answer": "Animals backwards",
+              "items": [
+                "Tab",
+                "God",
+                "Flow",
+                "Reed"
+              ]
+            },
+            {
+              "answer": "NFL nicknames",
+              "items": [
+                "“The Juice”",
+                "Sauce",
+                "Megatron",
+                "“Night Train”"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "Owl",
+  "glyph": "𓅓",
+  "occasion": "Christmas 2026"
+}
