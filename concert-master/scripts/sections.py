@@ -780,7 +780,11 @@ def apply_plan(section, stem, staves, lead, tune=None):
         hold = words[-1] == "hold"
         if hold:
             words = words[:-1]
-        src = next((st for st in mine if all(w in st["name"].lower() for w in words)), None) or \
+        # (a part named exactly wins over one that merely contains the words: "clarinet from vla" is the violas' high
+        # bars, not "Bass Clarinet from Vla" -- Mercury Low Winds 1:06, user, Dec 23: "this really sounds like the
+        # bassoons to me")
+        src = next((st for st in mine + list(staves) if st["name"].lower() == " ".join(words)), None) or \
+            next((st for st in mine if all(w in st["name"].lower() for w in words)), None) or \
             next((st for st in staves if all(w in st["name"].lower() for w in words)), None)
         if src is None:
             raise SystemExit(f"section plan: no {section} part matching '{part}' (parts: {', '.join(st['name'] for st in mine)})")

@@ -62,3 +62,13 @@
 282.5.657-283.1.088: tune   # 245.42-245.52s: the climb's A before the piccolo takes over (user, Dec 22, 4:05: 'why does this skip a note')
 284.3.668-288.2.311: piccolo 1 hold   # 246.85-250.00s: the top E holds until the next figure at 4:10 (user, Dec 22, 4:09: 'this should hold all the way until the next pattern interjects')
 152.6.126-154.5.831: flute 1 hold   # 132.20-134.80s: the flutes' E held to 2:15, as the band plays it (user, Dec 22: 'the flute hold ends here')
+
+[low-winds]
+# By-ear fixes from the user's playthrough (later lines win); bars not listed keep the rules.
+6.2.856-7.2.339: bassoon 1   # 6.40-7.10s: the bassoons keep the downbeats, A then E (user, Dec 23, 0:06: 'is this a true gap? does no one go back to the down beats here?')
+12.6.429-13.5.061: bass oboe   # 12.05-12.60s: the bass oboe's run B-flat C D E-flat E, as at 0:08.3 (user, Dec 23, 0:12: 'is this also a true gap?')
+23.6.522-25.6.744: tune   # 21.55-23.15s: the whole figure, C-sharp F-sharp A F-sharp, from the cor anglais (the bassoons skip notes of it; user, Dec 23, 0:21: 'an impartial bit of this theme')
+30.4.303-31.1.134: clarinet from vla   # 27.25-27.55s: the violas' E A start the falling figure (user, Dec 23, 0:27: 'why do I only pick this up halfway through?')
+32.6.518-33.4.826: tune   # 29.25-29.75s: the run carries on up, B-flat C D E-flat E (user, Dec 23, 0:29)
+56.2.189-57.6.611: rest   # 49.25-50.60s: the tutti figure is brass only, as in Upper Winds; 0:54 and 0:59 have none either (user, Dec 23, 0:49: 'if I play this (which I question), why do I not play 0:54 and 0:59?')
+75.2.274-78.1.137: clarinet from vla   # 65.50-67.85s: the violas' C-sharp G back and forth, the bassoons in the band (user, Dec 23, 1:06: 'this really sounds like the bassoons to me')

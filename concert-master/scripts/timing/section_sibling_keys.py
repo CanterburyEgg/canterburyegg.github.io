@@ -20,7 +20,13 @@ def sibling_pins(mo, audio_path, sec, engine):
     if not LOCKED.exists() or not Path(JSC).exists():
         return 0
     song = Path(audio_path).stem
-    locked = [s for s in json.loads(LOCKED.read_text(encoding="utf-8")).get(song, []) if s != sec and s != "percussion"]
+    order = json.loads(LOCKED.read_text(encoding="utf-8")).get(song, [])
+    # (a locked section rebuilt for a fix only takes keys from sections locked before it -- the list is in lock order --
+    # never from ones locked after it, which were keyed against it: Mercury Upper Brass, rebuilt after Upper Winds was
+    # locked, would have copied Upper Winds' keys an octave up onto L ghost keys)
+    if sec in order:
+        order = order[:order.index(sec)]
+    locked = [s for s in order if s != sec and s != "percussion"]
     n = 0
     for sib in locked:
         side = Path(audio_path).with_name(f"{song}.{sib}.cadenza.json")
