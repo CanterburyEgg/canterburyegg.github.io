@@ -2,19 +2,28 @@
  {
   "song": "mercury",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.5dfb4a1.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ba6177f.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Low Winds 2:24.3 the run-up D F J K, top E on L",
-  "start": 142,
-  "end": 147
+  "label": "1. Mercury Low Winds 3:49.5 the basses' low B drone to 4:00.4",
+  "start": 226,
+  "end": 242
  },
  {
   "song": "mercury",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.5dfb4a1.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ba6177f.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "2. Mercury Low Winds 2:44.7 comes in on the cor anglais' B-flat E-flat, the whole arpeggio",
-  "start": 162.5,
-  "end": 167
+  "label": "2. Mercury Low Winds 4:03-4:05.6 the climb in clean D F J K cycles, ending in the bass oboe's octave",
+  "start": 241.5,
+  "end": 247
+ },
+ {
+  "song": "mercury",
+  "part": "low-winds",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ba6177f.cadenza.json",
+  "issue": "left: before \u00b7 right: now (in the game)",
+  "label": "3. Mercury Low Winds 4:16.1 the bassoons' chord, B and A-flat",
+  "start": 253,
+  "end": 259
  }
 ]
