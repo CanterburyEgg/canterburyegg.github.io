@@ -109,6 +109,31 @@
       "time": 189.95,
       "key": "J",
       "why": "3:09.8: the violas' falling line starts over at the A (K J) after landing on D, the only way it fits without ghost keys"
+    },
+    {
+      "time": 144.31,
+      "key": "D",
+      "why": "2:24.3: the run B-flat C D E-flat E can't start on F (the A-flat before it is there), so it plays the run-up D F J K J (user, Dec 24: 'should likely just be our DFJKJ run-up rule, for when it can't start on F')"
+    },
+    {
+      "time": 144.42,
+      "key": "F",
+      "why": "2:24.3: the run B-flat C D E-flat E can't start on F (the A-flat before it is there), so it plays the run-up D F J K J (user, Dec 24: 'should likely just be our DFJKJ run-up rule, for when it can't start on F')"
+    },
+    {
+      "time": 144.53,
+      "key": "J",
+      "why": "2:24.3: the run B-flat C D E-flat E can't start on F (the A-flat before it is there), so it plays the run-up D F J K J (user, Dec 24: 'should likely just be our DFJKJ run-up rule, for when it can't start on F')"
+    },
+    {
+      "time": 144.64,
+      "key": "K",
+      "why": "2:24.3: the run B-flat C D E-flat E can't start on F (the A-flat before it is there), so it plays the run-up D F J K J (user, Dec 24: 'should likely just be our DFJKJ run-up rule, for when it can't start on F')"
+    },
+    {
+      "time": 144.75,
+      "key": "J",
+      "why": "2:24.3: the run B-flat C D E-flat E can't start on F (the A-flat before it is there), so it plays the run-up D F J K J (user, Dec 24: 'should likely just be our DFJKJ run-up rule, for when it can't start on F')"
     }
   ],
   "audio_moves": [

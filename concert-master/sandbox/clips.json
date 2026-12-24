@@ -2,19 +2,10 @@
  {
   "song": "mercury",
   "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ee14486.cadenza.json",
+  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.84ee544.cadenza.json",
   "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "1. Mercury Low Winds 2:42 the cor anglais figure taken back out; joins at 2:44.9 with the bass oboe",
-  "start": 161.5,
-  "end": 166.5
- },
- {
-  "song": "mercury",
-  "part": "low-winds",
-  "baseSidecar": "./sandbox/parts-base/mercury.low-winds.ee14486.cadenza.json",
-  "issue": "left: before \u00b7 right: now (in the game)",
-  "label": "2. Mercury Low Winds 3:09 the violas' line carries on down (no drop to the cellos)",
-  "start": 186.5,
-  "end": 192
+  "label": "1. Mercury Low Winds 2:24.3 the run-up D F J K J",
+  "start": 142,
+  "end": 147
  }
 ]
