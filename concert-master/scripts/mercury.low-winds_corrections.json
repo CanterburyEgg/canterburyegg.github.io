@@ -74,6 +74,24 @@
       "time": 111.15,
       "key": "D",
       "why": "1:47.8-1:51: the winds' held B-flat then G step down the keys after the A on J: F, then D"
+    },
+    {
+      "time": 135.09,
+      "key": "F",
+      "why": "2:14.4-2:15.2: the bassoons' lick takes the full chart's keys, D F J K F D (an octave up from it)"
+    },
+    {
+      "time": 135.22,
+      "key": "D",
+      "why": "2:14.4-2:15.2: the bassoons' lick takes the full chart's keys, D F J K F D (an octave up from it)"
+    }
+  ],
+  "audio_moves": [
+    {
+      "score_start": 111.3934,
+      "midi": 55,
+      "to": 131.36,
+      "why": "2:11.4: the bassoon's held G comes in with the flutes' E, a touch before where the score clock put it (user, Dec 24, 2:11: 'the hit on this held note is a touch late')"
     }
   ]
 }

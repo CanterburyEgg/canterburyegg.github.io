@@ -17,6 +17,9 @@ def _is_drum(r):
         int(r[2]) in (60, 63, 66, 69)
 
 
+ns_audio_stem = []
+
+
 def _place(mo, warped, tm_pairs, full, windows=(), real_windows=()):
     """Puts the section's notes on the full chart's clock (tm_pairs: (score, audio)) and its note times (full)."""
     if tm_pairs and isinstance(warped, list) and len(warped) == len(mo):
@@ -73,6 +76,15 @@ def _place(mo, warped, tm_pairs, full, windows=(), real_windows=()):
     # score clock, so a section's notes can land up to 0.6s from them: each phrase of the section (notes under 0.6s
     # apart) moves by its notes' common offset to the full chart's same notes, where most of them have one and agree.
     # Mercury Upper Winds 2:17; user, Dec 22: "these notes are horridly mis-timed")
+    # (octave matches only for a section not yet locked: a locked one keeps the exact-note snap it was approved with)
+    _octave_ok = not os.environ.get("CM_NO_OCTAVE_SNAP")
+    try:
+        _lk = json.loads((Path(__file__).resolve().parents[1] / "locked_sections.json").read_text(encoding="utf-8"))
+        _ap = ns_audio_stem[0] if ns_audio_stem else ""
+        if os.environ.get("CM_SECTION") in _lk.get(_ap, []):
+            _octave_ok = False
+    except Exception:  # noqa: BLE001
+        pass
     if windows and not os.environ.get("CM_NO_WINDOW_SNAP"):
         inw = [k for k, r in enumerate(mo) if windows == "all" or any(a0 <= float(r[0]) < a1 for a0, a1 in windows)]
         phrases, cur = [], []
@@ -99,9 +111,13 @@ def _place(mo, warped, tm_pairs, full, windows=(), real_windows=()):
                 i = bisect.bisect_left(ft, t0 - reach)
                 best = None
                 while i < len(full) and float(full[i][0]) <= t0 + reach:
+                    # (the same notes, or the same notes an octave or two apart -- the band's bassoons play the cor
+                    # anglais' lick an octave down: Mercury Low Winds 2:14, user, Dec 24: "is this not the bassoon lick")
+                    off = int(full[i][2]) - seq[p]
                     n = 0
-                    while p + n < len(seq) and i + n < len(full) and int(full[i + n][2]) == seq[p + n]:
-                        n += 1
+                    if (off == 0 or (_octave_ok and off % 12 == 0 and abs(off) <= 24)):
+                        while p + n < len(seq) and i + n < len(full) and int(full[i + n][2]) - seq[p + n] == off:
+                            n += 1
                     d0 = abs(float(full[i][0]) - t0)
                     if n >= min(4, len(ph)) and (best is None or (-d0, n) > (-best[1], best[0])):
                         best = (n, d0, i)
@@ -247,6 +263,7 @@ def run(ns):
             _wins, _real_wins = [], []
     except Exception:  # noqa: BLE001
         pass
+    ns_audio_stem[:] = [audio_path.stem.lower()]
     moved, same, beat = _place(mo, warped, [(p[0], p[1]) for p in tm], full, _wins, _real_wins)
     if moved is not None:
         print(f"    -> section notes on the full chart's clock: {moved} moved")
