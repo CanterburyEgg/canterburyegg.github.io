@@ -75,13 +75,13 @@
               "image": "2_cups.jpg"
             },
             {
-              "image": "3_swords.jpg"
+              "image": "4_tokens.jpg"
             },
             {
-              "image": "4_tokens.jpg"
+              "image": "3_swords.jpg"
             }
           ],
-          "answer": "Tarot suits (wands, cups, swords, pentacles)"
+          "answer": "Tarot suits (wands, cups, pentacles, swords)"
         },
         {
           "clues": [
