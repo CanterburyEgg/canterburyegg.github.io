@@ -76,12 +76,12 @@ def _place(mo, warped, tm_pairs, full, windows=(), real_windows=()):
     # score clock, so a section's notes can land up to 0.6s from them: each phrase of the section (notes under 0.6s
     # apart) moves by its notes' common offset to the full chart's same notes, where most of them have one and agree.
     # Mercury Upper Winds 2:17; user, Dec 22: "these notes are horridly mis-timed")
-    # (octave matches only for a section not yet locked: a locked one keeps the exact-note snap it was approved with)
+    # (octave matches can be turned off per section -- "no_octave_snap" in its corrections file -- for a chart approved
+    # before they existed)
     _octave_ok = not os.environ.get("CM_NO_OCTAVE_SNAP")
     try:
-        _lk = json.loads((Path(__file__).resolve().parents[1] / "locked_sections.json").read_text(encoding="utf-8"))
-        _ap = ns_audio_stem[0] if ns_audio_stem else ""
-        if os.environ.get("CM_SECTION") in _lk.get(_ap, []):
+        _cfo = Path(__file__).resolve().parents[1] / f"{ns_audio_stem[0]}.{os.environ.get('CM_SECTION')}_corrections.json"
+        if ns_audio_stem and _cfo.exists() and json.loads(_cfo.read_text(encoding="utf-8")).get("no_octave_snap"):
             _octave_ok = False
     except Exception:  # noqa: BLE001
         pass
